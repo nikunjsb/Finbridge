@@ -1,5 +1,6 @@
-import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=9d487e91bdf0';
-import { registrationChecklist } from './topic-pages.js?v=04ad79ac23cc';
+import { mountCampusFinder } from './student-city-apps.js?v=715de7a81c34';
+import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=32c27cd249e4';
+import { registrationChecklist } from './topic-pages.js?v=df0bc1240941';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
 import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=026aaba13781';
 import { courseFinder, mountCourseFinder } from './german-courses.js?v=99a70635ed3c';
@@ -1219,7 +1220,7 @@ const ext=(url,label)=>'<a class="biglink" target="_blank" rel="noopener norefer
 return title('LIVING IN GERMANY','Everyday life in Germany','Practical tasks, local services and routines for people who already live in Germany — from your apartment to transport, paperwork and community.')+
 '<div class="note"><b>Start with your situation:</b> If you have just arrived, use the <a href="#journey/newcomer">arrival checklist</a>. If you are moving between German cities, update the address and contracts that apply to you. Rules and local services can vary by municipality.</div>'+
 '<div class="grid two">'+
-'<div class="card"><h3>Apps for everyday errands</h3><p>Find local grocery offers, compare an appliance or choose a ticket for your journey.</p><a class="biglink" href="guides/everyday-apps/">Choose an app for travel, food or shopping</a></div>'+
+'<div class="card"><h3>Apps for everyday errands</h3><p>Find campus meals and student transport by city, then compare groceries and household purchases.</p><a class="biglink" href="guides/everyday-apps/">Choose an app for travel, food or shopping</a></div>'+
 '<div class="card"><h3>Housing, address and Bürgeramt</h3><p>After moving into a home, register the new address with the local registration authority (Anmeldung or Ummeldung), normally within <b>two weeks</b>. Ask the landlord for a <b>Wohnungsgeberbestätigung</b>; a rental contract alone is not the same document. Keep your registration confirmation.</p><p>'+ext('https://www.make-it-in-germany.com/en/arriving-living/getting-started/housing-registration','Official housing and registration guidance')+'</p><a href="#journey/newcomer" class="biglink">Moving-in checklist →</a> · <a class="biglink" href="#guide/housing">Rent your first flat →</a></div>'+
 '<div class="card"><h3>Electricity, heating and internet</h3><p>Check which utilities are covered by rent and which need separate contracts. Record meter readings when taking or handing over keys, compare contract terms and keep confirmations. Internet installation may require an appointment; notify providers when you move.</p>'+ext('https://www.make-it-in-germany.com/en/arriving-living/getting-started/housing-registration','Official guidance on utilities and contracts')+'</div>'+
 '<div class="card"><h3>Public transport and getting around</h3><p>Check your local transport association for tickets, service areas and current fares. The Deutschlandticket has its own validity and cancellation conditions, so confirm the current terms before subscribing. Keep rail, bus and work-travel costs separate when tracking expenses.</p><a href="#budget" class="biglink">Plan transport expenses →</a><p>'+ext('https://www.bahn.de/angebot/regio/deutschland-ticket','Official Deutsche Bahn Deutschlandticket information')+'</p></div>'+
@@ -2513,6 +2514,7 @@ for(const link of document.querySelectorAll('#navigation a')){
 }
 fbUpdateStartPage();
 applyPageAccents($('#content'),page,id,portalTopics,articles);
+if(page==='guide' && id===appsGuide.id)mountCampusFinder($('#content'));
 mountIllustrations($('#content'));
 }
 document.addEventListener('change',e=>{

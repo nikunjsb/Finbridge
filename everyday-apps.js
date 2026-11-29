@@ -1,16 +1,20 @@
+import { campusGuide } from './student-city-apps.js?v=715de7a81c34';
+
 // The same editorial copy serves the interactive guide and its shareable HTML page.
 export const appsGuide = {
   id: 'everyday-apps',
   cat: 'Living in Germany',
   name: 'Everyday apps for travel, food and shopping in Germany',
-  summary: 'Choose where to look for a train ticket, groceries, surplus food, electronics or second-hand furniture.',
-  overview: 'DB Navigator, Deutschlandticket, myVRN, kaufDA, weekly flyers, Too Good To Go surprise bags, idealo price comparisons and Kleinanzeigen local pickup.'
+  summary: 'Find campus meals and transport for your university town, compare grocery offers, and shop for a shared flat.',
+  overview: 'DB Navigator, Deutschlandticket, campus city student university semester ticket Mensa Speiseplan Erlangen Frankfurt Berlin Munich Hamburg Cologne VGN RMVgo VBB myVRN, kaufDA, weekly flyers, Too Good To Go surprise bags, idealo price comparisons and Kleinanzeigen local pickup.'
 };
 
 export const appsGuideHTML = `<article aria-labelledby="everydayAppsTitle">
   <h1 class="h1" id="everydayAppsTitle">${appsGuide.name}</h1>
   <p class="lead">${appsGuide.summary}</p>
   <p class="muted">Sources checked <time datetime="2026-11-29">29 November 2026</time>. Prices in the shopping examples are illustrative. Check the seller’s current offer or the operator’s fare for your trip.</p>
+
+  ${campusGuide}
 
   <div class="sectionhead"><h2>Groceries and food</h2></div>
   <div class="grid two">
@@ -29,12 +33,12 @@ export const appsGuideHTML = `<article aria-labelledby="everydayAppsTitle">
   <div class="sectionhead"><h2>Electronics and home purchases</h2></div>
   <div class="grid two">
     <section class="card"><h3>idealo · Compare a particular model</h3>
-      <p>For a kettle, headphones or a monitor, search the exact model number or scan its barcode. Match the size, accessories and condition. Use the price history or set a <i lang="de">Preiswecker</i> (price alert) if you can wait.</p>
+      <p>For a shared kitchen kettle, headphones or a study monitor, search the exact model number or scan its barcode. Match the size, accessories and condition. Use the price history or set a <i lang="de">Preiswecker</i> (price alert) if you can wait.</p>
       <p><strong>Compare the delivered price.</strong> A €39 kettle with €6 shipping costs €45. The same kettle at €43 with delivery included costs €2 less. At the shop, confirm the seller, final price and delivery date.</p>
       <p><a class="biglink" href="https://www.idealo.de/services/vorteile/idealo-app">Open idealo’s price comparison app guide</a></p>
     </section>
     <section class="card"><h3>Kleinanzeigen · Find used furniture locally</h3>
-      <p>For a desk, shelf or dining table, search nearby and agree on the measurements, condition and collection arrangements. Include van hire or delivery in your comparison with buying new.</p>
+      <p>For a desk or shelf for a shared flat (<i lang="de">WG</i>), search near your campus and agree on the measurements, condition and collection arrangements. Include van hire or delivery in your comparison with buying new.</p>
       <p><strong>At collection,</strong> inspect the item before paying. If arranging shipping, open any payment service from your Kleinanzeigen account yourself. Treat payment links sent in messages with caution.</p>
       <p><a class="biglink" href="https://www.kleinanzeigen.de/">Browse Kleinanzeigen</a> · <a href="https://themen.kleinanzeigen.de/lasst-uns-sicher-handeln/">Buying safely</a></p>
     </section>
@@ -47,10 +51,10 @@ export const appsGuideHTML = `<article aria-labelledby="everydayAppsTitle">
       <p><strong>Before subscribing,</strong> compare the cost with the trips you expect to make. The standard Deutschlandticket is a recurring subscription, €63 per month in 2026 and €66.80 from 1 January 2027. If you already subscribe, check your seller’s message about continuing in 2027.</p>
       <p><a class="biglink" href="https://www.bahn.de/service/mobile/db-navigator">Get DB Navigator</a> · <a href="https://www.bahn.de/faq/deutschlandticket-filter-im-db-navigator">Find the filter</a> · <a href="https://www.bahn.de/faq/deutschlandticket-verkehrsmittel-deutschland">Covered trains</a> · <a href="https://www.bahn.de/angebot/regio/deutschland-ticket">Current fare and subscription terms</a></p>
     </section>
-    <section class="card"><h3>myVRN · Buy a local ticket in the Rhine-Neckar region</h3>
-      <p>For an occasional tram or bus journey in Mannheim or Heidelberg, enter the actual stops in myVRN and check the single fare for that route. Check any pass you already hold before buying another ticket.</p>
-      <p><strong>Buying a ticket or checking in?</strong> If you choose VRN’s <i lang="de">Bestpreis</i> option, check in at the boarding stop before starting and check out at your destination. Outside this region, use the local transport association’s app to check its own zones and rules.</p>
-      <p><a class="biglink" href="https://www.vrn.de/service/apps/companion/index.html">Get myVRN</a> · <a href="https://www.vrn.de/service/apps/companion/faq/index.html">Check-in instructions</a> · <a href="https://www.vrn.de/tickets/ticketuebersicht/einzelfahrschein/erwachsene/index.html">Single-ticket coverage</a></p>
+    <section class="card"><h3>Semester ticket · Check your university’s offer</h3>
+      <p>The standard subscription price above is for the general public. Your university or student union publishes the contribution and validity dates for your semester. DB says the January 2027 standard fare change does not change the Deutschlandsemesterticket price for winter 2026/27 or summer 2027.</p>
+      <p>If your university offers an optional discounted subscription, compare its terms separately. Use the campus finder above for the Berlin, Frankfurt and Erlangen examples.</p>
+      <p><a class="biglink" href="https://www.bahn.de/faq/deutschlandsemesterticket">DB’s semester-ticket update</a></p>
     </section>
   </div>
   <p><a class="biglink" href="#budget">Plan groceries and transport in your monthly budget</a></p>

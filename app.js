@@ -1,4 +1,4 @@
-import { registrationChecklist } from './topic-pages.js?v=a9b8741cf503';
+import { registrationChecklist } from './topic-pages.js?v=d59f51be5428';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
 import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=026aaba13781';
 import { courseFinder, mountCourseFinder } from './german-courses.js?v=99a70635ed3c';

@@ -3,7 +3,7 @@ import { newsArt, illustratedPanel } from './illustrations.js?v=bda5255e7126';
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[c]);
-const articleLink = item => '#news/' + encodeURIComponent(item.id);
+const articleLink = item => 'news/' + encodeURIComponent(item.id) + '/';
 
 
 function meta(item) {

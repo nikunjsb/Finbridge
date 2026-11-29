@@ -1,0 +1,7 @@
+export const registrationChecklist = '<h1>Anmeldung in Germany: address registration checklist</h1><p>Start with the registration instructions for the city where you moved. Search its official website for “Wohnsitz anmelden” to find the Bürgeramt, booking options and local document list.</p><h2>Prepare for your appointment</h2><ul><li>Check which passport or identity document to bring for each person registering.</li><li>Ask your housing provider for the Wohnungsgeberbestätigung confirming your move-in.</li><li>Check whether your city asks for a registration form or additional family documents.</li></ul><p><a href="https://verwaltung.bund.de/">Find registration services on the federal portal</a> · <a href="#journey/newcomer">Open the newcomer checklist</a></p>';
+export const topics = [
+  ['guides/anmeldung','anmeldung','Anmeldung in Germany: address registration checklist','Prepare your documents and find the registration office for your new address.', registrationChecklist],
+  ['guides/healthcare-in-germany','healthaccess','Healthcare in Germany: doctors and appointments','Find a family doctor, arrange a specialist appointment and explore out-of-hours care.'],
+  ['guides/german-courses','language/courses','Find German classes online and in person','Browse German courses by city and compare online providers.'],
+  ['news','news','German news in English for expats','Read German policy changes, announcements and practical updates with links to official sources.']
+];

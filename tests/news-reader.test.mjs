@@ -11,12 +11,12 @@ test('archived editions remain reachable and point to their current story', () =
   const latest = renderNews(data, edition);
   const archive = renderNews(data, edition, 'archive');
   for (const entry of data.filter(item => item.supersededBy)) {
-    const url = 'href="#news/' + entry.id + '"';
+    const url = 'href="news/' + entry.id + '/"';
     assert.ok(!latest.includes(url));
     assert.ok(archive.includes(url));
     assert.ok(!relatedNews(data, entry.route).includes(url));
     assert.ok(renderNews(data, edition, entry.supersededBy).includes(url));
-    assert.ok(renderNews(data, edition, entry.id).includes('href="#news/' + entry.supersededBy + '"'));
+    assert.ok(renderNews(data, edition, entry.id).includes('href="news/' + entry.supersededBy + '/"'));
   }
 });
 

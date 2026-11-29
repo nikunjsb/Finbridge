@@ -1,3 +1,4 @@
+import { topics } from '../topic-pages.js';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve, dirname, basename } from 'node:path';
@@ -43,6 +44,20 @@ const salaryIndex = index
   .replace('<body>', '<body data-page="salary">')
   .replace('id="content" tabindex="-1"></div>', 'id="content" tabindex="-1"><h1>German net salary calculator</h1><p>' + salaryDescription + '</p><noscript>Enable JavaScript to calculate your estimate.</noscript></div>');
 pending.set(salaryPath, salaryIndex);
+const stories = JSON.parse(readFileSync(resolve(root,'app.js'),'utf8').match(/const expatNews=(\[[\s\S]*?\n\]);/)[1]);
+const escape = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+const pages = [...topics, ...stories.map(s => ['news/'+s.id,'news/'+s.id,s.title,s.summary,
+  '<h1>'+escape(s.title)+'</h1><p>'+escape(s.status)+'</p><p>'+escape(s.summary)+'</p><p>'+escape(s.detail || s.action)+'</p><a href="'+escape(s.url)+'">Official source</a>'])];
+const urls = ['','tools/german-net-salary-calculator/'];
+for(const [path,route,title,description,body] of pages){
+  const url='https://atlas-everyday.com/'+path+'/';
+  let content=body || '<h1>'+escape(title)+'</h1><p>'+escape(description)+'</p>';
+  if(route==='news') content += '<ul>'+stories.filter(s=>!s.supersededBy).map(s=>'<li><a href="news/'+s.id+'/">'+escape(s.title)+'</a></li>').join('')+'</ul>';
+  pending.set(resolve(root,path,'index.html'),index.replace('<head>','<head><base href="'+ '../'.repeat(path.split('/').length)+'"/><link rel="canonical" href="'+url+'"/>').replace(/<title>.*?<\/title>/,()=>'<title>'+escape(title)+' | AtlasEveryday</title>').replace(/(<meta name="description" content=")[^"]*/,(_,prefix)=>prefix+escape(description)).replace('<body>','<body data-page="'+route+'">').replace('id="content" tabindex="-1"></div>',()=>'id="content" tabindex="-1">'+content+'</div>'));
+  urls.push(path+'/');
+}
+pending.set(resolve(root,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(path=>'  <url><loc>https://atlas-everyday.com/'+path+'</loc></url>').join('\n')+'\n</urlset>\n');
+
 const changed = [...pending].filter(([path, text]) => !existsSync(path) || readFileSync(path, 'utf8') !== text);
 if (process.argv.includes('--check')) {
   if (changed.length) { process.stderr.write('Stale asset versions: ' + changed.map(([path]) => basename(path)).join(', ') + '\n'); process.exitCode = 1; }

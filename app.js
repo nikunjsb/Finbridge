@@ -1,5 +1,6 @@
+import { registrationChecklist } from './topic-pages.js?v=a9b8741cf503';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=16a6b191925e';
+import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=026aaba13781';
 import { courseFinder, mountCourseFinder } from './german-courses.js?v=99a70635ed3c';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=aafa5224f198';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -12,7 +13,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=964417265e14';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=9c281cc28ea2';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=2de0b110b5aa';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=ac5a5ed632d5';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=0c653288d502';
 import { calculateExpenseCore } from './expense-rules.js?v=b677e9eb8ff9';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=f05ad518f34c';
@@ -1014,6 +1015,7 @@ function overview(){
 return portalHome({articles,news:expatNews,reviewed:expatNewsReviewed,icons:fbIcon});
 }
 const searchableTools=[
+{id:"anmeldung",title:"Anmeldung document checklist",summary:"Register your address after moving to Germany.",keywords:"address registration anmeldung documents Bürgeramt landlord confirmation"},
 {id:'propertyplan',title:'Property purchase and rental investment planner',summary:'Compare upfront cash, mortgage quotes, rent, vacancy, repayments, building depreciation, conditional 2026 tax effects and difficult scenarios. Local save and yearly exports.',keywords:'property house apartment buy purchase mortgage bank interest refinancing rent rental investment tax cash flow equity return immobilien finanzierung tilgung afa'},
 {id:'taxplan/prepare',title:'Find your situation — English ELSTER self-filing companion',summary:'Overlapping household and work situations, year changes, student and commuting journeys, German section names, documents and downloadable preparation plan. No return submission or refund calculation.',keywords:'elster english filing student single parent married divorce separated working student prepare income tax return help'},
 {id:'invest',title:'Investment and savings goal planner',summary:'Compare lump sums, monthly contributions, annual increases, fees, inflation, EUR/INR illustrations and saved plans. Explore investment types and export yearly figures.',keywords:'investment investing savings goal compound interest ETF SIP portfolio inflation fee retirement plan projection growth lump sum funds'},
@@ -2451,7 +2453,7 @@ const hash=decodeURIComponent(location.hash.replace(/^#\/?/,'')||document.body.d
 const [page,id]=hash.split('/');
 let content='';
 switch(page){
-case 'overview':content=overview();break;case 'location':content=fbLocationPage();break;case 'news':content=renderNews(expatNews,expatNewsReviewed,id);break;case 'discover':content=discover(fbDiscoverQuery);break;case 'language':content=languagePage();break;case 'insights':content=insightsPage();break;
+case 'anmeldung':content=registrationChecklist;break;case 'overview':content=overview();break;case 'location':content=fbLocationPage();break;case 'news':content=renderNews(expatNews,expatNewsReviewed,id);break;case 'discover':content=discover(fbDiscoverQuery);break;case 'language':content=languagePage();break;case 'insights':content=insightsPage();break;
 case 'topic':content=portalTopicPage(id,articles,fbIcon);break;
 case 'taxplan':content=taxPlanningPage(id,state,{title});break;
 case 'moneycheck':content=moneyCheckPage(state.moneyCheck,{title});break;

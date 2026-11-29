@@ -1,4 +1,5 @@
-import { registrationChecklist } from './topic-pages.js?v=d59f51be5428';
+import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=9d487e91bdf0';
+import { registrationChecklist } from './topic-pages.js?v=04ad79ac23cc';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
 import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=026aaba13781';
 import { courseFinder, mountCourseFinder } from './german-courses.js?v=99a70635ed3c';
@@ -13,7 +14,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=964417265e14';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=9c281cc28ea2';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=ac5a5ed632d5';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=e3f8b1add70e';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=0c653288d502';
 import { calculateExpenseCore } from './expense-rules.js?v=b677e9eb8ff9';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=f05ad518f34c';
@@ -68,6 +69,7 @@ const sections=[
 ['settings','Privacy & backup','⚙','RESOURCES & SETTINGS']
 ];
 const articles=[
+appsGuide,
 {id:'support',name:'Supporting parents in India',cat:'Cross-border',summary:'Distinguish maintenance support from gifts and collect the right evidence.',overview:'Support paid to financially dependent relatives may qualify for a German tax deduction, subject to eligibility, individual need, country-group adjustments and strict evidence requirements.',checks:['Confirm the recipient is an eligible relative and financially in need.','Check the applicable German tax year and country-group classification.','Keep traceable transfer evidence and statements of the recipient’s income/assets.','Check the payment recipient and method against the year-specific rules.'],caution:'Ordinary gifts are not the same as qualifying maintenance. There is no guaranteed deduction.'},
 {id:'gift',name:'Gifts and inheritance from India',cat:'Cross-border',summary:'Understand why tax-free gifts in India may still require German review.',overview:'Receiving funds from family, inherited property or the proceeds of an Indian property sale can involve separate gift/inheritance tax rules, foreign exchange rules, and bank source-of-funds checks.',checks:['Record donor, recipient, relationship and tax residency at the date of transfer.','Keep gift deed, inheritance documents or property-sale records.','Review German gift or inheritance tax obligations independently from income tax.','Check Indian bank and remittance documentation requirements.'],caution:'A payment being exempt in India does not establish the German tax outcome.'},
 {id:'accounts',name:'Indian accounts after moving to Germany',cat:'Cross-border',summary:'Understand NRE, NRO, FCNR(B), residency changes and bank documents.',overview:'FEMA banking status and Indian income-tax residence are different tests. When moving abroad for employment or an uncertain period, an existing Indian resident rupee account is generally redesignated as NRO. NRE and FCNR(B) accounts have different permitted credits, currency and repatriation conditions. When returning to India for a long-term stay and changing FEMA status, NRE funds generally require redesignation or eligible RFC treatment; NRO may be redesignated as resident, while FCNR(B) deposits have their own maturity rules. Short visits alone do not automatically change status.',checks:['Determine when your FEMA status changed and inform the bank; update KYC and address.','Ask the bank to redesignate an existing resident savings account to NRO where applicable.','Compare NRE for eligible foreign earnings, NRO for Indian income and permitted transactions, and FCNR(B) for eligible foreign-currency deposits.','Before returning to India, ask the bank how to redesignate NRE/NRO accounts and handle FCNR(B) deposits or an eligible RFC account.','Review Indian and German taxation of bank interest, documentation for repatriation, and relevant reporting.'],caution:'These are RBI-based general rules. Account handling depends on FEMA status, account type and banking conditions; confirm with your bank before making changes.'},
@@ -1039,6 +1041,7 @@ const searchableTools=[
 {id:'language/letters',title:'Understand the language in a German letter',summary:'Look up common phrases from official letters in plain English.',keywords:'language bridge translation translate official paperwork correspondence'},
 {id:'language/concepts',title:'Financial language in India and Germany',summary:'Compare Indian financial terms with their German equivalents.',keywords:'language bridge concept comparison banking translation'},
 {id:'guide/driving-licence',title:'Driving licence exchange in Germany',summary:'Use or exchange an Indian car licence and find the local office.',keywords:'drivers license driving licence Führerschein Fuehrerschein Umschreibung Indian car theory practical test'},
+{id:'guide/'+appsGuide.id,title:appsGuide.name,summary:appsGuide.summary,keywords:appsGuide.overview+' apps shopping supermarket groceries offers toogoodtogo ideali kaufda local flyers train tickets furniture electronics'},
 {id:'guide/housing',title:'Rent your first flat or WG room',summary:'Find housing, arrange a viewing and budget for moving in.',keywords:'rent flat apartment Wohnung WG Kaution Warmmiete landlord viewing'}
 ];
 searchableTools.push(...portalTopics.map(topic=>({id:'topic/'+topic.id,title:topic.label,summary:topic.description,keywords:topic.keywords})));
@@ -1081,6 +1084,7 @@ return title('KNOWLEDGE LIBRARY','Explore topics and tools','Search AtlasEveryda
 }
 
 function guide(id){
+if(id===appsGuide.id)return appsGuideHTML;
 if(id==='support')return parentsGuide();
 if(id==='salary')return payslipGuide({title});
 const a=articles.find(x=>x.id===id);if(!a)return discover();
@@ -1215,6 +1219,7 @@ const ext=(url,label)=>'<a class="biglink" target="_blank" rel="noopener norefer
 return title('LIVING IN GERMANY','Everyday life in Germany','Practical tasks, local services and routines for people who already live in Germany — from your apartment to transport, paperwork and community.')+
 '<div class="note"><b>Start with your situation:</b> If you have just arrived, use the <a href="#journey/newcomer">arrival checklist</a>. If you are moving between German cities, update the address and contracts that apply to you. Rules and local services can vary by municipality.</div>'+
 '<div class="grid two">'+
+'<div class="card"><h3>Apps for everyday errands</h3><p>Find local grocery offers, compare an appliance or choose a ticket for your journey.</p><a class="biglink" href="guides/everyday-apps/">Choose an app for travel, food or shopping</a></div>'+
 '<div class="card"><h3>Housing, address and Bürgeramt</h3><p>After moving into a home, register the new address with the local registration authority (Anmeldung or Ummeldung), normally within <b>two weeks</b>. Ask the landlord for a <b>Wohnungsgeberbestätigung</b>; a rental contract alone is not the same document. Keep your registration confirmation.</p><p>'+ext('https://www.make-it-in-germany.com/en/arriving-living/getting-started/housing-registration','Official housing and registration guidance')+'</p><a href="#journey/newcomer" class="biglink">Moving-in checklist →</a> · <a class="biglink" href="#guide/housing">Rent your first flat →</a></div>'+
 '<div class="card"><h3>Electricity, heating and internet</h3><p>Check which utilities are covered by rent and which need separate contracts. Record meter readings when taking or handing over keys, compare contract terms and keep confirmations. Internet installation may require an appointment; notify providers when you move.</p>'+ext('https://www.make-it-in-germany.com/en/arriving-living/getting-started/housing-registration','Official guidance on utilities and contracts')+'</div>'+
 '<div class="card"><h3>Public transport and getting around</h3><p>Check your local transport association for tickets, service areas and current fares. The Deutschlandticket has its own validity and cancellation conditions, so confirm the current terms before subscribing. Keep rail, bus and work-travel costs separate when tracking expenses.</p><a href="#budget" class="biglink">Plan transport expenses →</a><p>'+ext('https://www.bahn.de/angebot/regio/deutschland-ticket','Official Deutsche Bahn Deutschlandticket information')+'</p></div>'+

@@ -11,9 +11,8 @@ function meta(item) {
     escape(item.status) + '</span><span class="muted">' + escape(item.effective) + '</span></div>';
 }
 
-function editorialNote(reviewed) {
-  return '<footer class="news-editorial"><strong>Editorial status</strong><p>These are curated updates. Latest additions: ' + escape(reviewed) +
-    '. This page does not pull live headlines or automatically detect new laws. Check the effective date and original official source before acting. “Announced” does not mean a rule is already in effect.</p>' +
+export function editorialNote() {
+  return '<footer class="news-editorial"><strong>Editorial status</strong><p>These are curated updates. This page does not pull live headlines or automatically detect new laws. Check the effective date and original official source before acting. “Announced” does not mean a rule is already in effect.</p>' +
     '<p>AtlasEveryday writes independent English explanations. Where we translate German material, the original German legal text is authoritative. For a decision about your own situation, check the linked publication and its conditions.</p>' +
     '<p><a class="biglink" href="impressum.html">Responsible editor</a> · <a class="biglink" href="#feedback">Report a correction</a></p></footer>';
 }
@@ -23,6 +22,39 @@ function date(value) {
   if (!value) return '';
   return '<time datetime="' + escape(value) + '">' + dateFormatter.format(new Date(value + 'T00:00:00Z')) + '</time>';
 }
+// Record the actual end of the editorial check, including a check that could not finish verification.
+const newsReview = {
+  checkedAt: '2026-11-30T15:14:17Z',
+  outcome: 'published',
+  lastCompletedDate: '2026-11-30'
+};
+
+const reviewClock = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Europe/Berlin', day: 'numeric', month: 'long', year: 'numeric',
+  hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+});
+const reviewOutcomes = {
+  published: 'New verified developments were published.',
+  noChange: 'The source check found no material new developments.',
+  incomplete: 'Source verification was incomplete.'
+};
+
+function timestamp(value) {
+  if (value.length === 10) return date(value);
+  return '<time datetime="' + escape(value) + '">' + reviewClock.format(new Date(value)) + ' (Berlin time)</time>';
+}
+
+export function renderNewsReview(review = newsReview) {
+  if (!Object.hasOwn(reviewOutcomes, review.outcome)) throw new Error('Unknown news review outcome: ' + review.outcome);
+  const incomplete = review.outcome === 'incomplete';
+  const previous = incomplete && review.lastCompletedDate
+    ? ' Last completed source check: ' + date(review.lastCompletedDate) + '.' : '';
+  return '<div class="news-review"><p><strong>Last checked</strong> ' + timestamp(review.checkedAt) +
+    (incomplete ? ' · incomplete check' : '') + '</p><p><strong>Review outcome</strong> ' +
+    escape(reviewOutcomes[review.outcome]) + previous + '</p>' +
+    '<p><strong>Monitoring schedule</strong> Four times daily at 04:30, 10:30, 16:30 and 22:30 (Berlin time).</p></div>';
+}
+
 const topicOf = item => item.topic || (item.category === 'Insurance' ? 'Healthcare & insurance' : item.category);
 const statusGroups = {
   'Official statistics':'Statistics', 'Approved':'Approved or scheduled', 'Announced':'Approved or scheduled',
@@ -59,7 +91,20 @@ function sourceLink(url, label, language) {
     escape(label) + '</a></li>';
 }
 
-function article(item, reviewed, items) {
+export function articleDates(item, history) {
+  const revisions = history.map(edition => edition.supersededOn).filter(Boolean).sort();
+  const updated = item.updatedAt || revisions.at(-1);
+  const stamps = [
+    ['First published on AtlasEveryday', item.publishedAt || item.published],
+    ['Article updated', updated],
+    ['Source published', item.sourcePublished],
+    ['Last verified', item.verified]
+  ];
+  return '<dl class="news-dates">' + stamps.filter(([,value]) => value).map(([label,value]) =>
+    '<div><dt>' + label + '</dt><dd>' + timestamp(value) + '</dd></div>').join('') + '</dl>';
+}
+
+function article(item, items) {
   const lang = item.sourceLanguage;
   const languageLabel = lang === 'de' ? ' (German)' : lang === 'en' ? ' (English)' : '';
   const translation = lang === 'de' ? 'AtlasEveryday translated and summarised the German material in English. Check the original wording for conditions and exceptions.' :
@@ -74,26 +119,25 @@ function article(item, reviewed, items) {
     '. <a class="biglink" href="' + articleLink(newer) + '">Read the current article →</a></p></aside>' : '';
   const editions = history.length ? '<section><h2>Update history</h2><ul>' + history.map(old => '<li>' + date(old.supersededOn) +
     ' · Replaced the earlier report. <a class="biglink" href="' + articleLink(old) + '">' + escape(old.title) + '</a></li>').join('') + '</ul></section>' : '';
-  const stamps = [['First published on AtlasEveryday',item.published],['Source published',item.sourcePublished],['Last verified',item.verified]];
-  const dates = '<dl class="news-dates">' + stamps.filter(([,value])=>value).map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+date(value)+'</dd></div>').join('')+'</dl>';
   return (newer ? '<a class="biglink news-back" href="#news/archive">← News archive</a>' : '<a class="biglink news-back" href="#news">← All updates</a>') + '<article class="news-story">' + changeNote +
-    '<header class="news-masthead"><div>' + meta(item) + '<h1 class="h1">' + escape(item.title) + '</h1></div>' + illustratedPanel(newsArtKind(item)) + '</header>' + dates +
+    '<header class="news-masthead"><div>' + meta(item) + '<h1 class="h1">' + escape(item.title) + '</h1></div>' + illustratedPanel(newsArtKind(item)) + '</header>' + articleDates(item, history) +
     '<div class="news-prose"><p class="news-intro">' + escape(item.summary) + '</p>' +
     comparison(item) + (item.detail ? '<p>' + escape(item.detail) + '</p>' : '') + '<section><h2>Who this affects</h2><p>' + escape(item.who) +
     '</p></section><section><h2>What to do</h2><p>' + escape(item.action) + '</p><a class="biglink" href="' + escape(item.route) +
     '">Open the related guide →</a></section><section class="news-sources"><h2>Sources and translation</h2><p>' + translation +
-    '</p><ul>' + sources + '</ul></section>' + editions + '</div></article>' + editorialNote(reviewed);
+    '</p><ul>' + sources + '</ul></section>' + editions + '</div></article>' + editorialNote();
 }
 
-export function renderNews(items, reviewed, id) {
+export function renderNews(items, _edition, id) {
   const item = items.find(entry => entry.id === id);
-  if (item) return article(item, reviewed, items);
+  if (item) return article(item, items);
   const archive = id === 'archive';
   const missing = id && !archive ? '<p role="status">This article could not be found. Choose a headline below.</p>' : '';
   const list = archive ? items.slice().sort((a,b)=>(b.published || '').localeCompare(a.published || '')) : items.filter(entry=>!entry.supersededBy);
   const select = (name,label,all,values) => '<label class="field">'+label+'<select name="'+name+'"><option value="">'+all+'</option>' +
     [...new Set(values)].sort().map(value=>'<option>'+escape(value)+'</option>').join('')+'</select></label>';
-  return '<header class="news-masthead"><div><h1 class="h1">' + (archive ? 'News archive' : 'Germany Expat Updates') + '</h1><p class="lead">' +
+  return '<header class="news-masthead"><div><h1 class="h1">' + (archive ? 'News archive' : 'Germany Expat Updates') + '</h1>' +
+    (archive ? '' : renderNewsReview()) + '<p class="lead">' +
     (archive ? 'Browse by publication date, including earlier editions of updated stories.' : 'Rule changes and announcements for people living in Germany, explained in English.') +
     '</p><a class="biglink" href="'+(archive?'#news':'#news/archive')+'">'+(archive?'← Latest updates':'Browse the archive →')+'</a></div>' + newsArt() + '</header>' + missing +
     '<form id="newsFilters" role="search" aria-label="Search news" data-view="'+(archive?'archive':'latest')+'"><label class="field">Search articles<input type="search" name="query" placeholder="Try pension or driving licence" maxlength="160"></label>' +
@@ -101,7 +145,7 @@ export function renderNews(items, reviewed, id) {
     (archive ? select('month','Published in','All months',list.filter(i=>i.published).map(i=>i.published.slice(0,7))) : '') +
     '<button type="reset" class="button secondary">Clear filters</button></form><p id="newsCount" role="status"></p><div id="newsResults" class="grid news-grid">' +
     list.map(card).join('') + '</div>' +
-    '<section class="news-suggest"><h2>What we monitor</h2><p>Residence and citizenship, work and tax, housing, transport, family life and changes that affect people with ties to Germany and India.</p><a class="biglink" href="#feedback">Suggest a news topic →</a></section>' + editorialNote(reviewed);
+    '<section class="news-suggest"><h2>What we monitor</h2><p>Residence and citizenship, work and tax, housing, transport, family life and changes that affect people with ties to Germany and India.</p><a class="biglink" href="#feedback">Suggest a news topic →</a></section>' + editorialNote();
 }
 
 // Keep each list's filters when a reader opens an article and returns.

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { renderNews, relatedNews } from '../news-reader.js';
+import { renderNews, renderNewsReview, relatedNews } from '../news-reader.js';
 
 const app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
 const data = JSON.parse(app.match(/const expatNews=(\[[\s\S]*?\n\]);/)[1]);
@@ -29,5 +29,53 @@ test('stories retain unique routes, dated provenance and the bottom editorial no
     assert.ok(html.includes(item.title));
     assert.ok(html.indexOf('Sources and translation') < html.indexOf('Editorial status'));
     assert.ok(html.endsWith('</footer>'));
+  }
+});
+
+test('review outcomes use Berlin time independently of article publication', () => {
+  const review = {checkedAt:'2026-06-15T22:45:00Z', lastCompletedDate:'2026-06-14'};
+  for (const [outcome, message] of [
+    ['noChange', 'no material new developments'],
+    ['published', 'New verified developments were published'],
+    ['incomplete', 'Source verification was incomplete']
+  ]) {
+    const html = renderNewsReview({...review, outcome});
+    assert.match(html, /16 June 2026.*00:45 \(Berlin time\)/);
+    assert.ok(html.includes(message));
+    assert.ok(!html.includes('Latest article published'));
+    assert.equal(html.includes('Last completed source check'), outcome === 'incomplete');
+  }
+  const empty = renderNewsReview({checkedAt:'2026-11-30T09:34:52Z',outcome:'noChange'});
+  assert.match(empty, /30 November 2026.*10:34 \(Berlin time\)/);
+});
+
+test('live and static news pages put the review below the title and the editorial note last', () => {
+  const live = renderNews(data);
+  const page = readFileSync(new URL('../news/index.html', import.meta.url), 'utf8');
+  const staticBody = page.split('id="content" tabindex="-1">')[1].split('</footer>')[0] + '</footer>';
+  for (const html of [live, staticBody]) {
+    assert.match(html, /Germany Expat Updates<\/h1><div class="news-review"><p><strong>Last checked/);
+    assert.ok(html.includes(renderNewsReview()));
+    assert.ok(html.includes('Four times daily at 04:30, 10:30, 16:30 and 22:30 (Berlin time)'));
+    assert.ok(!html.includes('Latest article published'));
+    assert.ok(html.endsWith('</footer>'));
+  }
+  assert.ok(!renderNews(data, undefined, 'archive').includes('class="news-review"'));
+  assert.ok(!renderNews(data, undefined, data[0].id).includes('class="news-review"'));
+});
+
+test('article editions keep their own dates on the direct link and in the app', () => {
+  for (const item of data) {
+    const live = renderNews(data, edition, item.id);
+    const page = readFileSync(new URL('../news/' + item.id + '/index.html', import.meta.url), 'utf8');
+    const dates = live.match(/<dl class="news-dates">.*?<\/dl>/)[0];
+    assert.ok(page.includes(dates));
+    assert.ok(!dates.includes('Last checked'));
+    for (const value of [item.publishedAt || item.published, item.updatedAt].filter(Boolean)) {
+      assert.ok(dates.includes('datetime="' + value + '"'));
+    }
+    if (!item.updatedAt && !data.some(old => old.supersededBy === item.id)) {
+      assert.ok(!dates.includes('Article updated'));
+    }
   }
 });

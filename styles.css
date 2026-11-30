@@ -968,6 +968,10 @@ footer a{text-decoration:underline;text-underline-offset:3px;color:#656565}
 #newsResults>[hidden]{display:none}
 #newsCount,.news-grid small,.news-dates dt{color:#465653;font-size:.88rem}
 .news-grid small{margin-top:auto;padding-top:.65rem;line-height:1.5}
+.news-review{margin:1rem 0 1.25rem;padding-inline-start:1rem;border-inline-start:3px solid currentColor}
+.news-review p{margin:0;line-height:1.55}
+.news-review p+p{margin-top:.35rem}
+.news-review strong{margin-inline-end:.35em}
 .news-dates{display:flex;gap:.6rem 1.6rem;flex-wrap:wrap;margin:0 0 1rem}
 .news-dates dd,.news-comparison dd{margin:0}
 .news-dates dd{font-weight:600}

@@ -2,7 +2,7 @@ import { mountCampusFinder } from './student-city-apps.js?v=715de7a81c34';
 import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=32c27cd249e4';
 import { registrationChecklist } from './topic-pages.js?v=df0bc1240941';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=026aaba13781';
+import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=fd55bab7b198';
 import { courseFinder, mountCourseFinder } from './german-courses.js?v=99a70635ed3c';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=aafa5224f198';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -15,7 +15,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=964417265e14';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=9c281cc28ea2';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=e3f8b1add70e';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=aad67d5a18fa';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=0c653288d502';
 import { calculateExpenseCore } from './expense-rules.js?v=b677e9eb8ff9';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=f05ad518f34c';
@@ -225,8 +225,79 @@ return title('DISCOVER OPPORTUNITIES','Did you know?','Practical tax, investment
 }
 
 
-const expatNewsReviewed='28 November 2026';
+const expatNewsReviewed='30 November 2026';
 const expatNews=[
+  {
+    "id": "inflation-november-2026",
+    "category": "Cost of living",
+    "status": "Official statistics",
+    "effective": "November 2026 · provisional",
+    "title": "Germany’s November inflation estimate falls to 2.6%",
+    "summary": "German consumer prices were 2.6% higher in November than a year earlier, according to the first estimate from Destatis on 30 November. The annual rate was 2.8% in October. Compared with October itself, prices fell by 0.5%.",
+    "detail": "Food cost 0.8% more than a year earlier, while energy was up 9.6%. Destatis plans to publish final results on 10 December.",
+    "who": "People comparing grocery, energy and other household costs in Germany.",
+    "action": "Compare your spending by category. A household that spends a large share of its income on heating can experience a different increase from the national average.",
+    "url": "https://www.destatis.de/EN/Press/2026/11/PE26_417_611.html",
+    "sourceName": "Destatis · provisional November consumer prices",
+    "sourceLanguage": "en",
+    "sourcePublished": "2026-11-30",
+    "route": "#budget",
+    "published": "2026-11-30",
+    "publishedAt": "2026-11-30T15:14:17Z",
+    "verified": "2026-11-30"
+  },
+  {
+    "id": "euro7-new-vehicle-types",
+    "category": "Transport",
+    "status": "In force in stages",
+    "effective": "First stage from 29 November 2026",
+    "title": "Euro 7 starts for newly approved car and light van models",
+    "summary": "The EU’s first Euro 7 stage began on 29 November. It applies when a manufacturer seeks approval for a new type of passenger car or light van, including models intended for sale in Germany.",
+    "detail": "A dealer can still have new cars of a previously approved type. The next general stage for new cars and light vans comes on 29 November 2027. The November 2026 change allows owners to continue using an already registered vehicle.",
+    "who": "People buying or leasing a car or light van in Germany.",
+    "action": "If the emissions standard matters to your purchase, ask the dealer which standard applies to that particular vehicle and check its approval documents. The delivery date alone cannot tell you.",
+    "url": "https://eur-lex.europa.eu/eli/reg/2024/1257/oj/eng",
+    "sourceName": "EU Regulation 2024/1257 · Article 21",
+    "sourceLanguage": "en",
+    "sourcePublished": "2024-05-08",
+    "moreSources": [
+      {
+        "url": "https://www.bundesregierung.de/breg-de/aktuelles/gesetzliche-neuregelungen-november-2026-2459132",
+        "label": "German federal government · November changes",
+        "lang": "de"
+      }
+    ],
+    "route": "#guide/driving-licence",
+    "published": "2026-11-30",
+    "publishedAt": "2026-11-30T15:14:17Z",
+    "verified": "2026-11-30"
+  },
+  {
+    "id": "trier-christmas-market-notice",
+    "category": "Local news",
+    "status": "Official notice",
+    "effective": "Trier · 30 November 2026",
+    "title": "Trier police announce a temporary Christmas market closure",
+    "summary": "On 30 November, Trier police announced a temporary Christmas market closure following a security alert. The city shared the notice with residents and visitors.",
+    "detail": "The police announcement was issued at 12:46 Berlin time. It described a precautionary closure while officers assessed the situation. Opening arrangements can change during the day.",
+    "who": "Residents, students and visitors planning a trip to Trier city centre.",
+    "action": "Before travelling, check the city’s emergency updates for the latest instructions and reopening information.",
+    "url": "https://www.presseportal.de/blaulicht/pm/117701/6400592",
+    "sourceName": "Trier police headquarters · original notice",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-11-30",
+    "moreSources": [
+      {
+        "url": "https://www.trier.de/notfall",
+        "label": "City of Trier · current public notices",
+        "lang": "de"
+      }
+    ],
+    "route": "#guide/everyday-apps",
+    "published": "2026-11-30",
+    "publishedAt": "2026-11-30T15:14:17Z",
+    "verified": "2026-11-30"
+  },
   {
     "id": "wohngeld2027budget",
     "category": "Housing",
@@ -551,7 +622,8 @@ const expatNews=[
     ],
     "published": "2026-11-24",
     "verified": "2026-11-27",
-    "sourcePublished": "2026-11-25"
+    "sourcePublished": "2026-11-25",
+    "updatedAt": "2026-11-27T21:28:37+01:00"
   },
   {
     "id": "wallet2027",

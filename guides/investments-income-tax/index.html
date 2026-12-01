@@ -10,7 +10,7 @@
 <label>Assessment <select name="filing"><option value="1">Individual</option><option value="2">Joint (enter combined taxable income)</option></select></label>
 <label>Remaining eligible annual basic-pension contribution room (€) <input name="room" type="number" min="0" value="9600" required></label>
 <p>Use estimated taxable income from your tax calculation and remaining pension room after existing contributions. Gross salary, take-home pay and tax class alone cannot supply either value. This models federal income tax only.</p></fieldset>
-<fieldset><legend>Monthly allocations</legend><p>Enter workplace pension as the drop in take-home pay quoted by payroll. Enter the other four as amounts paid from your account.</p>
+<fieldset><legend>Monthly allocations</legend><p>Enter workplace pension as the drop in take-home pay quoted by payroll. Enter the other allocations as amounts paid from your account.</p>
 <div id="choices"></div>
 <label>Transfer purpose <select name="purpose"><option value="own">Own account or investment</option><option value="gift">Gift</option><option value="support">Support for a dependent parent in India or another eligible dependent</option></select></label>
 <label>Annual maintenance deduction already assessed as eligible (€) <input name="eligible" type="number" value="0" min="0" step=".01" required></label>
@@ -18,7 +18,7 @@
 <label>Annual workplace wage-tax saving from payroll illustration for this exact allocation (€) <input name="payroll" type="number" min="0" value="0" required></label>
 <label>Annual reduction in taxable income from that workplace allocation (€) <input name="reduction" type="number" min="0" value="0" required></label>
 <label>ETF annual growth assumption (%) <input name="growth" type="number" step="any" min="-99" max="100" value="4" required></label>
-</fieldset><button type="button" id="guide">Guide me: allocate my budget</button> <button type="button" id="target">Find my tax-benefit target</button>
+</fieldset><label>Monthly living costs to protect before optimizing (€) <input name="living" type="number" min="0" step=".01" placeholder="Enter your monthly expenses"></label><button type="button" id="auto">Optimize automatically</button> <button type="button" id="guide">Guide me: allocate my budget</button> <button type="button" id="target">Find my tax-benefit target</button>
 <output aria-live="polite"></output></form>
 <p>The guided split keeps your liquid reserve first, then uses eligible Rürup room and puts the balance in easy-access savings. The target explores additional Rürup contributions with other allocations fixed. Pension money is generally locked until retirement. The illustration assumes twelve month-end payments, a fixed deposit maturing after year-end, zero deposit interest and no fees. ETF values can fall. Future pension taxation, investment income tax, church tax and solidarity surcharge are excluded.</p>
 <p><a href="https://www.gesetze-im-internet.de/estg/__10.html">Pension deductions · §10 EStG</a> · <a href="https://www.gesetze-im-internet.de/estg/__32a.html">2026 income tax · §32a EStG</a></p></main>
@@ -55,6 +55,21 @@ function show(mode){
  const gain=etf*(rate?Math.expm1(12*Math.log1p(rate))/rate-12:0);
  out.textContent='Monthly take-home pay after allocations: '+euro(salary-cost)+'\nUnallocated monthly budget: '+euro(budget-cost)+'\nEstimated annual income-tax saving: '+euro(supportSaving+relief(pension)+(work?value('payroll'):0))+' (including payroll estimate)\nIllustrative ETF gain or loss: '+euro(gain)+'\nAccessible year-end balance from these payments: '+euro(12*(cash+etf)+gain);
  out.textContent+='\nPhysical gold at purchase cost (resale value varies): '+euro(12*gold)+'\nTransferred to India: '+euro(12*transfer)+'\nEstimated income-tax saving from assessed maintenance: '+euro(supportSaving);
+ if(mode==='auto'){
+   if(!form.elements.living.value){out.textContent+='\nEnter your monthly living costs to calculate an affordable scenario.';return;}
+   const fixed=reserve+deposit+etf+work+gold+transfer;
+   const available=salary-value('living')-fixed;
+   if(available<0){out.textContent+='\nLiving costs and protected allocations exceed take-home pay. Review these amounts first.';return;}
+   const limit=Math.max(0,Math.min(Math.floor(available*100),Math.ceil(room*100/12)));
+   const best=relief(limit/100);
+   let low=0, high=limit;
+   while(low<high){
+     const mid=Math.floor((low+high)/2);
+     if(relief(mid/100)>=best) high=mid; else low=mid+1;
+   }
+   const total=fixed+low/100;
+   out.textContent+='\nAutomatic scenario for your '+euro(salary)+' monthly take-home pay: allocate '+euro(total)+'/month, including '+euro(low/100)+' to a certified Rürup pension and '+euro(reserve)+' in easy-access savings. Other entered commitments are preserved. Monthly pay left: '+euro(salary-total)+'. Estimated annual federal income-tax saving: '+euro(best+supportSaving+(work?value('payroll'):0))+'. Compared with your working budget: '+euro(total-budget)+'/month. This is the lowest pension contribution reaching the highest modeled saving within your available cash and deduction room. It assumes the entered taxable income, filing status and eligible amounts; the actual refund also depends on tax already paid.';
+ }
  if(mode==='target'){
  const target=Math.ceil(100*Math.min(room,Math.max(0,base-12348*people))/12)/100;
  const extra=Math.max(0,target-pension), total=cost+extra;
@@ -64,6 +79,7 @@ function show(mode){
 form.onsubmit=e=>e.preventDefault();
 form.oninput=()=>show('manual');
 document.querySelector('#guide').onclick=()=>show('guide');
+document.querySelector('#auto').onclick=()=>show('auto');
 document.querySelector('#target').onclick=()=>show('target');
 show('manual');
 </script></html>

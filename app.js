@@ -1,6 +1,7 @@
 import { mountCampusFinder } from './student-city-apps.js?v=715de7a81c34';
+import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
 import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=32c27cd249e4';
-import { registrationChecklist } from './topic-pages.js?v=df0bc1240941';
+import { registrationChecklist } from './topic-pages.js?v=4584bc35afb8';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
 import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=fd55bab7b198';
 import { courseFinder, mountCourseFinder } from './german-courses.js?v=99a70635ed3c';
@@ -15,7 +16,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=964417265e14';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=9c281cc28ea2';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=aad67d5a18fa';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=6e7237bb0e0f';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=0c653288d502';
 import { calculateExpenseCore } from './expense-rules.js?v=b677e9eb8ff9';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=f05ad518f34c';
@@ -71,6 +72,7 @@ const sections=[
 ];
 const articles=[
 appsGuide,
+opportunityGuide,
 {id:'support',name:'Supporting parents in India',cat:'Cross-border',summary:'Distinguish maintenance support from gifts and collect the right evidence.',overview:'Support paid to financially dependent relatives may qualify for a German tax deduction, subject to eligibility, individual need, country-group adjustments and strict evidence requirements.',checks:['Confirm the recipient is an eligible relative and financially in need.','Check the applicable German tax year and country-group classification.','Keep traceable transfer evidence and statements of the recipient’s income/assets.','Check the payment recipient and method against the year-specific rules.'],caution:'Ordinary gifts are not the same as qualifying maintenance. There is no guaranteed deduction.'},
 {id:'gift',name:'Gifts and inheritance from India',cat:'Cross-border',summary:'Understand why tax-free gifts in India may still require German review.',overview:'Receiving funds from family, inherited property or the proceeds of an Indian property sale can involve separate gift/inheritance tax rules, foreign exchange rules, and bank source-of-funds checks.',checks:['Record donor, recipient, relationship and tax residency at the date of transfer.','Keep gift deed, inheritance documents or property-sale records.','Review German gift or inheritance tax obligations independently from income tax.','Check Indian bank and remittance documentation requirements.'],caution:'A payment being exempt in India does not establish the German tax outcome.'},
 {id:'accounts',name:'Indian accounts after moving to Germany',cat:'Cross-border',summary:'Understand NRE, NRO, FCNR(B), residency changes and bank documents.',overview:'FEMA banking status and Indian income-tax residence are different tests. When moving abroad for employment or an uncertain period, an existing Indian resident rupee account is generally redesignated as NRO. NRE and FCNR(B) accounts have different permitted credits, currency and repatriation conditions. When returning to India for a long-term stay and changing FEMA status, NRE funds generally require redesignation or eligible RFC treatment; NRO may be redesignated as resident, while FCNR(B) deposits have their own maturity rules. Short visits alone do not automatically change status.',checks:['Determine when your FEMA status changed and inform the bank; update KYC and address.','Ask the bank to redesignate an existing resident savings account to NRO where applicable.','Compare NRE for eligible foreign earnings, NRO for Indian income and permitted transactions, and FCNR(B) for eligible foreign-currency deposits.','Before returning to India, ask the bank how to redesignate NRE/NRO accounts and handle FCNR(B) deposits or an eligible RFC account.','Review Indian and German taxation of bank interest, documentation for repatriation, and relevant reporting.'],caution:'These are RBI-based general rules. Account handling depends on FEMA status, account type and banking conditions; confirm with your bank before making changes.'},
@@ -129,7 +131,7 @@ function fbSteps(items,prefix,icons){return '<div class="fb-steps">'+items.map((
 
 function nav(){
 const children=new Map(sections.map(([id])=>[id,[]]));
-const categories={'German tax':'taxguide','Cross-border':'cross',Investing:'invest',Work:'salary',Family:'everyday',Protection:'moneycheck','Everyday money':'everyday','Starting out':'journeys','Living in Germany':'everyday',Property:'propertyplan'};
+const categories={Immigration:'immigration','German tax':'taxguide','Cross-border':'cross',Investing:'invest',Work:'salary',Family:'everyday',Protection:'moneycheck','Everyday money':'everyday','Starting out':'journeys','Living in Germany':'everyday',Property:'propertyplan'};
 for(const [route,label] of fbStartPages){
  const [type,id]=route.split('/');
  if(!id)continue;
@@ -1059,6 +1061,7 @@ function fbRequestLocationOnLoad(){
 document.addEventListener('visibilitychange',fbRequestLocationOnLoad);
 
 const searchShortcuts=[
+ {pattern:/opportunity card|chancenkarte/,route:'guide/'+opportunityGuide.id,label:opportunityGuide.name},
  {pattern:/money check|money basics|financial check|paperwork check|self check/,route:'moneycheck',label:'Money and paperwork self-check'},
  {pattern:/invest|compound interest|savings? goal|savings? plan|\bsip\b|\betf\b|portfolio|lump sum|retirement savings|retirement planning/,route:'invest',label:'Investment and savings planner'},
  {pattern:/understand.*payslip|explain.*payslip|payslip.*explain|payroll deductions/,route:'guide/salary',label:'German payslip explainer'},
@@ -1114,6 +1117,7 @@ const searchableTools=[
 {id:'language/letters',title:'Understand the language in a German letter',summary:'Look up common phrases from official letters in plain English.',keywords:'language bridge translation translate official paperwork correspondence'},
 {id:'language/concepts',title:'Financial language in India and Germany',summary:'Compare Indian financial terms with their German equivalents.',keywords:'language bridge concept comparison banking translation'},
 {id:'guide/driving-licence',title:'Driving licence exchange in Germany',summary:'Use or exchange an Indian car licence and find the local office.',keywords:'drivers license driving licence Führerschein Fuehrerschein Umschreibung Indian car theory practical test'},
+{id:'guide/'+opportunityGuide.id,title:opportunityGuide.name,summary:opportunityGuide.summary,keywords:opportunityGuide.overview},
 {id:'guide/'+appsGuide.id,title:appsGuide.name,summary:appsGuide.summary,keywords:appsGuide.overview+' apps shopping supermarket groceries offers toogoodtogo ideali kaufda local flyers train tickets furniture electronics'},
 {id:'guide/housing',title:'Rent your first flat or WG room',summary:'Find housing, arrange a viewing and budget for moving in.',keywords:'rent flat apartment Wohnung WG Kaution Warmmiete landlord viewing'}
 ];
@@ -1157,6 +1161,7 @@ return title('KNOWLEDGE LIBRARY','Explore topics and tools','Search AtlasEveryda
 }
 
 function guide(id){
+if(id===opportunityGuide.id)return opportunityGuideHTML;
 if(id===appsGuide.id)return appsGuideHTML;
 if(id==='support')return parentsGuide();
 if(id==='salary')return payslipGuide({title});
@@ -1950,7 +1955,7 @@ function immigrationGuide(){
 const out=(label,url)=>'<a class="biglink" href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(label)+' ↗</a>';
 return title('GERMANY / IMMIGRATION','Residence permits, permanent residence & citizenship','A practical overview of the different legal statuses, typical eligibility rules and documents. Official sources checked 11 November 2026.')+
 '<div class="note"><b>Medical and healthcare professions?</b> Licensing and qualification recognition depend on your exact role and German state. <a class="biglink" href="#healthcare">Open the healthcare profession & state finder →</a></div>'+ 
-'<nav class="fb-guide-index" aria-label="Jump to immigration topics"><a href="#immigration/stages">Overview</a><a href="#immigration/professions">Profession & salary</a><a href="#immigration/pr">Permanent residence</a><a href="#immigration/citizenship">Citizenship</a><a href="#immigration/alternatives">Missing documents</a><a href="#immigration/documents">Checklist</a></nav>'+fbImmigrationTool()+
+'<nav class="fb-guide-index" aria-label="Jump to immigration topics"><a href="#immigration/stages">Overview</a><a href="guides/opportunity-card/">Opportunity Card (Chancenkarte)</a><a href="#immigration/professions">Profession & salary</a><a href="#immigration/pr">Permanent residence</a><a href="#immigration/citizenship">Citizenship</a><a href="#immigration/alternatives">Missing documents</a><a href="#immigration/documents">Checklist</a></nav>'+fbImmigrationTool()+
 '<div class="note"><b>Rule status:</b> The ordinary naturalisation residence period remains <b>5 years</b>. The former 3-year special-integration naturalisation route was abolished effective 30 October 2025. A future return to 8 years must not be presented as enacted law without an official legal change.</div>'+
 '<div class="sectionhead" id="fbImmigration-stages"><h2>Understand the three stages</h2></div><div class="grid three">'+
 '<div class="card"><h3>1. Temporary residence</h3><p>A residence permit or EU Blue Card allows residence for a specified purpose and under particular conditions. Its validity and employment rights depend on the title.</p></div>'+
@@ -2162,6 +2167,7 @@ function newcomerJourney(){
  return '<a href="#journeys" class="biglink">← All journeys</a><div style="margin-top:24px">'+title('LIFE JOURNEY / FIRST 90 DAYS','Just arrived in Germany','A practical checklist for arriving, settling in, arranging services and preparing important documents. Choose the situation that matches you.')+'</div>'+
  '<div class="card"><div class="grid two"><label class="field">I am arriving as<select id="newcomerAudience">'+newcomerOptions.map(([id,label])=>'<option value="'+id+'" '+(audience===id?'selected':'')+'>'+escapeHTML(label)+'</option>').join('')+'</select></label>'+
  '<label class="field">Who is moving with me?<select id="newcomerCompanions">'+[['alone','Just me'],['partner','With my partner'],['children','With children / family']].map(([id,label])=>'<option value="'+id+'" '+(companions===id?'selected':'')+'>'+label+'</option>').join('')+'</select></label></div>'+
+ (audience==='jobseeker'?'<p><a class="biglink" href="guides/opportunity-card/">Read the Opportunity Card guide for jobseekers →</a></p>':'')+
  '<p class="muted" style="font-size:13px">The phases below are suggested planning windows, not guaranteed legal deadlines. Check your specific residence title and local authority guidance.</p>'+
  '<div class="row" style="justify-content:flex-start;gap:10px;margin-top:15px"><span class="pill">'+done+' of '+count+' completed</span><span class="muted">Saved in this browser only</span></div></div>'+privacyNote('saved')+
  '<p><a class="biglink" href="#guide/housing">Rent your first flat or WG room →</a></p><p><a class="biglink" href="#guide/driving-licence">Using or exchanging an Indian driving licence →</a></p>'+

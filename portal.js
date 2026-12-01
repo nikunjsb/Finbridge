@@ -14,7 +14,7 @@ export const portalTopics = [
       ['guide/housing', 'Plan your home and budget', 'Understand rental terms, deposits and utilities before making commitments.'],
       ['journey/newcomer', 'Settle in step by step', 'Use the arrival checklist for registration, banking, insurance and everyday services.']
     ],
-    guides: ['newcomer', 'housing', 'moving', 'arrival-tax', 'scams'],
+    guides: ['newcomer', 'opportunity-card', 'housing', 'moving', 'arrival-tax', 'scams'],
     tools: [['journey/newcomer', 'Arrival checklist', 'Keep track of the steps that apply to you.', 'checklist'], ['budget', 'Budget planner', 'Plan income, rent and everyday spending.', 'wallet'], ['healthcare', 'Healthcare professional pathway', 'Explore recognition guidance by profession and state.', 'heart']],
     sources: [['Make it in Germany: arrival and registration', 'https://www.make-it-in-germany.com/en/arriving-living/getting-started/housing-registration']],
     keywords: 'arrival newcomer moving relocation registration anmeldung visa housing first 90 days'

@@ -1122,8 +1122,9 @@ const searchableTools=[
 {id:'guide/housing',title:'Rent your first flat or WG room',summary:'Find housing, arrange a viewing and budget for moving in.',keywords:'rent flat apartment Wohnung WG Kaution Warmmiete landlord viewing'}
 ];
 searchableTools.push(...portalTopics.map(topic=>({id:'topic/'+topic.id,title:topic.label,summary:topic.description,keywords:topic.keywords})));
+function normalizeSearchQuery(term){return normalizeTerm(term).replace(/\bchancekarte\b/g, 'chancenkarte').replace(/\bopertunity\s+card\b/g, 'opportunity card')}
 function searchToolMatches(term){
-term = normalizeTerm(term).replace(/\bchancekarte\b/g, 'chancenkarte').replace(/\bopertunity\s+card\b/g, 'opportunity card');
+term = normalizeSearchQuery(term);
 const stop=new Set(['how','do','does','my','me','i','we','you','what','which','is','the','a','an','of','in','to','for','with','if','or','and','on','get','can','should','would','about','please','tell','much','help','want']);
 const words=normalizeTerm(term).split(' ').filter(w=>w.length>=2&&!stop.has(w)&&! /^\d+$/.test(w));
 if(!words.length)return [];
@@ -1147,7 +1148,7 @@ return ranked;
 }
 let fbDiscoverQuery='';
 function discover(filter=''){
-const q=normalizeTerm(filter);
+const q=normalizeSearchQuery(filter);
 const a=articles.filter(x=>normalizeTerm(x.name+' '+x.cat+' '+x.summary+' '+x.overview).includes(q));
 const g=filter?glossaryResults(filter,8):[];
 const matched=filter?searchToolMatches(filter):searchableTools.slice(0,4);

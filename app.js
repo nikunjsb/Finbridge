@@ -2261,7 +2261,7 @@ const p=config[kind]||config.temporary;
 return '<div class="privacy-inline" role="note"><span class="privacy-icon" aria-hidden="true">♙</span><div><b>'+escapeHTML(p[0])+'</b><span>'+escapeHTML(p[1])+' <a href="#privacy">Privacy details →</a></span></div></div>';
 }
 function privacyPage(){
-return title('YOUR PRIVACY','How AtlasEveryday handles information','A transparent explanation of this pilot’s browser-based storage, external links and limits.')+
+return title('YOUR PRIVACY','How AtlasEveryday handles information','What stays in your browser and what is shared when you use online features.')+
 '<div class="note">You can browse guides and search on your device. Submitting an AI question, sharing your location or sending feedback uses separate online services. GitHub Pages delivers the site and the Cloudflare Web Analytics beacon loads when you visit. <a href="impressum.html">Website operator and privacy contact (Impressum)</a>.</div>'+
 '<div class="grid two">'+
 '<div class="card"><h2>Who controls your data?</h2><p>Nikunj Selani operates AtlasEveryday and decides how the site uses personal data. The <a href="impressum.html">Impressum</a> lists his postal address. For a question, objection or rights request, email <a href="mailto:atlas.everyday2026@gmail.com">atlas.everyday2026@gmail.com</a>. Google processes the sender address, message and any attachments to deliver email to this Gmail inbox. Include only what is needed to answer your request.</p></div>'+

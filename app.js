@@ -1123,6 +1123,7 @@ const searchableTools=[
 ];
 searchableTools.push(...portalTopics.map(topic=>({id:'topic/'+topic.id,title:topic.label,summary:topic.description,keywords:topic.keywords})));
 function searchToolMatches(term){
+term = normalizeTerm(term).replace(/\bchancekarte\b/g, 'chancenkarte').replace(/\bopertunity\s+card\b/g, 'opportunity card');
 const stop=new Set(['how','do','does','my','me','i','we','you','what','which','is','the','a','an','of','in','to','for','with','if','or','and','on','get','can','should','would','about','please','tell','much','help','want']);
 const words=normalizeTerm(term).split(' ').filter(w=>w.length>=2&&!stop.has(w)&&! /^\d+$/.test(w));
 if(!words.length)return [];

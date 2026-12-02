@@ -1,4 +1,4 @@
-import { renderNewsReview, editorialNote, articleDates } from '../news-reader.js';
+import { renderNewsReview, editorialNote, renderNews } from '../news-reader.js';
 import { topics } from '../topic-pages.js';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -48,7 +48,7 @@ pending.set(salaryPath, salaryIndex);
 const stories = JSON.parse(readFileSync(resolve(root,'app.js'),'utf8').match(/const expatNews=(\[[\s\S]*?\n\]);/)[1]);
 const escape = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const pages = [...topics, ...stories.map(s => ['news/'+s.id,'news/'+s.id,s.title,s.summary,
-  '<h1>'+escape(s.title)+'</h1>'+articleDates(s, stories.filter(old => old.supersededBy === s.id))+'<p>'+escape(s.status)+'</p><p>'+escape(s.summary)+'</p><p>'+escape(s.detail || s.action)+'</p><a href="'+escape(s.url)+'">Official source</a>'])];
+  renderNews(stories, undefined, s.id)])];
 const urls = ['','tools/german-net-salary-calculator/'];
 for(const [path,route,title,description,body] of pages){
   const url='https://atlas-everyday.com/'+path+'/';

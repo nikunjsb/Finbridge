@@ -24,9 +24,9 @@ function date(value) {
 }
 // Record the actual end of the editorial check, including a check that could not finish verification.
 const newsReview = {
-  checkedAt: '2026-11-30T15:14:17Z',
+  checkedAt: '2026-12-02T08:03:15Z',
   outcome: 'published',
-  lastCompletedDate: '2026-11-30'
+  lastCompletedDate: '2026-12-02'
 };
 
 const reviewClock = new Intl.DateTimeFormat('en-GB', {
@@ -57,8 +57,8 @@ export function renderNewsReview(review = newsReview) {
 
 const topicOf = item => item.topic || (item.category === 'Insurance' ? 'Healthcare & insurance' : item.category);
 const statusGroups = {
-  'Official statistics':'Statistics', 'Approved':'Approved or scheduled', 'Announced':'Approved or scheduled',
-  'Launch planned':'Approved or scheduled', 'Scheduled':'Approved or scheduled', 'Upgrade deadline':'Approved or scheduled',
+  'Official statistics':'Statistics', 'Approved':'Approved or scheduled', 'Announced':'Announcements and planned launches',
+  'Launch planned':'Announcements and planned launches', 'Scheduled':'Approved or scheduled', 'Upgrade deadline':'Approved or scheduled',
   'Law published':'Approved or scheduled', 'In force':'In force', 'In effect':'In force', 'In force in stages':'In force',
   'Under discussion':'Under discussion or in progress', 'In mediation':'Under discussion or in progress',
   'Bundestag approved — not yet in effect':'Under discussion or in progress', 'Bundestag approved — further steps pending':'Under discussion or in progress'

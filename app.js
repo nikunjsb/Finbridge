@@ -3,7 +3,7 @@ import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=
 import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=32c27cd249e4';
 import { registrationChecklist } from './topic-pages.js?v=4584bc35afb8';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=fd55bab7b198';
+import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=a5433c06a99b';
 import { courseFinder, mountCourseFinder } from './german-courses.js?v=99a70635ed3c';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=aafa5224f198';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -16,7 +16,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=964417265e14';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=9c281cc28ea2';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=6e7237bb0e0f';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=f2e780918e17';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=0c653288d502';
 import { calculateExpenseCore } from './expense-rules.js?v=b677e9eb8ff9';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=f05ad518f34c';
@@ -246,7 +246,7 @@ const expatNews=[
     "route": "#budget",
     "published": "2026-11-30",
     "publishedAt": "2026-11-30T15:14:17Z",
-    "verified": "2026-11-30"
+    "verified": "2026-12-02"
   },
   {
     "id": "euro7-new-vehicle-types",
@@ -272,23 +272,28 @@ const expatNews=[
     "route": "#guide/driving-licence",
     "published": "2026-11-30",
     "publishedAt": "2026-11-30T15:14:17Z",
-    "verified": "2026-11-30"
+    "verified": "2026-12-02"
   },
   {
     "id": "trier-christmas-market-notice",
     "category": "Local news",
-    "status": "Official notice",
+    "status": "Reopening cleared",
     "effective": "Trier · 30 November 2026",
-    "title": "Trier police announce a temporary Christmas market closure",
-    "summary": "On 30 November, Trier police announced a temporary Christmas market closure following a security alert. The city shared the notice with residents and visitors.",
-    "detail": "The police announcement was issued at 12:46 Berlin time. It described a precautionary closure while officers assessed the situation. Opening arrangements can change during the day.",
+    "title": "Trier police cleared the Christmas market to reopen on 30 November",
+    "summary": "The Christmas market closed temporarily on 30 November. Later that day, Trier police said it could reopen from about 18:00 once their operation ended.",
+    "detail": "Police issued the closure notice at 12:46 and the reopening update at 17:29 Berlin time. Both notices refer to the same day.",
     "who": "Residents, students and visitors planning a trip to Trier city centre.",
-    "action": "Before travelling, check the city’s emergency updates for the latest instructions and reopening information.",
-    "url": "https://www.presseportal.de/blaulicht/pm/117701/6400592",
-    "sourceName": "Trier police headquarters · original notice",
+    "action": "For a visit on another date, check the city’s current notices and the organiser’s opening hours.",
+    "url": "https://www.presseportal.de/blaulicht/pm/117701/6400950",
+    "sourceName": "Trier police headquarters · reopening update",
     "sourceLanguage": "de",
     "sourcePublished": "2026-11-30",
     "moreSources": [
+      {
+        "url": "https://www.presseportal.de/blaulicht/pm/117701/6400592",
+        "label": "Trier police · initial closure notice",
+        "lang": "de"
+      },
       {
         "url": "https://www.trier.de/notfall",
         "label": "City of Trier · current public notices",
@@ -298,7 +303,8 @@ const expatNews=[
     "route": "#guide/everyday-apps",
     "published": "2026-11-30",
     "publishedAt": "2026-11-30T15:14:17Z",
-    "verified": "2026-11-30"
+    "verified": "2026-12-02",
+    "updatedAt": "2026-12-02T08:03:15Z"
   },
   {
     "id": "wohngeld2027budget",
@@ -324,7 +330,7 @@ const expatNews=[
     "route": "#guide/housing",
     "sourceLanguage": "de",
     "published": "2026-11-28",
-    "verified": "2026-11-28"
+    "verified": "2026-12-02"
   },
   {
     "id": "childsupplements2027vote",
@@ -342,7 +348,7 @@ const expatNews=[
     "route": "#everyday",
     "sourceLanguage": "de",
     "published": "2026-11-28",
-    "verified": "2026-11-28"
+    "verified": "2026-12-02"
   },
   {
     "id": "electricitytax2027vote",
@@ -364,7 +370,7 @@ const expatNews=[
     "reportLanguage": "en",
     "sourceLanguage": "de",
     "published": "2026-11-28",
-    "verified": "2026-11-28"
+    "verified": "2026-12-02"
   },
   {
     "id": "sugarydrinktax2028vote",
@@ -382,20 +388,20 @@ const expatNews=[
     "route": "#budget",
     "sourceLanguage": "de",
     "published": "2026-11-28",
-    "verified": "2026-11-28"
+    "verified": "2026-12-02"
   },
   {
     "id": "metalelectropay2026",
     "category": "Employment",
-    "status": "Under discussion",
+    "status": "Regional agreements reached",
     "effective": "Pilot agreement · first pay rise scheduled for May 2027",
-    "title": "IG Metall reaches a pilot pay deal for the metal and electrical industry",
-    "summary": "IG Metall announced a pilot deal in Baden-Württemberg and North Rhine-Westphalia. It calls for a 2.0% increase in collectively agreed pay from May 2027 and a further 2.3% from April 2028.",
-    "detail": "IG Metall recommended that other bargaining regions adopt the result. Takeover talks are listed separately by region, and coverage depends on the collective agreement that applies to your job.",
+    "title": "More bargaining regions adopt the metal and electrical industry pay deal",
+    "summary": "The pay deal first agreed in Baden-Württemberg and North Rhine-Westphalia has also been adopted in Hesse, Rhineland-Palatinate, Saarland, Bavaria and Thuringia, IG Metall reported on 1 December.",
+    "detail": "The agreement raises collectively agreed pay by 2.0% from May 2027 and a further 2.3% from April 2028. Coverage depends on the regional agreement that applies to your job.",
     "who": "Employees covered by a relevant metal and electrical industry collective agreement in Germany.",
     "action": "Ask your works council, union or payroll team which regional agreement applies before estimating changes to your gross or take-home pay.",
-    "url": "https://www.igmetall.de/berlin/aktuelles/2026/q4/pilotabschluss-erzielt-mehr-geld-und-sicherheit--neuer-tarif-fuer-investitionen",
-    "sourceName": "IG Metall · Pilot agreement announcement",
+    "url": "https://www.igmetall.de/tarif/tarifrunden/metall-und-elektro/tarifrunde-metall-und-elektro-2026",
+    "sourceName": "IG Metall · bargaining results by region",
     "sourcePublished": "2026-11-26",
     "route": "#salary",
     "moreSources": [
@@ -407,7 +413,8 @@ const expatNews=[
     ],
     "sourceLanguage": "de",
     "published": "2026-11-28",
-    "verified": "2026-11-28"
+    "verified": "2026-12-02",
+    "updatedAt": "2026-12-02T08:03:15Z"
   },
   {
     "id": "labourmarket2026nov",
@@ -439,7 +446,7 @@ const expatNews=[
       ]
     ],
     "published": "2026-11-27",
-    "verified": "2026-11-27"
+    "verified": "2026-12-02"
   },
   {
     "id": "pensionceiling2027",
@@ -471,7 +478,7 @@ const expatNews=[
       ]
     },
     "published": "2026-11-27",
-    "verified": "2026-11-27"
+    "verified": "2026-12-02"
   },
   {
     "id": "digitallicence2026",
@@ -499,7 +506,7 @@ const expatNews=[
     "reportLanguage": "en",
     "route": "#guide/driving-licence",
     "published": "2026-11-27",
-    "verified": "2026-11-27",
+    "verified": "2026-12-02",
     "sourcePublished": "2026-11-25"
   },
   {
@@ -528,7 +535,7 @@ const expatNews=[
     "reportLanguage": "en",
     "route": "#guide/housing",
     "published": "2026-11-27",
-    "verified": "2026-11-27"
+    "verified": "2026-12-02"
   },
   {
     "id": "digitalproduct2026",
@@ -546,7 +553,7 @@ const expatNews=[
     "sourceLanguage": "de",
     "route": "#everyday",
     "published": "2026-11-27",
-    "verified": "2026-11-27",
+    "verified": "2026-12-02",
     "sourcePublished": "2026-11-26"
   },
   {
@@ -564,7 +571,7 @@ const expatNews=[
     "sourceLanguage": "de",
     "detail": "A shared flat can receive a letter even when one resident already pays. For example, a new flatmate may appear in the population register before the Beitragsservice can match them to the existing account. The contribution number of the person paying helps it match the address.",
     "published": "2026-11-24",
-    "verified": "2026-11-27"
+    "verified": "2026-12-02"
   },
   {
     "id": "raildec2026",
@@ -581,7 +588,7 @@ const expatNews=[
     "sourceLanguage": "de",
     "detail": "The winter timetable starts before the calendar year changes. For a return trip that straddles 13 December, check each direction on its actual travel date. A departure or connection you use on the outward journey may change on the way back.",
     "published": "2026-11-24",
-    "verified": "2026-11-27",
+    "verified": "2026-12-02",
     "sourcePublished": "2026-10-13"
   },
   {
@@ -599,7 +606,7 @@ const expatNews=[
     "sourceLanguage": "de",
     "detail": "The proposal includes checking children’s language and development by their fifth year and offering support afterwards. Mediation gives the federal and state sides an opportunity to agree on revisions. Parents can continue to use the timetable and contacts supplied by their local daycare provider.",
     "published": "2026-11-13",
-    "verified": "2026-11-27"
+    "verified": "2026-12-02"
   },
   {
     "id": "drivingreform2026",
@@ -623,7 +630,7 @@ const expatNews=[
       }
     ],
     "published": "2026-11-24",
-    "verified": "2026-11-27",
+    "verified": "2026-12-02",
     "sourcePublished": "2026-11-25",
     "updatedAt": "2026-11-27T21:28:37+01:00"
   },
@@ -642,7 +649,7 @@ const expatNews=[
     "sourceLanguage": "de",
     "detail": "The government plans to start with participating organisations. Age checks and online identification are among the intended uses. Before an appointment, check whether that particular provider accepts the wallet and which document it needs.",
     "published": "2026-11-24",
-    "verified": "2026-11-27",
+    "verified": "2026-12-02",
     "sourcePublished": "2026-11-20"
   },
   {
@@ -660,7 +667,7 @@ const expatNews=[
     "sourceLanguage": "de",
     "detail": "Two figures matter. The general salary threshold for choosing private cover rises from €77,400 in 2026 to €84,150 in 2027. The €76,500 figure caps the earnings used for statutory contributions in 2027. For example, €80,000 in regular annual pay lies between the two new figures. Ask payroll how the rules apply to your existing membership.",
     "published": "2026-11-20",
-    "verified": "2026-11-27",
+    "verified": "2026-12-02",
     "sourcePublished": "2026-11-20"
   },
   {
@@ -678,7 +685,7 @@ const expatNews=[
     "sourceLanguage": "de",
     "detail": "A small purchase split into instalments can still be a credit agreement. For a checkout offer, write down the cash price, the sum of all instalments and the due dates. Save the actual terms you accepted so you can check what happens if a payment is late.",
     "published": "2026-11-20",
-    "verified": "2026-11-27",
+    "verified": "2026-12-02",
     "sourcePublished": "2026-10-29"
   },
   {
@@ -696,7 +703,7 @@ const expatNews=[
     "sourceLanguage": "de",
     "detail": "If you already have an application open, include the file reference when you contact the authority. Ask whether the changes affect how it assesses your qualification and whether it still needs any outstanding documents. Keep its response with your application.",
     "published": "2026-11-20",
-    "verified": "2026-11-27",
+    "verified": "2026-12-02",
     "sourcePublished": "2026-10-29",
     "topic": "Healthcare & insurance"
   },
@@ -718,7 +725,7 @@ const expatNews=[
     "reportLabel": "Tagesschau · reporting on the proposal (German)",
     "reportLanguage": "de",
     "published": "2026-11-20",
-    "verified": "2026-11-27"
+    "verified": "2026-12-02"
   },
   {
     "id": "customs2026vote",
@@ -735,7 +742,7 @@ const expatNews=[
     "sourceLanguage": "de",
     "detail": "The bill concerns the powers of investigators. If you are sending money to family, your immediate practical questions remain the exchange rate, fees, transfer receipt and any documents your bank requests. The parliamentary vote does not give you a new transfer allowance.",
     "published": "2026-11-13",
-    "verified": "2026-11-27"
+    "verified": "2026-12-02"
   },
   {
     "id": "annualtax2026committee",
@@ -752,7 +759,7 @@ const expatNews=[
     "sourceLanguage": "de",
     "detail": "For a worker on a long assignment, the useful record is the employer’s written assignment, including its start date and expected duration. For a family with a child elsewhere in the EU or EEA, the relevant question is which tax year and residence conditions the final text covers.",
     "published": "2026-11-11",
-    "verified": "2026-11-27"
+    "verified": "2026-12-02"
   },
   {
     "id": "ticket2027",
@@ -769,7 +776,7 @@ const expatNews=[
     "sourceLanguage": "de",
     "detail": "At the announced standard prices, keeping one subscription for twelve months would cost €801.60 in 2027, compared with €756 in 2026. Your own cost can differ if your employer or university subsidises it. Check your provider’s notice for any response deadline.",
     "published": "2026-11-06",
-    "verified": "2026-11-27"
+    "verified": "2026-12-02"
   },
   {
     "id": "commute2026",
@@ -786,7 +793,7 @@ const expatNews=[
     "sourceLanguage": "de",
     "detail": "For example, 100 qualifying office days and a 20 km one-way distance give a candidate allowance of €760 at €0.38 per kilometre. The allowance enters the tax calculation as an expense. The tax saving depends on your other expenses and taxable income.",
     "published": "2026-11-06",
-    "verified": "2026-11-27"
+    "verified": "2026-12-02"
   },
   {
     "id": "bluecard2026",
@@ -803,7 +810,7 @@ const expatNews=[
     "sourceLanguage": "en",
     "detail": "When comparing a job offer with the threshold, use gross annual pay and the category that applies to you. The lower figure has specific eligibility conditions. The official portal explains the qualification and job-offer requirements alongside the salary figures.",
     "published": "2026-11-06",
-    "verified": "2026-11-27"
+    "verified": "2026-12-02"
   },
   {
     "id": "annualtax2026committee-vote",

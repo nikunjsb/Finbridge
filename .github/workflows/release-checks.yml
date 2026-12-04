@@ -1,5 +1,6 @@
 name: Release checks
 on:
+  workflow_dispatch:
   pull_request:
   push:
     branches: [main]
@@ -15,3 +16,6 @@ jobs:
           node-version: '24'
       - run: node --test tests/*.test.mjs
       - run: node tools/version-assets.mjs --check
+      - name: Verify official ELSTER year and form links
+        if: github.event_name == 'workflow_dispatch'
+        run: node tools/check-elster.mjs

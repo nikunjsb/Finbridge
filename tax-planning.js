@@ -1,5 +1,5 @@
 import { taxAdviserHelp } from './practical-guides.js?v=aafa5224f198';
-import { companionPage, mountCompanion } from './tax-companion.js?v=952844d3c371';
+import { companionPage, mountCompanion } from './tax-companion.js?v=b735e3511eb4';
 import { taxSources, taxEffect, donationCheck, childcareCheck, insuranceCheck, indianResidency, transferQuote, adviserText, taxRecordsCSV, recordsForYear, preparationEvidence } from './tax-rules.js?v=f05ad518f34c';
 import { workbenchPage, mountWorkbench } from './tax-workbenches.js?v=80ca6ef16360';
 

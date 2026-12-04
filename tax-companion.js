@@ -1,4 +1,4 @@
-import { elsterWalkthroughHTML, mountElsterWalkthrough } from './elster-walkthrough.js?v=1175eaa0fc91';
+import { elsterWalkthroughHTML, mountElsterWalkthrough } from './elster-walkthrough.js?v=d30b32af23cf';
 
 // Preparation guidance only: no ELSTER credentials, transmission or refund model.
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

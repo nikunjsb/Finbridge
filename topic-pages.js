@@ -6,7 +6,7 @@ export const topics = [
   ['guides/opportunity-card', 'guide/'+opportunityGuide.id, opportunityGuide.name, opportunityGuide.summary, opportunityGuideHTML],
   ['guides/everyday-apps', 'guide/'+appsGuide.id, appsGuide.name, appsGuide.summary, appsGuideHTML],
   ['guides/german-income-tax','taxguide','German income tax return: deductions and documents','Explore possible deductions and gather the records that apply to your German income tax return.'],
-  ['guides/elster-in-english','taxplan/prepare','ELSTER in English: prepare your German income tax return','Follow the German form labels alongside English guidance for the 2023, 2024 and 2025 tax years.'],
+  ['elster-help','taxplan/prepare','ELSTER Help','Follow the German form labels alongside English guidance for the 2023, 2024 and 2025 tax years.'],
   ['guides/german-tax-classes','taxclasses','German tax classes for couples and families','Compare tax class options and explore how payroll withholding affects monthly take-home pay.'],
   ['guides/anmeldung','anmeldung','Anmeldung in Germany: address registration checklist','Prepare your documents and find the registration office for your new address.', registrationChecklist],
   ['guides/healthcare-in-germany','healthaccess','Healthcare in Germany: doctors and appointments','Find a family doctor, arrange a specialist appointment and explore out-of-hours care.'],

@@ -3,7 +3,7 @@ import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=
 import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=32c27cd249e4';
 import { registrationChecklist } from './topic-pages.js?v=4584bc35afb8';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=a221365bc095';
+import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=26bcd0a510db';
 import { courseFinder, mountCourseFinder } from './german-courses.js?v=99a70635ed3c';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=aafa5224f198';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -16,7 +16,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=964417265e14';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=9c281cc28ea2';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=d5f6638507aa';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=5460a2d5c1be';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=0c653288d502';
 import { calculateExpenseCore } from './expense-rules.js?v=b677e9eb8ff9';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=f05ad518f34c';
@@ -227,8 +227,65 @@ return title('DISCOVER OPPORTUNITIES','Did you know?','Practical tax, investment
 }
 
 
-const expatNewsReviewed='30 November 2026';
+const expatNewsReviewed='4 December 2026';
 const expatNews=[
+  {
+    "id": "urgent-specialist-pilot",
+    "category": "Healthcare",
+    "status": "Proposed pilot",
+    "effective": "Target: fourth quarter of 2027",
+    "title": "Germany proposes seven-working-day appointments for urgent specialist referrals",
+    "summary": "The Health Ministry plans a pilot for people with statutory insurance whose GP identifies a medically urgent need and issues a specialist referral.",
+    "detail": "The proposed guarantee would cover all specialist fields. The ministry intends to start in two or three federal states in the fourth quarter of 2027.",
+    "who": "Statutorily insured patients seeking a specialist appointment.",
+    "action": "Ask your GP about the appropriate referral route today. The proposal does not create a nationwide seven-day booking entitlement.",
+    "url": "https://www.bundesgesundheitsministerium.de/ministerium/meldungen/dringliche-arzttermine",
+    "sourceName": "Federal Ministry of Health",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-03",
+    "route": "#healthaccess",
+    "published": "2026-12-04",
+    "publishedAt": "2026-12-04T18:02:43Z",
+    "verified": "2026-12-04"
+  },
+  {
+    "id": "fuel-price-ceilings",
+    "category": "Transport",
+    "status": "Cabinet decision",
+    "effective": "January 2027 planned",
+    "title": "Cabinet backs temporary price ceilings for petrol and diesel",
+    "summary": "The federal cabinet backed a plan for maximum prices at public filling stations. The government envisages the first ceilings in January 2027.",
+    "detail": "The proposed ceilings would reflect purchasing costs, margins and taxes. States could set regional ceilings, and motorway stations would have a higher limit.",
+    "who": "Drivers comparing petrol and diesel prices in Germany.",
+    "action": "Continue comparing the prices displayed at stations. The cabinet decision sets no single pump price for today.",
+    "url": "https://www.bundesregierung.de/breg-de/suche/spritpreisdeckel-beschlossen-2463468",
+    "sourceName": "Federal government",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-02",
+    "route": "#everyday",
+    "published": "2026-12-04",
+    "publishedAt": "2026-12-04T18:02:43Z",
+    "verified": "2026-12-04"
+  },
+  {
+    "id": "flixtrain-db-booking",
+    "category": "Transport",
+    "status": "Scheduled",
+    "effective": "Booking from 7 December 2026",
+    "title": "FlixTrain tickets coming to DB Navigator and bahn.de",
+    "summary": "From 7 December, passengers can book FlixTrain journeys through DB Navigator and bahn.de for travel from 13 December onwards.",
+    "detail": "The agreement adds a sales channel. Deutsche Bahn and FlixTrain continue to set their own fares and timetables.",
+    "who": "Travellers comparing German long-distance rail services.",
+    "action": "Search using your travel date and check the operator and fare conditions before paying.",
+    "url": "https://www1.deutschebahn.com/de/presse/pressestart_zentrales_uebersicht/deutsche-bahn-und-flixtrain-schliessen-vertriebsvereinbarung-14098862",
+    "sourceName": "Deutsche Bahn",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-11-25",
+    "route": "#guide/everyday-apps",
+    "published": "2026-12-04",
+    "publishedAt": "2026-12-04T18:02:43Z",
+    "verified": "2026-12-04"
+  },
   {
     "id": "inflation-november-2026",
     "category": "Cost of living",

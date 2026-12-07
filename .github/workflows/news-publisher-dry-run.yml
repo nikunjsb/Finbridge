@@ -28,6 +28,8 @@ jobs:
           awk -F '\t' -v sha="$main" '$1==sha && $2=="completed" && $3=="success" {ok=1} $2!="completed" {active=1} END {exit !(ok && !active)}' "$RUNNER_TEMP/pages.tsv"
       - name: Generate and test candidate
         run: |
+          git fetch origin main
+          git checkout --detach origin/main
           node --input-type=module -e "import fs from 'node:fs'; const p='news-reader.js'; const s=fs.readFileSync(p,'utf8'); const old=s.match(/const newsReview = \\{[\\s\\S]*?\\n\\};/); if(!old) throw Error('Missing review record'); const next={checkedAt:new Date().toISOString(),outcome:'incomplete',lastCompletedDate:'2026-12-04',previousAttempt:{checkedAt:'2026-12-04T18:02:43Z',outcome:'published'}}; fs.writeFileSync(p,s.replace(old[0],'const newsReview = '+JSON.stringify(next,null,2)+';'));"
           node tools/version-assets.mjs
           node --test tests/*.test.mjs
@@ -37,4 +39,4 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
           git commit -m 'Prepare tested incomplete review timestamp candidate'
-          git push origin HEAD:refs/heads/news-publisher-setup
+          git push origin HEAD:refs/heads/news-publish-candidate

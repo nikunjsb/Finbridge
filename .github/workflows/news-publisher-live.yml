@@ -1,0 +1,45 @@
+name: News publisher live verification
+on:
+  push:
+    branches: [news-publisher-setup]
+    paths: [news-publisher-receipt.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: atlas-news-live-verify
+  cancel-in-progress: false
+jobs:
+  verify-live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Confirm deployed main and public review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha=$(node -p "require('./news-publisher-receipt.json').sha")
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$sha"
+          git show "$sha:news/index.html" > "$RUNNER_TEMP/expected.html"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$sha&per_page=100" --jq '.workflow_runs[] | select(.name == "pages build and deployment") | [.status,.conclusion] | @tsv' > "$RUNNER_TEMP/pages.tsv"
+          grep -q $'completed\tsuccess' "$RUNNER_TEMP/pages.tsv"
+          curl --fail --silent --show-error --location --retry 3 --max-time 30 -H 'Cache-Control: no-cache' "https://atlas-everyday.com/news/?release=$sha" -o "$RUNNER_TEMP/live.html"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const read=n=>fs.readFileSync(process.env.RUNNER_TEMP+'/'+n+'.html','utf8');
+          const expected=read('expected'), live=read('live');
+          const review=s=>s.match(/<div class="news-review">[\s\S]*?<\/div>/)?.[0];
+          const build=s=>s.match(/<code id="fbBuildVersion">([^<]+)<\/code>/)?.[1];
+          assert.ok(review(expected)&&build(expected));
+          assert.equal(review(live),review(expected),'Public review differs from release');
+          assert.equal(build(live),build(expected),'Public build differs from release');
+          console.log('LIVE VERIFIED '+review(live));
+          console.log('BUILD '+build(live));
+          JS

@@ -50,16 +50,7 @@ function timestamp(value) {
 
 export function renderNewsReview(review = newsReview) {
   if (!Object.hasOwn(reviewOutcomes, review.outcome)) throw new Error('Unknown news review outcome: ' + review.outcome);
-  const incomplete = review.outcome === 'incomplete';
-  const previous = incomplete && review.lastCompletedDate
-    ? ' Last completed source check: ' + date(review.lastCompletedDate) + '.' : '';
-  const prior = review.previousAttempt;
-  const priorNote = prior && prior.checkedAt < review.checkedAt
-    ? '<p><strong>Earlier review</strong> ' + timestamp(prior.checkedAt) + ' · ' + escape(reviewOutcomes[prior.outcome]) + '</p>' : '';
-  return '<div class="news-review"><p><strong>Last checked</strong> ' + timestamp(review.checkedAt) +
-    (incomplete ? ' · incomplete check' : '') + '</p><p><strong>Review outcome</strong> ' +
-    escape(reviewOutcomes[review.outcome]) + previous + '</p>' +
-    '<p><strong>Monitoring schedule</strong> Four times daily at 04:30, 10:30, 16:30 and 22:30 (Berlin time).</p>' + priorNote + '</div>';
+  return '<div class="news-review"><p><strong>Last updated</strong> ' + timestamp(review.checkedAt) + '</p></div>';
 }
 
 const topicOf = item => item.topic || (item.category === 'Insurance' ? 'Healthcare & insurance' : item.category);

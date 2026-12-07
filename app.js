@@ -4,7 +4,7 @@ import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=
 import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=32c27cd249e4';
 import { registrationChecklist } from './topic-pages.js?v=290d3a25eafc';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=2c1985e622dc';
+import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=ccd7e7f0b241';
 import { courseFinder, mountCourseFinder } from './german-courses.js?v=99a70635ed3c';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=aafa5224f198';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -17,7 +17,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=964417265e14';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=9c281cc28ea2';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=bd88d57744ea';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=e21fba9149b6';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=644a93b930e3';
 import { calculateExpenseCore } from './expense-rules.js?v=b677e9eb8ff9';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=f05ad518f34c';
@@ -228,7 +228,6 @@ return title('DISCOVER OPPORTUNITIES','Did you know?','Practical tax, investment
 }
 
 
-const expatNewsReviewed='4 December 2026';
 const expatNews=[
   {
     "id": "electricity-network-subsidy-2027-2029",
@@ -1380,7 +1379,7 @@ const section=document.getElementById('fbImmigration-'+id);
 if(section){section.scrollIntoView({behavior:'smooth',block:'start'});section.setAttribute('tabindex','-1');section.focus({preventScroll:true})}
 }
 function overview(){
-return portalHome({articles,news:expatNews,reviewed:expatNewsReviewed,icons:fbIcon});
+return portalHome({articles,news:expatNews,icons:fbIcon});
 }
 const searchableTools=[
 {id:"anmeldung",title:"Anmeldung document checklist",summary:"Register your address after moving to Germany.",keywords:"address registration anmeldung documents Bürgeramt landlord confirmation"},
@@ -2845,7 +2844,7 @@ const hash=decodeURIComponent(location.hash.replace(/^#\/?/,'')||document.body.d
 const [page,id]=hash.split('/');
 let content='';
 switch(page){
-case 'anmeldung':content=registrationChecklist;break;case 'overview':content=overview();break;case 'location':content=fbLocationPage();break;case 'news':content=renderNews(expatNews,expatNewsReviewed,id);break;case 'discover':content=discover(fbDiscoverQuery);break;case 'language':content=languagePage();break;case 'insights':content=insightsPage();break;
+case 'anmeldung':content=registrationChecklist;break;case 'overview':content=overview();break;case 'location':content=fbLocationPage();break;case 'news':content=renderNews(expatNews,undefined,id);break;case 'discover':content=discover(fbDiscoverQuery);break;case 'language':content=languagePage();break;case 'insights':content=insightsPage();break;
 case 'topic':content=portalTopicPage(id,articles,fbIcon);break;
 case 'taxplan':content=taxPlanningPage(id,state,{title});break;
 case 'moneycheck':content=moneyCheckPage(state.moneyCheck,{title});break;

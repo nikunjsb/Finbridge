@@ -1,69 +1,149 @@
 {
-  "base": "beb2a51edf13349b160743e7a0d2ff366eb8d6db",
-  "checkedAt": "2026-12-07T13:48:38Z",
+  "base": "b621bd05523df32a52ab3b68a53576c394d35cd0",
+  "checkedAt": "2026-12-07T14:26:00Z",
   "outcome": "published",
   "upserts": [
     {
       "id": "income-tax-2027-payroll-transition",
-      "category": "Tax",
-      "status": "Transition announced; reform pending",
-      "effective": "January 2027 payroll; correction later",
-      "title": "January 2027 payroll tax: transitional rules while tax reform is pending",
-      "summary": "The Finance Ministry instructed employers on 4 December to initially calculate January 2027 wage tax using the 2026 calculation schedules while the income-tax reform remains under parliamentary consideration.",
-      "detail": "After the transitional period, withholding generally has to be corrected; the ministry will specify the timing with the 2027 calculation schedules. The draft reform proposes raising the basic tax-free allowance to €12,564 in 2027 and €12,900 in 2028, and the employee expense allowance to €1,430. These figures are proposals, not a confirmed new payroll entitlement.",
-      "who": "Employees and payroll teams in Germany, including expatriate workers.",
-      "action": "Do not budget on an assumed January net-pay increase. Check your payslip and subsequent payroll corrections, and follow the final law and ministry guidance.",
-      "url": "https://www.bundesfinanzministerium.de/Content/DE/Downloads/Steuern/Steuerarten/Lohnsteuer/Programmablaufplan/2026-12-04-berechnung-ermittlung-LSt-ab-Januar-2027.pdf?__blob=publicationFile&v=3",
-      "sourceName": "Federal Ministry of Finance · 4 December payroll instruction",
-      "sourceLanguage": "de",
-      "sourcePublished": "2026-12-04",
-      "route": "#salary",
+      "detail": "The ministry will specify subsequent withholding corrections with the 2027 calculation schedules. The draft proposes a basic tax-free allowance of €12,564 in 2027 and €12,900 in 2028, child benefit of €267 and €272 per child per month respectively (currently €259), child tax allowances of €10,056 and €10,236, and an employee expense allowance of €1,430. It also proposes reducing the tax credit for tradespeople's services from 20% to 15%, with the maximum falling from €1,200 to €900, and raising the uniform mini-job flat tax from 2% to 5%. These are draft measures, not confirmed payroll entitlements.",
+      "who": "Employees, families, mini-job workers and households claiming tradespeople's expenses in Germany.",
       "moreSources": [
         {
           "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1221672",
           "label": "Bundestag · income-tax reform draft",
           "lang": "de"
-        }
-      ]
-    },
-    {
-      "id": "gebaeudetyp-e-cabinet-2026",
-      "category": "Housing",
-      "status": "Cabinet decision",
-      "effective": "Draft law; not yet in force",
-      "title": "Cabinet backs simpler building standards to reduce housing construction costs",
-      "summary": "On 2 December the federal cabinet approved a draft law for the voluntary Gebäudetyp E building standard.",
-      "detail": "The draft would make it easier for contracting parties to agree on simpler non-mandatory comfort standards while retaining mandatory safety and health requirements. The government estimates potential construction cost savings of 10–15%; this is not a guaranteed reduction in rent or purchase prices.",
-      "who": "Prospective homebuyers, builders and households following Germany's housing market.",
-      "action": "Check the contractual specifications and applicable legal standards before committing to a new-build property; the proposal is not yet a new binding standard.",
-      "url": "https://www.bundesregierung.de/breg-de/aktuelles/gebaeudetyp-e-2463364",
-      "sourceName": "German federal government",
-      "sourceLanguage": "de",
-      "sourcePublished": "2026-12-02",
-      "route": "#guide/housing"
-    },
-    {
-      "id": "bafoeg-reform-2027-proposal",
-      "category": "Education",
-      "status": "Proposed reform",
-      "effective": "Summer semester 2027 and winter semester 2027/28 proposed",
-      "title": "BAföG reform proposes higher student housing and basic allowances",
-      "summary": "The government’s 3 December relief overview reiterates planned increases in student support, including a housing allowance of €440 rather than €380 for eligible students living away from their parents.",
-      "detail": "The housing increase is proposed for summer semester 2027, with the basic student allowance rising from €475 to €503 in winter semester 2027/28. Parliamentary scrutiny is ongoing; eligibility requirements still apply, especially for international students.",
-      "who": "Students and prospective applicants who may qualify for BAföG.",
-      "action": "Check your individual BAföG eligibility with the responsible office and continue budgeting with current confirmed rates until the reform is enacted.",
-      "url": "https://www.bundesregierung.de/breg-de/service/fragen-und-antworten/entlastungen-fuer-deutschland-2386028",
-      "sourceName": "German federal government · 3 December relief overview",
-      "sourceLanguage": "de",
-      "sourcePublished": "2026-12-03",
-      "route": "#journey/newcomer",
-      "moreSources": [
+        },
         {
-          "url": "https://www.bundestag.de/ausschuesse/forschung/sitzungen/1231314-1231314",
-          "label": "Bundestag · November committee hearing",
+          "url": "https://www.bundesregierung.de/breg-de/aktuelles/einkommensteuerreform-2027-2451192",
+          "label": "Federal government · proposed tax and benefit amounts",
           "lang": "de"
         }
       ]
+    },
+    {
+      "id": "electricity-network-subsidy-2027-2029",
+      "category": "Housing & utilities",
+      "status": "Bundestag and Bundesrat approved",
+      "effective": "2027–2029",
+      "title": "Federal electricity network subsidy approved for 2027–2029",
+      "summary": "The government reported on 30 November that the Bundesrat had approved the rules for continuing federal support for electricity network charges.",
+      "detail": "The federal contribution is €5.525 billion annually for 2027–2029, compared with €6.5 billion in 2026. This is separate from the proposed household electricity tax reduction. The amount saved by a particular household depends on local network charges, its electricity consumption and supplier tariff.",
+      "who": "Households and businesses with electricity contracts in Germany.",
+      "action": "Compare the full 2027 tariff, including the price per kWh and standing charge. Do not assume the national subsidy translates into a fixed saving on your bill.",
+      "url": "https://www.bundesregierung.de/breg-de/aktuelles/niedrigere-netzentgelte-2382396",
+      "sourceName": "German federal government · Bundesrat approval",
+      "sourceLanguage": "de",
+      "sourcePublished": "2026-11-30",
+      "route": "#guide/housing"
+    },
+    {
+      "id": "wohngeld2027budget",
+      "status": "Vote scheduled — bill pending",
+      "effective": "Bundestag vote scheduled for 11 December 2026",
+      "detail": "The original draft proposed halving the heating-cost component and changing the calculation formula. The Bundestag now lists a vote on the bill for 11 December 2026, following committee recommendations. The final text and outcome are not yet known.",
+      "moreSources": [
+        {
+          "url": "https://dip.bundestag.de/vorgang/gesetz-zur-vereinfachung-und-fortentwicklung-des-wohngeldgesetzes/338373",
+          "label": "Bundestag · legislative status",
+          "lang": "de"
+        },
+        {
+          "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw50-de-wohngeldgesetz-1238714",
+          "label": "Bundestag · scheduled vote on 11 December",
+          "lang": "de"
+        }
+      ]
+    },
+    {
+      "id": "electric-vehicle-tax-exemption-clarification",
+      "category": "Tax",
+      "status": "In force — government clarification",
+      "effective": "First registration by 31 December 2030; exemption capped at 31 December 2035",
+      "title": "Germany confirms electric vehicle tax exemption remains in force",
+      "summary": "On 4 December, the Finance Ministry clarified that the existing exemption for qualifying fully electric vehicles has not been withdrawn.",
+      "detail": "Under section 3d of the Motor Vehicle Tax Act, eligible vehicles first registered by the end of 2030 receive up to ten years of exemption from vehicle tax, ending no later than 31 December 2035. Any remaining exemption generally transfers with the vehicle to its next keeper. A report discussing possible future policy changes does not change the current law.",
+      "who": "Owners and prospective buyers of fully electric vehicles in Germany.",
+      "action": "Check the vehicle's first registration date and remaining exemption before buying. Do not assume every electric car qualifies for ten full years.",
+      "url": "https://www.bundesregierung.de/breg-de/aktuelles/regierungspressekonferenz-vom-4-dezember-2026-2463906",
+      "sourceName": "Federal government · Finance Ministry clarification",
+      "sourceLanguage": "de",
+      "sourcePublished": "2026-12-04",
+      "route": "#everyday",
+      "moreSources": [
+        {
+          "url": "https://www.gesetze-im-internet.de/kraftstg/__3d.html",
+          "label": "Motor Vehicle Tax Act · section 3d",
+          "lang": "de"
+        }
+      ]
+    },
+    {
+      "id": "eu-asylum-solidarity-pool-2027",
+      "category": "Immigration",
+      "status": "Political agreement — formal adoption pending",
+      "effective": "2027 solidarity pool; formal decisions expected later in December 2026",
+      "title": "EU Council agrees politically on 2027 asylum solidarity arrangements",
+      "summary": "EU home affairs ministers reached a political agreement on 3 December about solidarity contributions for the 2027 migration and asylum cycle.",
+      "detail": "The reference level is 30,000 relocations of asylum applicants or an equivalent €600 million in financial contributions. Germany is among the countries identified as at risk of migration pressure. The Council says formal adoption will follow later in December once the texts are finalised. This agreement concerns asylum solidarity, not new eligibility rules for regular work visas, Blue Cards or citizenship.",
+      "who": "People following asylum policy and EU migration administration.",
+      "action": "Continue using the existing official requirements for your visa or residence category. Follow the Council's final decisions if your situation concerns asylum.",
+      "url": "https://www.consilium.europa.eu/de/press/press-releases/2026/12/03/pact-on-migration-and-asylum-council-agrees-on-solidarity-contributions-for-2027/",
+      "sourceName": "Council of the European Union",
+      "sourceLanguage": "de",
+      "sourcePublished": "2026-12-03",
+      "route": "#immigration"
+    },
+    {
+      "id": "healthcare-bureaucracy-reform-december-2026",
+      "category": "Healthcare",
+      "status": "Cabinet-approved draft",
+      "effective": "Legislative process pending",
+      "title": "Cabinet approves draft to modernise medical aids and reduce healthcare paperwork",
+      "summary": "On 2 December the cabinet approved a draft law on medical aids provision and reducing healthcare administration.",
+      "detail": "The Health Ministry also announced plans to simplify recurring paperwork, including automatic transfer of income assessment information from tax authorities to statutory insurers for around 3.1 million voluntarily insured people. The ministry says further ready measures will be introduced into ongoing legislative procedures; these announcements are not existing entitlements.",
+      "who": "Statutorily insured patients, especially voluntary members, and people using medical aids.",
+      "action": "Continue submitting documents your insurer requests and follow its instructions until new procedures are formally introduced.",
+      "url": "https://www.bundesgesundheitsministerium.de/ministerium/meldungen/hib-kabinett",
+      "sourceName": "Federal Ministry of Health",
+      "sourceLanguage": "de",
+      "sourcePublished": "2026-12-02",
+      "route": "#healthaccess",
+      "moreSources": [
+        {
+          "url": "https://www.bundesgesundheitsministerium.de/service/gesetze-und-verordnungen/detail/hilfsmittelmodernisierungs-und-buerokratierueckbaugesetz",
+          "label": "Health Ministry · legislative progress",
+          "lang": "de"
+        }
+      ]
+    },
+    {
+      "id": "flixtrain-db-booking",
+      "status": "In effect",
+      "effective": "Booking launched 7 December 2026; journeys from 13 December",
+      "title": "FlixTrain tickets now bookable through DB Navigator and bahn.de",
+      "summary": "Deutsche Bahn and FlixTrain opened their shared booking channel on 7 December for journeys beginning 13 December.",
+      "detail": "Passengers can purchase tickets for both operators in one booking process, including combined journeys. The operators retain independent fares and timetables. Today's launch was also reported by Tagesschau; we have not independently completed a ticket purchase.",
+      "action": "Compare prices and check the operator, ticket conditions and missed-connection protections before buying a combined journey.",
+      "url": "https://www.deutschebahn.com/de/presse/pressestart_zentrales_uebersicht/deutsche-bahn-und-flixtrain-schliessen-vertriebsvereinbarung-14098862",
+      "report": "https://www.tagesschau.de/wirtschaft/verbraucher/flixtrain-deutsche-bahn-tickets-100.html",
+      "reportLabel": "Tagesschau · 7 December launch report",
+      "reportLanguage": "de"
+    },
+    {
+      "id": "pension-reform-december-discussions",
+      "category": "Pensions",
+      "status": "Under discussion",
+      "effective": "Cabinet consideration planned before Christmas 2026",
+      "title": "German pension reform remains under discussion ahead of planned cabinet decision",
+      "summary": "The government said on 2 December that it still intends to bring the pension-policy part of its reform to cabinet before Christmas.",
+      "detail": "Negotiations include questions around early retirement without deductions after 45 qualifying contribution years. The discussion does not establish a new retirement age or a change to individual entitlements. Final provisions depend on the legislative process.",
+      "who": "Workers contributing to Germany's statutory pension system and people planning retirement.",
+      "action": "Use your current Deutsche Rentenversicherung pension information and existing eligibility rules. Reassess retirement plans when final legislation is available.",
+      "url": "https://www.bundesregierung.de/breg-de/aktuelles/pressekonferenzen/regierungspressekonferenz-vom-2-dezember-2026-2463572",
+      "sourceName": "Federal government · 2 December press conference",
+      "sourceLanguage": "de",
+      "sourcePublished": "2026-12-02",
+      "route": "#residency"
     }
   ]
 }

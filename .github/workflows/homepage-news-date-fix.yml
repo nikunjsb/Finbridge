@@ -74,6 +74,37 @@ jobs:
             assert.ok(portal.includes('Latest article published'));
           });
           `);
+          const reader=fs.readFileSync('news-reader.js','utf8');
+          const start=reader.indexOf('export function renderNewsReview(');
+          const end=reader.indexOf('\nconst topicOf',start);
+          assert.ok(start>=0&&end>start,'Expected review renderer not found');
+          fs.writeFileSync('news-reader.js',reader.slice(0,start)+`export function renderNewsReview(review = newsReview) {
+            if (!Object.hasOwn(reviewOutcomes, review.outcome)) throw new Error('Unknown news review outcome: ' + review.outcome);
+            return '<div class="news-review"><p><strong>Last updated</strong> ' + timestamp(review.checkedAt) + '</p></div>';
+          }
+          `+reader.slice(end));
+          const testPath='tests/news-reader.test.mjs';
+          let tests=fs.readFileSync(testPath,'utf8');
+          const a=tests.indexOf("test('review outcomes use Berlin time independently of article publication'");
+          const b=tests.indexOf("test('live and static news pages",a);
+          assert.ok(a>=0&&b>a);
+          tests=tests.slice(0,a)+`test('public update date uses Berlin time without displaying internal review details', () => {
+            const review = {checkedAt:'2026-06-15T22:45:00Z', lastCompletedDate:'2026-06-14', previousAttempt:{checkedAt:'2026-06-14T09:00:00Z',outcome:'published'}};
+            for (const outcome of ['noChange','published','incomplete']) {
+              const html=renderNewsReview({...review,outcome});
+              assert.ok(html.includes('<strong>Last updated</strong>'));
+              assert.ok(html.includes('16 June 2026') && html.includes('00:45 (Berlin time)'));
+              assert.equal((html.match(/<p>/g)||[]).length,1);
+              for(const label of ['Review outcome','Monitoring schedule','Earlier review','Last completed source check','Latest article published']) assert.ok(!html.includes(label));
+            }
+            const winter=renderNewsReview({checkedAt:'2026-11-30T09:34:52Z',outcome:'noChange'});
+            assert.ok(winter.includes('30 November 2026') && winter.includes('10:34 (Berlin time)'));
+          });
+          
+          `+tests.slice(b);
+          tests=tests.replace('<strong>Last checked/','<strong>Last updated/');
+          tests=tests.replace("assert.ok(html.includes('Four times daily at 04:30, 10:30, 16:30 and 22:30 (Berlin time)'));","for(const label of ['Review outcome','Monitoring schedule','Earlier review']) assert.ok(!html.includes(label));");
+          fs.writeFileSync(testPath,tests);
           JS
           node tools/version-assets.mjs
           node --test tests/*.test.mjs
@@ -82,7 +113,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
-          git commit -m 'Derive homepage latest-news date from published articles'
+          git commit -m 'Fix homepage news date and simplify public update header'
           git push origin "HEAD:refs/heads/news-publish-candidate-$GITHUB_RUN_ID"
           echo "NEWS_BASE=$base"
           echo "NEWS_CANDIDATE=$(git rev-parse HEAD)"

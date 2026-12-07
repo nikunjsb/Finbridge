@@ -39,13 +39,14 @@ jobs:
           import assert from 'node:assert/strict';
           const p=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/news-publisher-input.json','utf8'));
           assert.equal(p.base,process.env.NEWS_BASE,'Submission based on stale main');
-          assert.ok(['published','noChange','incomplete'].includes(p.outcome));
+          assert.ok(['published','noChange','incomplete','editorial'].includes(p.outcome));
+          const editorial=p.outcome==='editorial';
           const dt=new Date(p.checkedAt);
           assert.ok(Number.isFinite(+dt)&&+dt<=Date.now()+60000&&Date.now()-dt<86400000,'Review timestamp is stale or invalid');
           const checkedAt=dt.toISOString();
           const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(dt);
           assert.ok(Array.isArray(p.upserts)&&p.upserts.length<=30);
-          assert.equal(p.outcome==='published',p.upserts.length>0);
+          assert.equal(p.outcome==='published'||editorial,p.upserts.length>0);
           const app=fs.readFileSync('app.js','utf8');
           const match=app.match(/const expatNews=(\[[\s\S]*?\n\]);/);
           assert.ok(match,'News list missing');
@@ -59,6 +60,7 @@ jobs:
             assert.ok(typeof input.id==='string'&&/^[a-z0-9][a-z0-9-]{0,100}$/.test(input.id)&&!seen.has(input.id),'Invalid or duplicate ID');
             seen.add(input.id);
             const old=existing.find(x=>x.id===input.id);
+            if(editorial) assert.ok(old&&!old.supersededBy,'Editorial mode only updates current articles');
             const item={...old,...input};
             for(const k of ['category','status','effective','title','summary','detail','who','action','url','sourceName','sourceLanguage','sourcePublished','route']) assert.ok(typeof item[k]==='string'&&item[k].trim(),'Missing field '+k);
             assert.equal(new URL(item.url).protocol,'https:');
@@ -68,7 +70,7 @@ jobs:
             if(old){
               assert.ok(Object.keys(input).some(k=>k!=='id'&&JSON.stringify(input[k])!==JSON.stringify(old[k])),'No substantive article change');
               item.updatedAt=checkedAt;
-              revised.set(item.id,{...item,verified:date});
+              revised.set(item.id,{...item,verified:editorial?old.verified:date});
             } else {
               assert.ok(!existing.some(x=>x.title.trim().toLowerCase()===item.title.trim().toLowerCase()),'Duplicate article title');
               added.push({...item,published:date,publishedAt:checkedAt,verified:date});
@@ -78,6 +80,7 @@ jobs:
           assert.equal(new Set(next.map(x=>x.id)).size,next.length);
           for(const x of next) if(x.supersededBy) assert.ok(next.some(y=>y.id===x.supersededBy&&y.id!==x.id));
           if(p.upserts.length) fs.writeFileSync('app.js',app.replace(match[0],()=> 'const expatNews='+JSON.stringify(next,null,2)+';'));
+          if(!editorial){
           const reader=fs.readFileSync('news-reader.js','utf8');
           const review=reader.match(/const newsReview = \{[\s\S]*?\n\};/);
           assert.ok(review,'Review record missing');
@@ -85,6 +88,7 @@ jobs:
           assert.ok(prior.checkedAt<checkedAt,'Review must move forward');
           const nextReview={checkedAt,outcome:p.outcome,lastCompletedDate:p.outcome==='incomplete'?prior.lastCompletedDate:date,previousAttempt:{checkedAt:prior.checkedAt,outcome:prior.outcome}};
           fs.writeFileSync('news-reader.js',reader.replace(review[0],()=> 'const newsReview = '+JSON.stringify(nextReview,null,2)+';'));
+          }
           JS
           node tools/version-assets.mjs
           node --test tests/*.test.mjs
@@ -93,7 +97,11 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
-          git commit -m 'Publish tested AtlasEveryday news review'
+          if [ "$(node -p 'require(process.env.RUNNER_TEMP+"/news-publisher-input.json").outcome')" = editorial ]; then
+            git commit -m 'Improve AtlasEveryday news article clarity'
+          else
+            git commit -m 'Publish tested AtlasEveryday news review'
+          fi
           git push origin "HEAD:refs/heads/news-publish-candidate-$GITHUB_RUN_ID"
           echo "NEWS_BASE=$base"
           echo "NEWS_CANDIDATE=$(git rev-parse HEAD)"

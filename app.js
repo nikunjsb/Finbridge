@@ -3,7 +3,7 @@ import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=
 import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=32c27cd249e4';
 import { registrationChecklist } from './topic-pages.js?v=290d3a25eafc';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=25c0585e4cd3';
+import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=aa6f6dcd6ccf';
 import { courseFinder, mountCourseFinder } from './german-courses.js?v=99a70635ed3c';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=aafa5224f198';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -16,7 +16,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=964417265e14';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=9c281cc28ea2';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=509ccd958835';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=4908fcb33991';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=644a93b930e3';
 import { calculateExpenseCore } from './expense-rules.js?v=b677e9eb8ff9';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=f05ad518f34c';
@@ -229,6 +229,77 @@ return title('DISCOVER OPPORTUNITIES','Did you know?','Practical tax, investment
 
 const expatNewsReviewed='4 December 2026';
 const expatNews=[
+  {
+    "id": "income-tax-2027-payroll-transition",
+    "category": "Tax",
+    "status": "Transition announced; reform pending",
+    "effective": "January 2027 payroll; correction later",
+    "title": "January 2027 payroll tax: transitional rules while tax reform is pending",
+    "summary": "The Finance Ministry instructed employers on 4 December to initially calculate January 2027 wage tax using the 2026 calculation schedules while the income-tax reform remains under parliamentary consideration.",
+    "detail": "After the transitional period, withholding generally has to be corrected; the ministry will specify the timing with the 2027 calculation schedules. The draft reform proposes raising the basic tax-free allowance to €12,564 in 2027 and €12,900 in 2028, and the employee expense allowance to €1,430. These figures are proposals, not a confirmed new payroll entitlement.",
+    "who": "Employees and payroll teams in Germany, including expatriate workers.",
+    "action": "Do not budget on an assumed January net-pay increase. Check your payslip and subsequent payroll corrections, and follow the final law and ministry guidance.",
+    "url": "https://www.bundesfinanzministerium.de/Content/DE/Downloads/Steuern/Steuerarten/Lohnsteuer/Programmablaufplan/2026-12-04-berechnung-ermittlung-LSt-ab-Januar-2027.pdf?__blob=publicationFile&v=3",
+    "sourceName": "Federal Ministry of Finance · 4 December payroll instruction",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-04",
+    "route": "#salary",
+    "moreSources": [
+      {
+        "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1221672",
+        "label": "Bundestag · income-tax reform draft",
+        "lang": "de"
+      }
+    ],
+    "published": "2026-12-07",
+    "publishedAt": "2026-12-07T13:48:38.000Z",
+    "verified": "2026-12-07"
+  },
+  {
+    "id": "gebaeudetyp-e-cabinet-2026",
+    "category": "Housing",
+    "status": "Cabinet decision",
+    "effective": "Draft law; not yet in force",
+    "title": "Cabinet backs simpler building standards to reduce housing construction costs",
+    "summary": "On 2 December the federal cabinet approved a draft law for the voluntary Gebäudetyp E building standard.",
+    "detail": "The draft would make it easier for contracting parties to agree on simpler non-mandatory comfort standards while retaining mandatory safety and health requirements. The government estimates potential construction cost savings of 10–15%; this is not a guaranteed reduction in rent or purchase prices.",
+    "who": "Prospective homebuyers, builders and households following Germany's housing market.",
+    "action": "Check the contractual specifications and applicable legal standards before committing to a new-build property; the proposal is not yet a new binding standard.",
+    "url": "https://www.bundesregierung.de/breg-de/aktuelles/gebaeudetyp-e-2463364",
+    "sourceName": "German federal government",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-02",
+    "route": "#guide/housing",
+    "published": "2026-12-07",
+    "publishedAt": "2026-12-07T13:48:38.000Z",
+    "verified": "2026-12-07"
+  },
+  {
+    "id": "bafoeg-reform-2027-proposal",
+    "category": "Education",
+    "status": "Proposed reform",
+    "effective": "Summer semester 2027 and winter semester 2027/28 proposed",
+    "title": "BAföG reform proposes higher student housing and basic allowances",
+    "summary": "The government’s 3 December relief overview reiterates planned increases in student support, including a housing allowance of €440 rather than €380 for eligible students living away from their parents.",
+    "detail": "The housing increase is proposed for summer semester 2027, with the basic student allowance rising from €475 to €503 in winter semester 2027/28. Parliamentary scrutiny is ongoing; eligibility requirements still apply, especially for international students.",
+    "who": "Students and prospective applicants who may qualify for BAföG.",
+    "action": "Check your individual BAföG eligibility with the responsible office and continue budgeting with current confirmed rates until the reform is enacted.",
+    "url": "https://www.bundesregierung.de/breg-de/service/fragen-und-antworten/entlastungen-fuer-deutschland-2386028",
+    "sourceName": "German federal government · 3 December relief overview",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-03",
+    "route": "#journey/newcomer",
+    "moreSources": [
+      {
+        "url": "https://www.bundestag.de/ausschuesse/forschung/sitzungen/1231314-1231314",
+        "label": "Bundestag · November committee hearing",
+        "lang": "de"
+      }
+    ],
+    "published": "2026-12-07",
+    "publishedAt": "2026-12-07T13:48:38.000Z",
+    "verified": "2026-12-07"
+  },
   {
     "id": "urgent-specialist-pilot",
     "category": "Healthcare",

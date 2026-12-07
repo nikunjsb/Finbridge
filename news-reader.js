@@ -24,12 +24,12 @@ function date(value) {
 }
 // Record the actual end of the editorial check, including a check that could not finish verification.
 const newsReview = {
-  "checkedAt": "2026-12-07T13:43:11.993Z",
-  "outcome": "incomplete",
-  "lastCompletedDate": "2026-12-04",
+  "checkedAt": "2026-12-07T13:48:38.000Z",
+  "outcome": "published",
+  "lastCompletedDate": "2026-12-07",
   "previousAttempt": {
-    "checkedAt": "2026-12-04T18:02:43Z",
-    "outcome": "published"
+    "checkedAt": "2026-12-07T13:43:11.993Z",
+    "outcome": "incomplete"
   }
 };
 

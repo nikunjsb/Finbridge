@@ -1,6 +1,6 @@
 {
   "base": "cc2566338ad4581fac153c8fea17e99973aeda6b",
-  "checkedAt": "2026-12-07T14:37:32.910Z",
+  "checkedAt": "2026-12-07T14:38:36.079Z",
   "outcome": "editorial",
   "upserts": [
     {
@@ -144,7 +144,17 @@
       "id": "commute2026",
       "title": "2026 commuting allowance: €0.38 from the first kilometre",
       "summary": "For qualifying journeys to your first workplace in 2026, you can generally claim €0.38 for each full kilometre of the one-way distance. Other eligibility rules and limits apply.",
-      "detail": "For 100 qualifying office days and a 20 km one-way commute, the potential deduction is €760 (100 × 20 × €0.38). This reduces taxable income where applicable; it is not a €760 refund. The actual tax saving depends on your income and other deductible expenses."
+      "detail": "For 100 qualifying office days and a 20 km one-way commute, the potential deduction is €760 (100 × 20 × €0.38). This reduces taxable income where applicable; it is not a €760 refund. The actual tax saving depends on your income and other deductible expenses.",
+      "url": "https://www.bundesregierung.de/breg-de/service/fragen-und-anworten/entlastungen-fuer-deutschland-2386028",
+      "sourceName": "German federal government · relief overview",
+      "sourcePublished": "2026-12-03",
+      "moreSources": [
+        {
+          "url": "https://www.gesetze-im-internet.de/estg/__9.html",
+          "label": "Income Tax Act · section 9 (commuting allowance)",
+          "lang": "de"
+        }
+      ]
     }
   ]
 }

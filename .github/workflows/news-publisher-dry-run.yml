@@ -1,8 +1,8 @@
-name: News publisher dry run
+name: News publisher
 on:
   push:
     branches: [news-publisher-setup]
-  workflow_dispatch:
+    paths: [news-publisher-input.json]
 permissions:
   contents: write
   actions: read
@@ -17,26 +17,84 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Inspect Pages runs
+      - name: Prepare and test news-only candidate
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs?per_page=100" --jq '.workflow_runs[] | select(.name == "pages build and deployment") | [.head_sha,.status,.conclusion,.html_url] | @tsv' > "$RUNNER_TEMP/pages.tsv"
-          cat "$RUNNER_TEMP/pages.tsv"
-          test -s "$RUNNER_TEMP/pages.tsv"
-          main=$(git ls-remote origin refs/heads/main | cut -f1)
-          awk -F '\t' -v sha="$main" '$1==sha && $2=="completed" && $3=="success" {ok=1} $2!="completed" {active=1} END {exit !(ok && !active)}' "$RUNNER_TEMP/pages.tsv"
-      - name: Generate and test candidate
-        run: |
+          set -euo pipefail
+          cp news-publisher-input.json "$RUNNER_TEMP/news-publisher-input.json"
           git fetch origin main
           git checkout --detach origin/main
-          node --input-type=module -e "import fs from 'node:fs'; const p='news-reader.js'; const s=fs.readFileSync(p,'utf8'); const old=s.match(/const newsReview = \\{[\\s\\S]*?\\n\\};/); if(!old) throw Error('Missing review record'); const next={checkedAt:new Date().toISOString(),outcome:'incomplete',lastCompletedDate:'2026-12-04',previousAttempt:{checkedAt:'2026-12-04T18:02:43Z',outcome:'published'}}; fs.writeFileSync(p,s.replace(old[0],'const newsReview = '+JSON.stringify(next,null,2)+';'));"
+          base=$(git rev-parse HEAD)
+          gate() {
+            test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$base"
+            gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs?per_page=100" --jq '.workflow_runs[] | select(.name == "pages build and deployment") | [.head_sha,.status,.conclusion,.html_url] | @tsv' > "$RUNNER_TEMP/pages.tsv"
+            test -s "$RUNNER_TEMP/pages.tsv"
+            awk -F '\t' -v sha="$base" '$1==sha && $2=="completed" && $3=="success" {ok=1} $2!="completed" {active=1} END {exit !(ok && !active)}' "$RUNNER_TEMP/pages.tsv"
+          }
+          gate
+          export NEWS_BASE="$base"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/news-publisher-input.json','utf8'));
+          assert.equal(p.base,process.env.NEWS_BASE,'Submission based on stale main');
+          assert.ok(['published','noChange','incomplete'].includes(p.outcome));
+          const dt=new Date(p.checkedAt);
+          assert.ok(Number.isFinite(+dt)&&+dt<=Date.now()+60000&&Date.now()-dt<86400000,'Review timestamp is stale or invalid');
+          const checkedAt=dt.toISOString();
+          const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(dt);
+          assert.ok(Array.isArray(p.upserts)&&p.upserts.length<=30);
+          assert.equal(p.outcome==='published',p.upserts.length>0);
+          const app=fs.readFileSync('app.js','utf8');
+          const match=app.match(/const expatNews=(\[[\s\S]*?\n\]);/);
+          assert.ok(match,'News list missing');
+          const existing=JSON.parse(match[1]);
+          const oldIds=new Set(existing.map(x=>x.id));
+          const seen=new Set(), revised=new Map(), added=[];
+          const fields=['id','category','status','effective','title','summary','detail','who','action','url','sourceName','sourceLanguage','sourcePublished','route','moreSources','topic','report','reportLabel','reportLanguage','metrics','comparison','art','supersededBy','supersededOn'];
+          for(const input of p.upserts){
+            assert.ok(input&&typeof input==='object'&&!Array.isArray(input));
+            assert.ok(Object.keys(input).every(k=>fields.includes(k)),'Unexpected article field');
+            assert.ok(typeof input.id==='string'&&/^[a-z0-9][a-z0-9-]{0,100}$/.test(input.id)&&!seen.has(input.id),'Invalid or duplicate ID');
+            seen.add(input.id);
+            const old=existing.find(x=>x.id===input.id);
+            const item={...old,...input};
+            for(const k of ['category','status','effective','title','summary','detail','who','action','url','sourceName','sourceLanguage','sourcePublished','route']) assert.ok(typeof item[k]==='string'&&item[k].trim(),'Missing field '+k);
+            assert.equal(new URL(item.url).protocol,'https:');
+            if(item.report) assert.equal(new URL(item.report).protocol,'https:');
+            if(item.moreSources) for(const s of item.moreSources) assert.equal(new URL(s.url).protocol,'https:');
+            assert.ok(/^#[a-z0-9/-]+$/.test(item.route));
+            if(old){
+              assert.ok(Object.keys(input).some(k=>k!=='id'&&JSON.stringify(input[k])!==JSON.stringify(old[k])),'No substantive article change');
+              item.updatedAt=checkedAt;
+              revised.set(item.id,{...item,verified:date});
+            } else {
+              assert.ok(!existing.some(x=>x.title.trim().toLowerCase()===item.title.trim().toLowerCase()),'Duplicate article title');
+              added.push({...item,published:date,publishedAt:checkedAt,verified:date});
+            }
+          }
+          const next=[...added,...existing.map(x=>revised.get(x.id)||x)];
+          assert.equal(new Set(next.map(x=>x.id)).size,next.length);
+          for(const x of next) if(x.supersededBy) assert.ok(next.some(y=>y.id===x.supersededBy&&y.id!==x.id));
+          if(p.upserts.length) fs.writeFileSync('app.js',app.replace(match[0],()=> 'const expatNews='+JSON.stringify(next,null,2)+';'));
+          const reader=fs.readFileSync('news-reader.js','utf8');
+          const review=reader.match(/const newsReview = \{[\s\S]*?\n\};/);
+          assert.ok(review,'Review record missing');
+          const prior=JSON.parse(review[0].slice('const newsReview = '.length,-1));
+          assert.ok(prior.checkedAt<checkedAt,'Review must move forward');
+          const nextReview={checkedAt,outcome:p.outcome,lastCompletedDate:p.outcome==='incomplete'?prior.lastCompletedDate:date,previousAttempt:{checkedAt:prior.checkedAt,outcome:prior.outcome}};
+          fs.writeFileSync('news-reader.js',reader.replace(review[0],()=> 'const newsReview = '+JSON.stringify(nextReview,null,2)+';'));
+          JS
           node tools/version-assets.mjs
           node --test tests/*.test.mjs
           node tools/version-assets.mjs --check
-          git status --short
+          gate
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
-          git commit -m 'Prepare tested incomplete review timestamp candidate'
-          git push origin HEAD:refs/heads/news-publish-candidate
+          git commit -m 'Publish tested AtlasEveryday news review'
+          git push origin "HEAD:refs/heads/news-publish-candidate-$GITHUB_RUN_ID"
+          echo "NEWS_BASE=$base"
+          echo "NEWS_CANDIDATE=$(git rev-parse HEAD)"
+          echo "NEWS_SUBMISSION=$GITHUB_SHA"

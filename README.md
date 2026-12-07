@@ -25,6 +25,8 @@ The current local suite has **91 passing checks**, including **27 investment che
 Serve the repository as a static HTTP site (e.g. `python -m http.server 8000`), then open the local URL. JavaScript module imports may not work properly when `index.html` is opened with `file://`. No application build command is required.
 
 ## Privacy and integrations
+
+- Guides, calculators and news articles have private helpfulness feedback. Review it in `nikunjsb/finbridge-feedback` using the issue search `is:issue "Page rating:"`. Ratings include the page name, Helpful / Not helpful and an optional predefined reason. Spam protection and private issue storage reuse the existing feedback Worker; no public counters are shown. Browser storage limits repeat votes after a confirmed submission. See [verification and limits](REVIEWS/2026-12-07-page-feedback.md).
 - Finance and planning entries are stored in your browser using localStorage; export a backup before switching devices, browsers or domains. They are not automatically uploaded to AtlasEveryday.
 - The contextual AI assistant sends the question, selected topic and a small number of previous chat turns to Cloudflare Workers AI **only when submitted**; avoid submitting private or sensitive information. AtlasEveryday does not save AI transcripts to D1.
 - Other separate services include feedback and a limited location trial. The website also loads Cloudflare Web Analytics. See the in-app Privacy page for details and limitations.

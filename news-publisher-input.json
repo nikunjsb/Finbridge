@@ -1,12 +1,51 @@
 {
-  "base": "b621bd05523df32a52ab3b68a53576c394d35cd0",
-  "checkedAt": "2026-12-07T14:26:00Z",
-  "outcome": "published",
+  "base": "cc2566338ad4581fac153c8fea17e99973aeda6b",
+  "checkedAt": "2026-12-07T14:37:32.910Z",
+  "outcome": "editorial",
   "upserts": [
     {
+      "id": "electricity-network-subsidy-2027-2029",
+      "title": "Germany approves €5.525 billion a year to ease electricity network costs",
+      "summary": "Federal support for electricity network charges will continue from 2027 to 2029. The Bundesrat has approved the relevant rules.",
+      "detail": "The annual subsidy will be €5.525 billion, down from €6.5 billion in 2026. It helps limit network charges, which are one part of your electricity bill. This is separate from the proposed household electricity tax cut.",
+      "action": "Compare your provider’s full tariff for 2027, including the price per kWh and standing charge. The subsidy does not guarantee a particular saving for every household."
+    },
+    {
+      "id": "electric-vehicle-tax-exemption-clarification",
+      "title": "Electric car tax exemption: which vehicles qualify until 2035?",
+      "summary": "Germany’s existing vehicle-tax exemption for qualifying fully electric cars remains in force. The Finance Ministry confirmed this on 4 December.",
+      "detail": "Eligible vehicles first registered by 31 December 2030 can be exempt from vehicle tax for up to ten years, but never beyond 31 December 2035. A car first registered in 2030 would therefore receive less than ten full years. If the car is sold, any remaining exemption normally passes to the next registered keeper.",
+      "action": "Check the first registration date and remaining tax-free period before buying a new or used electric car."
+    },
+    {
+      "id": "eu-asylum-solidarity-pool-2027",
+      "title": "EU reaches political agreement on sharing asylum responsibilities in 2027",
+      "summary": "On 3 December, EU ministers agreed on how member states should support one another in managing asylum applications in 2027. Formal adoption is still pending.",
+      "detail": "The EU-wide reference level is 30,000 asylum-seeker relocations, equivalent to €600 million in financial contributions. Countries can contribute through relocations, funding or practical assistance. Germany is among the countries eligible for priority support because of potential migration pressure. The Council expects formal adoption later in December.",
+      "who": "People affected by asylum procedures and readers following EU migration policy.",
+      "action": "This agreement does not itself change regular work visa, EU Blue Card or citizenship eligibility. Continue to follow the requirements for your own residence category."
+    },
+    {
+      "id": "healthcare-bureaucracy-reform-december-2026",
+      "title": "Germany proposes less health insurance paperwork and simpler medical-aid procedures",
+      "summary": "On 2 December, the cabinet approved a draft intended to modernise the supply of medical aids and reduce administrative work in healthcare.",
+      "detail": "The Health Ministry separately announced plans to let tax authorities send income-assessment information directly to statutory health insurers. This could spare around 3.1 million voluntarily insured members from submitting the documents themselves. The ministry intends to introduce further measures into ongoing legislative proceedings; they are not yet in force.",
+      "who": "People using medical aids and members of statutory health insurance, especially those insured voluntarily.",
+      "action": "Keep sending any documents your Krankenkasse currently requires. Wait for official instructions before relying on automatic data transfers."
+    },
+    {
+      "id": "pension-reform-december-discussions",
+      "title": "Germany discusses pension reform: early retirement rules remain unchanged by the talks",
+      "summary": "The government said on 2 December that it aims to bring the pension-policy part of its reform to cabinet before Christmas 2026.",
+      "detail": "One issue under discussion is retirement without deductions after 45 qualifying insurance years. No new retirement age or entitlement was established by the announcement. Any changes depend on the final legislation.",
+      "action": "Use your current pension statement from Deutsche Rentenversicherung and the rules that apply to your birth year and insurance record. Do not change retirement plans solely because of these discussions."
+    },
+    {
       "id": "income-tax-2027-payroll-transition",
-      "detail": "The ministry will specify subsequent withholding corrections with the 2027 calculation schedules. The draft proposes a basic tax-free allowance of €12,564 in 2027 and €12,900 in 2028, child benefit of €267 and €272 per child per month respectively (currently €259), child tax allowances of €10,056 and €10,236, and an employee expense allowance of €1,430. It also proposes reducing the tax credit for tradespeople's services from 20% to 15%, with the maximum falling from €1,200 to €900, and raising the uniform mini-job flat tax from 2% to 5%. These are draft measures, not confirmed payroll entitlements.",
-      "who": "Employees, families, mini-job workers and households claiming tradespeople's expenses in Germany.",
+      "title": "2027 income tax reform: what the proposed changes could mean for your January salary",
+      "summary": "Employers have been instructed to use the 2026 wage-tax calculation schedules initially for January 2027. Germany’s proposed income tax reform is still in Parliament, so any later withholding corrections depend on updated official guidance.",
+      "detail": "The draft raises the annual basic tax-free allowance (Grundfreibetrag) from €12,348 to €12,564 in 2027 and €12,900 in 2028. Monthly child benefit (Kindergeld) would rise from €259 to €267 and then €272 per child. Combined child tax allowances would rise to €10,056 and €10,236 respectively, and the employee expense allowance (Arbeitnehmer-Pauschbetrag) from €1,230 to €1,430. The draft also reduces the tradespeople’s tax credit from 20% to 15% (maximum €1,200 to €900) and raises the uniform flat tax on mini-jobs from 2% to 5%. None of these proposed changes is a guaranteed January take-home-pay increase.",
+      "action": "Check your January payslip and any subsequent payroll correction. Continue using confirmed tax rules for budgeting and tax returns.",
       "moreSources": [
         {
           "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1221672",
@@ -14,136 +53,98 @@
           "lang": "de"
         },
         {
-          "url": "https://www.bundesregierung.de/breg-de/aktuelles/einkommensteuerreform-2027-2451192",
+          "url": "https://www.bundesregierung.de/breg-de/service/fragen-und-anworten/einkommensteuerreform-2027-2451192",
           "label": "Federal government · proposed tax and benefit amounts",
           "lang": "de"
         }
       ]
     },
     {
-      "id": "electricity-network-subsidy-2027-2029",
-      "category": "Housing & utilities",
-      "status": "Bundestag and Bundesrat approved",
-      "effective": "2027–2029",
-      "title": "Federal electricity network subsidy approved for 2027–2029",
-      "summary": "The government reported on 30 November that the Bundesrat had approved the rules for continuing federal support for electricity network charges.",
-      "detail": "The federal contribution is €5.525 billion annually for 2027–2029, compared with €6.5 billion in 2026. This is separate from the proposed household electricity tax reduction. The amount saved by a particular household depends on local network charges, its electricity consumption and supplier tariff.",
-      "who": "Households and businesses with electricity contracts in Germany.",
-      "action": "Compare the full 2027 tariff, including the price per kWh and standing charge. Do not assume the national subsidy translates into a fixed saving on your bill.",
-      "url": "https://www.bundesregierung.de/breg-de/aktuelles/niedrigere-netzentgelte-2382396",
-      "sourceName": "German federal government · Bundesrat approval",
-      "sourceLanguage": "de",
-      "sourcePublished": "2026-11-30",
-      "route": "#guide/housing"
+      "id": "gebaeudetyp-e-cabinet-2026",
+      "title": "Simpler building standards could reduce construction costs in Germany",
+      "summary": "The cabinet approved a draft on 2 December to make a simpler voluntary building standard, known as Gebäudetyp E, easier to use.",
+      "detail": "Builders and clients could agree to reduce non-mandatory comfort specifications while still meeting compulsory health and safety standards. The government estimates possible construction savings of 10–15%, not a guaranteed reduction in rent or home prices.",
+      "action": "For a new-build purchase, compare the specifications in your contract. The draft does not yet create a new binding standard."
     },
     {
-      "id": "wohngeld2027budget",
-      "status": "Vote scheduled — bill pending",
-      "effective": "Bundestag vote scheduled for 11 December 2026",
-      "detail": "The original draft proposed halving the heating-cost component and changing the calculation formula. The Bundestag now lists a vote on the bill for 11 December 2026, following committee recommendations. The final text and outcome are not yet known.",
-      "moreSources": [
-        {
-          "url": "https://dip.bundestag.de/vorgang/gesetz-zur-vereinfachung-und-fortentwicklung-des-wohngeldgesetzes/338373",
-          "label": "Bundestag · legislative status",
-          "lang": "de"
-        },
-        {
-          "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw50-de-wohngeldgesetz-1238714",
-          "label": "Bundestag · scheduled vote on 11 December",
-          "lang": "de"
-        }
-      ]
+      "id": "bafoeg-reform-2027-proposal",
+      "title": "BAföG student funding: higher housing and basic allowances proposed for 2027",
+      "summary": "Germany plans to raise the monthly housing allowance for eligible students living away from their parents from €380 to €440, starting in summer semester 2027.",
+      "detail": "The draft also proposes increasing the monthly basic student allowance from €475 to €503 in winter semester 2027/28. BAföG is state-funded educational assistance. Eligibility still depends on personal circumstances, including residence status for international students. The increases are not yet law.",
+      "action": "Ask your local BAföG office whether you qualify. Use the current confirmed rates when planning your budget."
     },
     {
-      "id": "electric-vehicle-tax-exemption-clarification",
-      "category": "Tax",
-      "status": "In force — government clarification",
-      "effective": "First registration by 31 December 2030; exemption capped at 31 December 2035",
-      "title": "Germany confirms electric vehicle tax exemption remains in force",
-      "summary": "On 4 December, the Finance Ministry clarified that the existing exemption for qualifying fully electric vehicles has not been withdrawn.",
-      "detail": "Under section 3d of the Motor Vehicle Tax Act, eligible vehicles first registered by the end of 2030 receive up to ten years of exemption from vehicle tax, ending no later than 31 December 2035. Any remaining exemption generally transfers with the vehicle to its next keeper. A report discussing possible future policy changes does not change the current law.",
-      "who": "Owners and prospective buyers of fully electric vehicles in Germany.",
-      "action": "Check the vehicle's first registration date and remaining exemption before buying. Do not assume every electric car qualifies for ten full years.",
-      "url": "https://www.bundesregierung.de/breg-de/aktuelles/regierungspressekonferenz-vom-4-dezember-2026-2463906",
-      "sourceName": "Federal government · Finance Ministry clarification",
-      "sourceLanguage": "de",
-      "sourcePublished": "2026-12-04",
-      "route": "#everyday",
-      "moreSources": [
-        {
-          "url": "https://www.gesetze-im-internet.de/kraftstg/__3d.html",
-          "label": "Motor Vehicle Tax Act · section 3d",
-          "lang": "de"
-        }
-      ]
+      "id": "urgent-specialist-pilot",
+      "title": "Seven working days for urgent specialist appointments: Germany proposes 2027 pilot",
+      "summary": "The Health Ministry proposes a faster appointment route for statutory health insurance patients whose GP confirms a particularly urgent medical need and issues a referral.",
+      "detail": "The plan would cover all specialist fields. The proposed pilot would begin in two or three federal states in the fourth quarter of 2027, rather than nationwide immediately.",
+      "action": "Ask your GP about the current urgent referral options. The proposed seven-working-day guarantee is not available nationwide today."
     },
     {
-      "id": "eu-asylum-solidarity-pool-2027",
-      "category": "Immigration",
-      "status": "Political agreement — formal adoption pending",
-      "effective": "2027 solidarity pool; formal decisions expected later in December 2026",
-      "title": "EU Council agrees politically on 2027 asylum solidarity arrangements",
-      "summary": "EU home affairs ministers reached a political agreement on 3 December about solidarity contributions for the 2027 migration and asylum cycle.",
-      "detail": "The reference level is 30,000 relocations of asylum applicants or an equivalent €600 million in financial contributions. Germany is among the countries identified as at risk of migration pressure. The Council says formal adoption will follow later in December once the texts are finalised. This agreement concerns asylum solidarity, not new eligibility rules for regular work visas, Blue Cards or citizenship.",
-      "who": "People following asylum policy and EU migration administration.",
-      "action": "Continue using the existing official requirements for your visa or residence category. Follow the Council's final decisions if your situation concerns asylum.",
-      "url": "https://www.consilium.europa.eu/de/press/press-releases/2026/12/03/pact-on-migration-and-asylum-council-agrees-on-solidarity-contributions-for-2027/",
-      "sourceName": "Council of the European Union",
-      "sourceLanguage": "de",
-      "sourcePublished": "2026-12-03",
-      "route": "#immigration"
-    },
-    {
-      "id": "healthcare-bureaucracy-reform-december-2026",
-      "category": "Healthcare",
-      "status": "Cabinet-approved draft",
-      "effective": "Legislative process pending",
-      "title": "Cabinet approves draft to modernise medical aids and reduce healthcare paperwork",
-      "summary": "On 2 December the cabinet approved a draft law on medical aids provision and reducing healthcare administration.",
-      "detail": "The Health Ministry also announced plans to simplify recurring paperwork, including automatic transfer of income assessment information from tax authorities to statutory insurers for around 3.1 million voluntarily insured people. The ministry says further ready measures will be introduced into ongoing legislative procedures; these announcements are not existing entitlements.",
-      "who": "Statutorily insured patients, especially voluntary members, and people using medical aids.",
-      "action": "Continue submitting documents your insurer requests and follow its instructions until new procedures are formally introduced.",
-      "url": "https://www.bundesgesundheitsministerium.de/ministerium/meldungen/hib-kabinett",
-      "sourceName": "Federal Ministry of Health",
-      "sourceLanguage": "de",
-      "sourcePublished": "2026-12-02",
-      "route": "#healthaccess",
-      "moreSources": [
-        {
-          "url": "https://www.bundesgesundheitsministerium.de/service/gesetze-und-verordnungen/detail/hilfsmittelmodernisierungs-und-buerokratierueckbaugesetz",
-          "label": "Health Ministry · legislative progress",
-          "lang": "de"
-        }
-      ]
+      "id": "fuel-price-ceilings",
+      "title": "Germany plans temporary caps on petrol and diesel prices",
+      "summary": "The cabinet backed a plan to limit petrol and diesel prices at public filling stations, with the first caps planned for January 2027.",
+      "detail": "Under the proposal, maximum prices would take account of purchasing costs, margins and taxes. Regional limits could differ, and motorway stations could have higher caps. The cabinet decision does not set a nationwide price today.",
+      "action": "Continue comparing actual fuel prices at stations until the new rules are adopted and applied."
     },
     {
       "id": "flixtrain-db-booking",
-      "status": "In effect",
-      "effective": "Booking launched 7 December 2026; journeys from 13 December",
-      "title": "FlixTrain tickets now bookable through DB Navigator and bahn.de",
-      "summary": "Deutsche Bahn and FlixTrain opened their shared booking channel on 7 December for journeys beginning 13 December.",
-      "detail": "Passengers can purchase tickets for both operators in one booking process, including combined journeys. The operators retain independent fares and timetables. Today's launch was also reported by Tagesschau; we have not independently completed a ticket purchase.",
-      "action": "Compare prices and check the operator, ticket conditions and missed-connection protections before buying a combined journey.",
-      "url": "https://www.deutschebahn.com/de/presse/pressestart_zentrales_uebersicht/deutsche-bahn-und-flixtrain-schliessen-vertriebsvereinbarung-14098862",
-      "report": "https://www.tagesschau.de/wirtschaft/verbraucher/flixtrain-deutsche-bahn-tickets-100.html",
-      "reportLabel": "Tagesschau · 7 December launch report",
-      "reportLanguage": "de"
+      "summary": "From 7 December 2026, Deutsche Bahn’s website and DB Navigator app offer FlixTrain tickets for journeys starting on 13 December.",
+      "detail": "Tickets for both operators can be purchased in one booking process, including combined journeys. Each operator continues to set its own fares and timetables. The launch was reported on 7 December; AtlasEveryday has not independently completed a test purchase."
     },
     {
-      "id": "pension-reform-december-discussions",
-      "category": "Pensions",
-      "status": "Under discussion",
-      "effective": "Cabinet consideration planned before Christmas 2026",
-      "title": "German pension reform remains under discussion ahead of planned cabinet decision",
-      "summary": "The government said on 2 December that it still intends to bring the pension-policy part of its reform to cabinet before Christmas.",
-      "detail": "Negotiations include questions around early retirement without deductions after 45 qualifying contribution years. The discussion does not establish a new retirement age or a change to individual entitlements. Final provisions depend on the legislative process.",
-      "who": "Workers contributing to Germany's statutory pension system and people planning retirement.",
-      "action": "Use your current Deutsche Rentenversicherung pension information and existing eligibility rules. Reassess retirement plans when final legislation is available.",
-      "url": "https://www.bundesregierung.de/breg-de/aktuelles/pressekonferenzen/regierungspressekonferenz-vom-2-dezember-2026-2463572",
-      "sourceName": "Federal government · 2 December press conference",
-      "sourceLanguage": "de",
-      "sourcePublished": "2026-12-02",
-      "route": "#residency"
+      "id": "wohngeld2027budget",
+      "title": "Wohngeld 2027: coalition plans revised housing allowance, vote on 11 December",
+      "summary": "The housing minister said current Wohngeld recipients should not receive less in 2027 under the coalition’s revised plans. The scheduled increase for 2027 is still expected to be skipped.",
+      "detail": "The original draft proposed cutting the heating-cost component in half and changing the calculation formula. Parliament is scheduled to vote on the bill on 11 December 2026. The final law and individual benefit calculations remain uncertain.",
+      "action": "Continue renewing your Wohngeld application as usual and budget using your current award notice. Check with your local Wohngeldstelle once the final rules are available."
+    },
+    {
+      "id": "childsupplements2027vote",
+      "title": "2027 child benefits: Bundestag votes to retain one supplement and end another",
+      "summary": "The Bundestag’s budget bill retains the immediate supplement (Sofortzuschlag) paid alongside Kinderzuschlag, but would end the separate supplement under the Asylum Seekers’ Benefits Act at the end of 2026.",
+      "detail": "Under the bill, recipients of the asylum-benefit supplement whose awards were approved before the end of 2026 could receive transitional payments through May 2027 at the latest. Remaining legislative steps still matter.",
+      "action": "Check the exact benefit name on your award notice. If you receive the asylum-benefit supplement, ask the issuing office whether the proposed transition applies."
+    },
+    {
+      "id": "electricitytax2027vote",
+      "title": "Bundestag votes to reduce household electricity tax for one year",
+      "detail": "The estimated tax relief is around 2.3 cents per kWh including VAT. For a household using 2,500 kWh annually, that would be about €58 if the relief is passed through. This is not a guaranteed reduction in the overall bill: supplier prices and network charges may also change.",
+      "action": "Compare the total tariff on your 2027 electricity contract and check the final legal status before assuming a saving."
+    },
+    {
+      "id": "drivingreform2026",
+      "title": "Driving-school reform: most new rules start in July 2027",
+      "summary": "The first part of Germany’s driving-school reform has been published. Most provisions start on 1 July 2027, but changes to practical training also depend on a separate regulation.",
+      "detail": "The law includes an earlier effective date for one provision. Learners should not assume that future training changes or lower costs already apply to lessons booked today.",
+      "action": "Ask your Fahrschule which rules apply to your course and request an itemised price estimate."
+    },
+    {
+      "id": "healthlimits2027",
+      "title": "2027 health insurance: private insurance threshold and contribution ceiling rise",
+      "summary": "From 1 January 2027, the general salary threshold for choosing private health insurance rises to €84,150 per year, while statutory contribution calculations are capped at €76,500 in annual earnings.",
+      "detail": "These thresholds serve different purposes. The €84,150 eligibility threshold (Jahresarbeitsentgeltgrenze) rises from €77,400 in 2026. The €76,500 contribution ceiling (Beitragsbemessungsgrenze) limits the earnings on which statutory health contributions are calculated; each insurer sets its own additional contribution rate. Someone earning €80,000 regularly lies between the two 2027 thresholds. Their actual insurance status also depends on individual circumstances.",
+      "action": "Ask your employer and insurer how the two thresholds affect your membership and January contributions."
+    },
+    {
+      "id": "digitalproduct2026",
+      "title": "Product liability rules will cover software and AI from December 2026",
+      "summary": "From 9 December 2026, expanded product liability rules cover software and AI. They can make manufacturers, and in certain circumstances other businesses, responsible for damage caused by defective products.",
+      "detail": "The new EU directive applies to products placed on the market or put into service after 9 December 2026; older products are subject to transitional rules. For a connected appliance that damages other property because of defective software, the product version, timing and type of damage can matter. A normal return or warranty claim follows a different process.",
+      "action": "Keep purchase records, software version details and evidence of the damage. Seek consumer advice if you are unsure which liability rules apply.",
+      "moreSources": [
+        {
+          "url": "https://eur-lex.europa.eu/eli/dir/2024/2853/oj/eng",
+          "label": "EU product liability directive · scope and transitional rules",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "id": "commute2026",
+      "title": "2026 commuting allowance: €0.38 from the first kilometre",
+      "summary": "For qualifying journeys to your first workplace in 2026, you can generally claim €0.38 for each full kilometre of the one-way distance. Other eligibility rules and limits apply.",
+      "detail": "For 100 qualifying office days and a 20 km one-way commute, the potential deduction is €760 (100 × 20 × €0.38). This reduces taxable income where applicable; it is not a €760 refund. The actual tax saving depends on your income and other deductible expenses."
     }
   ]
 }

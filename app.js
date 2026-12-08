@@ -4,7 +4,7 @@ import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=
 import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=32c27cd249e4';
 import { registrationChecklist } from './topic-pages.js?v=290d3a25eafc';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=ccd7e7f0b241';
+import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=aed56a899c0d';
 import { courseFinder, mountCourseFinder } from './german-courses.js?v=99a70635ed3c';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=aafa5224f198';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -17,7 +17,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=964417265e14';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=9c281cc28ea2';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=e21fba9149b6';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=7cae9c7e0f5d';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=644a93b930e3';
 import { calculateExpenseCore } from './expense-rules.js?v=b677e9eb8ff9';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=f05ad518f34c';
@@ -229,6 +229,47 @@ return title('DISCOVER OPPORTUNITIES','Did you know?','Practical tax, investment
 
 
 const expatNews=[
+  {
+    "id": "saxony-anhalt-siegmund-elected-2026",
+    "category": "Politics",
+    "status": "State parliament elected",
+    "effective": "8 December 2026",
+    "title": "AfD’s Ulrich Siegmund elected premier of Saxony-Anhalt",
+    "summary": "Saxony-Anhalt’s state parliament elected AfD candidate Ulrich Siegmund as state premier on 8 December 2026. He received 44 votes in the 83-seat chamber in the second round.",
+    "detail": "The vote selects the head of government for Saxony-Anhalt. The new state government can set priorities in areas such as schools, policing and deportation enforcement. The vote itself leaves federal residence and citizenship law unchanged.",
+    "who": "Residents of Saxony-Anhalt, including international residents following state policy.",
+    "action": "Keep following the existing requirements and deadlines for your application. For an ongoing case, use the instructions from your local immigration or citizenship authority.",
+    "url": "https://www.landtag.sachsen-anhalt.de/4-sitzungsperiode-1",
+    "sourceName": "Saxony-Anhalt state parliament · election session agenda",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-08",
+    "moreSources": [
+      {
+        "url": "https://www.reuters.com/world/europe/far-right-candidate-becomes-premier-germanys-saxony-anhalt-2026-12-08/",
+        "label": "Reuters · second-round result",
+        "lang": "en"
+      },
+      {
+        "url": "https://apnews.com/article/85c284538c12f85fe6049dab4bfa8ac2",
+        "label": "Associated Press · vote count and state policy context",
+        "lang": "en"
+      },
+      {
+        "url": "https://www.gesetze-im-internet.de/aufenthg_2004/",
+        "label": "Federal Residence Act",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.gesetze-im-internet.de/stag/",
+        "label": "Federal Nationality Act",
+        "lang": "de"
+      }
+    ],
+    "published": "2026-12-08",
+    "publishedAt": "2026-12-08T12:04:29.575Z",
+    "verified": "2026-12-08",
+    "updatedAt": "2026-12-08T12:04:29.575Z"
+  },
   {
     "id": "electricity-network-subsidy-2027-2029",
     "category": "Housing & utilities",

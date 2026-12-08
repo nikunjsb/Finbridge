@@ -4,7 +4,7 @@ import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=
 import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=32c27cd249e4';
 import { registrationChecklist } from './topic-pages.js?v=290d3a25eafc';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=ccd7e7f0b241';
+import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=a492bb266d07';
 import { courseFinder, mountCourseFinder } from './german-courses.js?v=99a70635ed3c';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=aafa5224f198';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -17,7 +17,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=964417265e14';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=9c281cc28ea2';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=e21fba9149b6';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=a15488211d19';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=644a93b930e3';
 import { calculateExpenseCore } from './expense-rules.js?v=b677e9eb8ff9';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=f05ad518f34c';
@@ -229,6 +229,50 @@ return title('DISCOVER OPPORTUNITIES','Did you know?','Practical tax, investment
 
 
 const expatNews=[
+  {
+    "id": "private-retirement-reform-2027",
+    "category": "Pensions",
+    "status": "Law in force — implementation scheduled",
+    "effective": "New products scheduled for 1 January 2027",
+    "title": "Germany’s new subsidised private pension products are scheduled for January 2027",
+    "summary": "Germany is replacing the old Riester model for new contracts with more flexible subsidised retirement products, including a retirement investment account without a capital guarantee.",
+    "detail": "The Bundestag adopted the reform on 27 March 2026 and the Bundesrat consented on 8 May. The law entered into force in late May, with implementation planned for January 2027. The government’s 16 November explanation describes a basic annual subsidy of up to €540 for eligible savers under the new contribution formula and a 1% cost limit for the standard account. Existing Riester contracts can continue; switching is voluntary. Investments without a guarantee can lose value, and eligibility and taxation depend on individual circumstances.",
+    "who": "Employees and potentially eligible self-employed people in Germany, including expats planning long-term retirement savings.",
+    "action": "If you already have Riester, do not assume that your contract ends automatically. Check the eligibility rules, costs, withdrawal conditions and consequences of leaving Germany before choosing a product. Check provider availability from January.",
+    "url": "https://www.bundesregierung.de/breg-de/aktuelles/reform-private-altersvorsorge-2400072",
+    "sourceName": "Federal government · private retirement provision reform",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-11-16",
+    "route": "#budget",
+    "published": "2026-12-08",
+    "publishedAt": "2026-12-08T03:59:00.000Z",
+    "verified": "2026-12-08"
+  },
+  {
+    "id": "temu-eu-consumer-commitments-2026",
+    "category": "Consumer protection",
+    "status": "Commitments accepted — compliance monitored",
+    "effective": "26 November 2026 (announcement)",
+    "title": "Temu commits to clearer prices and easier returns for EU shoppers",
+    "summary": "European consumer authorities accepted commitments from Temu to improve returns, refunds, customer support and price transparency across the EU and EEA.",
+    "detail": "The coordinated action included German, Belgian and Irish authorities. Temu committed to processing refunds within 14 days, making withdrawal forms available in EU and EEA languages, showing applicable taxes and fees before checkout, and addressing misleading discounts, reviews and pressure-selling practices. Authorities say many changes have already been implemented and will monitor further compliance. This is enforcement of existing consumer protection rules, not a new blanket refund entitlement for every purchase.",
+    "who": "People in Germany and elsewhere in the EU or EEA who shop on Temu.",
+    "action": "Keep your order confirmation, the final checkout price, return request and tracking evidence. Check the return conditions that apply to the particular goods and report unresolved consumer-rights issues to the appropriate consumer authority.",
+    "url": "https://commission.europa.eu/topics/consumers/consumer-rights-and-complaints/enforcement-consumer-protection/coordinated-actions/market-places-and-digital-services_en",
+    "sourceName": "European Commission · consumer protection coordinated actions",
+    "sourceLanguage": "en",
+    "sourcePublished": "2026-11-26",
+    "route": "#budget",
+    "moreSources": [
+      {
+        "name": "Ireland’s Competition and Consumer Protection Commission · 26 November 2026",
+        "url": "https://www.ccpc.ie/news-and-media/news/article/2026/11/26/ccpc-and-eu-consumer-authorities-secure-consumer-protection-commitments-from-temu"
+      }
+    ],
+    "published": "2026-12-08",
+    "publishedAt": "2026-12-08T03:59:00.000Z",
+    "verified": "2026-12-08"
+  },
   {
     "id": "electricity-network-subsidy-2027-2029",
     "category": "Housing & utilities",

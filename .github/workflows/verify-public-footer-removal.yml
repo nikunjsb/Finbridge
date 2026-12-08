@@ -1,0 +1,31 @@
+name: Verify public footer removal
+on:
+  push:
+    branches: [news-publisher-setup]
+    paths: [.github/workflows/verify-public-footer-removal.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '73f3fa3ed90a8fc1fde1e26d4a7e55b595e1b41d'
+      - name: Confirm live footers
+        run: |
+          set -euo pipefail
+          for p in '' 'news/' 'news/commute2026/' 'tools/german-net-salary-calculator/' 'guides/anmeldung/' 'elster-help/'; do
+            curl --fail --silent --show-error --location --retry 3 --max-time 25 -H 'Cache-Control: no-cache' "https://atlas-everyday.com/${p}?release=73f3fa3ed90a8fc1fde1e26d4a7e55b595e1b41d" > "$RUNNER_TEMP/live.html"
+            LOCAL_PAGE="${p}index.html" node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const live=fs.readFileSync(process.env.RUNNER_TEMP+'/live.html','utf8');
+          const expected=fs.readFileSync(process.env.LOCAL_PAGE,'utf8');
+          const footer=s=>s.match(/<div[^>]*id="footerUpdated"[^>]*>[\s\S]*?<\/div>/)?.[0];
+          assert.ok(footer(expected),'Missing expected footer');
+          assert.equal(footer(live),footer(expected),'Live footer does not match release');
+          assert.ok(!live.includes('github.com/nikunjsb/Finbridge/commits/main/'));
+          console.log('LIVE FOOTER VERIFIED '+process.env.LOCAL_PAGE);
+          JS
+          done

@@ -1,0 +1,74 @@
+name: Remove public source history link
+on:
+  push:
+    branches: [news-publisher-setup]
+    paths: [.github/workflows/remove-public-source-link.yml]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: atlas-news-publisher
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Prepare and test footer-only correction
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout --detach origin/main
+          base=$(git rev-parse HEAD)
+          test "$base" = "410a146dc5ebf0df462c972ef6786a9f75ff219e"
+          gate() {
+            test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$base"
+            gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs?per_page=100" --jq '.workflow_runs[] | select(.name == "pages build and deployment") | [.head_sha,.status,.conclusion,.html_url] | @tsv' > "$RUNNER_TEMP/pages.tsv"
+            test -s "$RUNNER_TEMP/pages.tsv"
+            awk -F '\t' -v sha="$base" '$1==sha && $2=="completed" && $3=="success" {ok=1} $2!="completed" {active=1} END {exit !(ok && !active)}' "$RUNNER_TEMP/pages.tsv"
+          }
+          gate
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const path='index.html';
+          const html=fs.readFileSync(path,'utf8');
+          const link=' · <a href="https://github.com/nikunjsb/Finbridge/commits/main/" target="_blank" rel="noopener noreferrer">Source history</a>';
+          assert.equal(html.split(link).length,2,'Expected one footer source link');
+          fs.writeFileSync(path,html.replace(link,''));
+          JS
+          node tools/version-assets.mjs
+          node --test tests/*.test.mjs
+          node tools/version-assets.mjs --check
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          const files=execFileSync('git',['ls-files','-z'],{encoding:'utf8'}).split('\0').filter(p=>p.endsWith('.html'));
+          for(const p of files){
+            const html=fs.readFileSync(p,'utf8');
+            assert.ok(!html.includes('github.com/nikunjsb/Finbridge/commits/main/'),p+' still contains source history URL');
+            assert.ok(!html.includes('>Source history</a>'),p+' still contains footer link');
+          }
+          const changed=execFileSync('git',['diff','--name-only','-z'],{encoding:'utf8'}).split('\0').filter(Boolean);
+          assert.ok(changed.length>0&&changed.every(p=>p.endsWith('index.html')),'Unexpected non-HTML changes');
+          for(const p of changed){
+            const old=execFileSync('git',['show','HEAD:'+p],{encoding:'utf8'});
+            assert.equal(fs.readFileSync(p,'utf8'),old.replace(' · <a href="https://github.com/nikunjsb/Finbridge/commits/main/" target="_blank" rel="noopener noreferrer">Source history</a>',''),p+' has unrelated changes');
+          }
+          console.log('FOOTER VERIFIED '+files.length+' HTML files, '+changed.length+' footer-only changes');
+          JS
+          gate
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Remove public GitHub source-history link from website footer'
+          git push origin "HEAD:refs/heads/news-publish-candidate-$GITHUB_RUN_ID"
+          echo "NEWS_BASE=$base"
+          echo "NEWS_CANDIDATE=$(git rev-parse HEAD)"
+          echo "NEWS_SUBMISSION=$GITHUB_SHA"

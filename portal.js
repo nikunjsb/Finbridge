@@ -6,6 +6,7 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&a
 export const portalTopics = [
   {
     id: 'moving', label: 'Moving to Germany', short: 'Moving', icon: 'suitcase', tone: 'sage',
+    tabs: [["guide/housing", "Finding a home"], ["anmeldung", "Registration"], ["healthaccess", "Finding a doctor"], ["journey/newcomer", "Arrival checklist"], ["immigration", "Residence permits"]],
     description: 'From planning the move to finding your feet in the first few months.',
     intro: 'Start with your reason for moving, then work through documents, housing and the practical steps of settling in.',
     start: ['immigration', 'Check your residence pathway', 'Explore permits, professional recognition, permanent residence and citizenship in the existing guide.'],
@@ -21,6 +22,7 @@ export const portalTopics = [
   },
   {
     id: 'living', label: 'Living in Germany', short: 'Living', icon: 'home', tone: 'sand',
+    tabs: [["everyday", "Household"], ["healthaccess", "Doctors"], ["healthcompare", "Insurance"], ["language/courses", "German courses"], ["guide/everyday-apps", "Useful apps"]],
     description: 'Housing, healthcare, local services and the language of everyday life.',
     intro: 'Find practical explanations for running a household, understanding German paperwork and finding the right services.',
     start: ['everyday', 'Get the everyday essentials in order', 'Bring housing, contracts, registration, transport and local guidance into one practical starting point.'],
@@ -35,7 +37,8 @@ export const portalTopics = [
     keywords: 'living germany everyday housing rent doctor healthcare insurance transport language letters contracts'
   },
   {
-    id: 'money', label: 'Work & money', short: 'Work & money', icon: 'wallet', tone: 'blue',
+    id: 'money', label: 'Finance & work', short: 'Finance & work', icon: 'wallet', tone: 'blue',
+    tabs: [["salary", "Net salary"], ["taxclasses", "Tax classes"], ["guide/salary", "Payslip"], ["taxplan/prepare", "Filing taxes"], ["budget", "Budget"]],
     description: 'Make sense of your payslip, tax preparation, spending and savings.',
     intro: 'Understand the paperwork first, use a relevant calculator, then keep the evidence you need for payroll or a tax adviser.',
     start: ['moneycheck', 'Find your next three money actions', 'Use the existing sixteen-point self-check to decide what deserves attention next.'],
@@ -51,6 +54,7 @@ export const portalTopics = [
   },
   {
     id: 'family', label: 'Study & family', short: 'Study & family', icon: 'family', tone: 'rose',
+    tabs: [["journey/newcomer", "Arrival checklist"], ["guide/familytax", "Family tax"], ["guide/benefits", "Benefits"], ["taxplan/cases", "Study & family costs"]],
     description: 'Student starting points, household decisions and family tax preparation.',
     intro: 'Start with the parts of your situation that matter: studying, moving with family, household income and the records needed for review.',
     start: ['journey/newcomer', 'Choose your arrival situation', 'The arrival checklist includes student and family paths as well as employee steps.'],
@@ -66,6 +70,7 @@ export const portalTopics = [
   },
   {
     id: 'crossborder', label: 'Germany ↔ India', short: 'Germany ↔ India', icon: 'globe', tone: 'sage',
+    tabs: [["cross", "Money transfers"], ["guide/accounts", "Bank accounts"], ["parentsguide", "Parent support"], ["residency", "Tax residence"], ["journey/return", "Returning to India"]],
     description: 'Accounts, transfers, family support and planning a return to India.',
     intro: 'Keep banking status, tax residence and individual transactions separate while preparing the questions and documents that matter.',
     start: ['cross', 'Understand the cross-border picture', 'Start with accounts, income, family transfers and the decisions you need to review.'],
@@ -81,6 +86,7 @@ export const portalTopics = [
   },
   {
     id: 'tools', label: 'Calculators & checklists', short: 'Tools', icon: 'chart', tone: 'blue',
+    tabs: [["salary", "Net salary"], ["budget", "Budget"], ["propertyplan", "Property"], ["invest", "Investments"], ["tax", "Expense tracker"]],
     description: 'Practical tools that turn a guide into your next useful step.',
     intro: 'Choose a tool for the question in front of you. Read its scope and assumptions before using an estimate or saving entries on your device.',
     start: ['moneycheck', 'Start with a quick self-check', 'Find your next three money and paperwork actions before opening a more detailed tool.'],
@@ -147,7 +153,7 @@ export function portalHome({ articles, news, icons }) {
 export function portalTopicPage(id, articles, icons) {
   const topic = portalTopics.find(item => item.id === id);
   if (!topic) return '<div class="atlas-portal"><a href="#discover" class="biglink">← Explore all topics</a><h1 class="h1">Choose a topic</h1><p class="lead">That topic could not be found. Choose one of the guides below.</p>' + portalTopicCards(icons) + '</div>';
-  return '<div class="atlas-portal atlas-topic-page"><a href="#overview" class="biglink">← AtlasEveryday home</a><nav class="atlas-topic-nav" aria-label="Browse topics">' + portalTopics.map(item => '<a href="' + topicHref(item) + '"' + (item.id === id ? ' aria-current="page"' : '') + '>' + esc(item.short) + '</a>').join('') + '</nav>' +
+  return '<div class="atlas-portal atlas-topic-page">' +
     '<div class="atlas-topic-intro"><span class="atlas-topic-icon atlas-tone-' + topic.tone + '">' + icons(topic.icon) + '</span><div class="eyebrow">ATLASEVERYDAY / TOPIC GUIDE</div><h1>' + esc(topic.label) + '</h1><p>' + esc(topic.intro) + '</p></div>' +
     '<section class="atlas-topic-start atlas-tone-' + topic.tone + '"><div><span class="eyebrow">A GOOD PLACE TO START</span><h2>' + esc(topic.start[1]) + '</h2><p>' + esc(topic.start[2]) + '</p></div><a class="button" href="#' + esc(topic.start[0]) + '">Start here →</a></section>' +
     '<section aria-label="Suggested steps">' + heading('Find your next step') + '<ol class="atlas-next-steps">' + topic.steps.map(([route, name, description], i) => '<li><span class="atlas-step-count">' + (i + 1) + '</span><div><h3><a href="#' + esc(route) + '">' + esc(name) + ' ' + arrow + '</a></h3><p>' + esc(description) + '</p></div></li>').join('') + '</ol></section>' +

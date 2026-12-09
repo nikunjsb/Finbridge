@@ -1,3 +1,4 @@
+import { renderTopicNavigation } from './topic-navigation.js?v=b8caa64bff52';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=36c9fa163bf7';
 import { mountCampusFinder } from './student-city-apps.js?v=715de7a81c34';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
@@ -17,7 +18,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=964417265e14';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=9c281cc28ea2';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=7cae9c7e0f5d';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=ab5b261e76c3';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=644a93b930e3';
 import { calculateExpenseCore } from './expense-rules.js?v=b677e9eb8ff9';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=f05ad518f34c';
@@ -131,29 +132,10 @@ const fbReturnIcons={decision:'globe',employment:'file',housing:'home',utilities
 function fbSteps(items,prefix,icons){return '<div class="fb-steps">'+items.map(([id,name,description])=>'<label class="fb-step"><input type="checkbox" data-'+prefix+'-task="'+id+'" '+(state[prefix+':'+id]?'checked':'')+'/><span class="fb-step-icon">'+fbIcon(icons[id]||'checklist')+'</span><span class="fb-step-copy"><b>'+escapeHTML(name)+'</b><small>'+escapeHTML(description)+'</small></span></label>').join('')+'</div>'}
 
 function nav(){
-const children=new Map(sections.map(([id])=>[id,[]]));
-const categories={Immigration:'immigration','German tax':'taxguide','Cross-border':'cross',Investing:'invest',Work:'salary',Family:'everyday',Protection:'moneycheck','Everyday money':'everyday','Starting out':'journeys','Living in Germany':'everyday',Property:'propertyplan'};
-for(const [route,label] of fbStartPages){
- const [type,id]=route.split('/');
- if(!id)continue;
- let parent={topic:'discover',journey:'journeys',taxplan:'taxplan'}[type];
- if(type==='guide')parent=categories[articles.find(article=>article.id===id)?.cat]||'discover';
- if(parent)children.get(parent).push([route,label]);
-}
-for(const [id,label] of [['pr','Permanent residence'],['citizenship','Citizenship'],['documents','Documents to prepare']]){
- children.get('immigration').push(['immigration/'+id,label]);
-}
-let previous='';
-$('#navigation').innerHTML=sections.map(([id,label,sym,group])=>{
- const header=group!==previous?'<div class="navgroup">'+group+'</div>':'';
- previous=group;
- const page='<a class="navitem" data-nav="'+id+'" href="#'+id+'"><span class="sym">'+fbIcon(fbNavIcons[id]||'file')+'</span><span class="fb-nav-text">'+escapeHTML(label)+'</span></a>';
- const subpages=children.get(id);
- if(!subpages.length)return header+page;
- const links=subpages.map(([route,name])=>'<li><a class="navitem" href="#'+escapeHTML(route)+'">'+escapeHTML(name)+'</a></li>').join('');
- return header+'<div class="fb-page-branch"><div class="fb-page-row">'+page+'<button type="button" class="fb-branch-toggle" aria-label="'+escapeHTML(label)+' subpages" aria-expanded="false" aria-controls="fb-children-'+id+'"><span aria-hidden="true">›</span></button></div><ul hidden id="fb-children-'+id+'">'+links+'</ul></div>';
-}).join('');
-
+ const item=(route,label,icon)=>'<a class="navitem" href="#'+escapeHTML(route)+'"><span class="sym">'+fbIcon(icon)+'</span><span class="fb-nav-text">'+escapeHTML(label)+'</span></a>';
+ const topics=portalTopics.map(t=>item('topic/'+t.id,t.label,t.icon)).join('');
+ const utilities=sections.filter(row=>row[3]==='RESOURCES & SETTINGS').map(([route,label])=>item(route,label,fbNavIcons[route])).join('');
+ $('#navigation').innerHTML='<div id="atlasDrawerPages" hidden></div>'+item('overview','Home','home')+topics+item('news','Expat updates','news')+item('discover','Explore all pages','search')+'<details><summary class="navitem">Resources &amp; settings</summary>'+utilities+'</details>';
 }
 function cards(list){return '<div class="grid">'+list.map(a=>'<a href="#guide/'+a.id+'" class="card link"><span class="icon">'+fbIcon('book')+'</span><div class="tag">'+escapeHTML(a.cat)+'</div><h3>'+escapeHTML(a.name)+'</h3><p>'+escapeHTML(a.summary)+'</p><span class="arrow">Read guide →</span></a>').join('')+'</div>'}
 
@@ -2634,6 +2616,7 @@ const fbStartPages=new Map([
  ...sections.map(([id,label])=>[id,label]),
  ...articles.map(a=>['guide/'+a.id,a.name]),
  ...portalTopics.map(t=>['topic/'+t.id,t.label]),
+ ['anmeldung','Address registration'],
  ['journey/newcomer','Just arrived in Germany'],
  ...legacyJourneyData.map(([id,label])=>['journey/'+id,label]),
  ...[['prepare','Find your situation / ELSTER'],['finder','Find tax opportunities'],['work','Work expenses'],['parents','Parent support'],['household','Household services'],['checks','Insurance & donations'],['cases','Family & studies'],['cross','Germany–India tax preparation'],['export','Adviser pack'],['effect','Tax effect']].map(([id,label])=>['taxplan/'+id,label])
@@ -2775,13 +2758,6 @@ function fbInitNavigation(){
 
  const results=document.getElementById('fbNavMatches');
  const aliases={'guide/driving-licence':'drivers license driver licence Führerschein Fuehrerschein Umschreibung','guide/housing':'housing rent renting flat Wohnung WG','guide/everyday-insurance':'Hausrat Haftpflicht','healthcompare':'Krankenkasse','taxplan/export':'Steuerberater tax adviser','healthcare':'sworn translator recognition'};
- navigation.addEventListener('click',event=>{
-  const button=event.target.closest('.fb-branch-toggle');
-  if(!button)return;
-  const list=document.getElementById(button.getAttribute('aria-controls'));
-  list.hidden=!list.hidden;
-  button.setAttribute('aria-expanded',String(!list.hidden));
- });
  function filterPages(){
   const terms=normalizeTerm(filter.value).split(' ').filter(Boolean);
   const searching=terms.length>0;
@@ -2811,6 +2787,10 @@ function fbInitNavigation(){
  }
  function sync(){
   const mobile=fbMobileNavQuery.matches;
+  const header=document.querySelector('header.top');
+  const strip=document.querySelector('.notice-strip');
+  if(mobile && strip.parentElement===header)header.after(strip);
+  if(!mobile && strip.parentElement!==header)header.insertBefore(strip,header.querySelector('.tools'));
   if(!mobile)document.body.classList.remove('fb-mobile-nav-open');
   const modal=mobile&&document.body.classList.contains('fb-mobile-nav-open');
   const open=mobile?modal:!document.body.classList.contains('fb-sidebar-hidden');
@@ -2896,7 +2876,7 @@ case 'sources':content=sources();break;case 'privacy':content=privacyPage();brea
 }
 document.title=page==='news'?(expatNews.find(item=>item.id===id)?.title||(id==='archive'?'News archive':'Germany Expat Updates'))+' | AtlasEveryday':defaultPageTitle;
 if(['guide','healthcompare','everyday','salary','topic'].includes(page))content+=relatedNews(expatNews,'#'+hash);
-$('#content').innerHTML='<div class="fb-start-tools" id="fbStartPageTools" aria-label="Start page preference"></div>'+(['tax','salary','taxclasses','doublehousehold','healthcompare'].includes(page)?fbTaxLocationSuggestion():'')+content;
+$('#content').innerHTML=(['tax','salary','taxclasses','doublehousehold','healthcompare'].includes(page)?fbTaxLocationSuggestion():'')+content;
 if(Object.hasOwn(fbAiTopics,page)){
  const aiAnchor=$('#content .lead')||$('#content h1')||document.getElementById('fbStartPageTools');
  aiAnchor.insertAdjacentHTML('afterend',fbAiWidget(page));
@@ -2927,18 +2907,7 @@ if(page==='invest')mountInvestmentPlanner({state,save});if(page==='propertyplan'
 if(page==='immigration')fbImmigrationToolResult();if(page==='healthcare')fbHealthcareResult();if(page==='salary')salaryCalculate();
 if(page==='tax'){updateExpensePreview();mountExpenseWorkspace({state,save,render,updateExpenseFields,updateExpensePreview});}if(page==='doublehousehold')mountRelocation({state,save});if(page==='taxclasses'){updateTaxHealthOption();renderTaxClassResults();}if(page==='healthcompare')renderHealthCompare();
 const locationTab=document.getElementById('fbLocationButton');if(locationTab)locationTab.hidden=(page==='overview');
-$('#breadcrumb').textContent=page==='topic'?'Topics / '+(portalTopics.find(topic=>topic.id===id)?.label||'Choose a topic'):page==='guide'?'Guide / '+(articles.find(x=>x.id===id)?.name||'Not found'):page==='journey'?'Life journey':sections.find(s=>s[0]===page)?.[1]||'Overview';
-for(const link of document.querySelectorAll('#navigation a')){
- const current=link.hash==='#'+hash;
- link.classList.toggle('active',current);
- if(!current){link.removeAttribute('aria-current');continue}
- link.setAttribute('aria-current','page');
- const list=link.closest('ul');
- if(list){
-  list.hidden=false;
-  list.closest('.fb-page-branch').querySelector('button').setAttribute('aria-expanded','true');
- }
-}
+renderTopicNavigation(hash,{sections,articles,startPages:fbStartPages});
 fbUpdateStartPage();
 applyPageAccents($('#content'),page,id,portalTopics,articles);
 if(page==='guide' && id===appsGuide.id)mountCampusFinder($('#content'));

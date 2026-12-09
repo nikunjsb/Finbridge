@@ -28,9 +28,11 @@ export function renderTopicNavigation(route,{sections, articles, startPages}){
  const drawer=document.getElementById('atlasDrawerPages');
  drawer.hidden=!topic;
  drawer.innerHTML=topic?'<div class="navgroup">'+escapeHTML(topic.label)+'</div>'+tabs.map(([key,label])=>link(key,label)).join(''):'';
- const header=document.getElementById('atlasTopicNav');
+ const header=document.createElement('div');
+ header.id='atlasTopicNav';
+ document.getElementById('content').prepend(header);
  header.hidden=!topic;
- header.innerHTML=topic?'<nav class="atlas-guide-tabs" aria-label="Pages in '+escapeHTML(topic.label)+'">'+tabs.map(([key,label])=>link(key,label)).join('')+'</nav><label class="atlas-mobile-pages">Pages in '+escapeHTML(topic.label)+'<select>'+tabs.map(([key,label])=>'<option value="'+escapeHTML(key)+'"'+(key===route?' selected':'')+'>'+escapeHTML(label)+'</option>').join('')+'</select></label>':'';
+ header.innerHTML=topic?'<nav class="atlas-topic-nav atlas-guide-tabs" aria-label="Pages in '+escapeHTML(topic.label)+'">'+tabs.map(([key,label])=>link(key,label)).join('')+'</nav><label class="atlas-mobile-pages"><span>Pages in '+escapeHTML(topic.label)+'</span><select>'+tabs.map(([key,label])=>'<option value="'+escapeHTML(key)+'"'+(key===route?' selected':'')+'>'+escapeHTML(label)+'</option>').join('')+'</select></label>':'';
  const select=header.querySelector('select');
  if(select)select.onchange=()=>location.assign(new URL('#'+select.value,document.baseURI));
  document.getElementById('breadcrumb').textContent=topic&&page!=='topic'?topic.label+' / '+currentTitle:currentTitle;

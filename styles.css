@@ -444,7 +444,7 @@ footer a{text-decoration:underline;text-underline-offset:3px;color:#656565}
 .atlas-home-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:11px;color:var(--atlas-muted);line-height:1.7;margin-top:24px}
 .atlas-home-foot p{margin:0}
 .atlas-topic-page>.biglink{display:inline-block;margin-bottom:20px}
-.atlas-topic-intro{position:relative;padding:30px 70px 26px 0;max-width:850px}
+.atlas-topic-intro{position:relative;padding:28px 70px 29px 0;max-width:850px}
 .atlas-topic-intro>.atlas-topic-icon{position:absolute;right:0;top:32px}
 .atlas-topic-start{display:flex;align-items:center;gap:25px;background:var(--atlas-tint);border:1px solid #d9e0d5;border-radius:12px;padding:25px}
 .atlas-topic-start>div{flex:1;min-width:0}
@@ -522,7 +522,7 @@ footer a{text-decoration:underline;text-underline-offset:3px;color:#656565}
  .atlas-cross-callout h2{font-size:24px}
  .atlas-cross-callout>.button{margin:4px 0 0;white-space:normal;flex:1;justify-content:center}
  .atlas-home-foot{flex-direction:column;align-items:flex-start;gap:10px}
- .atlas-topic-intro{padding:24px 0}
+ .atlas-topic-intro{padding:23px 0}
  .atlas-topic-intro>.atlas-topic-icon{display:none}
  .atlas-topic-start{display:block;padding:22px}
  .atlas-topic-start>.button{margin-top:18px}
@@ -1042,16 +1042,16 @@ footer a{text-decoration:underline;text-underline-offset:3px;color:#656565}
 
 /* Shared topic navigation for the portal and all public guide entry points. */
 #atlasTopicNav[hidden]{display:none}
-#atlasTopicNav{padding:0 clamp(16px,3vw,40px);background:#fafbf8;border-bottom:1px solid #d5ded6}
-.atlas-guide-tabs,.atlas-page-end nav{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+#atlasTopicNav{--atlas-line:#dce2dc}
+.atlas-page-end nav{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
 .atlas-topic-nav a,.atlas-guide-tabs a,.atlas-mobile-pages select{font-family:inherit;font-size:.94rem;font-weight:650;line-height:1.45}
-.atlas-guide-tabs a,.atlas-page-end a{padding:10px 0;color:#324e42}
+.atlas-page-end a{padding:10px 0;color:#324e42}
 .atlas-page-end a{font-size:.94rem;font-weight:650}
-.atlas-guide-tabs a[aria-current]{border-bottom:3px solid #365a46}
+.atlas-guide-tabs a[aria-current]{text-decoration:underline;text-underline-offset:8px}
 .atlas-mobile-pages{display:none}
 .atlas-page-end{margin:32px 0 0;padding:16px 0;border-top:1px solid #bcc9c1}
 .atlas-page-end .fb-start-tools{margin:8px 0 0;justify-content:flex-start}
 @media(min-width:701px){.main:has(#atlasTopicNav)>.top{flex-wrap:wrap}.top>.notice-strip{position:static;flex:1 1 270px;min-width:0;min-height:0;padding:4px 10px;margin:0;border:0;box-shadow:none;background:transparent}.top>.notice-strip .notice-body{min-width:0}.top>.notice-strip .notice-controls{flex-shrink:0}}
-@media(max-width:700px){.atlas-guide-tabs{display:none}.atlas-mobile-pages{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;padding:8px 0;color:#385345;font-size:.88rem;font-weight:650}.atlas-mobile-pages select{max-width:100%;width:auto;min-width:0;padding:5px}.atlas-page-end nav{align-items:flex-start}}
+@media(max-width:700px){.atlas-guide-tabs{display:none}.atlas-mobile-pages{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px;padding:0 0 12px;border-bottom:1px solid var(--atlas-line);color:#385345;font-size:.88rem;font-weight:650}.atlas-mobile-pages span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.atlas-mobile-pages select{max-width:100%;width:100%;height:calc(1.45em + 10px);min-width:0;padding:0 5px}.atlas-page-end nav{align-items:flex-start}}
 #atlasDrawerPages{display:none}
 @media(max-width:700px){#atlasDrawerPages:not([hidden]){display:grid;padding-bottom:12px;border-bottom:1px solid #676767}#atlasDrawerPages a{padding:9px 13px}#atlasDrawerPages [aria-current]{font-weight:750;text-decoration:underline}}

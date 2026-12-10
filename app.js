@@ -1,11 +1,11 @@
-import { renderTopicNavigation } from './topic-navigation.js?v=7830c70cf2da';
+import { renderTopicNavigation } from './topic-navigation.js?v=9d4e9439b624';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=36c9fa163bf7';
 import { mountCampusFinder } from './student-city-apps.js?v=715de7a81c34';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
 import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=32c27cd249e4';
 import { registrationChecklist } from './topic-pages.js?v=290d3a25eafc';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=aed56a899c0d';
+import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=42a8ab8ac4ff';
 import { courseFinder, mountCourseFinder } from './german-courses.js?v=99a70635ed3c';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=aafa5224f198';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -18,7 +18,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=964417265e14';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=9c281cc28ea2';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=ab5b261e76c3';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=983983fe508a';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=644a93b930e3';
 import { calculateExpenseCore } from './expense-rules.js?v=b677e9eb8ff9';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=f05ad518f34c';
@@ -211,6 +211,160 @@ return title('DISCOVER OPPORTUNITIES','Did you know?','Practical tax, investment
 
 
 const expatNews=[
+  {
+    "id": "private-retirement-reform-2027",
+    "category": "Pensions",
+    "status": "Law in force — implementation scheduled",
+    "effective": "New products scheduled for 1 January 2027",
+    "title": "Germany’s new subsidised private pension products are scheduled for January 2027",
+    "summary": "Germany is replacing the old Riester model for new contracts with more flexible subsidised retirement products, including a retirement investment account without a capital guarantee.",
+    "detail": "The Bundestag adopted the reform on 27 March 2026 and the Bundesrat consented on 8 May. The law entered into force in late May, with implementation planned for January 2027. The government’s 16 November explanation describes a basic annual subsidy of up to €540 for eligible savers under the new contribution formula and a 1% cost limit for the standard account. Existing Riester contracts can continue; switching is voluntary. Investments without a guarantee can lose value, and eligibility and taxation depend on individual circumstances.",
+    "who": "Employees and potentially eligible self-employed people in Germany, including expats planning long-term retirement savings.",
+    "action": "If you already have Riester, do not assume that your contract ends automatically. Check the eligibility rules, costs, withdrawal conditions and consequences of leaving Germany before choosing a product. Check provider availability from January.",
+    "url": "https://www.bundesregierung.de/breg-de/aktuelles/reform-private-altersvorsorge-2400072",
+    "sourceName": "Federal government · private retirement provision reform",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-11-16",
+    "route": "#budget",
+    "published": "2026-12-10",
+    "publishedAt": "2026-12-10T08:52:10.000Z",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "temu-eu-consumer-commitments-2026",
+    "category": "Consumer protection",
+    "status": "Commitments accepted — compliance monitored",
+    "effective": "26 November 2026 (announcement)",
+    "title": "Temu commits to clearer prices and easier returns for EU shoppers",
+    "summary": "European consumer authorities accepted commitments from Temu to improve returns, refunds, customer support and price transparency across the EU and EEA.",
+    "detail": "The coordinated action included German, Belgian and Irish authorities. Temu committed to processing refunds within 14 days, making withdrawal forms available in EU and EEA languages, showing applicable taxes and fees before checkout, and addressing misleading discounts, reviews and pressure-selling practices. Authorities say many changes have already been implemented and will monitor further compliance. This is enforcement of existing consumer protection rules, not a new blanket refund entitlement for every purchase.",
+    "who": "People in Germany and elsewhere in the EU or EEA who shop on Temu.",
+    "action": "Keep your order confirmation, the final checkout price, return request and tracking evidence. Check the return conditions that apply to the particular goods and report unresolved consumer-rights issues to the appropriate consumer authority.",
+    "url": "https://commission.europa.eu/topics/consumers/consumer-rights-and-complaints/enforcement-consumer-protection/coordinated-actions/market-places-and-digital-services_en",
+    "sourceName": "European Commission · consumer protection coordinated actions",
+    "sourceLanguage": "en",
+    "sourcePublished": "2026-11-26",
+    "route": "#budget",
+    "moreSources": [
+      {
+        "url": "https://www.ccpc.ie/news-and-media/news/article/2026/11/26/ccpc-and-eu-consumer-authorities-secure-consumer-protection-commitments-from-temu",
+        "label": "Ireland’s Competition and Consumer Protection Commission · 26 November 2026",
+        "lang": "en"
+      }
+    ],
+    "published": "2026-12-10",
+    "publishedAt": "2026-12-10T08:52:10.000Z",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "eu-digital-travel-agreement-2026",
+    "category": "Travel",
+    "status": "Provisional agreement",
+    "effective": "Formal approval and rollout pending",
+    "title": "EU agrees on a voluntary digital travel credential",
+    "summary": "EU negotiators agreed on a way for travellers to share passport data with border authorities before a journey.",
+    "detail": "The planned EU app would copy information from the chip in an eligible travel document. EU and non-EU travellers could choose to send those details in advance. Formal adoption and a rollout are still ahead.",
+    "who": "People crossing the EU’s external borders, including travellers between India and Germany.",
+    "action": "Carry your physical passport and the entry documents required for your journey. There is no new app to enrol in under this agreement today.",
+    "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/01/eu-agrees-on-digital-travel-system-to-make-travel-easier-and-enhance-security-at-borders/",
+    "sourceName": "Council of the European Union",
+    "sourcePublished": "2026-12-01",
+    "route": "#residency",
+    "sourceLanguage": "en",
+    "published": "2026-12-10",
+    "publishedAt": "2026-12-10T08:52:10.000Z",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "rbi-bank-foreign-exchange-disclosures-2026",
+    "category": "Banking",
+    "status": "RBI announcement",
+    "effective": "3 December 2026",
+    "title": "Indian banks publish service details for foreign-exchange transactions",
+    "summary": "The Reserve Bank of India says customers can find foreign-exchange service information through participating banks’ homepages.",
+    "detail": "The disclosures cover required documents, charges, expected processing times, who approves a request and whom to contact for escalation. The details depend on the bank and transaction.",
+    "who": "Customers arranging a foreign-exchange transaction through an Indian authorised dealer category-I bank.",
+    "action": "Find the foreign-exchange section on your bank’s homepage. Check the documents and charges for your transaction and save the escalation contact before submitting.",
+    "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64111",
+    "sourceName": "Reserve Bank of India",
+    "sourcePublished": "2026-12-03",
+    "route": "#budget",
+    "sourceLanguage": "en",
+    "published": "2026-12-10",
+    "publishedAt": "2026-12-10T08:52:10.000Z",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "ice4-family-seats-2027",
+    "category": "Rail travel",
+    "status": "Operator plan announced",
+    "effective": "Expansion planned from 2027",
+    "title": "Deutsche Bahn plans more family seats on ICE 4 trains",
+    "summary": "Deutsche Bahn plans to add around 800 seats to designated family areas across its ICE 4 fleet.",
+    "detail": "The operator describes this as an increase of around 40% in family-area seats on those trains. The expansion begins from 2027. Availability on a particular service will depend on the train and rollout.",
+    "who": "Families booking long-distance train travel in Germany.",
+    "action": "When booking, open the seat map for your chosen train and check the family area before reserving seats.",
+    "url": "https://www1.deutschebahn.com/de/presse/pressestart_zentrales_uebersicht/-Next-Level-ICE-Deutsche-Bahn-startet-Serviceoffensive-im-Fernverkehr-14110226",
+    "sourceName": "Deutsche Bahn",
+    "sourcePublished": "2026-12-09",
+    "route": "#everyday",
+    "sourceLanguage": "de",
+    "published": "2026-12-10",
+    "publishedAt": "2026-12-10T08:52:10.000Z",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "india-arrival-card-foreign-passport-oci",
+    "category": "India travel",
+    "status": "Current travel reminder",
+    "effective": "e-Arrival Card introduced 1 October 2025",
+    "title": "Travelling to India? Check which arrival forms apply to your passport",
+    "summary": "Foreign-passport travellers, including OCI cardholders, must submit India’s e-Arrival Card within the 72 hours before arrival.",
+    "detail": "The e-Arrival Card records immigration details. Travellers still need their passport and applicable visa or OCI documentation. The Indian visa portal separately directs all passengers to complete the Air Suvidha self-declaration before reaching immigration.",
+    "who": "Travellers flying from Germany to India, particularly families travelling on different passports.",
+    "action": "Check each traveller’s passport. Use India Visa Online for foreign-passport and OCI arrivals. Indian passport holders can go directly to the separate all-passenger guidance. Recheck the official portal before departure.",
+    "url": "https://iato.in/circular-get?id=eyJpdiI6InhrUk1zSjd3WnBqY0p5MGR2aVc5SXc9PSIsInZhbHVlIjoiTVNkUlhGT2hMOTRLSDR3dm11K21odz09IiwibWFjIjoiY2IwNzMxNzcyYmY5NjdmMjA4ZDczNzdiMzI0OWRiODQ1YWI4MDJhZTI2YWQ3MGQxN2YyNWU5OTFkM2UxZTU1NSIsInRhZyI6IiJ9",
+    "sourceName": "Indian Association of Tour Operators · arrival circular",
+    "sourcePublished": "2025-10-07",
+    "route": "#residency",
+    "sourceLanguage": "en",
+    "moreSources": [
+      {
+        "label": "India Visa Online · Bureau of Immigration",
+        "url": "https://indianvisaonline.gov.in/",
+        "lang": "en"
+      }
+    ],
+    "published": "2026-12-10",
+    "publishedAt": "2026-12-10T08:52:10.000Z",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "india-messaging-app-sim-binding-december-2026",
+    "category": "India connectivity",
+    "status": "Direction issued · implementation pending",
+    "effective": "31 December 2026 reported platform deadline",
+    "title": "India’s SIM-linking direction for messaging apps has a platform deadline",
+    "summary": "India directed covered messaging services to keep an account linked to the active Indian SIM used to register it. WhatsApp has raised concerns about implementation.",
+    "detail": "Reuters reported on 2 December that the implementation deadline for platforms is 31 December. The deadline concerns providers. It does not require every individual user to re-register by that date. Effects on users abroad depend on how providers implement the direction.",
+    "who": "Residents of Germany who use WhatsApp or another covered service with an Indian number.",
+    "action": "Check that you still control the registered number and can receive messages from your provider. Follow updates in the official app before changing your account.",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2197146&lang=1&reg=6",
+    "sourceName": "Indian Department of Telecommunications",
+    "sourcePublished": "2025-12-01",
+    "route": "#everyday",
+    "sourceLanguage": "en",
+    "moreSources": [
+      {
+        "label": "Reuters · implementation update",
+        "url": "https://www.reuters.com/legal/litigation/whatsapp-resists-indias-sim-card-rule-messaging-apps-latest-regulatory-spat-2026-12-02/",
+        "lang": "en"
+      }
+    ],
+    "published": "2026-12-10",
+    "publishedAt": "2026-12-10T08:52:10.000Z",
+    "verified": "2026-12-10"
+  },
   {
     "id": "saxony-anhalt-siegmund-elected-2026",
     "category": "Politics",

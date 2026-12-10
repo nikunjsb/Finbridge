@@ -100,11 +100,18 @@
       "detail": "The e-Arrival Card records immigration details. Travellers still need their passport and applicable visa or OCI documentation. The Indian visa portal separately directs all passengers to complete the Air Suvidha self-declaration before reaching immigration.",
       "who": "Travellers flying from Germany to India, particularly families travelling on different passports.",
       "action": "Check each traveller’s passport. Use India Visa Online for foreign-passport and OCI arrivals. Indian passport holders can go directly to the separate all-passenger guidance. Recheck the official portal before departure.",
-      "url": "https://indianvisaonline.gov.in/",
-      "sourceName": "India Visa Online · Bureau of Immigration",
-      "sourcePublished": "Undated portal guidance",
+      "url": "https://iato.in/circular-get?id=eyJpdiI6InhrUk1zSjd3WnBqY0p5MGR2aVc5SXc9PSIsInZhbHVlIjoiTVNkUlhGT2hMOTRLSDR3dm11K21odz09IiwibWFjIjoiY2IwNzMxNzcyYmY5NjdmMjA4ZDczNzdiMzI0OWRiODQ1YWI4MDJhZTI2YWQ3MGQxN2YyNWU5OTFkM2UxZTU1NSIsInRhZyI6IiJ9",
+      "sourceName": "Indian Association of Tour Operators · arrival circular",
+      "sourcePublished": "2025-10-07",
       "route": "#residency",
-      "sourceLanguage": "en"
+      "sourceLanguage": "en",
+      "moreSources": [
+        {
+          "label": "India Visa Online · Bureau of Immigration",
+          "url": "https://indianvisaonline.gov.in/",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "india-messaging-app-sim-binding-december-2026",

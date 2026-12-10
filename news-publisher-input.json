@@ -1,6 +1,6 @@
 {
-  "base": "410a146dc5ebf0df462c972ef6786a9f75ff219e",
-  "checkedAt": "2026-12-08T03:59:00.000Z",
+  "base": "db55dcfb5891481c9035e3587a036b41dc431d32",
+  "checkedAt": "2026-12-10T08:52:10Z",
   "outcome": "published",
   "upserts": [
     {
@@ -36,8 +36,96 @@
       "route": "#budget",
       "moreSources": [
         {
-          "name": "Ireland’s Competition and Consumer Protection Commission · 26 November 2026",
-          "url": "https://www.ccpc.ie/news-and-media/news/article/2026/11/26/ccpc-and-eu-consumer-authorities-secure-consumer-protection-commitments-from-temu"
+          "url": "https://www.ccpc.ie/news-and-media/news/article/2026/11/26/ccpc-and-eu-consumer-authorities-secure-consumer-protection-commitments-from-temu",
+          "label": "Ireland’s Competition and Consumer Protection Commission · 26 November 2026",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "id": "eu-digital-travel-agreement-2026",
+      "category": "Travel",
+      "status": "Provisional agreement",
+      "effective": "Formal approval and rollout pending",
+      "title": "EU agrees on a voluntary digital travel credential",
+      "summary": "EU negotiators agreed on a way for travellers to share passport data with border authorities before a journey.",
+      "detail": "The planned EU app would copy information from the chip in an eligible travel document. EU and non-EU travellers could choose to send those details in advance. Formal adoption and a rollout are still ahead.",
+      "who": "People crossing the EU’s external borders, including travellers between India and Germany.",
+      "action": "Carry your physical passport and the entry documents required for your journey. There is no new app to enrol in under this agreement today.",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/01/eu-agrees-on-digital-travel-system-to-make-travel-easier-and-enhance-security-at-borders/",
+      "sourceName": "Council of the European Union",
+      "sourcePublished": "2026-12-01",
+      "route": "#residency",
+      "sourceLanguage": "en"
+    },
+    {
+      "id": "rbi-bank-foreign-exchange-disclosures-2026",
+      "category": "Banking",
+      "status": "RBI announcement",
+      "effective": "3 December 2026",
+      "title": "Indian banks publish service details for foreign-exchange transactions",
+      "summary": "The Reserve Bank of India says customers can find foreign-exchange service information through participating banks’ homepages.",
+      "detail": "The disclosures cover required documents, charges, expected processing times, who approves a request and whom to contact for escalation. The details depend on the bank and transaction.",
+      "who": "Customers arranging a foreign-exchange transaction through an Indian authorised dealer category-I bank.",
+      "action": "Find the foreign-exchange section on your bank’s homepage. Check the documents and charges for your transaction and save the escalation contact before submitting.",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64111",
+      "sourceName": "Reserve Bank of India",
+      "sourcePublished": "2026-12-03",
+      "route": "#budget",
+      "sourceLanguage": "en"
+    },
+    {
+      "id": "ice4-family-seats-2027",
+      "category": "Rail travel",
+      "status": "Operator plan announced",
+      "effective": "Expansion planned from 2027",
+      "title": "Deutsche Bahn plans more family seats on ICE 4 trains",
+      "summary": "Deutsche Bahn plans to add around 800 seats to designated family areas across its ICE 4 fleet.",
+      "detail": "The operator describes this as an increase of around 40% in family-area seats on those trains. The expansion begins from 2027. Availability on a particular service will depend on the train and rollout.",
+      "who": "Families booking long-distance train travel in Germany.",
+      "action": "When booking, open the seat map for your chosen train and check the family area before reserving seats.",
+      "url": "https://www1.deutschebahn.com/de/presse/pressestart_zentrales_uebersicht/-Next-Level-ICE-Deutsche-Bahn-startet-Serviceoffensive-im-Fernverkehr-14110226",
+      "sourceName": "Deutsche Bahn",
+      "sourcePublished": "2026-12-09",
+      "route": "#everyday",
+      "sourceLanguage": "de"
+    },
+    {
+      "id": "india-arrival-card-foreign-passport-oci",
+      "category": "India travel",
+      "status": "Current travel reminder",
+      "effective": "e-Arrival Card introduced 1 October 2025",
+      "title": "Travelling to India? Check which arrival forms apply to your passport",
+      "summary": "Foreign-passport travellers, including OCI cardholders, must submit India’s e-Arrival Card within the 72 hours before arrival.",
+      "detail": "The e-Arrival Card records immigration details. Travellers still need their passport and applicable visa or OCI documentation. The Indian visa portal separately directs all passengers to complete the Air Suvidha self-declaration before reaching immigration.",
+      "who": "Travellers flying from Germany to India, particularly families travelling on different passports.",
+      "action": "Check each traveller’s passport. Use India Visa Online for foreign-passport and OCI arrivals. Indian passport holders can go directly to the separate all-passenger guidance. Recheck the official portal before departure.",
+      "url": "https://indianvisaonline.gov.in/",
+      "sourceName": "India Visa Online · Bureau of Immigration",
+      "sourcePublished": "Undated portal guidance",
+      "route": "#residency",
+      "sourceLanguage": "en"
+    },
+    {
+      "id": "india-messaging-app-sim-binding-december-2026",
+      "category": "India connectivity",
+      "status": "Direction issued · implementation pending",
+      "effective": "31 December 2026 reported platform deadline",
+      "title": "India’s SIM-linking direction for messaging apps has a platform deadline",
+      "summary": "India directed covered messaging services to keep an account linked to the active Indian SIM used to register it. WhatsApp has raised concerns about implementation.",
+      "detail": "Reuters reported on 2 December that the implementation deadline for platforms is 31 December. The deadline concerns providers. It does not require every individual user to re-register by that date. Effects on users abroad depend on how providers implement the direction.",
+      "who": "Residents of Germany who use WhatsApp or another covered service with an Indian number.",
+      "action": "Check that you still control the registered number and can receive messages from your provider. Follow updates in the official app before changing your account.",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2197146&lang=1&reg=6",
+      "sourceName": "Indian Department of Telecommunications",
+      "sourcePublished": "2025-12-01",
+      "route": "#everyday",
+      "sourceLanguage": "en",
+      "moreSources": [
+        {
+          "label": "Reuters · implementation update",
+          "url": "https://www.reuters.com/legal/litigation/whatsapp-resists-indias-sim-card-rule-messaging-apps-latest-regulatory-spat-2026-12-02/",
+          "lang": "en"
         }
       ]
     }

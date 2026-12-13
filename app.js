@@ -1,4 +1,4 @@
-import { renderTopicNavigation } from './topic-navigation.js?v=95c65be6c355';
+import { renderTopicNavigation } from './topic-navigation.js?v=61ad36d953b3';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=36c9fa163bf7';
 import { mountCampusFinder } from './student-city-apps.js?v=715de7a81c34';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
@@ -6,7 +6,7 @@ import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=32c27cd249e4';
 import { yearLink, filingReminder, mountYearGuide, yearGuide } from './year-change.js?v=fb3264f662b6';
 import { registrationChecklist } from './topic-pages.js?v=ca84e2707dd7';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=d2f809f6d259';
+import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=d07c67a98fac';
 import { courseFinder, mountCourseFinder } from './german-courses.js?v=99a70635ed3c';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=aafa5224f198';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -19,7 +19,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=964417265e14';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=9c281cc28ea2';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=290d21e17b21';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=bb2f6826aa0f';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=644a93b930e3';
 import { calculateExpenseCore } from './expense-rules.js?v=b677e9eb8ff9';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=f05ad518f34c';
@@ -212,6 +212,25 @@ return title('DISCOVER OPPORTUNITIES','Did you know?','Practical tax, investment
 
 
 const expatNews=[
+  {
+    "id": "berlin-wustermark-re4-december-2026",
+    "category": "Transport",
+    "status": "In effect",
+    "effective": "13 December 2026",
+    "title": "Berlin’s RE4 returns to Wustermark as rail works continue",
+    "summary": "From 13 December, the RE4 from Berlin runs to Wustermark again. Travellers continuing towards Rathenow still need to plan for replacement buses.",
+    "detail": "The timetable change also restores RB35 trains between Wolfsburg and Mieste at least every two hours. Stendal gains nine additional pairs of Intercity stops each day during work on the Hannover–Berlin corridor.",
+    "who": "Commuters in Berlin, Brandenburg, Saxony-Anhalt and Lower Saxony.",
+    "action": "Check the full journey in DB Navigator for your travel date. Look up the replacement bus stop and allow time to change at Wustermark.",
+    "url": "https://www.deutschebahn.com/de/presse/pressestart_zentrales_uebersicht/Hannover-Berlin-Verbesserungen-beim-Verkehrskonzept-ab-Mitte-Dezember--14097488",
+    "sourceName": "Deutsche Bahn",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-11-20",
+    "route": "#everyday",
+    "published": "2026-12-13",
+    "publishedAt": "2026-12-13T22:49:53.695Z",
+    "verified": "2026-12-13"
+  },
   {
     "id": "private-retirement-reform-2027",
     "category": "Pensions",
@@ -623,22 +642,22 @@ const expatNews=[
   {
     "id": "fuel-price-ceilings",
     "category": "Transport",
-    "status": "Cabinet decision",
-    "effective": "January 2027 planned",
-    "title": "Germany plans temporary caps on petrol and diesel prices",
-    "summary": "The cabinet backed a plan to limit petrol and diesel prices at public filling stations, with the first caps planned for January 2027.",
-    "detail": "Under the proposal, maximum prices would take account of purchasing costs, margins and taxes. Regional limits could differ, and motorway stations could have higher caps. The cabinet decision does not set a nationwide price today.",
+    "status": "Bundestag approved — further steps pending",
+    "effective": "Start date pending",
+    "title": "Bundestag backs temporary limits on petrol and diesel prices",
+    "summary": "On 11 December, the Bundestag voted to allow temporary maximum prices at public filling stations. The vote itself sets no pump price.",
+    "detail": "The measure would initially run for three months, with an extension possible through the end of 2027. Limits could vary by region. Some motorway and island stations could qualify for exceptions.",
     "who": "Drivers comparing petrol and diesel prices in Germany.",
-    "action": "Continue comparing actual fuel prices at stations until the new rules are adopted and applied.",
-    "url": "https://www.bundesregierung.de/breg-de/suche/spritpreisdeckel-beschlossen-2463468",
-    "sourceName": "Federal government",
+    "action": "Check the price at your station before filling up. Wait for the applicable regional limit and start date before budgeting for savings.",
+    "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw50-de-kassenaufzeichnungen-1243526",
+    "sourceName": "German Bundestag",
     "sourceLanguage": "de",
-    "sourcePublished": "2026-12-02",
+    "sourcePublished": "2026-12-11",
     "route": "#everyday",
     "published": "2026-12-04",
     "publishedAt": "2026-12-04T18:02:43Z",
-    "verified": "2026-12-04",
-    "updatedAt": "2026-12-07T14:38:36.079Z"
+    "verified": "2026-12-13",
+    "updatedAt": "2026-12-13T22:49:53.695Z"
   },
   {
     "id": "flixtrain-db-booking",
@@ -1026,7 +1045,7 @@ const expatNews=[
   {
     "id": "raildec2026",
     "category": "Transport",
-    "status": "Scheduled",
+    "status": "In effect",
     "effective": "13 December 2026",
     "title": "New rail timetable for December journeys",
     "summary": "Deutsche Bahn schedules half-hourly Berlin–Hamburg services again and more Berlin–Stuttgart ICE Sprinters.",
@@ -1038,8 +1057,9 @@ const expatNews=[
     "sourceLanguage": "de",
     "detail": "The winter timetable starts before the calendar year changes. For a return trip that straddles 13 December, check each direction on its actual travel date. A departure or connection you use on the outward journey may change on the way back.",
     "published": "2026-11-24",
-    "verified": "2026-12-02",
-    "sourcePublished": "2026-10-13"
+    "verified": "2026-12-13",
+    "sourcePublished": "2026-10-13",
+    "updatedAt": "2026-12-13T22:49:53.695Z"
   },
   {
     "id": "childcare2026vote",

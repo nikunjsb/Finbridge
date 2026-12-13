@@ -4,6 +4,10 @@ Public website name: **AtlasEveryday — Germany · Deutschland** (approved 13 N
 
 Owner selection: 13 November 2026. IDs 1–18 match the original chat checklist; items 19–22 record the security work, homepage/topic organization, investment-planner expansion and shared colour accents approved on 13 November. Check an item only after its implementation and relevant published-site verification. The wider roadmap can retain additional coverage even when a bounded release item is complete.
 
+## Completed — 13 December 2026
+
+- [x] Desktop and mobile redesign completed, confirmed by the owner. Item 3 covers remaining device testing.
+
 ## Completed and verified — 13 November 2026
 
 - [x] **1. Asset versions:** dependency-based versions, repeatable freshness check and shipped-build footer verified on a normal reload.

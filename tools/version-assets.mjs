@@ -1,4 +1,5 @@
 import { renderNewsReview, editorialNote, renderNews } from '../news-reader.js';
+import { filingReminder } from '../year-change.js';
 import { topics } from '../topic-pages.js';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -53,9 +54,21 @@ const urls = ['','tools/german-net-salary-calculator/'];
 for(const [path,route,title,description,body] of pages){
   const url='https://atlas-everyday.com/'+path+'/';
   let content=body || '<h1>'+escape(title)+'</h1><p>'+escape(description)+'</p>';
+  const introductions = {
+    taxguide: 'Gather your wage tax certificate, work expenses and reimbursement records. Group receipts by tax year and separate private costs from work use.',
+    'taxplan/prepare': 'Choose the income year first. Use the German labels to match your wage statement to Anlage N and check prefilled amounts before submitting.',
+    taxclasses: 'Compare both payslips together. Withholding affects cash flow during the year. Use the annual assessment to check the final household tax.',
+    healthaccess: 'For routine appointments, search for a Hausarzt near your postcode and ask whether the practice accepts your insurance and new patients.',
+    'language/courses': 'Choose your city or online study, then compare class hours, entry level and whether the examination fee is included.'
+  };
+  if (route in introductions) {
+    content += '<p>' + escape(introductions[route]) + '</p>';
+    if (['taxguide','taxplan/prepare'].includes(route)) content += filingReminder;
+    content += '<p><a href="guides/germany-2027/">Germany 2027 changes</a></p>';
+  }
   if(route==='news') {
     const headlines = stories.filter(s=>!s.supersededBy).map(s=>'<li><a href="news/'+s.id+'/">'+escape(s.title)+'</a></li>').join('');
-    content = '<h1>Germany Expat Updates</h1>' + renderNewsReview() + '<p>' + escape(description) + '</p><ul>' + headlines + '</ul>' + editorialNote();
+    content = '<h1>Germany Expat Updates</h1>' + renderNewsReview(undefined, stories.filter(s=>!s.supersededBy)) + '<p>' + escape(description) + '</p><ul>' + headlines + '</ul>' + editorialNote();
   }
   pending.set(resolve(root,path,'index.html'),index.replace('<head>','<head><base href="'+ '../'.repeat(path.split('/').length)+'"/><link rel="canonical" href="'+url+'"/>').replace(/<title>.*?<\/title>/,()=>'<title>'+escape(title)+' | AtlasEveryday</title>').replace(/(<meta name="description" content=")[^"]*/,(_,prefix)=>prefix+escape(description)).replace('<body>','<body data-page="'+route+'">').replace('id="content" tabindex="-1"></div>',()=>'id="content" tabindex="-1">'+content+'</div>'));
   urls.push(path+'/');

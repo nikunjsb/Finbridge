@@ -48,9 +48,12 @@ function timestamp(value) {
   return '<time datetime="' + escape(value) + '">' + reviewClock.format(new Date(value)) + ' (Berlin time)</time>';
 }
 
-export function renderNewsReview(review = newsReview) {
+export function renderNewsReview(review = newsReview, stories = []) {
   if (!Object.hasOwn(reviewOutcomes, review.outcome)) throw new Error('Unknown news review outcome: ' + review.outcome);
-  return '<div class="news-review"><p><strong>Last updated</strong> ' + timestamp(review.checkedAt) + '</p></div>';
+  const latest = stories.map(item => item.publishedAt || item.published).filter(Boolean).sort().at(-1);
+  return '<div class="news-review"><p><strong>Last reviewed</strong> ' + timestamp(review.checkedAt) +
+    ' · ' + reviewOutcomes[review.outcome] + '</p>' +
+    (latest ? '<p>Latest article published ' + timestamp(latest) + '</p>' : '') + '</div>';
 }
 
 const topicOf = item => item.topic || (item.category === 'Insurance' ? 'Healthcare & insurance' : item.category);
@@ -135,7 +138,7 @@ export function renderNews(items, _edition, id) {
   const select = (name,label,all,values) => '<label class="field">'+label+'<select name="'+name+'"><option value="">'+all+'</option>' +
     [...new Set(values)].sort().map(value=>'<option>'+escape(value)+'</option>').join('')+'</select></label>';
   return '<header class="news-masthead"><div><h1 class="h1">' + (archive ? 'News archive' : 'Germany Expat Updates') + '</h1>' +
-    (archive ? '' : renderNewsReview()) + '<p class="lead">' +
+    (archive ? '' : renderNewsReview(undefined, list)) + '<p class="lead">' +
     (archive ? 'Browse by publication date, including earlier editions of updated stories.' : 'Rule changes and announcements for people living in Germany, explained in English.') +
     '</p><a class="biglink" href="'+(archive?'#news':'#news/archive')+'">'+(archive?'← Latest updates':'Browse the archive →')+'</a></div>' + newsArt() + '</header>' + missing +
     '<form id="newsFilters" role="search" aria-label="Search news" data-view="'+(archive?'archive':'latest')+'"><label class="field">Search articles<input type="search" name="query" placeholder="Try pension or driving licence" maxlength="160"></label>' +

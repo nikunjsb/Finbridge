@@ -1,11 +1,12 @@
-import { renderTopicNavigation } from './topic-navigation.js?v=9d4e9439b624';
+import { renderTopicNavigation } from './topic-navigation.js?v=95c65be6c355';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=36c9fa163bf7';
 import { mountCampusFinder } from './student-city-apps.js?v=715de7a81c34';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
 import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=32c27cd249e4';
-import { registrationChecklist } from './topic-pages.js?v=290d3a25eafc';
+import { yearLink, filingReminder, mountYearGuide, yearGuide } from './year-change.js?v=fb3264f662b6';
+import { registrationChecklist } from './topic-pages.js?v=ca84e2707dd7';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=42a8ab8ac4ff';
+import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=d2f809f6d259';
 import { courseFinder, mountCourseFinder } from './german-courses.js?v=99a70635ed3c';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=aafa5224f198';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -18,7 +19,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=964417265e14';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=9c281cc28ea2';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=983983fe508a';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=290d21e17b21';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=644a93b930e3';
 import { calculateExpenseCore } from './expense-rules.js?v=b677e9eb8ff9';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=f05ad518f34c';
@@ -1559,6 +1560,7 @@ function overview(){
 return portalHome({articles,news:expatNews,icons:fbIcon});
 }
 const searchableTools=[
+{id:'year2027',title:'Germany 2027 changes',summary:'Compare salary ceilings, insurance, minimum wage and transport.',keywords:'2027 Blue Card Minijob Deutschlandticket'},
 {id:"anmeldung",title:"Anmeldung document checklist",summary:"Register your address after moving to Germany.",keywords:"address registration anmeldung documents Bürgeramt landlord confirmation"},
 {id:'propertyplan',title:'Property purchase and rental investment planner',summary:'Compare upfront cash, mortgage quotes, rent, vacancy, repayments, building depreciation, conditional 2026 tax effects and difficult scenarios. Local save and yearly exports.',keywords:'property house apartment buy purchase mortgage bank interest refinancing rent rental investment tax cash flow equity return immobilien finanzierung tilgung afa'},
 {id:'taxplan/prepare',title:'ELSTER Help — prepare your return in English',summary:'Overlapping household and work situations, year changes, student and commuting journeys, German section names, documents and downloadable preparation plan. No return submission or refund calculation.',keywords:'elster english filing student single parent married divorce separated working student prepare income tax return help'},
@@ -3019,7 +3021,7 @@ const hash=decodeURIComponent(location.hash.replace(/^#\/?/,'')||document.body.d
 const [page,id]=hash.split('/');
 let content='';
 switch(page){
-case 'anmeldung':content=registrationChecklist;break;case 'overview':content=overview();break;case 'location':content=fbLocationPage();break;case 'news':content=renderNews(expatNews,undefined,id);break;case 'discover':content=discover(fbDiscoverQuery);break;case 'language':content=languagePage();break;case 'insights':content=insightsPage();break;
+case 'year2027':content=yearGuide;break;case 'anmeldung':content=registrationChecklist;break;case 'overview':content=overview();break;case 'location':content=fbLocationPage();break;case 'news':content=renderNews(expatNews,undefined,id);break;case 'discover':content=discover(fbDiscoverQuery);break;case 'language':content=languagePage();break;case 'insights':content=insightsPage();break;
 case 'topic':content=portalTopicPage(id,articles,fbIcon);break;
 case 'taxplan':content=taxPlanningPage(id,state,{title});break;
 case 'moneycheck':content=moneyCheckPage(state.moneyCheck,{title});break;
@@ -3031,6 +3033,12 @@ case 'sources':content=sources();break;case 'privacy':content=privacyPage();brea
 document.title=page==='news'?(expatNews.find(item=>item.id===id)?.title||(id==='archive'?'News archive':'Germany Expat Updates'))+' | AtlasEveryday':defaultPageTitle;
 if(['guide','healthcompare','everyday','salary','topic'].includes(page))content+=relatedNews(expatNews,'#'+hash);
 $('#content').innerHTML=(['tax','salary','taxclasses','doublehousehold','healthcompare'].includes(page)?fbTaxLocationSuggestion():'')+content;
+if(page==='year2027')mountYearGuide();
+if(['overview','salary','healthcompare','immigration','taxguide','taxplan/prepare'].includes(hash)){
+ const heading=$('#content h1')||$('#content');
+ const reminder=['taxguide','taxplan/prepare'].includes(hash)&&Date.now()<Date.parse('2026-12-31T23:00:00Z')?filingReminder:'';
+ heading.insertAdjacentHTML(heading.id==='content'?'afterbegin':'afterend',reminder+'<p>'+yearLink+'</p>');
+}
 if(Object.hasOwn(fbAiTopics,page)){
  const aiAnchor=$('#content .lead')||$('#content h1')||document.getElementById('fbStartPageTools');
  aiAnchor.insertAdjacentHTML('afterend',fbAiWidget(page));

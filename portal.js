@@ -1,5 +1,5 @@
 import { newsArt } from './illustrations.js?v=bda5255e7126';
-import { newsArtKind } from './news-reader.js?v=42a8ab8ac4ff';
+import { newsArtKind } from './news-reader.js?v=d2f809f6d259';
 // Editorial navigation over the existing guides and tools. No additional tracking or services.
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 

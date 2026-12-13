@@ -36,7 +36,7 @@ test('public update date uses Berlin time without displaying internal review det
   const review = {checkedAt:'2026-06-15T22:45:00Z', lastCompletedDate:'2026-06-14', previousAttempt:{checkedAt:'2026-06-14T09:00:00Z',outcome:'published'}};
   for (const outcome of ['noChange','published','incomplete']) {
     const html=renderNewsReview({...review,outcome});
-    assert.ok(html.includes('<strong>Last updated</strong>'));
+    assert.ok(html.includes('<strong>Last reviewed</strong>'));
     assert.ok(html.includes('16 June 2026') && html.includes('00:45 (Berlin time)'));
     assert.equal((html.match(/<p>/g)||[]).length,1);
     for(const label of ['Review outcome','Monitoring schedule','Earlier review','Last completed source check','Latest article published']) assert.ok(!html.includes(label));
@@ -50,10 +50,10 @@ test('live and static news pages put the review below the title and the editoria
   const page = readFileSync(new URL('../news/index.html', import.meta.url), 'utf8');
   const staticBody = page.split('id="content" tabindex="-1">')[1].split('</footer>')[0] + '</footer>';
   for (const html of [live, staticBody]) {
-    assert.match(html, /Germany Expat Updates<\/h1><div class="news-review"><p><strong>Last updated/);
-    assert.ok(html.includes(renderNewsReview()));
+    assert.match(html, /Germany Expat Updates<\/h1><div class="news-review"><p><strong>Last reviewed/);
+    assert.ok(html.includes(renderNewsReview(undefined,data.filter(item=>!item.supersededBy))));
     for(const label of ['Review outcome','Monitoring schedule','Earlier review']) assert.ok(!html.includes(label));
-    assert.ok(!html.includes('Latest article published'));
+    assert.ok(html.includes('Latest article published'));
     assert.ok(html.endsWith('</footer>'));
   }
   assert.ok(!renderNews(data, undefined, 'archive').includes('class="news-review"'));

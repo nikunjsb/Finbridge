@@ -1,4 +1,4 @@
-import { portalTopics } from './portal.js?v=983983fe508a';
+import { portalTopics } from './portal.js?v=290d21e17b21';
 
 const escapeHTML=(s)=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // A topic's ordered tabs in portal.js drive both the header and the reading sequence.

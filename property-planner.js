@@ -1,5 +1,5 @@
 import { guideFlow } from './illustrations.js?v=bda5255e7126';
-import { propertyDefaults, propertySources, validatePropertyInput, propertyCalculation, propertyReport, propertyCSV } from './property-core.js?v=641a9536fdaa';
+import { propertyDefaults, propertySources, validatePropertyInput, propertyCalculation, propertyReport, propertyCSV } from './property-core.js?v=65c883cffd12';
 export const propertyEscape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const esc=propertyEscape,euro=n=>new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'}).format(n),money=n=>n===null?'Not assessed':euro(n);
 const choices=(name,label,list,value)=>'<label class="field">'+esc(label)+'<select form="propertyForm" name="'+name+'">'+list.map(([v,t])=>'<option value="'+v+'"'+(value===v?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>';

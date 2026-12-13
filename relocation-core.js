@@ -27,12 +27,23 @@ const arrays = {housing:12,trips:60,meals:120,furniture:60,moves:60};
 export function validateRelocationInput(raw) {
   if(!object(raw)||!['number','string'].includes(typeof raw.year)||String(raw.year)!=='2026')throw Error('This worksheet calculates German tax year 2026 only.');
   const x={year:2026};
+  x.scenario=choice(raw.scenario??'both',['both','move','second','compare'],'planning mode');
+  x.margin=number(raw.margin||0,'marginal tax rate',50);
+  x.remaining=number(raw.remaining??1230,'unused employee allowance',1230);
+  x.breakStart=raw.breakStart?date(raw.breakStart,'first day away'):'';
+  x.resume=raw.resume?date(raw.resume,'first day back'):'';
+  x.pool=yn(raw.pool,'pooling');
   for(const k of ['own','centre','participation','job','near','germany','duplicates','moveJob','germanIncome','mealWindow'])x[k]=yn(raw[k],k);
   x.mainCountry=choice(raw.mainCountry??'de',['de','in','other'],'main household country');
   x.start=date(raw.start,'arrangement start date');x.end=date(raw.end,'arrangement end date');
   if(x.start>x.end||x.start>'2026-12-31'||x.end<'2026-01-01'||x.end>'2026-12-31')throw Error('The arrangement must intersect 2026 and end by 31 December 2026. Split later years into separate records.');
   x.mealStart=raw.mealStart?date(raw.mealStart,'meal-clock start date'):x.start;
   if(x.mealStart>x.start)throw Error('The meal clock cannot begin after this arrangement starts. Earlier work at the same location can use up the period. Restarts need separate review.');
+  if(x.resume||x.breakStart) {
+    if(!x.resume||!x.breakStart||x.breakStart<x.start||x.resume>x.end||
+      Date.parse(x.resume)-Date.parse(x.breakStart)<28*86400000)
+      throw Error('Enter both dates with at least four full weeks away during the arrangement.');
+  }
   for(const [kind,max] of Object.entries(arrays)) {
     const rows=raw[kind]??[];if(!Array.isArray(rows)||rows.length>max)throw Error('Too many or invalid '+kind+' rows.');
     x[kind]=rows.map((r,i)=>{
@@ -52,7 +63,7 @@ export function validateRelocationInput(raw) {
         for(const meal of ['breakfast','lunch','dinner']) {out[meal]=choice(r[meal]??'no',['yes','no'],label+' '+meal);out[meal+'Own']=number(r[meal+'Own']??0,label+' own meal payment',1000);}
       }
       if(kind==='furniture') {out.vat=choice(String(r.vat),['19','7','0'],label+' invoice VAT');out.years=number(r.years,label+' useful life',30);if(!Number.isInteger(out.years))throw Error('Use whole useful-life years (0 for an immediate item).');out.necessary=yn(r.necessary,label+' necessity / independent use');}
-      if(kind==='moves') {out.kind=choice(r.kind,['removal','travel','rental-broker','other','deposit','purchase','furnishing','flat'],label+' move cost');out.double=yn(r.double,label+' double-household connection');out.direction=choice(r.direction,['domestic','inbound','outbound'],label+' move direction');}
+      if(kind==='moves') {out.kind=choice(r.kind,['removal','travel','rental-broker','double-rent','hotel','other','deposit','purchase','furnishing','flat'],label+' move cost');out.double=yn(r.double,label+' double-household connection');out.direction=choice(r.direction,['domestic','inbound','outbound'],label+' move direction');}
       return out;
     });
   }
@@ -70,14 +81,19 @@ export function relocationCalculation(raw, context={}) {
   const inPeriod=d=>d>=x.start&&d<=x.end;
   const seenRefs=new Set(), weeks=new Set(), housingMonths=new Set(), mealDates=new Set();
   let first=0,last=0;const intervals=[];
-  const add=(kind,row,description,gross,candidate,reason='')=>{lines.push({kind,date:row.month||row.date,reference:row.ref||'',description,spending:kind==='trips'&&row.mode==='car'?null:row.paid??null,gross:cents(gross),reimbursement:row.refunded,candidate:cents(candidate),reason});groups[kind]+=candidate;};
+  const add=(kind,row,description,gross,candidate,reason='')=>{lines.push({kind,secondHome:kind==='moves'&&row.double==='yes',date:row.month||row.date,reference:row.ref||'',description,spending:kind==='trips'&&row.mode==='car'?null:row.paid??null,gross:cents(gross),reimbursement:row.refunded,candidate:cents(candidate),reason});groups[kind]+=candidate;};
   for(const kind of Object.keys(arrays))for(const r of x[kind])if(r.ref){const key=r.ref.toLowerCase();if(seenRefs.has(key))throw Error('Repeated evidence reference: split a shared bill with distinct item references, or remove the duplicate.');seenRefs.add(key);}
-  for(const r of x.housing) {
+  let available=x.pool==='yes'?x.housing.reduce((sum,r)=>sum+Math.max(0,1000-r.paid),0):0;
+  for(const r of [...x.housing].sort((a,b)=>a.month.localeCompare(b.month))) {
     if(housingMonths.has(r.month))throw Error('Combine accommodation bills into one row per month.');housingMonths.add(r.month);
     if(r.month<x.start.slice(0,7)||r.month>x.end.slice(0,7))throw Error('Housing month is outside the arrangement.');
-    add('housing',r,'German second-accommodation costs',Math.min(r.paid,1000),eligible?Math.max(0,Math.min(r.paid,1000)-r.refunded):0,eligible?'Monthly cap before tax-free employer reimbursement.':'Eligibility not confirmed.');
+    const extra=Math.min(available,Math.max(0,r.paid-1000));
+    available-=extra;
+    const gross=Math.min(r.paid,1000)+extra;
+    add('housing',r,'German second-accommodation costs',gross,eligible?Math.max(0,gross-r.refunded):0,
+      eligible?'Limit before reimbursement. Pooled allowance used: €'+extra.toFixed(2):'Eligibility not confirmed.');
   }
-  if(x.housing.some(r=>r.paid>1000))issues.push('This conservative calculation caps each recorded month separately. Review unused €1,000 limits across eligible months in the same year with an adviser; no carry-forward between years is calculated.');
+  if(x.housing.some(r=>r.paid>1000))issues.push('Only recorded eligible months count towards the €1,000 monthly cap. Confirm any pooling within the same year and arrangement.');
   for(const r of x.trips) {
     if(!inPeriod(r.date)||!inPeriod(r.until))throw Error('Trip is outside the arrangement dates.');
     if(intervals.some(([a,b])=>r.date<=b&&r.until>=a))throw Error('Travel dates overlap. Record one complete home trip, including its return, once.');intervals.push([r.date,r.until]);
@@ -99,11 +115,13 @@ export function relocationCalculation(raw, context={}) {
     if(!inPeriod(r.date))throw Error('Meal date is outside the arrangement.');
     const allowance=r.kind==='full'?28:['arrival','over8'].includes(r.kind)?14:0;
     const reduction=['breakfast','lunch','dinner'].reduce((s,m)=>s+(r[m]==='yes'?Math.max(0,(m==='breakfast'?5.6:11.2)-r[m+'Own']):0),0);
-    const gross=Math.max(0,allowance-reduction),within=r.date>=x.mealStart&&r.date<mealEnd;
+    if(x.resume && r.date>=x.breakStart && r.date<x.resume)throw Error('Remove meal days during the interruption.');
+    const end=x.resume && r.date>=x.resume?mealWindowEnd(x.resume):mealEnd;
+    const gross=Math.max(0,allowance-reduction),within=r.date>=x.mealStart&&r.date<end;
     const reason=!within?'Outside the initial three-calendar-month window.':x.mealWindow!=='yes'?'Meal-clock/absence eligibility not confirmed.':'Domestic daily allowance after provided-meal reduction; no duplicate business-travel meal claim.';
     add('meals',r,r.kind+' domestic meal day',within?gross:0,eligible&&within&&x.mealWindow==='yes'?Math.max(0,gross-r.refunded):0,reason);
   }
-  if(x.meals.length)issues.push('Meal clock: '+x.mealStart+' through '+new Date(Date.parse(mealEnd+'T00:00:00Z')-86400000).toISOString().slice(0,10)+'. Prior work at the same location counts. Four-week interruptions, restart cases and foreign meal rates need separate review.');
+  if(x.meals.length)issues.push('Meal clock: '+x.mealStart+' through '+new Date(Date.parse(mealEnd+'T00:00:00Z')-86400000).toISOString().slice(0,10)+'. Prior work at the same location counts. Foreign meal rates require review.'+(x.resume?' Restart on '+x.resume+' until (excluding) '+mealWindowEnd(x.resume):''));
   for(const r of x.furniture) {
     if(!inPeriod(r.date))throw Error('Furniture purchase is outside the arrangement.');
     const net=r.paid/(1+Number(r.vat)/100),personal=r.paid-r.refunded,immediate=cents(net)<=800;
@@ -129,9 +147,24 @@ export function relocationCalculation(raw, context={}) {
   issues.push(...overlaps);
   const candidate=cents(Object.values(groups).reduce((a,b)=>a+b,0));
   for(const k of Object.keys(groups))groups[k]=cents(groups[k]);
-  return {year:2026,eligible,combineReady:eligible&&unique&&overlaps.length===0,groups,candidate,spending:cents(lines.reduce((s,r)=>s+(r.spending||0),0)),reimbursements:cents(lines.reduce((s,r)=>s+r.reimbursement,0)),issues:[...new Set(issues)],lines};
+  const scenarios=[];
+  const alternatives=x.scenario==='compare'?['move','second']:[x.scenario];
+  for(const mode of alternatives) {
+    const chosen=lines.filter(line=>{
+      if(mode==='both')return true;
+      const standalone=line.kind==='moves' && !line.secondHome;
+      return mode==='move'?standalone:!standalone;
+    });
+    const paid=cents(chosen.reduce((sum,line)=>sum+(line.spending||0),0));
+    const refunds=cents(chosen.reduce((sum,line)=>sum+line.reimbursement,0));
+    const deductible=cents(chosen.reduce((sum,line)=>sum+line.candidate,0));
+    const savings=cents(Math.max(0,deductible-x.remaining)*x.margin/100);
+    scenarios.push({mode,paid,refunds,deductible,savings,cost:cents(paid-refunds-savings)});
+  }
+  if(x.scenario!=='both')issues.push('Use the selected scenario totals only. The full record inventory below includes all alternatives. Never combine competing options.');
+  return {year:2026,scenarios,eligible,combineReady:x.scenario==='both'&&eligible&&unique&&overlaps.length===0,groups,candidate,spending:cents(lines.reduce((s,r)=>s+(r.spending||0),0)),reimbursements:cents(lines.reduce((s,r)=>s+r.reimbursement,0)),issues:[...new Set(issues)],lines};
 }
 export function relocationReport(input,context={}) {
   const x=validateRelocationInput(input),r=relocationCalculation(x,context);
-  return ['ATLASEVERYDAY — RELOCATION & DOUBLE HOUSEHOLD / 2026','Preparation candidates, not approved claims or a refund. Reviewed 16 November 2026.',`Arrangement: ${x.start} to ${x.end}; main household: ${x.mainCountry}`,`Recorded spending: EUR ${r.spending.toFixed(2)}; recorded tax-free reimbursements: EUR ${r.reimbursements.toFixed(2)}`,`Conditional candidate subtotal: EUR ${r.candidate.toFixed(2)}. ${r.combineReady?'Conditions self-confirmed; final review still required.':'Do not combine until eligibility/duplicates are reviewed.'}`,'',...Object.entries(r.groups).map(([k,v])=>`${k}: EUR ${v.toFixed(2)}`),'','RECORDS',...r.lines.map(a=>`${a.date} — ${a.description}\n  Spending: ${a.spending===null?'allowance; no spending figure':a.spending.toFixed(2)}; basis before reimbursement: ${a.gross.toFixed(2)}; reimbursement: ${a.reimbursement.toFixed(2)}; candidate: ${a.candidate.toFixed(2)}\n  Evidence: ${a.reference||'missing'}\n  Review: ${a.reason}`),'','NEXT CHECKS',...r.issues,'Keep tickets, payment records, housing contracts, household contributions, employer certificates, item invoices and meal logs.','Filing: Anlage N-Doppelte Haushaltsführung; standalone job relocation usually Anlage N. Check the selected-year ELSTER form. Do not enter the same cost twice.','','OFFICIAL REFERENCES',...Object.entries(relocationSources).map(([k,v])=>k+': '+v),'','REFERENCE INPUTS',JSON.stringify(x)].join('\n');
+  return ['ATLASEVERYDAY — RELOCATION & DOUBLE HOUSEHOLD / 2026','Planning estimates, not approved claims. Cash amounts exclude unrecorded car and meal spending.',...r.scenarios.map(v=>v.mode+' EUR paid '+v.paid+', reimbursed '+v.refunds+', candidate '+v.deductible+', estimated saving '+v.savings+', net cost '+v.cost),`Arrangement: ${x.start} to ${x.end}; main household: ${x.mainCountry}`,`Recorded spending: EUR ${r.spending.toFixed(2)}; recorded tax-free reimbursements: EUR ${r.reimbursements.toFixed(2)}`,`Conditional candidate subtotal: EUR ${r.candidate.toFixed(2)}. ${r.combineReady?'Conditions self-confirmed; final review still required.':'Do not combine until eligibility/duplicates are reviewed.'}`,'',...Object.entries(r.groups).map(([k,v])=>`${k}: EUR ${v.toFixed(2)}`),'','RECORDS',...r.lines.map(a=>`${a.date} — ${a.description}\n  Spending: ${a.spending===null?'allowance; no spending figure':a.spending.toFixed(2)}; basis before reimbursement: ${a.gross.toFixed(2)}; reimbursement: ${a.reimbursement.toFixed(2)}; candidate: ${a.candidate.toFixed(2)}\n  Evidence: ${a.reference||'missing'}\n  Review: ${a.reason}`),'','NEXT CHECKS',...r.issues,'Keep tickets, payment records, housing contracts, household contributions, employer certificates, item invoices and meal logs.','Filing: Anlage N-Doppelte Haushaltsführung; standalone job relocation usually Anlage N. Check the selected-year ELSTER form. Do not enter the same cost twice.','','OFFICIAL REFERENCES',...Object.entries(relocationSources).map(([k,v])=>k+': '+v),'','REFERENCE INPUTS',JSON.stringify(x)].join('\n');
 }

@@ -102,3 +102,24 @@ test('report distinguishes a gross cost basis from reimbursement-reduced moving 
 test('a corrupted saved key cannot export a 2026 relocation worksheet inside a 2025 adviser pack',()=>{
  const x=base();x.housing=[house()];const state={expenses:[],taxWorkbenches:{relocation:{2025:{version:1,input:x}}}};const text=adviserText(state,2025);assert.ok(!text.includes('RELOCATION & DOUBLE HOUSEHOLD / 2026'));assert.ok(text.includes('could not be validated'));
 });
+
+test('pool only recorded months and keep alternatives separate',()=>{
+  const x=base();
+  x.housing=[house(1400,0),{...house(600,0),month:'2026-02',ref:'second'}];
+  x.moves=[move()];
+  x.scenario='compare';
+  x.margin=30;
+  x.remaining=200;
+  x.pool='yes';
+  const r=calc(x);
+  assert.deepEqual(r.scenarios.map(v=>v.deductible),[800,2000]);
+  assert.deepEqual(r.scenarios.map(v=>v.savings),[180,540]);
+  assert.equal(r.combineReady,false);
+  assert.equal(calc({...x,pool:'no'}).groups.housing,1600);
+});
+test('meal restart requires four complete weeks and excludes the break',()=>{
+  const x={...base(),breakStart:'2026-05-01',resume:'2026-05-29',meals:[meal({date:'2026-05-29'})]};
+  assert.equal(calc(x).groups.meals,28);
+  assert.throws(()=>calc({...x,resume:'2026-05-28'}));
+  assert.throws(()=>calc({...x,meals:[meal({date:'2026-05-20'})]}));
+});

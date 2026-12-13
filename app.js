@@ -3,27 +3,27 @@ import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-
 import { mountCampusFinder } from './student-city-apps.js?v=715de7a81c34';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
 import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=32c27cd249e4';
-import { yearLink, filingReminder, mountYearGuide, yearGuide } from './year-change.js?v=fb3264f662b6';
-import { registrationChecklist } from './topic-pages.js?v=ca84e2707dd7';
+import { yearLink, filingReminder, mountYearGuide, yearGuide } from './year-change.js?v=cb0af2f8ddae';
+import { registrationChecklist } from './topic-pages.js?v=cc8d253c4257';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
 import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=d07c67a98fac';
-import { courseFinder, mountCourseFinder } from './german-courses.js?v=99a70635ed3c';
+import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=a70691fcdc7a';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=aafa5224f198';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
-import { propertyPage, mountPropertyPlanner } from './property-planner.js?v=2cac2112afa4';
+import { propertyPage, mountPropertyPlanner } from './property-planner.js?v=0498bb98146f';
 import { questionHistoryHTML, parseGeneralBackup, MAX_BACKUP_BYTES } from './backup-safety.js?v=99c5fe98af0d';
-import { relocationPage, mountRelocation } from './relocation-workbench.js?v=2e6c2411802a';
+import { relocationPage, mountRelocation } from './relocation-workbench.js?v=cf2c2808352d';
 import { healthInsuranceGuide } from './health-insurance-guide.js?v=e86586fdeedb';
-import { prepareExpenseWorkspace,workspaceOverview,expenseEditorExtras,workspaceComparison,workspaceRecords,workspacePlanning,workspaceExports,commitExpense,mountExpenseWorkspace } from './expense-workspace.js?v=f0511a880d1f';
-import { spendingLabel } from './expense-workspace-core.js?v=964417265e14';
+import { prepareExpenseWorkspace,workspaceOverview,expenseEditorExtras,workspaceComparison,workspaceRecords,workspacePlanning,workspaceExports,commitExpense,mountExpenseWorkspace } from './expense-workspace.js?v=60f168d5820f';
+import { spendingLabel } from './expense-workspace-core.js?v=08950568509c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=9c281cc28ea2';
 import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=bb2f6826aa0f';
-import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=644a93b930e3';
-import { calculateExpenseCore } from './expense-rules.js?v=b677e9eb8ff9';
-import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=f05ad518f34c';
-import { taxClassSocial2026, employeeHealthAnnual } from './financial-core.js?v=6055e5cf16dc';
+import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=6dd964ea3d5c';
+import { calculateExpenseCore } from './expense-rules.js?v=8a74b78a1ea1';
+import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=d0f9ef0e481f';
+import { payrollYears, taxClassSocial2026, employeeHealthAnnual } from './financial-core.js?v=80642bb0fbad';
 import { extraArticles } from './content.js?v=3c7a749543bd';
 import { moneyCheckItems, moneyCheckPage, moneyCheckProgress, moneyNextSteps, householdEvidence, departureEvidence, moneyEvidencePanel, payslipGuide, healthHouseholdReview } from './money-guidance.js?v=16cb6f8729ad';
 import { glossary, conceptBridge } from './language-data.js?v=d8d6e7ff2a22';
@@ -1599,7 +1599,7 @@ const searchableTools=[
 {id:'journey/newcomer',title:'Newcomer checklist',summary:'Registration, housing, bank, mobile and insurance after moving to Germany.',keywords:'anmeldung arrival germany visa residence'},
 {id:'journey/return',title:'Return to India checklist',summary:'Departure, banking, taxation, pension, insurance and contracts.',keywords:'return india abmeldung ausland pension bank'},
 {id:'residency',title:'German and Indian residency screening',summary:'Indian day-count tests, German tax residence and pension guidance.',keywords:'residency rnornr ror tax residence fema'},
-{id:'language/courses',title:'German language classes near you and online',summary:'Find classroom providers by city or browse online German courses.',keywords:'learn learning school lessons VHS Volkshochschule Berlin Munich München Heidelberg Mannheim Kalyan Languages Cube A1 A2 B1'},
+{id:'language/courses',title:'German language classes near you and online',summary:'Find classroom providers by city or browse online German courses.',keywords:'learn learning school lessons VHS Volkshochschule Berlin Munich München Heidelberg Mannheim Kalyan Languages Cube A1 A2 B1 '+courseCities.join(' ')},
 {id:'language/exams',title:'German language exams and test centres',summary:'Find Goethe and telc exam centres, dates and booking information.',keywords:'certificate certification tests examination A1 A2 B1 B2 C1'},
 {id:'language/glossary',title:'German–English language glossary',summary:'Look up German financial terms and their English meanings.',keywords:'Language Bridge vocabulary dictionary translation taxes insurance steuerklasse lohnabrechnung'},
 {id:'language/letters',title:'Understand the language in a German letter',summary:'Look up common phrases from official letters in plain English.',keywords:'language bridge translation translate official paperwork correspondence'},
@@ -2058,39 +2058,55 @@ function salaryPage(){
 const p=state.salaryInputs||{};
 const num=(v,d)=>Number.isFinite(Number(v))?Number(v):d;
 const options=(items,value)=>items.map(([k,l])=>'<option value="'+escapeHTML(k)+'" '+(String(value)===String(k)?'selected':'')+'>'+escapeHTML(l)+'</option>').join('');
-return title('SALARY / GERMANY','Monthly take-home salary','Estimate a regular 2026 German employee payslip using AtlasEveryday’s existing wage-tax model.')+privacyNote('saved')+guideFlow('salary')+
-'<div class="note">Supports regular employment with statutory public health insurance. Private insurance, special deductions, irregular bonuses, employer benefits and mini-jobs require separate calculation. Estimate only, not an official payslip.</div>'+
+return title('SALARY / GERMANY','Monthly take-home salary','Compare regular German payslips and plan your annual pay.')+privacyNote('saved')+guideFlow('salary')+
+'<div class="note">2027 is provisional. The Finance Ministry instructs employers to use the 2026 wage-tax procedure temporarily. We apply 2027 insurance ceilings. Payroll corrections may follow. <a href="https://www.bundesfinanzministerium.de/Content/DE/Downloads/Steuern/Steuerarten/Lohnsteuer/Programmablaufplan/2026-12-04-berechnung-ermittlung-LSt-ab-Januar-2027.pdf?__blob=publicationFile&amp;v=3">Ministry guidance</a></div>'+
 '<div class="card" style="margin-bottom:18px"><h3>Reading an actual payslip?</h3><p>Understand the seven common tax and insurance lines, gross figures, employer contributions and the amount transferred to your bank.</p><a class="biglink" href="#guide/salary">Read the payslip explainer →</a></div>'+
 '<div class="grid two"><div class="card"><h3>Salary inputs</h3><form id="salaryForm" class="formgrid">'+
-'<label class="field">Monthly gross salary (€)<input name="gross" type="number" required min="0" max="80000" step=".01" value="'+num(p.gross,4000)+'"></label>'+
+salaryControls(p,options,num)+
 '<label class="field">Tax class<select name="taxClass" aria-describedby="salaryTaxClassHint">'+options([1,2,3,4,5,6].map(n=>[n,'Class '+n]),p.taxClass||1)+'</select></label>'+
 '<div class="note" id="salaryTaxClassHint" aria-live="polite" style="margin:0 0 12px;grid-column:1/-1">'+salaryTaxClassDescription(p.taxClass||1)+'</div>'+
 '<label class="field">Federal state<select name="state">'+options(fbStates.map(row=>[row[0],row[0]]),p.state||fbGeoState.state||'Hesse (Hessen)')+'</select></label>'+
-'<label class="field">Health-insurer additional rate (%)<input name="rate" type="number" required min="0" max="6" step=".01" value="'+num(p.rate,2.9)+'"></label>'+
+'<label class="field">Health-insurer additional rate (%)<input name="rate" type="number" required min="0" max="10" step=".01" value="'+num(p.rate,2.9)+'"></label>'+
 '<label class="field">Care insurance<select name="care">'+options([['none','Childless, 23+'],['under23','Under age 23 / no childless surcharge'],['one','1 child'],['two','2 eligible children under 25'],['three','3 eligible children under 25'],['four','4 eligible children under 25'],['five','5+ eligible children under 25']],p.care||'none')+'</select></label>'+
 '<label class="field">Church tax<select name="church">'+options([['no','No'],['yes','Yes']],p.church||'no')+'</select></label>'+
-'<label class="field">Annual irregular gross bonuses (€)<input name="bonus" type="number" min="0" max="300000" step=".01" value="'+num(p.bonus,0)+'"></label>'+
+salaryExtras(p,options,num)+
 '<div><button class="button">Calculate monthly net →</button></div></form></div><div class="card"><h3>Normal month — estimated</h3><div class="result" id="salaryResult" aria-live="polite">Calculating…</div></div></div>'+
 '<div class="card" style="margin-top:16px"><h3>Annual bonuses and collective agreements</h3><p>IG Metall performance allowances, holiday pay, Christmas bonuses, T-ZUG and other special payments need their own payroll treatment. Include recurring monthly allowances in gross salary; do not add one-time bonuses to the regular monthly net estimate. This calculator displays bonus gross separately, rather than inventing a net bonus amount.</p><p>For couples, <a href="#taxclasses">compare tax classes and partner pay →</a></p></div>'+
-'<div class="note">2026 illustration. Confirm with your payslip and the <a target="_blank" rel="noopener noreferrer" href="https://www.bmf-steuerrechner.de/">official BMF payroll tax calculator ↗</a>. Income tax assessment and salary withholding are not the same.</div>';
+'<div class="note">Regular employees, statutory insurance, no tax allowances or class IV factor. Enter your own insurer rate. Confirm with your payslip and the <a target="_blank" rel="noopener noreferrer" href="https://www.bmf-steuerrechner.de/">official BMF payroll tax calculator ↗</a>. Income tax assessment and salary withholding are not the same.</div>';
 }
+import { salaryControls, salaryExtras, salaryReport } from './salary-options.js?v=43bfce0e9931';
 let salaryRequestSeq=0;
+document.addEventListener('input',event=>{
+  if(event.target.form?.id !== 'salaryForm')return;
+  salaryRequestSeq++;
+  document.getElementById('salaryResult').textContent='Calculate again to see the updated estimate.';
+});
 async function salaryCalculate(){
 const f=document.getElementById('salaryForm'),out=document.getElementById('salaryResult');if(!f||!out)return;
-const d=new FormData(f),p={gross:Number(d.get('gross')),taxClass:Number(d.get('taxClass')),state:String(d.get('state')),rate:Number(d.get('rate')),care:String(d.get('care')),church:String(d.get('church')),bonus:Number(d.get('bonus'))};
-if(!Number.isFinite(p.gross)||p.gross<0||p.gross>80000||!Number.isFinite(p.rate)||p.rate<0||p.rate>6||!Number.isFinite(p.bonus)||p.bonus<0||p.bonus>300000){out.textContent='Check your salary and rate inputs.';return}
-const seq=++salaryRequestSeq;out.textContent='Calculating…';
+const p=Object.fromEntries(new FormData(f));
+const seq=++salaryRequestSeq;
 try{
-const calc=await loadTaxClassPayroll();if(seq!==salaryRequestSeq||!document.getElementById('salaryForm'))return;
-const annual=p.gross*12,person={gross:annual,rate:p.rate,care:p.care,church:p.church==='yes'};
-const social=taxClassSocial2026(annual,p.state,p.rate,p.care),tax=taxClassWithholding(calc,person,p.state,p.taxClass);
-const net=(annual-social.total-tax.all)/12;if(!Number.isFinite(net))throw Error('Invalid payroll output');
-state.salaryInputs=p;state.salaryEstimatedNet=Math.round(net*100)/100;save();
-const row=(name,v)=>'<div class="listrow"><span>'+name+'</span><b>'+financeEur(v)+'</b></div>';
-out.innerHTML='<div class="kicker">Net paid in a typical month</div><div class="stat">'+financeEur(net)+'</div>'+
-row('Gross monthly',p.gross)+row('Wage tax',-tax.wage/12)+row('Solidarity surcharge',-tax.solz/12)+row('Church tax',-tax.church/12)+
-row('Pension insurance',-social.pension/12)+row('Unemployment insurance',-social.unemployment/12)+row('Health insurance',-social.health/12)+row('Long-term care',-social.care/12)+
-'<p class="muted">Estimated regular annual net: '+financeEur(net*12)+'. Extra annual gross bonuses: '+financeEur(p.bonus)+' (excluded from regular-month net).</p><button type="button" class="button secondary" id="salaryToBudget">Use estimated net in budget →</button>';
+  if(!f.checkValidity())throw Error('Check the highlighted inputs');
+  out.textContent='Calculating…';
+  const calc=await loadTaxClassPayroll();
+  if(seq!==salaryRequestSeq||!f.isConnected)return;
+  const estimate=salaryReport(p,(year,annual,rate)=>{
+    const person={gross:annual,rate,care:p.care,church:p.church==='yes'};
+    const monthlyTax=calc(payrollYears[year].taxYear,{
+      ...taxClassPAPInputs(person,p.state,Number(p.taxClass)), LZZ:2, RE4:Math.round(annual*100/12)
+    });
+    const churchRate=['Bavaria (Bayern)','Baden-Württemberg'].includes(p.state) ? .08 : .09;
+    const wage=Number(monthlyTax.LSTLZZ)*12/100;
+    const solz=Number(monthlyTax.SOLZLZZ)*12/100;
+    const church=person.church ? Number(monthlyTax.BK)*churchRate*12/100 : 0;
+    const tax={wage,solz,church,all:wage+solz+church};
+    const social=taxClassSocial2026(annual,p.state,rate,p.care,year);
+    return {tax,social};
+  },financeEur);
+  state.salaryInputs=p;
+  state.salaryEstimatedNet=Math.round(estimate.net*100)/100;
+  save();
+  out.innerHTML=estimate.html;
 }catch(e){out.textContent='Estimate unavailable: '+e.message+'. Check official BMF payroll tax guidance instead.'}
 }
 

@@ -1,16 +1,22 @@
-import { nonnegative } from './tax-rules.js?v=f05ad518f34c';
+import { nonnegative } from './tax-rules.js?v=d0f9ef0e481f';
 
 export function employeeHealthAnnual(gross, additionalRate, ceiling = 69750) {
   return Math.min(nonnegative(gross, 'annual gross'), nonnegative(ceiling, 'contribution ceiling')) * (.146 + nonnegative(additionalRate, 'additional contribution rate', 10) / 100) / 2;
 }
-export function taxClassSocial2026(gross, state, healthRate, careCode) {
+export const payrollYears = {
+  2025: {health:66150, pension:96600, taxYear:2025},
+  2026: {health:69750, pension:101400, taxYear:2026},
+  2027: {health:76500, pension:106200, taxYear:2026}
+};
+export function taxClassSocial2026(gross, state, healthRate, careCode, year=2026) {
+  const limits = payrollYears[year];
   nonnegative(gross, 'annual gross');
   const careRates = { none: .024, one: .018, two: .0155, three: .013, four: .0105, five: .008, under23: .018 };
   if (!Object.hasOwn(careRates, careCode)) throw Error('Choose a valid care-insurance case.');
-  const pension = Math.min(gross, 101400) * .093;
-  const unemployment = Math.min(gross, 101400) * .013;
-  const health = employeeHealthAnnual(gross, healthRate);
-  const care = Math.min(gross, 69750) * (careRates[careCode] + (state === 'Saxony (Sachsen)' ? .005 : 0));
+  const pension = Math.min(gross, limits.pension) * .093;
+  const unemployment = Math.min(gross, limits.pension) * .013;
+  const health = employeeHealthAnnual(gross, healthRate, limits.health);
+  const care = Math.min(gross, limits.health) * (careRates[careCode] + (state === 'Saxony (Sachsen)' ? .005 : 0));
   return { pension, unemployment, health, care, total: pension + unemployment + health + care };
 }
 export function investmentProjection(initial, monthly, years, annualPercent) {

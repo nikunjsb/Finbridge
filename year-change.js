@@ -19,7 +19,7 @@ ${filingReminder}
 <ul><li>Health and care insurance ceiling rises from €69,750 to €76,500.</li>
 <li>General pension and unemployment insurance ceiling rises from €101,400 to €106,200.</li>
 <li>The general private health insurance eligibility threshold rises from €77,400 to €84,150. If your regular annual pay falls between these amounts, ask payroll how your insurance status changes. Check your insurer’s January letter for its own additional contribution rate.</li></ul>
-<a href="https://www.bundesregierung.de/breg-de/aktuelles/beitragsbemessungsgrenzen-2027-2454638">Federal government limits</a> · <a href="tools/german-net-salary-calculator/">Estimate 2026 take-home pay</a>
+<a href="https://www.bundesregierung.de/breg-de/aktuelles/beitragsbemessungsgrenzen-2027-2454638">Federal government limits</a> · <a href="tools/german-net-salary-calculator/">Compare 2026 and provisional 2027 take-home pay</a>
 <h2>Immigration and study</h2>
 <p>For a 2027 EU Blue Card, the statutory formula gives €53,100 gross for the standard threshold and €48,108.60 for eligible lower-threshold cases, up from €50,700 and €45,934.20. These are 50% and 45.3% of the general pension ceiling. Confirm which route and approvals apply before accepting an offer.</p>
 <p>Students and Opportunity Card applicants should check the funding requirement for their own visa and application year before transferring blocked-account funds. The two routes have different requirements.</p>

@@ -1,4 +1,4 @@
-import { relocationReport } from './relocation-core.js?v=785c28b90feb';
+import { relocationReport } from './relocation-core.js?v=661fa1c11456';
 import { friendlyExpenseSection } from './expense-records-report.js?v=2e6c155d32f5';
 import { workbenchSummary, workbenchLabels, workbenchSources } from './tax-workbench-rules.js?v=c391eb9cc29c';
 // Reviewed 13 November 2026. Pure preparation/screening models; never a filing decision.

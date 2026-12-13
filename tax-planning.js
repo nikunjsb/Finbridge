@@ -1,6 +1,6 @@
 import { taxAdviserHelp } from './practical-guides.js?v=aafa5224f198';
 import { companionPage, mountCompanion } from './tax-companion.js?v=1fa4c8b0add0';
-import { taxSources, taxEffect, donationCheck, childcareCheck, insuranceCheck, indianResidency, transferQuote, adviserText, taxRecordsCSV, recordsForYear, preparationEvidence } from './tax-rules.js?v=f05ad518f34c';
+import { taxSources, taxEffect, donationCheck, childcareCheck, insuranceCheck, indianResidency, transferQuote, adviserText, taxRecordsCSV, recordsForYear, preparationEvidence } from './tax-rules.js?v=d0f9ef0e481f';
 import { workbenchPage, mountWorkbench } from './tax-workbenches.js?v=80ca6ef16360';
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));

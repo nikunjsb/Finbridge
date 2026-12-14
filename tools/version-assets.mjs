@@ -35,11 +35,15 @@ if (!index.includes('<code id="fbBuildVersion">' + buildVersion + '</code>')) {
 }
 index = index.replace(/(src="\.\/app\.js)\?v=[^"]+/, '$1?v=' + appVersion).replace(/(href="\.\/styles\.css)\?v=[^"]+/, '$1?v=' + cssVersion).replace(/(<code id="fbBuildVersion">)[^<]*(<\/code>)/, '$1' + buildVersion + '$2');
 pending.set(indexPath, index);
+// Each generated page supplies its own canonical URL.
+const homeCanonical = '<link rel="canonical" href="https://atlas-everyday.com/"/>';
+if (!index.includes(homeCanonical)) throw new Error('Missing homepage canonical URL');
+const pageTemplate = index.replace(homeCanonical, '');
 // Build the calculator entry from the shared shell so navigation and asset versions stay in sync.
 const salaryPath = resolve(root, 'tools/german-net-salary-calculator/index.html');
 const salaryTitle = 'German Net Salary Calculator | AtlasEveryday';
 const salaryDescription = 'Estimate monthly take-home pay in Germany using gross salary, tax class, federal state and insurance contributions.';
-const salaryIndex = index
+const salaryIndex = pageTemplate
   .replace('<head>', '<head><base href="../../"/><link rel="canonical" href="https://atlas-everyday.com/tools/german-net-salary-calculator/"/>')
   .replace(/<title>.*?<\/title>/, '<title>' + salaryTitle + '</title>')
   .replace(/(<meta name="description" content=")[^"]*/, '$1' + salaryDescription)
@@ -70,7 +74,7 @@ for(const [path,route,title,description,body] of pages){
     const headlines = stories.filter(s=>!s.supersededBy).map(s=>'<li><a href="news/'+s.id+'/">'+escape(s.title)+'</a></li>').join('');
     content = '<h1>Germany Expat Updates</h1>' + renderNewsReview(undefined, stories.filter(s=>!s.supersededBy)) + '<p>' + escape(description) + '</p><ul>' + headlines + '</ul>' + editorialNote();
   }
-  pending.set(resolve(root,path,'index.html'),index.replace('<head>','<head><base href="'+ '../'.repeat(path.split('/').length)+'"/><link rel="canonical" href="'+url+'"/>').replace(/<title>.*?<\/title>/,()=>'<title>'+escape(title)+' | AtlasEveryday</title>').replace(/(<meta name="description" content=")[^"]*/,(_,prefix)=>prefix+escape(description)).replace('<body>','<body data-page="'+route+'">').replace('id="content" tabindex="-1"></div>',()=>'id="content" tabindex="-1">'+content+'</div>'));
+  pending.set(resolve(root,path,'index.html'),pageTemplate.replace('<head>','<head><base href="'+ '../'.repeat(path.split('/').length)+'"/><link rel="canonical" href="'+url+'"/>').replace(/<title>.*?<\/title>/,()=>'<title>'+escape(title)+' | AtlasEveryday</title>').replace(/(<meta name="description" content=")[^"]*/,(_,prefix)=>prefix+escape(description)).replace('<body>','<body data-page="'+route+'">').replace('id="content" tabindex="-1"></div>',()=>'id="content" tabindex="-1">'+content+'</div>'));
   urls.push(path+'/');
 }
 pending.set(resolve(root,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(path=>'  <url><loc>https://atlas-everyday.com/'+path+'</loc></url>').join('\n')+'\n</urlset>\n');

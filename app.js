@@ -1,4 +1,4 @@
-import { renderTopicNavigation } from './topic-navigation.js?v=61ad36d953b3';
+import { renderTopicNavigation } from './topic-navigation.js?v=4d77f98574af';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=36c9fa163bf7';
 import { mountCampusFinder } from './student-city-apps.js?v=715de7a81c34';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
@@ -6,7 +6,7 @@ import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=32c27cd249e4';
 import { yearLink, filingReminder, mountYearGuide, yearGuide } from './year-change.js?v=cb0af2f8ddae';
 import { registrationChecklist } from './topic-pages.js?v=cc8d253c4257';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=d07c67a98fac';
+import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=8c19a457443b';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=a70691fcdc7a';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=aafa5224f198';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -19,7 +19,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=08950568509c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=9c281cc28ea2';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=bb2f6826aa0f';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=624c2ad7f88c';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=6dd964ea3d5c';
 import { calculateExpenseCore } from './expense-rules.js?v=8a74b78a1ea1';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=d0f9ef0e481f';
@@ -212,6 +212,61 @@ return title('DISCOVER OPPORTUNITIES','Did you know?','Practical tax, investment
 
 
 const expatNews=[
+  {
+    "id": "db-ticket-reactivation-december-2026",
+    "category": "Transport",
+    "title": "Missed DB’s Deutschlandticket deadline? You can still reactivate by 31 December",
+    "summary": "If Deutsche Bahn marked your subscription for cancellation because you missed the 30 November consent deadline, you can still keep it for January.",
+    "detail": "Check whether your subscription says “Kündigung eingeleitet” (cancellation initiated). DB offers reactivation through the cancellation date of 31 December 2026. Orders placed from 15 October 2026 already included the new terms and require no separate consent.",
+    "who": "Customers who ordered their Deutschlandticket through DB. Other transport providers may have different procedures.",
+    "action": "Open the subscription in DB Navigator or the Aboportal and choose “Abo reaktivieren”. If someone else ordered the ticket for you, ask that person to check it. Confirm the subscription is active before travelling in January.",
+    "status": "In effect",
+    "effective": "Reactivation available through 31 December 2026",
+    "url": "https://www.bahn.de/faq/gk/angebot/zeitkarten/deutschland-ticket",
+    "sourceName": "Deutsche Bahn · subscription FAQ",
+    "sourceLanguage": "de",
+    "route": "#everyday",
+    "published": "2026-12-14",
+    "publishedAt": "2026-12-14T11:23:46.270Z",
+    "verified": "2026-12-14"
+  },
+  {
+    "id": "tk-2027-contribution-decision",
+    "category": "Insurance",
+    "title": "TK proposes keeping its 2027 additional contribution at 2.69%",
+    "summary": "Techniker Krankenkasse’s executive board has recommended keeping the current additional health insurance contribution rate for 2027. The final vote is scheduled for 18 December.",
+    "detail": "The 2.69% figure is TK’s proposed insurer-specific rate. The national average of 2.9% is a reference figure. Your own insurer sets its rate.",
+    "who": "TK members comparing January take-home pay or choosing a statutory health insurer.",
+    "action": "For a provisional salary comparison, enter 2.69 in the 2027 additional rate field. Check TK’s decision after 18 December before relying on the estimate.",
+    "status": "Proposal",
+    "effective": "Decision scheduled for 18 December 2026",
+    "url": "https://www.tk.de/presse/themen/gesundheitssystem/selbstverwaltung/zusatzbeitrag-2027-2229450",
+    "sourceName": "Techniker Krankenkasse · 2027 contribution proposal",
+    "sourceLanguage": "de",
+    "route": "#salary",
+    "published": "2026-12-14",
+    "publishedAt": "2026-12-14T11:23:46.270Z",
+    "verified": "2026-12-14"
+  },
+  {
+    "id": "employment-agency-digital-contact",
+    "category": "Employment",
+    "title": "Bundestag backs digital contact with employment agencies",
+    "summary": "On 10 December, the German government reported that the Bundestag had approved a bill to make job placement and applications more digital.",
+    "detail": "Under the bill, jobseekers could meet contact requirements without personally checking their physical letterbox every working day. They would still need to remain reachable, respond to the agency and meet their obligations.",
+    "who": "People registered as unemployed with an Agentur für Arbeit.",
+    "action": "Keep checking the contact channels your agency currently requires. Follow the deadlines on your notices until the agency confirms how the new arrangements apply to you.",
+    "status": "Bundestag approved — further steps pending",
+    "effective": "Start date pending",
+    "url": "https://www.bundesregierung.de/breg-de/aktuelles/kabinett-arbeitsvermittlung-digital-2446664",
+    "sourceName": "Federal government · modernising employment services",
+    "sourceLanguage": "de",
+    "route": "#everyday",
+    "published": "2026-12-14",
+    "publishedAt": "2026-12-14T11:23:46.270Z",
+    "verified": "2026-12-14",
+    "sourcePublished": "2026-12-10"
+  },
   {
     "id": "berlin-wustermark-re4-december-2026",
     "category": "Transport",
@@ -686,20 +741,21 @@ const expatNews=[
     "id": "inflation-november-2026",
     "category": "Cost of living",
     "status": "Official statistics",
-    "effective": "November 2026 · provisional",
-    "title": "Germany’s November inflation estimate falls to 2.6%",
-    "summary": "German consumer prices were 2.6% higher in November than a year earlier, according to the first estimate from Destatis on 30 November. The annual rate was 2.8% in October. Compared with October itself, prices fell by 0.5%.",
-    "detail": "Food cost 0.8% more than a year earlier, while energy was up 9.6%. Destatis plans to publish final results on 10 December.",
+    "effective": "November 2026 · final figures",
+    "title": "Germany’s November inflation confirmed at 2.6%",
+    "summary": "Consumer prices in Germany were 2.6% higher than in November 2025. Compared with October 2026, prices fell by 0.5%.",
+    "detail": "Destatis confirmed its preliminary figures on 10 December. The monthly decline and annual increase use different comparison periods. A lower monthly index can still leave households paying more than a year ago.",
     "who": "People comparing grocery, energy and other household costs in Germany.",
     "action": "Compare your spending by category. A household that spends a large share of its income on heating can experience a different increase from the national average.",
-    "url": "https://www.destatis.de/EN/Press/2026/11/PE26_417_611.html",
-    "sourceName": "Destatis · provisional November consumer prices",
-    "sourceLanguage": "en",
-    "sourcePublished": "2026-11-30",
+    "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_429_611.html",
+    "sourceName": "Destatis · final November consumer prices",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-10",
     "route": "#budget",
     "published": "2026-11-30",
     "publishedAt": "2026-11-30T15:14:17Z",
-    "verified": "2026-12-02"
+    "verified": "2026-12-14",
+    "updatedAt": "2026-12-14T11:23:46.270Z"
   },
   {
     "id": "euro7-new-vehicle-types",
@@ -1240,14 +1296,15 @@ const expatNews=[
     "title": "Deutschlandticket price announced for 2027",
     "summary": "The federal government says the Deutschlandticket is €63/month in 2026 and will rise to €66.80/month in 2027. Existing subscribers should check their provider’s consent and subscription rules.",
     "who": "Commuters, students and local-transport subscribers",
-    "action": "Check your transport provider and compare any Jobticket or semester-ticket option.",
+    "action": "Check your provider’s notice. DB subscribers facing cancellation can find reactivation instructions in the December update. Compare any employer or university subsidy before changing plans.",
     "url": "https://www.bundesregierung.de/breg-de/service/fragen-und-anworten/deutschlandticket-2134074",
     "route": "#journey/newcomer",
     "sourceName": "Federal government · Deutschlandticket questions and answers",
     "sourceLanguage": "de",
     "detail": "At the announced standard prices, keeping one subscription for twelve months would cost €801.60 in 2027, compared with €756 in 2026. Your own cost can differ if your employer or university subsidises it. Check your provider’s notice for any response deadline.",
     "published": "2026-11-06",
-    "verified": "2026-12-02"
+    "verified": "2026-12-14",
+    "updatedAt": "2026-12-14T11:23:46.270Z"
   },
   {
     "id": "commute2026",

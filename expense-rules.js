@@ -1,4 +1,4 @@
-import {nonnegative} from './tax-rules.js?v=d0f9ef0e481f';
+import {nonnegative} from './tax-rules.js?v=0b2b4234ad17';
 const money=v=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(v)||0);
 const expenseNumbers=(fd,key)=>{const value=fd.get(key);return value===null||value===''?0:nonnegative(value,key);};
 export function calculateExpenseCore(fd){

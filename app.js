@@ -1,30 +1,32 @@
+import { countryPage, countryPages, countryHref, india } from './country-data.js?v=964a22083777';
+import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=75de505ce8dc';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=12f7cd5968a0';
-import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=c80fcb2eee10';
+import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=558e6b9d2678';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=36c9fa163bf7';
 import { mountCampusFinder } from './student-city-apps.js?v=715de7a81c34';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
 import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=32c27cd249e4';
 import { yearLink, filingReminder, mountYearGuide, yearGuide } from './year-change.js?v=cb0af2f8ddae';
-import { registrationChecklist } from './topic-pages.js?v=b7096e8bd7dd';
+import { registrationChecklist } from './topic-pages.js?v=2edb8868e819';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
 import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=d29b7ae82878';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=a70691fcdc7a';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=aafa5224f198';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
-import { propertyPage, mountPropertyPlanner } from './property-planner.js?v=0498bb98146f';
+import { propertyPage, mountPropertyPlanner } from './property-planner.js?v=3aa35179acaa';
 import { questionHistoryHTML, parseGeneralBackup, MAX_BACKUP_BYTES } from './backup-safety.js?v=99c5fe98af0d';
 import { relocationPage, mountRelocation } from './relocation-workbench.js?v=cf2c2808352d';
 import { healthInsuranceGuide } from './health-insurance-guide.js?v=e86586fdeedb';
-import { prepareExpenseWorkspace,workspaceOverview,expenseEditorExtras,workspaceComparison,workspaceRecords,workspacePlanning,workspaceExports,commitExpense,mountExpenseWorkspace } from './expense-workspace.js?v=60f168d5820f';
-import { spendingLabel } from './expense-workspace-core.js?v=08950568509c';
+import { prepareExpenseWorkspace,workspaceOverview,expenseEditorExtras,workspaceComparison,workspaceRecords,workspacePlanning,workspaceExports,commitExpense,mountExpenseWorkspace } from './expense-workspace.js?v=24d2f4e68de3';
+import { spendingLabel } from './expense-workspace-core.js?v=cd793141d89c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=9c281cc28ea2';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=7db2152e7223';
-import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=6dd964ea3d5c';
-import { calculateExpenseCore } from './expense-rules.js?v=8a74b78a1ea1';
-import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=d0f9ef0e481f';
-import { payrollYears, taxClassSocial2026, employeeHealthAnnual } from './financial-core.js?v=80642bb0fbad';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=a595e1e2b93f';
+import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=79bf2b2b103f';
+import { calculateExpenseCore } from './expense-rules.js?v=b4e4b64fc50b';
+import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=0b2b4234ad17';
+import { payrollYears, taxClassSocial2026, employeeHealthAnnual } from './financial-core.js?v=3b75fced81e9';
 import { extraArticles } from './content.js?v=3c7a749543bd';
 import { moneyCheckItems, moneyCheckPage, moneyCheckProgress, moneyNextSteps, householdEvidence, departureEvidence, moneyEvidencePanel, payslipGuide, healthHouseholdReview } from './money-guidance.js?v=0eab5220322c';
 import { glossary, conceptBridge } from './language-data.js?v=d8d6e7ff2a22';
@@ -1685,7 +1687,7 @@ const searchShortcuts=[
  {pattern:/expenses|spending|budget|financial management|money manager|savings/,route:'budget',label:'Personal finance manager'},
  {pattern:/health insurance|krankenkasse/,route:'healthcompare',label:'Health insurance comparison'},
  {pattern:/rent|moving|newcomer|arriv|anmeldung/,route:'journey/newcomer',label:'Moving to Germany checklist'},
- {pattern:/india|nre|nro|transfer|cross border/,route:'cross',label:'Germany–India guidance'},
+ {pattern:/india|nre|nro/,route:'cross',label:'Germany–India guidance'},
  {pattern:/pension|retirement/,route:'residency',label:'Residency and pension checker'},
  {pattern:/commut|home office|deduct|tax return/,route:'tax',label:'Tax workspace'}
 ];
@@ -1733,6 +1735,7 @@ term = normalizeSearchQuery(term);
 const stop=new Set(['how','do','does','my','me','i','we','you','what','which','is','the','a','an','of','in','to','for','with','if','or','and','on','get','can','should','would','about','please','tell','much','help','want']);
 const words=normalizeTerm(term).split(' ').filter(w=>w.length>=2&&!stop.has(w)&&! /^\d+$/.test(w));
 if(!words.length)return [];
+const matchesByCountry = countrySearchMatches(term);
 const ranked = searchableTools.map(x=>{
 const title=normalizeTerm(x.title),hay=normalizeTerm(x.title+' '+x.summary+' '+x.keywords);
 let score=0;
@@ -1749,7 +1752,13 @@ for(const {pattern,route,label} of searchShortcuts){
   routes.add(route);
  }
 }
-return ranked;
+if (!matchesByCountry.length) return ranked;
+const other = ranked.filter(x => {
+ if (matchesByCountry.some(m => m.id === x.id || m.id === 'topic/crossborder/' + x.id)) return false;
+ if (matchesByCountry[0].country === 'india') return true;
+ return !['cross','topic/crossborder','residency','journey/return'].includes(x.id) && !/\bindia(n)?\b/i.test(x.title);
+});
+return [...matchesByCountry, ...other];
 }
 let fbDiscoverQuery='';
 function discover(filter=''){
@@ -2401,7 +2410,7 @@ privacyNote('saved')+'<div class="sectionhead"><h2>Travel and purchase document 
 '<div class="note">Gold rules differ for bars, coins, jewellery, previously owned items and temporary imports. The 20/40 g allowance, 1 kg conditional import route, €10,000 EU declaration threshold and German €430 traveller allowance relate to <b>different legal tests</b> and must not be substituted for one another.</div>'
 }
 
-function cross(){return title('BETWEEN TWO COUNTRIES','Germany ↔ India','Explore common situations involving families, money transfers, investments and overseas assets.')+guideFlow('transfer')+'<div class="card"><h3>Which Germany–India situation are you planning?</h3><p>Review residence, account changes, income, gifts and return scenarios; compare two transfer quotes.</p><a class="button" href="#taxplan/cross">Open scenario guidance →</a></div>'+'<div class="card" style="margin-bottom:18px"><div class="tag">NEW / TRAVEL & CUSTOMS</div><h3 style="margin-top:10px">Gold between Germany and India</h3><p>Understand VAT, investment-gold sales, EU declaration rules and Indian arrival allowances before travelling.</p><a href="#gold" class="button">Read the gold guide →</a></div>'+'<div class="hero"><div><div class="eyebrow">STEP-BY-STEP GUIDE</div><h2>Sending money to your parents?</h2><p>See the documents to request in India and the steps for Anlage Unterhalt in your German tax return.</p></div><a href="#parentsguide" class="button invert">Open filing guide →</a></div>'+'<div class="grid">'+cardsFlat(['support','gift','accounts','property','residency','pension'])+'</div><div class="note">Moving funds is not the same as earning income or qualifying for a tax deduction. Keep transaction purpose, residency and documentation separate.</div>'}
+function cross(){return title('GERMANY ↔ INDIA','Sending money to India',india.transfer)+quoteForm(india)+guideFlow('transfer')+'<div class="card"><h3>Which Germany–India situation are you planning?</h3><p>Review residence, account changes, income, gifts and return scenarios; compare two transfer quotes.</p><a class="button" href="#taxplan/cross">Open scenario guidance →</a></div>'+'<div class="card" style="margin-bottom:18px"><div class="tag">NEW / TRAVEL & CUSTOMS</div><h3 style="margin-top:10px">Gold between Germany and India</h3><p>Understand VAT, investment-gold sales, EU declaration rules and Indian arrival allowances before travelling.</p><a href="#gold" class="button">Read the gold guide →</a></div>'+'<div class="hero"><div><div class="eyebrow">STEP-BY-STEP GUIDE</div><h2>Sending money to your parents?</h2><p>See the documents to request in India and the steps for Anlage Unterhalt in your German tax return.</p></div><a href="#parentsguide" class="button invert">Open filing guide →</a></div>'+'<div class="grid">'+cardsFlat(['support','gift','accounts','property','residency','pension'])+'</div><div class="note">Moving funds is not the same as earning income or qualifying for a tax deduction. Keep transaction purpose, residency and documentation separate.</div>'}
 function cardsFlat(ids){return ids.map(id=>{const a=articles.find(x=>x.id===id);return '<a class="card link" href="#guide/'+id+'"><span class="icon">↗</span><h3>'+escapeHTML(a.name)+'</h3><p>'+escapeHTML(a.summary)+'</p><span class="arrow">Read guidance →</span></a>'}).join('')}
 
 const fbImmigrationProfiles={
@@ -2941,6 +2950,10 @@ for(const topic of portalTopics){
   if(contentRoute('#'+key,sections,topic))fbStartPages.set(topicHref(topic,key).slice(1),topic.label+' / '+label);
  }
 }
+for(const page of countryPages){
+ const title='Germany ↔ '+page.country.name+' / '+page.label;
+ fbStartPages.set(countryHref(page.country,page.index).slice(1),title);
+}
 function fbStartPageSettings(){
  const preferred=readStartPage(fbStartPages);
  const choices=sections.map(([id,label])=>[id,label]);
@@ -2952,7 +2965,8 @@ function fbUpdateStartPage(){
  const {route:raw,section}=currentPage();
  const page=fbStartPages.has(raw)?raw:(fbStartPages.has(raw.split('/')[0])?raw.split('/')[0]:'overview');
  const scoped=topicHref(currentTopic(),page).slice(1);
- const route=section && fbStartPages.has(scoped)?scoped:page;
+ const international=countryPage(raw);
+ const route=international?countryHref(international.country,international.index).slice(1):section && fbStartPages.has(scoped)?scoped:page;
  const preferred=readStartPage(fbStartPages),selected=route===preferred;
  tools.innerHTML='<button class="fb-start-button" type="button" id="fbStartMark"'+(selected?' disabled':'')+'><span aria-hidden="true">'+(selected?'★':'☆')+'</span> '+(selected?'Your start page':'Make this my start page')+'</button><a class="biglink" href="#settings">Change start page</a><span class="sr" id="fbStartPageStatus" role="status"></span>';
  document.getElementById('fbStartMark').addEventListener('click',()=>fbSaveStartPage(route));
@@ -2985,7 +2999,7 @@ function fbInsightsTopicForSearch(query){
  if(/tax class|steuerklasse|tax return|deduct|lohnsteuer|income tax/.test(q))return 'tax';
  if(/salary|gross|net pay|brutto|netto|payslip|wage/.test(q))return 'salary';
  if(/budget|spend|saving|expense|money manager/.test(q))return 'budget';
- if(/india|nre|nro|cross.border|transfer|inheritance/.test(q))return 'crossborder';
+ if(/india|nre|nro|turkey|türkiye|turkiye|pakistan|nepal|united kingdom|\buk\b|cross.border|transfer|inheritance/.test(q))return 'crossborder';
  if(/move|arrival|anmeldung|registration|rent|housing|return/.test(q))return 'moving';
  if(/language|german word|letter|translation|b1|a1/.test(q))return 'language';
  return 'other';
@@ -3167,8 +3181,10 @@ clearPageFeedback();
 const {route:hash,section:topicId}=currentPage();
 const previous=document.getElementById('atlasTopicNav')?.dataset;
 const [page,id]=hash.split('/');
+const international=countryPage(hash);
 let content='';
-switch(page){
+if(international)content=renderCountryPage(international);
+else switch(page){
 case 'year2027':content=yearGuide;break;case 'anmeldung':content=registrationChecklist;break;case 'overview':content=overview();break;case 'location':content=fbLocationPage();break;case 'news':content=renderNews(expatNews,undefined,id);break;case 'discover':content=discover(fbDiscoverQuery);break;case 'language':content=languagePage(id);break;case 'insights':content=insightsPage();break;
 case 'topic':content=portalTopicPage(id,articles,fbIcon);break;
 case 'taxplan':content=taxPlanningPage(id,state,{title});break;
@@ -3178,9 +3194,10 @@ case 'propertyplan':content=propertyPage();break;case 'invest':content=id==='com
 case 'journeys':content=journeys();break;case 'journey':content=journey(id);break;case 'ask':content=ask();break;case 'feedback':content=feedback();break;
 case 'sources':content=sources();break;case 'privacy':content=privacyPage();break;case 'settings':content=settings();break;default:content=overview();
 }
-document.title=page==='news'?(expatNews.find(item=>item.id===id)?.title||(id==='archive'?'News archive':'Germany Expat Updates'))+' | AtlasEveryday':defaultPageTitle;
+document.title=international?international.label+' · Germany ↔ '+international.country.name+' | AtlasEveryday':page==='news'?(expatNews.find(item=>item.id===id)?.title||(id==='archive'?'News archive':'Germany Expat Updates'))+' | AtlasEveryday':defaultPageTitle;
 if(['guide','healthcompare','everyday','salary','topic'].includes(page))content+=relatedNews(expatNews,'#'+hash);
 $('#content').innerHTML=content;
+if(international||page==='cross')mountCountryTools($('#content'),international);
 if(['tax','salary','taxclasses','doublehousehold','healthcompare'].includes(page)){
  const intro=$('#content .lead')||$('#content h1');
  intro?.insertAdjacentHTML('afterend',fbTaxLocationSuggestion());
@@ -3220,7 +3237,7 @@ if(page==='language'){
  });
 }
 if(page==='feedback')setupFeedbackWidget();
-mountPageFeedback({root:document.getElementById('content'),route:hash,endpoint:feedbackEndpoint,siteKey:turnstileSiteKey});
+mountPageFeedback({root:document.getElementById('content'),route:international?'cross/'+hash.replace('/','-'):hash,endpoint:feedbackEndpoint,siteKey:turnstileSiteKey});
 if(page==='taxplan'||page==='residency')mountTaxPlanning({state,save});
 if(page==='invest'){
  if(id==='compare')mountComparison();else mountInvestmentPlanner({state,save});

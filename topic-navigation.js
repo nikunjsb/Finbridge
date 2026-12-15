@@ -1,5 +1,6 @@
-import { portalTopics } from './portal.js?v=7db2152e7223';
-import { topics as publicPages } from './topic-pages.js?v=b7096e8bd7dd';
+import { countries, countryPage, countryHref, india, tabsForCountry } from './country-data.js?v=964a22083777';
+import { portalTopics } from './portal.js?v=a595e1e2b93f';
+import { topics as publicPages } from './topic-pages.js?v=2edb8868e819';
 
 const escapeHTML = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const home = topic => 'topic/' + topic.id;
@@ -40,15 +41,29 @@ function defaultTopic(route, sections, articles) {
 export function navigationFor(route, { section, sections = [], articles = [], parentTab } = {}) {
   const [page, id] = route.split('/');
   if (['overview','news','discover'].includes(page)) return;
-  const topic = page === 'topic' ? topicById(id) : topicById(section) || defaultTopic(route, sections, articles);
+  const international = countryPage(route);
+  const topic = international ? topicById('crossborder') : page === 'topic' ? topicById(id) : topicById(section) || defaultTopic(route, sections, articles);
   if (!topic) return;
-  const tabs = [[home(topic), 'Overview'], ...topic.tabs];
+  const country = topic.id === 'crossborder' ? international?.country || india : undefined;
+  const tabs = country ? tabsForCountry(country) : [[home(topic), 'Overview'], ...topic.tabs];
   // Details keep their parent highlight. They never add, remove or reorder tabs.
   const exact = tabs.find(([key]) => key === route);
   const family = tabs.find(([key]) => key === page ||
     (['language','taxplan'].includes(page) && key.startsWith(page + '/')));
   const active = exact || family || tabs.find(([key]) => key === parentTab) || tabs[0];
-  return { topic, tabs, active: active[0], exact: Boolean(exact) };
+  return { topic, tabs, active: active[0], exact: Boolean(exact), country };
+}
+
+function countryPicker(country, index, compact = false) {
+  const select = document.createElement('select');
+  select.className = 'abroad-picker';
+  select.setAttribute('aria-label', 'Country paired with Germany');
+  for (const option of countries) {
+    select.add(new Option(compact ? option.short || option.name : option.name,
+      countryHref(option, index), false, option.slug === country.slug));
+  }
+  select.onchange = () => location.assign(new URL(select.value, document.baseURI));
+  return select;
 }
 
 // Scope only Atlas page links. Leave global exits, in-page anchors, external
@@ -111,9 +126,12 @@ export function renderTopicNavigation(route, { section, sections, articles, star
   }
   // The drawer's page list is a separate navigation level, not a sidebar item.
   for (const anchor of document.querySelectorAll('#navigation a.navitem')) {
-    const selected = anchor.hash === '#' + sidebarRoute;
+    if (anchor.hash === '#topic/crossborder') anchor.dataset.section = 'crossborder';
+    const countryLink = anchor.dataset.section === 'crossborder';
+    if (countryLink && nav?.country) anchor.setAttribute('href', countryHref(nav.country));
+    const selected = countryLink ? topic?.id === 'crossborder' : anchor.hash === '#' + sidebarRoute;
     anchor.classList.toggle('active', selected);
-    if (selected) anchor.setAttribute('aria-current', sidebarRoute === route ? 'page' : 'location');
+    if (selected) anchor.setAttribute('aria-current', (nav?.tabs[0][0] || sidebarRoute) === route ? 'page' : 'location');
     else anchor.removeAttribute('aria-current');
   }
   const header = document.createElement('div');
@@ -123,11 +141,13 @@ export function renderTopicNavigation(route, { section, sections, articles, star
   drawer.replaceChildren();
   const breadcrumb = document.getElementById('breadcrumb');
   breadcrumb.textContent = topic?.label || currentTitle;
+  breadcrumb.classList.toggle('abroad-crumb', Boolean(nav?.country));
   if (topic) {
-    const { tabs, active, exact } = nav;
+    const { tabs, active, exact, country } = nav;
     const href = key => topicHref(topic, key);
     const index = tabs.findIndex(([key]) => key === active);
-    const label = escapeHTML(topic.label);
+    const sectionName = country ? 'Germany ↔ ' + country.name : topic.label;
+    const label = escapeHTML(sectionName);
     const links = tabs.map(([key, text]) => link(href(key), text, key === active ? (exact ? 'page' : 'location') : '')).join('');
     const options = tabs.map(([key, text]) => '<option value="' + escapeHTML(key) + '"' +
       (key === route ? ' selected' : '') + '>' + escapeHTML(text) + '</option>').join('');
@@ -142,7 +162,13 @@ export function renderTopicNavigation(route, { section, sections, articles, star
       '<option hidden disabled value=""' + (exact ? '' : ' selected') + '>Choose a page</option>' + options + '</select></label>';
     const select = header.querySelector('select');
     select.onchange = () => location.assign(new URL(href(select.value), document.baseURI));
-    if (page !== 'topic') {
+    if (country) {
+      header.classList.add('abroad-nav');
+      header.querySelector('.atlas-mobile-pages').before(countryPicker(country, index, true));
+      const mobile = document.createElement('span');
+      mobile.textContent = 'Germany ↔ ' + (country.short || country.name);
+      breadcrumb.replaceChildren(mobile, countryPicker(country, index));
+    } else if (page !== 'topic') {
       const current = document.createElement('span');
       if (exact) current.className = 'atlas-breadcrumb-tab';
       current.textContent = ' / ' + (exact ? tabs[index][1] : currentTitle);
@@ -150,7 +176,7 @@ export function renderTopicNavigation(route, { section, sections, articles, star
     }
     if (index > 1) controls.push(link(href(tabs[index-1][0]), 'Previous · ' + tabs[index-1][1]));
     if (index + 1 < tabs.length) controls.push(link(href(tabs[index+1][0]), 'Next · ' + tabs[index+1][1]));
-    if (page !== 'topic') controls.push(link(href(home(topic)), 'Back to ' + topic.label + ' overview'));
+    if (route !== tabs[0][0]) controls.push(link(href(tabs[0][0]), 'Back to ' + sectionName + ' overview'));
     if (page === 'journey') controls.push(link(href('journeys'), 'All journeys'));
     if (page === 'guide') controls.push(link('#discover', 'All topics'));
   }

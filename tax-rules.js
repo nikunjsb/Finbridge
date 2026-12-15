@@ -154,13 +154,18 @@ export function indianResidency(input) {
 }
 
 export function transferQuote(totalDebit, quote) {
+  // Keep the published India worksheet's input contract.
+  return destinationQuote(totalDebit, { ...quote, recipientFee: quote.feeINR }, 'INR');
+}
+
+export function destinationQuote(totalDebit, quote, currency) {
   const debit = nonnegative(totalDebit, 'total EUR debit');
   const feeEUR = nonnegative(quote.feeEUR, 'EUR fee');
-  const rate = nonnegative(quote.rate, 'INR per EUR rate', 1000);
-  const feeINR = nonnegative(quote.feeINR, 'INR deductions');
+  const rate = nonnegative(quote.rate, currency + ' per EUR rate', currency === 'INR' ? 1000 : 100000);
+  const fee = nonnegative(quote.recipientFee, currency + ' deductions');
   if (rate <= 0 || feeEUR > debit) throw Error('Check the quote rate and EUR fee.');
-  const received = cents((debit - feeEUR) * rate - feeINR);
-  if (received < 0) throw Error('INR deductions exceed the converted amount.');
+  const received = cents((debit - feeEUR) * rate - fee);
+  if (received < 0) throw Error(currency + ' deductions exceed the converted amount.');
   return { debit, received, effectiveRate: debit ? received / debit : 0 };
 }
 

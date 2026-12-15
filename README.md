@@ -10,9 +10,15 @@
 AtlasEveryday is a publicly accessible beta, hosted on GitHub Pages. It includes an interactive home page, guide search, arrival/departure journeys, salary and tax class calculators, budget and expense planning, healthcare recognition, immigration guidance and contextual AtlasEveryday AI powered by a separate Cloudflare Worker. These are educational tools, not individualized legal, tax or medical advice.
 
 ## Homepage and topic guides
-The homepage brings a featured arrival guide, three reviewed news updates, four life stages, six topic hubs, practical tools and editorial guide recommendations together. The hubs cover moving, living, work and money, study and family, Germany–India decisions, and calculators/checklists. Each hub links existing explanations, suggested next steps, relevant tools and official starting points.
+The homepage brings a featured arrival guide, three reviewed news updates, four life stages, six topic hubs, practical tools and editorial guide recommendations together. The hubs cover moving, living, work and money, study and family, cross-border decisions, and calculators/checklists. Each hub links existing explanations, suggested next steps, relevant tools and official starting points.
 
 `portal.js` owns this presentation and navigation. The existing article library, calculators, checklist storage and separate services continue to supply the underlying features. News headlines use the existing reviewed news collection and link to the relevant item on the updates page. Search includes the topic hubs. Illustrations are inline SVG; no additional third-party scripts or tracking are needed for the portal.
+
+### Germany ↔ World
+
+The five country guides share one sidebar entry and six ordered tabs. Add a profile and official references in `country-data.js` to extend the list. The country picker keeps the current tab. The original India bookmarks and screening tools stay available. The comparison uses the visitor’s own quotes and makes no live exchange-rate requests. Checklist progress is kept in session storage by country and page.
+
+`country-guides.js` renders the checklists, comparison and public overviews. Run `node tools/version-assets.mjs` to regenerate the guide pages and sitemap. Test with `node --test tests/country-guides.test.mjs`.
 
 ## Investment and savings planner
 `investment-core.js` models initial/monthly contributions, fixed year-end top-ups, annual changes to monthly deposits, beginning/end timing, ongoing balance fees, percentage charges on contributions, inflation, three growth assumptions and a savings-goal calculation. Optional EUR/INR conversion uses a visitor-entered goal-date quote. `investment-planner.js` provides the chart, yearly figures, CSV export, investment-type explainers and explicit browser-local saving for inputs and up to three comparisons.

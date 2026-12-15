@@ -1,3 +1,5 @@
+import { india, tabsForCountry } from './country-data.js?v=964a22083777';
+import { countryIntro, countryLinks } from './country-guides.js?v=75de505ce8dc';
 import { newsArt } from './illustrations.js?v=bda5255e7126';
 import { newsArtKind } from './news-reader.js?v=d29b7ae82878';
 // Editorial navigation over the existing guides and tools. No additional tracking or services.
@@ -69,11 +71,11 @@ export const portalTopics = [
     keywords: 'student study university education master degree spouse married family children childcare benefits'
   },
   {
-    id: 'crossborder', label: 'Germany ↔ India', short: 'Germany ↔ India', icon: 'globe', tone: 'sage',
-    tabs: [["cross", "Money transfers"], ["guide/accounts", "Bank accounts"], ["parentsguide", "Parent support"], ["residency", "Tax residence"], ["journey/return", "Returning to India"]],
-    description: 'Accounts, transfers, family support and planning a return to India.',
-    intro: 'Keep banking status, tax residence and individual transactions separate while preparing the questions and documents that matter.',
-    start: ['cross', 'Understand the cross-border picture', 'Start with accounts, income, family transfers and the decisions you need to review.'],
+    id: 'crossborder', label: 'Germany ↔ World', short: 'Germany ↔ World', icon: 'globe', tone: 'sage',
+    tabs: tabsForCountry(india).slice(1),
+    description: 'Compare transfers and explore banking, tax and moving back for India, Türkiye, the UK, Pakistan and Nepal.',
+    intro: india.intro,
+    start: ['cross', 'How much will arrive?', 'Compare two quotes for the same euro amount, including fees at both ends.'],
     steps: [
       ['guide/accounts', 'Review your bank accounts', 'Understand the differences between NRE, NRO and FCNR(B), and the questions to ask your bank.'],
       ['taxplan/cross', 'Prepare residence and transfer questions', 'Use the supported residency screening and two-quote transfer comparison.'],
@@ -82,7 +84,7 @@ export const portalTopics = [
     guides: ['accounts', 'remittance', 'incoming', 'support', 'gift', 'residency', 'pension', 'property'],
     tools: [['taxplan/cross', 'Residence & transfer planning', 'Screen residence questions and compare transfer quotes.', 'globe'], ['parentsguide', 'Parent-support preparation', 'Organize the eligibility questions and supporting evidence.', 'family'], ['journey/return', 'Return-to-India checklist', 'Track the departure and arrival steps that apply to you.', 'plane']],
     sources: [['Reserve Bank of India', 'https://www.rbi.org.in/'], ['Indian Income Tax Department', 'https://www.incometax.gov.in/'], ['German Pension Insurance', 'https://www.deutsche-rentenversicherung.de/']],
-    keywords: 'india germany cross border nre nro fcnr fema nr rnor ror residency transfer remittance parents pension return'
+    keywords: 'international world germany india turkey turkiye uk pakistan nepal cross border nre nro fcnr fema nr rnor ror residency transfer remittance parents pension return'
   },
   {
     id: 'tools', label: 'Calculators & checklists', short: 'Tools', icon: 'chart', tone: 'blue',
@@ -135,7 +137,7 @@ export function portalHome({ articles, news, icons }) {
     ['journey/return', '04', 'Leaving or returning', 'Close one chapter and prepare the next.']
   ];
   return '<div class="atlas-portal"><nav class="atlas-topic-nav" aria-label="Browse topics">' + portalTopics.map(topic => '<a href="' + topicHref(topic) + '">' + esc(topic.short) + '</a>').join('') + '</nav>' +
-    '<div class="atlas-home-intro"><div class="eyebrow">ATLASEVERYDAY / GERMANY · DEUTSCHLAND</div><h1>Your everyday guide to Germany.</h1><p>Practical help with moving, living and managing money — with extra guidance for Germany–India decisions.</p><form id="fbOverviewQuestionForm" class="fb-question-search atlas-home-search" role="search"><label class="sr" for="fbOverviewQuestion">Ask AtlasEveryday</label><input id="fbOverviewQuestion" name="question" maxlength="200" required placeholder="What would you like help with? Try salary, PR or moving…" autocomplete="off"><button class="button" type="submit" aria-label="Find matching guidance">' + icons('search') + '</button></form><div id="fbOverviewQuestionResult" class="atlas-search-result" role="status"></div><small>Search guides and tools on your device. Contextual AI is available inside selected guides.</small></div>' +
+    '<div class="atlas-home-intro"><div class="eyebrow">ATLASEVERYDAY / GERMANY · DEUTSCHLAND</div><h1>Your everyday guide to Germany.</h1><p>Practical help with moving, living and managing money in Germany and across borders.</p><form id="fbOverviewQuestionForm" class="fb-question-search atlas-home-search" role="search"><label class="sr" for="fbOverviewQuestion">Ask AtlasEveryday</label><input id="fbOverviewQuestion" name="question" maxlength="200" required placeholder="What would you like help with? Try salary, PR or moving…" autocomplete="off"><button class="button" type="submit" aria-label="Find matching guidance">' + icons('search') + '</button></form><div id="fbOverviewQuestionResult" class="atlas-search-result" role="status"></div><small>Search guides and tools on your device. Contextual AI is available inside selected guides.</small></div>' +
     '<div class="atlas-front-grid"><a class="atlas-feature" href="#journey/newcomer"><div class="atlas-feature-art">' + neighbourhood + '</div><div class="atlas-feature-copy"><span class="eyebrow">THE STARTER GUIDE</span><h2>A new country.<br>A clearer next step.</h2><p>Housing, registration, banking and the everyday essentials. Put your first months in Germany into a practical plan.</p><span class="atlas-text-link">Start your arrival checklist ' + arrow + '</span></div></a><section class="atlas-news-panel" aria-labelledby="atlasLatestHeading"><div class="atlas-news-heading"><div class="atlas-news-title">' + newsArt(updates.length ? newsArtKind(updates[0]) : 'paper') + '<h2 id="atlasLatestHeading">Latest updates</h2></div><a href="news/" class="biglink">All news →</a></div><p class="atlas-news-review">' + (latestPublished ? 'Latest article published ' + esc(latestPublished) + ' · ' : '') + 'Read in English</p>' + updates.map(item => '<article class="atlas-news-item"><div class="atlas-news-meta">' + esc(item.category) + ' <span>· ' + esc(item.status) + '</span></div><h3><a href="news/' + esc(item.id) + '/">' + esc(item.title) + '</a></h3><p>' + esc(item.effective) + '</p></article>').join('') + '<small class="atlas-editorial-note">Each article links to its original sources.</small></section></div>' +
     '<section aria-labelledby="atlasJourneyHeading"><div class="atlas-section-heading"><div><span class="eyebrow">START WHERE YOU ARE</span><h2 id="atlasJourneyHeading">Your life in Germany, step by step.</h2></div><a href="#journeys" class="biglink">All checklists →</a></div><div class="atlas-stage-grid">' + stages.map(([route, number, name, description]) => '<a class="atlas-stage-card" href="#' + route + '"><span class="atlas-stage-number">' + number + '</span><h3>' + esc(name) + '</h3><p>' + esc(description) + '</p>' + arrow + '</a>').join('') + '</div></section>' +
     '<section aria-label="Explore by topic">' + heading('Find your topic', '#discover', 'Search all guides →') + portalTopicCards(icons) + '</section>' +
@@ -143,19 +145,20 @@ export function portalHome({ articles, news, icons }) {
       ['salary', 'What could my take-home pay be?', 'Estimate a regular monthly German payslip.', 'wallet'],
       ['taxplan/finder', 'What should I prepare for tax?', 'Find topics to review and keep the right evidence.', 'receipt'],
       ['budget', 'Where is my money going?', 'Plan spending and track entries on this device.', 'chart'],
-      ['taxplan/cross', 'How do I compare a transfer?', 'Review two quotes and your residence questions.', 'globe']
+      ['topic/crossborder/cross', 'How do I compare a transfer?', 'Choose a country and compare two quotes after fees.', 'globe']
     ].map(item => linkCard(item, icons)).join('') + '</div></section>' +
     '<section aria-label="Recommended guides">' + heading('Worth a closer look', '#discover', 'All guides →') + '<p class="atlas-section-caption">A few editorial starting points from our guide library.</p>' + guideCards(['salary', 'housing', 'accounts'], articles, icons) + '</section>' +
-    '<aside class="atlas-cross-callout"><span class="atlas-small-icon">' + icons('globe') + '</span><div><span class="eyebrow">TWO COUNTRIES, CONNECTED</span><h2>Life between Germany and India.</h2><p>Bank accounts, family support, transfers and your plans for the future — brought together in one place.</p></div><a class="button" href="#topic/crossborder">Explore Germany ↔ India ' + arrow + '</a></aside>' +
+    '<aside class="atlas-cross-callout"><span class="atlas-small-icon">' + icons('globe') + '</span><div><span class="eyebrow">Germany ↔ World</span><h2>Which country connects you to Germany?</h2><p>Compare transfer quotes, check your accounts or prepare to move back.</p>' + countryLinks() + '</div></aside>' +
     '<div class="atlas-home-foot"><p>Educational guidance. Read each tool’s assumptions and verify current official rules.</p><a href="#feedback" class="biglink">Help us make the next guide better →</a></div></div>';
 }
 
 export function portalTopicPage(id, articles, icons) {
   const topic = portalTopics.find(item => item.id === id);
   if (!topic) return '<div class="atlas-portal"><a href="#discover" class="biglink">← Explore all topics</a><h1 class="h1">Choose a topic</h1><p class="lead">That topic could not be found. Choose one of the guides below.</p>' + portalTopicCards(icons) + '</div>';
-  return '<div class="atlas-portal atlas-topic-page">' +
+  const intro = id === 'crossborder' ? countryIntro(india) :
     '<div class="atlas-topic-intro"><span class="atlas-topic-icon atlas-tone-' + topic.tone + '">' + icons(topic.icon) + '</span><div class="eyebrow">ATLASEVERYDAY / TOPIC GUIDE</div><h1>' + esc(topic.label) + '</h1><p>' + esc(topic.intro) + '</p></div>' +
-    '<section class="atlas-topic-start atlas-tone-' + topic.tone + '"><div><span class="eyebrow">A GOOD PLACE TO START</span><h2>' + esc(topic.start[1]) + '</h2><p>' + esc(topic.start[2]) + '</p></div><a class="button" href="#' + esc(topic.start[0]) + '">Start here →</a></section>' +
+    '<section class="atlas-topic-start atlas-tone-' + topic.tone + '"><div><span class="eyebrow">A GOOD PLACE TO START</span><h2>' + esc(topic.start[1]) + '</h2><p>' + esc(topic.start[2]) + '</p></div><a class="button" href="#' + esc(topic.start[0]) + '">Start here →</a></section>';
+  return '<div class="atlas-portal atlas-topic-page">' + intro +
     '<section aria-label="Suggested steps">' + heading('Find your next step') + '<ol class="atlas-next-steps">' + topic.steps.map(([route, name, description], i) => '<li><span class="atlas-step-count">' + (i + 1) + '</span><div><h3><a href="#' + esc(route) + '">' + esc(name) + ' ' + arrow + '</a></h3><p>' + esc(description) + '</p></div></li>').join('') + '</ol></section>' +
     '<section aria-label="Topic guides">' + heading('Understand the essentials', '#discover', 'Search the full library →') + guideCards(topic.guides, articles, icons) + '</section>' +
     '<section class="atlas-tool-section" aria-label="Related tools">' + heading('Put it into practice') + '<div class="atlas-tool-grid">' + topic.tools.map(item => linkCard(item, icons)).join('') + '</div></section>' +

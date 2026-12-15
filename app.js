@@ -1,10 +1,11 @@
-import { renderTopicNavigation } from './topic-navigation.js?v=845b9b868fae';
+import { comparisonHTML, mountComparison } from './investment-comparison.js?v=12f7cd5968a0';
+import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=c80fcb2eee10';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=36c9fa163bf7';
 import { mountCampusFinder } from './student-city-apps.js?v=715de7a81c34';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
 import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=32c27cd249e4';
 import { yearLink, filingReminder, mountYearGuide, yearGuide } from './year-change.js?v=cb0af2f8ddae';
-import { registrationChecklist } from './topic-pages.js?v=cc8d253c4257';
+import { registrationChecklist } from './topic-pages.js?v=b7096e8bd7dd';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
 import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=d29b7ae82878';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=a70691fcdc7a';
@@ -25,7 +26,7 @@ import { calculateExpenseCore } from './expense-rules.js?v=8a74b78a1ea1';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=d0f9ef0e481f';
 import { payrollYears, taxClassSocial2026, employeeHealthAnnual } from './financial-core.js?v=80642bb0fbad';
 import { extraArticles } from './content.js?v=3c7a749543bd';
-import { moneyCheckItems, moneyCheckPage, moneyCheckProgress, moneyNextSteps, householdEvidence, departureEvidence, moneyEvidencePanel, payslipGuide, healthHouseholdReview } from './money-guidance.js?v=16cb6f8729ad';
+import { moneyCheckItems, moneyCheckPage, moneyCheckProgress, moneyNextSteps, householdEvidence, departureEvidence, moneyEvidencePanel, payslipGuide, healthHouseholdReview } from './money-guidance.js?v=0eab5220322c';
 import { glossary, conceptBridge } from './language-data.js?v=d8d6e7ff2a22';
 import { feedbackEndpoint, turnstileSiteKey } from './feedback-config.js?v=e95f1804c02e';
 import { locationTrialEndpoint } from './location-config.js?v=a4d8404b441d';
@@ -154,8 +155,11 @@ function glossaryMatches(q){
 const found=glossaryResults(q,10);if(!found.length)return '<p class="muted">No close glossary match yet. You can suggest a missing term.</p><a class="button secondary" href="#feedback">Suggest this term →</a>';
 return '<div class="grid two">'+found.map(glossaryCard).join('')+'</div>';
 }
-function languagePage(){
-return title('DEUTSCH ↔ ENGLISH','Understand German financial language','Search German or English terms, common misspellings, and similar expressions. Each entry explains the concept and what to do next.')+privacyNote('temporary')+courseFinder()+
+function languagePage(part){
+const intro=part==='courses'
+ ? title('LIVING IN GERMANY / LANGUAGE','German courses','Choose a city for classroom courses or compare online options. You can also look up German terms and letters below.')
+ : title('DEUTSCH ↔ ENGLISH','Understand German financial language','Search German or English terms, common misspellings, and similar expressions. Each entry explains the concept and what to do next.');
+return intro+privacyNote('temporary')+courseFinder()+
 '<div class="card" id="languageGlossary"><form id="languageSearchForm" class="language-search"><label class="field" style="flex:1">Search terms in German or English<input id="languageQuery" name="query" placeholder="Try: Unterhaltserklärung, Werbungskosten, tax assessment" maxlength="160" autocomplete="off"></label><button class="button" type="submit">Find explanation →</button></form><div id="languageResults" style="margin-top:19px">'+glossaryMatches('')+'</div></div>'+
 "<div class=\"card\"><h3 id=\"languageExams\">Take a German exam</h3><p>Enter your city or postcode in the <a href=\"https://www.telc.net/en/language-examinations/find-a-telc-examination-centre/\">telc exam-centre finder</a>, or choose your city and level from the <a href=\"https://www.goethe.de/ins/de/en/m/prf/ort.html\">Goethe exam locations</a>.</p><p>In Mannheim, check <a href=\"https://www.goethe.de/ins/de/en/prf/ort/man.html\">Goethe exam dates and booking</a>. Confirm the certificate you need before booking and check fees and available places with the centre.</p></div>"+
 '<div class="sectionhead"><h2 id="languageConcepts">India ↔ Germany concept bridge</h2></div><div class="grid two">'+conceptBridge.map(([india,germany,note])=>'<div class="card" style="padding:20px"><div class="tag">INDIA</div><h3 style="margin:8px 0">'+escapeHTML(india)+'</h3><div class="tag" style="margin:10px 0">GERMANY</div><b>'+escapeHTML(germany)+'</b><p style="margin:10px 0 0">'+escapeHTML(note)+'</p></div>').join('')+'</div>'+
@@ -166,7 +170,7 @@ function termPage(token){
 const t=glossary.find(x=>x.de===token)||glossaryResults(token,1)[0];
 if(!t)return title('LANGUAGE BRIDGE','Term not found','Try searching for another term.')+'<a class="button" href="#language">Search glossary →</a>';
 const target=t.link.startsWith('guide/')?'#'+t.link:'#'+t.link;
-return '<a href="#language" class="biglink">← Back to Language Bridge</a><div style="margin-top:24px">'+title('GERMAN TERM',t.de,t.en)+'</div>'+
+return title('GERMAN TERM',t.de,t.en)+'<a href="#language" class="biglink">← Back to Language Bridge</a>'+
 '<div class="card guidebody"><h2>What does it mean?</h2><p>'+escapeHTML(t.meaning)+'</p><h2>Auf Deutsch — einfach erklärt</h2><p lang="de">'+escapeHTML(t.deMeaning)+'</p><h2>What should you do?</h2><p>'+escapeHTML(t.action)+'</p><div class="note">General explanation, not a translation of any specific legal determination. Forms and rules depend on your individual circumstances and tax year.</div><a class="button" href="'+escapeHTML(target)+'">Open related AtlasEveryday guide →</a></div>';
 }
 const letterPhrases=[
@@ -1514,8 +1518,8 @@ if(target)target.textContent=message;
 }
 function fbGoToLocationGuide(){
 if(fbGeoState.country==='Germany'&&fbGeoState.state){
-location.hash='#taxclasses';
-}else if(fbGeoState.country==='India'){location.hash='#cross'}
+location.assign(inSection('taxclasses'));
+}else if(fbGeoState.country==='India'){location.assign(inSection('cross'))}
 else location.hash='#location';
 }
 function fbUpdateLocationHeader(){
@@ -1772,7 +1776,7 @@ const a=articles.find(x=>x.id===id);if(!a)return discover();
 const preparationTool=['commute','homeoffice','equipment','training'].includes(id)?'work':id==='household'?'household':'';
 const preparationLink=preparationTool?'<p><a class="button secondary" href="#taxplan/'+preparationTool+'">Open '+(preparationTool==='work'?'detailed work-expense':'household-services')+' worksheet →</a></p>':'';
 const references=(a.sources||[]).map(([label,url])=>'<p><a class="biglink" href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(label)+' ↗</a></p>').join('');
-return '<a href="#discover" class="biglink">← Back to all topics</a><div style="margin-top:26px">'+title(a.cat.toUpperCase(),' '+a.name,a.summary)+'</div>'+preparationLink+(id==='housing'?rentingSteps:'')+'<article class="card guidebody"><h2>Understand the topic</h2><p>'+escapeHTML(a.overview)+'</p><h2>Questions and evidence to check</h2><ol>'+a.checks.map(x=>'<li>'+escapeHTML(x)+'</li>').join('')+'</ol><div class="note"><b>Important:</b> '+escapeHTML(a.caution)+'</div><h2>Where to verify</h2><p>Open relevant official sources and check publication/effective dates before relying on any numerical rule.</p>'+references+(a.reviewed?'<p class="muted">Reviewed '+escapeHTML(a.reviewed)+'. '+escapeHTML(a.applicability||'Confirm the rules for the relevant year and your circumstances.')+'</p>':'')+'<div class="listrow"><a class="biglink" href="#sources">Official source directory →</a></div>'+(id==='accounts'?'<div class="note"><b>Official banking source:</b> <a class="biglink" href="https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=3" target="_blank" rel="noopener noreferrer">RBI FAQs on NRE, NRO and FCNR(B) ↗</a></div>':'')+'</article><div class="sectionhead"><h2>Continue exploring</h2></div><div class="row fb-money-actions"><a href="#moneycheck" class="button secondary">Review my next actions →</a><a href="#ask" class="button">Ask or suggest a missing topic →</a></div>';
+return title(a.cat.toUpperCase(),a.name,a.summary)+preparationLink+(id==='housing'?rentingSteps:'')+'<article class="card guidebody"><h2>Understand the topic</h2><p>'+escapeHTML(a.overview)+'</p><h2>Questions and evidence to check</h2><ol>'+a.checks.map(x=>'<li>'+escapeHTML(x)+'</li>').join('')+'</ol><div class="note"><b>Important:</b> '+escapeHTML(a.caution)+'</div><h2>Where to verify</h2><p>Open relevant official sources and check publication/effective dates before relying on any numerical rule.</p>'+references+(a.reviewed?'<p class="muted">Reviewed '+escapeHTML(a.reviewed)+'. '+escapeHTML(a.applicability||'Confirm the rules for the relevant year and your circumstances.')+'</p>':'')+'<div class="listrow"><a class="biglink" href="#sources">Official source directory →</a></div>'+(id==='accounts'?'<div class="note"><b>Official banking source:</b> <a class="biglink" href="https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=3" target="_blank" rel="noopener noreferrer">RBI FAQs on NRE, NRO and FCNR(B) ↗</a></div>':'')+'</article><div class="sectionhead"><h2>Continue exploring</h2></div><div class="row fb-money-actions"><a href="#moneycheck" class="button secondary">Review my next actions →</a><a href="#ask" class="button">Ask or suggest a missing topic →</a></div>';
 }
 
 const expenseCategoryGuides={"Commuting":{"heading":"Commuting to your first workplace","text":"Enter your one-way distance and qualifying office days in the commuting calculator below. Keep train, bus and taxi spending separately for your personal budget. Ordinary travel spending is not automatically added to the distance-based tax allowance.","proof":"Office attendance log; distance; tickets; employer subsidies."},"Home office":{"heading":"Days worked mainly from home","text":"Track eligible home-working days, not just electricity or internet costs. The statutory daily allowance has an annual cap and special conditions; check the selected tax year.","proof":"Home-office dates; work arrangements; employer reimbursements."},"Work equipment":{"heading":"Items needed for your job","text":"Examples: laptop, monitor, keyboard, desk, office chair, headset, professional software and tools. Only the work-related share may count, and expensive assets can require different treatment.","proof":"Purchase invoice; purchase date; work-use percentage."},"Professional education":{"heading":"Learning related to your work","text":"Examples: professional courses, seminars, exams, specialist books, and eligible travel for training. Distinguish continuing professional education from initial education.","proof":"Course invoices; exam receipts; employer reimbursements."},"Business travel":{"heading":"Trips away from your usual workplace","text":"Examples: eligible business-trip train fares, mileage, hotels, parking and meal allowances. These use different rules from ordinary home-to-first-workplace commuting.","proof":"Trip purpose; dates; tickets; receipts; reimbursement amounts."},"Insurance":{"heading":"Potentially relevant insurance contributions","text":"Examples: qualifying health, long-term-care and liability insurance contributions. Some are special expenses (Sonderausgaben), not employee work expenses, and limits differ.","proof":"Annual provider certificates; contribution amounts; tax year."},"Support to family":{"heading":"Financial support to eligible relatives","text":"Examples: qualifying support to dependent relatives, including possible cross-border family support. Eligibility, income and asset checks, proof of payments and country-specific limits may apply. Not every family transfer is deductible.","proof":"Bank transfer evidence; relationship; recipient finances; required declarations."},"Other":{"heading":"Other expenses to review","text":"Examples: eligible job applications, union dues or professional memberships. Specify the expense and check its legal category before claiming; general personal spending is not automatically deductible.","proof":"Receipt; date; purpose; relevant tax year."}};
@@ -2769,7 +2773,7 @@ const audience=state.returnAudience||'employee';
 const groups=returnIndiaGroups.filter(x=>['prepare','departure','after',audience].includes(x.id));
 const count=groups.reduce((sum,g)=>sum+g.items.length,0);
 const done=groups.reduce((sum,g)=>sum+g.items.filter(t=>state['return:'+t[0]]).length,0);
-return '<a href="#journeys" class="biglink">← All journeys</a><div style="margin-top:24px">'+title('LIFE JOURNEY / RELOCATION','Moving back to India','A practical checklist for winding down life in Germany and restarting in India. Review requirements based on your residency, employment and financial situation.')+'</div>'+
+return title('LIFE JOURNEY / RELOCATION','Moving back to India','A practical checklist for winding down life in Germany and restarting in India. Review requirements based on your residency, employment and financial situation.')+
 '<div class="card"><label class="field">I am returning as<select id="returnAudience"><option value="employee" '+(audience==='employee'?'selected':'')+'>Employee / Blue Card or permanent residence holder</option><option value="student" '+(audience==='student'?'selected':'')+'>Student or recent graduate</option></select></label><div class="row" style="justify-content:flex-start;gap:10px;margin-top:15px"><span class="pill">'+done+' of '+count+' completed</span><span class="muted">Progress stays in this browser</span></div></div>'+privacyNote('saved')+
 groups.map(group=>'<div class="sectionhead"><h2>'+escapeHTML(group.name)+'</h2><span class="pill">'+group.items.filter(t=>state['return:'+t[0]]).length+' / '+group.items.length+'</span></div><div class="card fb-journey-card">'+fbSteps(group.items,'return',fbReturnIcons)+'</div>').join('')+
 '<div class="sectionhead"><h2>Key details people often miss</h2></div><div class="grid two">'+
@@ -2798,7 +2802,7 @@ function newcomerJourney(){
  const allTasks=enabled.flatMap(g=>g.items);
  const count=allTasks.length;
  const done=allTasks.filter(x=>state['newcomer:'+x[0]]).length;
- return '<a href="#journeys" class="biglink">← All journeys</a><div style="margin-top:24px">'+title('LIFE JOURNEY / FIRST 90 DAYS','Just arrived in Germany','A practical checklist for arriving, settling in, arranging services and preparing important documents. Choose the situation that matches you.')+'</div>'+
+ return title('LIFE JOURNEY / FIRST 90 DAYS','Just arrived in Germany','A practical checklist for arriving, settling in, arranging services and preparing important documents. Choose the situation that matches you.')+
  '<div class="card"><div class="grid two"><label class="field">I am arriving as<select id="newcomerAudience">'+newcomerOptions.map(([id,label])=>'<option value="'+id+'" '+(audience===id?'selected':'')+'>'+escapeHTML(label)+'</option>').join('')+'</select></label>'+
  '<label class="field">Who is moving with me?<select id="newcomerCompanions">'+[['alone','Just me'],['partner','With my partner'],['children','With children / family']].map(([id,label])=>'<option value="'+id+'" '+(companions===id?'selected':'')+'>'+label+'</option>').join('')+'</select></label></div>'+
  (audience==='jobseeker'?'<p><a class="biglink" href="guides/opportunity-card/">Read the Opportunity Card guide for jobseekers →</a></p>':'')+
@@ -2827,7 +2831,7 @@ if(id==='return')return returnIndiaJourney();
 const data=legacyJourneyData.find(item=>item[0]===id);
 if(!data)return journeys();
 const [_,label,steps]=data;
-return privacyNote('saved')+'<a href="#journeys" class="biglink">← All journeys</a><div style="margin-top:24px">'+title('LIFE JOURNEY',label,'Follow the steps at your own pace. The checklist is general guidance.')+'</div>'+
+return title('LIFE JOURNEY',label,'Follow the steps at your own pace. The checklist is general guidance.')+privacyNote('saved')+
 '<div class="card fb-journey-card"><div class="fb-steps">'+steps.map((step,i)=>'<label class="fb-step"><input type="checkbox" data-journey="'+id+':'+i+'" '+(state['j:'+id+':'+i]?'checked':'')+'/><span class="fb-step-icon">'+fbIcon(id==='support'?'family':'checklist')+'</span><span class="fb-step-copy"><b>'+escapeHTML(step)+'</b></span></label>').join('')+'</div></div>'+
 '<div class="sectionhead"><h2>Continue researching</h2></div>'+cards(articles.filter(item=>id==='support'?['support','gift'].includes(item.id):['etf','salary'].includes(item.id)));
 }
@@ -2922,10 +2926,21 @@ const fbStartPages=new Map([
  ...articles.map(a=>['guide/'+a.id,a.name]),
  ...portalTopics.map(t=>['topic/'+t.id,t.label]),
  ['anmeldung','Address registration'],
+ ['language/courses','German courses'],
+ ['year2027','Germany 2027'],
+ ['invest/compare','Investments and income tax'],
  ['journey/newcomer','Just arrived in Germany'],
  ...legacyJourneyData.map(([id,label])=>['journey/'+id,label]),
  ...[['prepare','Find your situation / ELSTER'],['finder','Find tax opportunities'],['work','Work expenses'],['parents','Parent support'],['household','Household services'],['checks','Insurance & donations'],['cases','Family & studies'],['cross','Germany–India tax preparation'],['export','Adviser pack'],['effect','Tax effect']].map(([id,label])=>['taxplan/'+id,label])
 ]);
+// Save a tab in the section where the reader marked it. Only published
+// routes and known sections can become start-page preferences.
+const scopedPages=[...fbStartPages];
+for(const topic of portalTopics){
+ for(const [key,label] of scopedPages){
+  if(contentRoute('#'+key,sections,topic))fbStartPages.set(topicHref(topic,key).slice(1),topic.label+' / '+label);
+ }
+}
 function fbStartPageSettings(){
  const preferred=readStartPage(fbStartPages);
  const choices=sections.map(([id,label])=>[id,label]);
@@ -2934,8 +2949,10 @@ function fbStartPageSettings(){
 }
 function fbUpdateStartPage(){
  const tools=document.getElementById('fbStartPageTools');if(!tools)return;
- const raw=location.hash.replace(/^#\/?/,'')||document.body.dataset.page||'overview';
- const route=fbStartPages.has(raw)?raw:(fbStartPages.has(raw.split('/')[0])?raw.split('/')[0]:'overview');
+ const {route:raw,section}=currentPage();
+ const page=fbStartPages.has(raw)?raw:(fbStartPages.has(raw.split('/')[0])?raw.split('/')[0]:'overview');
+ const scoped=topicHref(currentTopic(),page).slice(1);
+ const route=section && fbStartPages.has(scoped)?scoped:page;
  const preferred=readStartPage(fbStartPages),selected=route===preferred;
  tools.innerHTML='<button class="fb-start-button" type="button" id="fbStartMark"'+(selected?' disabled':'')+'><span aria-hidden="true">'+(selected?'★':'☆')+'</span> '+(selected?'Your start page':'Make this my start page')+'</button><a class="biglink" href="#settings">Change start page</a><span class="sr" id="fbStartPageStatus" role="status"></span>';
  document.getElementById('fbStartMark').addEventListener('click',()=>fbSaveStartPage(route));
@@ -2988,8 +3005,8 @@ const atlas = mountAtlas({
   report:(topic,outcome)=>fbInsightsSend('ai_question',fbInsightsTopicForRoute(topic),outcome),
   openCalculator(page,values) {
     atlasTransfer={page,values};
-    if(location.hash==='#'+page) render();
-    else location.hash=page;
+    if(currentPage().route===page) render();
+    else location.assign(inSection(page));
   }
 });
 function applyAtlasTransfer(page){
@@ -3020,6 +3037,7 @@ function fbFocusContent(scroll=false){
  if(scroll)target.scrollIntoView({block:'start'});
 }
 function fbInitNavigation(){
+ watchTopicLinks(document.getElementById('content'),sections);
  const sidebar=document.getElementById('fbSidebar');
  const toggle=document.getElementById('fbMenuToggle');
  const close=document.getElementById('fbNavClose');
@@ -3127,30 +3145,46 @@ function fbInitNavigation(){
  window.addEventListener('hashchange',()=>{
   closeMobile(false);
   render();
-  if(!location.hash.startsWith('#immigration/'))window.scrollTo(0,0);
+  if(!currentPage().route.startsWith('immigration/'))window.scrollTo({top:0,left:0,behavior:'instant'});
   fbFocusContent();
  });
  sync();
 }
 
+function currentPage(){
+ const raw=location.hash.replace(/^#\/?/,'')||document.body.dataset.page||'overview';
+ return readTopicRoute(decodeURIComponent(raw));
+}
+function currentTopic(){
+ const id=document.getElementById('atlasTopicNav')?.dataset.section;
+ return portalTopics.find(t=>t.id===id);
+}
+function inSection(route){
+ return new URL(topicHref(currentTopic(),route),document.baseURI);
+}
 function render(){
 clearPageFeedback();
-const hash=decodeURIComponent(location.hash.replace(/^#\/?/,'')||document.body.dataset.page||'overview');
+const {route:hash,section:topicId}=currentPage();
+const previous=document.getElementById('atlasTopicNav')?.dataset;
 const [page,id]=hash.split('/');
 let content='';
 switch(page){
-case 'year2027':content=yearGuide;break;case 'anmeldung':content=registrationChecklist;break;case 'overview':content=overview();break;case 'location':content=fbLocationPage();break;case 'news':content=renderNews(expatNews,undefined,id);break;case 'discover':content=discover(fbDiscoverQuery);break;case 'language':content=languagePage();break;case 'insights':content=insightsPage();break;
+case 'year2027':content=yearGuide;break;case 'anmeldung':content=registrationChecklist;break;case 'overview':content=overview();break;case 'location':content=fbLocationPage();break;case 'news':content=renderNews(expatNews,undefined,id);break;case 'discover':content=discover(fbDiscoverQuery);break;case 'language':content=languagePage(id);break;case 'insights':content=insightsPage();break;
 case 'topic':content=portalTopicPage(id,articles,fbIcon);break;
 case 'taxplan':content=taxPlanningPage(id,state,{title});break;
 case 'moneycheck':content=moneyCheckPage(state.moneyCheck,{title});break;
 case 'guide':content=guide(id);break;case 'term':content=termPage(id);break;case 'parentsguide':content=parentsGuide();break;case 'tax':content=tax();break;case 'taxguide':content=taxguide();break;case 'taxclasses':content=taxClasses();break;case 'salary':content=salaryPage();break;case 'healthcompare':content=healthCompare();break;case 'doublehousehold':content=doubleHousehold();break;case 'budget':content=budget();break;
-case 'propertyplan':content=propertyPage();break;case 'invest':content=invest();break;case 'everyday':content=fbEverydayGermanyPage();break;case 'healthaccess':content=fbHealthcareAccessPage();break;case 'healthcare':content=fbHealthcareGuide();break;case 'immigration':content=immigrationGuide();break;case 'cross':content=cross();break;case 'gold':content=goldGuide();break;case 'residency':content=residency();break;
+case 'propertyplan':content=propertyPage();break;case 'invest':content=id==='compare'?comparisonHTML:invest();break;case 'everyday':content=fbEverydayGermanyPage();break;case 'healthaccess':content=fbHealthcareAccessPage();break;case 'healthcare':content=fbHealthcareGuide();break;case 'immigration':content=immigrationGuide();break;case 'cross':content=cross();break;case 'gold':content=goldGuide();break;case 'residency':content=residency();break;
 case 'journeys':content=journeys();break;case 'journey':content=journey(id);break;case 'ask':content=ask();break;case 'feedback':content=feedback();break;
 case 'sources':content=sources();break;case 'privacy':content=privacyPage();break;case 'settings':content=settings();break;default:content=overview();
 }
 document.title=page==='news'?(expatNews.find(item=>item.id===id)?.title||(id==='archive'?'News archive':'Germany Expat Updates'))+' | AtlasEveryday':defaultPageTitle;
 if(['guide','healthcompare','everyday','salary','topic'].includes(page))content+=relatedNews(expatNews,'#'+hash);
-$('#content').innerHTML=(['tax','salary','taxclasses','doublehousehold','healthcompare'].includes(page)?fbTaxLocationSuggestion():'')+content;
+$('#content').innerHTML=content;
+if(['tax','salary','taxclasses','doublehousehold','healthcompare'].includes(page)){
+ const intro=$('#content .lead')||$('#content h1');
+ intro?.insertAdjacentHTML('afterend',fbTaxLocationSuggestion());
+}
 if(page==='year2027')mountYearGuide();
 if(['overview','salary','healthcompare','immigration','taxguide','taxplan/prepare'].includes(hash)){
  const heading=$('#content h1')||$('#content');
@@ -3177,7 +3211,7 @@ if(page==='healthcare'){
 if(page==='news')mountNewsFilters(expatNews);
 if(page==='language'){
  mountCourseFinder();
- const sections={courses:'germanCourses',exams:'languageExams',glossary:'languageGlossary',letters:'languageLetters',concepts:'languageConcepts'};
+ const sections={exams:'languageExams',glossary:'languageGlossary',letters:'languageLetters',concepts:'languageConcepts'};
  const section=document.getElementById(sections[id]);
  if(section)requestAnimationFrame(()=>{
   section.setAttribute('tabindex','-1');
@@ -3188,13 +3222,16 @@ if(page==='language'){
 if(page==='feedback')setupFeedbackWidget();
 mountPageFeedback({root:document.getElementById('content'),route:hash,endpoint:feedbackEndpoint,siteKey:turnstileSiteKey});
 if(page==='taxplan'||page==='residency')mountTaxPlanning({state,save});
-if(page==='invest')mountInvestmentPlanner({state,save});if(page==='propertyplan')mountPropertyPlanner({state,save});
+if(page==='invest'){
+ if(id==='compare')mountComparison();else mountInvestmentPlanner({state,save});
+}
+if(page==='propertyplan')mountPropertyPlanner({state,save});
 if(page==='immigration')fbImmigrationToolResult();if(page==='healthcare')fbHealthcareResult();if(page==='salary'&&!transferred)salaryCalculate();
 if(page==='tax'){updateExpensePreview();mountExpenseWorkspace({state,save,render,updateExpenseFields,updateExpensePreview});}if(page==='doublehousehold')mountRelocation({state,save});if(page==='taxclasses'){updateTaxHealthOption();renderTaxClassResults();}if(page==='healthcompare')renderHealthCompare();
 const locationTab=document.getElementById('fbLocationButton');if(locationTab)locationTab.hidden=(page==='overview');
-renderTopicNavigation(hash,{sections,articles,startPages:fbStartPages});
-fbUpdateStartPage();
 applyPageAccents($('#content'),page,id,portalTopics,articles);
+renderTopicNavigation(hash,{section:topicId,sections,articles,startPages:fbStartPages,previous});
+fbUpdateStartPage();
 if(page==='guide' && id===appsGuide.id)mountCampusFinder($('#content'));
 mountIllustrations($('#content'));
 }
@@ -3271,7 +3308,7 @@ if(e.target.id==='fbDiscoverClear'){fbDiscoverQuery='';render();document.getElem
 if(e.target.id==='financeCsv'){fbFinanceCsv();return}
 if(e.target.id==='financeUseSalary'){if(!Number.isFinite(state.salaryEstimatedNet))return;state.budget.income=state.salaryEstimatedNet;save();render();return}
 if(e.target.dataset.financeDelete!==undefined){const id=e.target.dataset.financeDelete;state.financeTransactions=fbFinanceRecords().filter(x=>x.id!==id);save();render();return}
-if(e.target.id==='salaryToBudget'){if(!Number.isFinite(state.salaryEstimatedNet))return;state.budget.income=state.salaryEstimatedNet;save();location.assign(new URL('#budget',document.baseURI));return}
+if(e.target.id==='salaryToBudget'){if(!Number.isFinite(state.salaryEstimatedNet))return;state.budget.income=state.salaryEstimatedNet;save();location.assign(inSection('budget'));return}
 if(e.target.id==='recalculateExpense'){updateExpensePreview()}
 if(e.target.id==='resetInsights'){state.dismissedInsights=[];save();render()}
 if(e.target.id==='pensionCheck'){const m=Number($('#pensionMonths').value);$('#pensionResult').textContent=m>=60?'60 or more German contribution months: pension rights and voluntary insurance eligibility may affect refund possibilities. Obtain an individual DRV assessment.':'Fewer than 60 months: a refund may be possible in some circumstances after waiting periods, but nationality, residence, insurance rights and agreements must be assessed by DRV.'}

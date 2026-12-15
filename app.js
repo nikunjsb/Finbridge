@@ -29,7 +29,7 @@ import { moneyCheckItems, moneyCheckPage, moneyCheckProgress, moneyNextSteps, ho
 import { glossary, conceptBridge } from './language-data.js?v=d8d6e7ff2a22';
 import { feedbackEndpoint, turnstileSiteKey } from './feedback-config.js?v=e95f1804c02e';
 import { locationTrialEndpoint } from './location-config.js?v=a4d8404b441d';
-import { finbridgeAiEndpoint } from './ai-config.js?v=83a1eae01790';
+import { mountAtlas } from './ask-atlas.js?v=e191693270d9';
 import { finbridgeInsightsEndpoint } from './insights-config.js?v=24f7c5d71d75';
 
 const defaultPageTitle=document.title;
@@ -160,7 +160,7 @@ return title('DEUTSCH ↔ ENGLISH','Understand German financial language','Searc
 "<div class=\"card\"><h3 id=\"languageExams\">Take a German exam</h3><p>Enter your city or postcode in the <a href=\"https://www.telc.net/en/language-examinations/find-a-telc-examination-centre/\">telc exam-centre finder</a>, or choose your city and level from the <a href=\"https://www.goethe.de/ins/de/en/m/prf/ort.html\">Goethe exam locations</a>.</p><p>In Mannheim, check <a href=\"https://www.goethe.de/ins/de/en/prf/ort/man.html\">Goethe exam dates and booking</a>. Confirm the certificate you need before booking and check fees and available places with the centre.</p></div>"+
 '<div class="sectionhead"><h2 id="languageConcepts">India ↔ Germany concept bridge</h2></div><div class="grid two">'+conceptBridge.map(([india,germany,note])=>'<div class="card" style="padding:20px"><div class="tag">INDIA</div><h3 style="margin:8px 0">'+escapeHTML(india)+'</h3><div class="tag" style="margin:10px 0">GERMANY</div><b>'+escapeHTML(germany)+'</b><p style="margin:10px 0 0">'+escapeHTML(note)+'</p></div>').join('')+'</div>'+
 '<div class="sectionhead"><h2 id="languageLetters">Explain a German letter</h2></div><div class="card"><p>Paste a short sentence from an official letter. AtlasEveryday recognizes a few common administrative phrases and explains them in plain English. <b>This is not a general AI translator.</b></p><div class="note">Protect your privacy: remove your name, tax ID, address, reference numbers and any financial or health details before pasting. This tool processes the text in your browser only.</div><form id="letterExplainForm"><label class="field">German sentence<textarea name="letter" rows="4" maxlength="1600" required placeholder="Bitte reichen Sie die entsprechenden Nachweise innerhalb eines Monats ein."></textarea></label><button type="submit" class="button" style="margin-top:14px">Explain sentence</button></form><div class="result" id="letterExplanation" aria-live="polite">Enter a short German sentence to see whether a reviewed phrase matches.</div></div>'+
-'<div class="sectionhead"><h2>What comes next?</h2></div><div class="card"><p>Full paragraph translation, OCR for uploaded letters and AI explanations would require additional capabilities and privacy safeguards. For now, use the built-in definitions or ask for a new term in the feedback form.</p><a href="#feedback" class="button secondary">Request another German term →</a></div>';
+'<div class="sectionhead"><h2>What comes next?</h2></div><div class="card"><p>Scan a longer letter, check possible deadlines and prepare a German reply. You can also send redacted text for an AI explanation.</p><button id="openAtlasLetters" type="button" class="button secondary">Open Ask Atlas letters →</button> <a href="#feedback" class="biglink">Request another German term →</a></div>';
 }
 function termPage(token){
 const t=glossary.find(x=>x.de===token)||glossaryResults(token,1)[0];
@@ -2874,7 +2874,7 @@ function setupFeedbackWidget(){
  }
 }
 
-function ask(){return title('QUESTIONS & INSIGHTS','Ask better questions','Search published guides, or save a question locally for later research. This page searches guides locally. The optional AI assistant is available on supported topic pages, including Salary and Tax; only questions submitted to that assistant use the separate AI service.')+privacyNote('optional')+'<div class="split"><div class="card"><h3>Find guidance</h3><form id="questionForm"><label class="field">Your question<textarea name="question" maxlength="1000" required placeholder="Can I deduct the money I send to my parents in India?"></textarea></label><label class="field" style="margin:12px 0"><input type="checkbox" name="store" '+(state.consent?'checked':'')+'/> Also save this question to my local history</label><button class="button">Find matching guides</button></form><div id="questionResult" class="result">Enter a question to match related educational guides.</div></div><div class="card"><h3>Local question history</h3><p>Opt-in only. Questions remain on this device unless you explicitly export them.</p><div id="questionHistory">'+questionHistoryHTML(state.questions)+'</div></div></div>'}
+function ask(){return title('QUESTIONS & INSIGHTS','Ask better questions','Search published guides, or save a question locally for later research. This page searches guides locally. Use Ask Atlas on any page for an AI conversation.')+privacyNote('optional')+'<div class="split"><div class="card"><h3>Find guidance</h3><form id="questionForm"><label class="field">Your question<textarea name="question" maxlength="1000" required placeholder="Can I deduct the money I send to my parents in India?"></textarea></label><label class="field" style="margin:12px 0"><input type="checkbox" name="store" '+(state.consent?'checked':'')+'/> Also save this question to my local history</label><button class="button">Find matching guides</button></form><div id="questionResult" class="result">Enter a question to match related educational guides.</div></div><div class="card"><h3>Local question history</h3><p>Opt-in only. Questions remain on this device unless you explicitly export them.</p><div id="questionHistory">'+questionHistoryHTML(state.questions)+'</div></div></div>'}
 function sources(){
   return title('TRANSPARENCY','Official sources and update status','Find the primary sources for AtlasEveryday guides and see what changed in the latest release.')+
   '<div class="card guidebody"><h2>Latest updates · 28 November 2026</h2><ul>'+
@@ -2909,7 +2909,7 @@ return title('YOUR PRIVACY','How AtlasEveryday handles information','What stays 
 
 '<div class="card"><h2>Information saved on your device</h2><p>Budget amounts, recorded tax-expense candidates, private receipt references, checklist selections, saved insights and questions you explicitly choose to record use your browser’s localStorage. Tax preparation answers, check results, work-expense/parent-support/household-service/relocation worksheets and tariff illustrations are saved only when you choose their save buttons. Saved worksheets include self-reported dates, amounts and private references; they are included in local backup and adviser TXT/print exports, without automatically adding an expense. Property-purchase inputs and up to three property comparisons are saved only on request and included in the general JSON backup; property TXT/CSV plans are downloaded separately. Investment planner inputs and up to three comparisons are also saved only when you choose Save inputs or Add to comparison; they are included in your local JSON backup. These records stay on the device until you clear site data or remove them in the app.</p><p>Browser storage is not an encrypted vault: other people using the same browser profile may see these entries. Avoid storing bank credentials, tax identifiers or highly sensitive documents.</p></div>'+
 '<div class="card"><h2>How location is used</h2><p>On the first visit each local calendar day, AtlasEveryday requests device location. Your browser decides whether to show a prompt or apply a saved permission. We remember the check date in this browser so revisiting the site the same day skips the automatic request. You can retry in My location &amp; guidance or reset your choice in Privacy &amp; backup. The site uses the coordinates on your device to look up your German state. If it finds one, it saves the country and state in this browser. Declining this automatic check lets you continue browsing.</p><p>On the location page, choosing <b>Share my location</b> and granting permission sends coordinates, accuracy, your selected country and state, and a random browser identifier to a dedicated Cloudflare Worker. It records the time and approximate network city, region and country in a private D1 database. The identifier limits precise records to one per browser in 24 hours.</p><p>If your browser denies location, or you return with a remembered denial and no saved location, the site may count the approximate network city, region and country at most once per tab per local calendar day. Saving a manual selection also counts the chosen country and state alongside the approximate network area. These daily counts omit coordinates, browser identifiers and IP addresses. The network area may be inaccurate.</p><p>The location service sets a 14-day expiry and schedules daily cleanup. To request earlier deletion of precise records, use Clear data in the same browser before deleting its site storage. This action also clears your saved local entries. <a href="#settings">Privacy &amp; backup</a></p></div>'+
-'<div class="card"><h2>Search, AI and salary calculations</h2><p>Searches and the letter explainer run in your browser. Submitting a question to the AI assistant sends the question, guide topic and up to four previous messages to Cloudflare Workers AI to generate a reply. Reloading clears the on-screen chat. The Worker does not write conversations to D1. Cloudflare may process inference requests and technical logs. Please leave personal details out of questions.</p><p>The tax-class comparison may download payroll code from jsDelivr. The provider receives connection information such as your IP address. Your salary inputs stay in the browser.</p></div>'+
+'<div class="card"><h2>Search, AI and salary calculations</h2><p>Guide searches, letter scanning and German reply templates run in your browser. If you choose an AI explanation, the full text you provide is sent in sections to Cloudflare Workers AI. Remove private details first. Submitting a question to the AI assistant sends the question, selected language and situation, guide topic and up to four previous messages to Cloudflare Workers AI to generate a reply. Reloading clears the on-screen chat. The Worker does not write conversations to D1. Cloudflare may process inference requests and technical logs. Please leave personal details out of questions.</p><p>The tax-class comparison may download payroll code from jsDelivr. The provider receives connection information such as your IP address. Your salary inputs stay in the browser.</p></div>'+
 '<div class="card"><h2>Optional topic-level insights</h2><p>AtlasEveryday offers an off-by-default, optional feature for aggregate topic statistics. If you explicitly enable it in Privacy &amp; backup, the browser sends only a predefined source (homepage search, library search or AI question), broad category (for example immigration or salary), and result (matched/unmatched or success/error) to the separate Cloudflare Insights Worker. It does not send the search wording, AI questions, AI responses, histories, financial amounts, location, or a visitor identifier. Technical connection metadata, including an IP address, is necessarily processed by Cloudflare for delivery and abuse protection, but is not saved in the Insights D1 table. The service is configured to retain the most recent 30 UTC dates and run cleanup daily. You can turn the option off to stop future reports. Individual deletion of previously aggregated counts is impossible without visitor identifiers. Counts represent only visitors who opt in and may include automated or repeated events.</p><a class="biglink" href="#settings">Manage optional topic statistics →</a></div>'+'<div class="card"><h2>Website traffic and performance</h2><p>AtlasEveryday loads the Cloudflare Web Analytics beacon from static.cloudflareinsights.com. Cloudflare provides aggregated statistics about visits, page views, approximate countries, device types, referrers and performance. No advertising analytics or cross-site identifiers are intentionally added by AtlasEveryday. Cloudflare says this service does not require cookies or track individual visitors across different websites.</p><p>Technical request data (including connection information such as IP address) is processed by Cloudflare to deliver and protect the service, even though it does not provide AtlasEveryday with your exact address or an individual visitor profile. AtlasEveryday’s financial inputs and local saved records are not sent to Cloudflare Web Analytics. We do not attempt to identify individual visitors. Due to AtlasEveryday’s hash-based navigation, analytics for individual internal sections may be incomplete; visit counts are not a precise census of people.</p><p>Source: <a class="biglink" href="https://developers.cloudflare.com/web-analytics/about/" target="_blank" rel="noopener noreferrer">Cloudflare Web Analytics information ↗</a>.</p></div>'+'<div class="card"><h2>Private feedback: how submissions work</h2><p>The Was this helpful? buttons send the page name, thumbs-up or thumbs-down choice and an optional predefined reason through the same protected service. No account is needed. After successful submission, a local browser record limits repeat votes for that page; clearing browser data or switching browsers can bypass that limit. Public vote counts are not shown. Spam protection loads only when you choose to send a rating.</p><p>After you click Send feedback and complete the Turnstile check, the message and chosen categories are sent to a Cloudflare Worker. Cloudflare verifies the anti-spam token, and the Worker requests creation of an Issue in AtlasEveryday’s private GitHub feedback repository. Only authorized repository collaborators should be able to read it. This submission is not stored in your local browser history or posted to public GitHub Issues.</p><p>The form does not ask for your email address. Cloudflare processes technical request data for security, and GitHub stores the submitted issue text until it is deleted. Do not send names, bank details, tax identifiers, addresses or confidential documents. We cannot promise automatic deletion after a fixed number of days.</p><a class="biglink" href="#feedback">Open feedback form →</a></div>'+
 '<div class="card"><h2>Hosting and links to outside sites</h2><p>GitHub Pages serves AtlasEveryday. As with other hosted sites, GitHub may process access data such as IP address, request information and technical logs according to its policies. GitHub, Cloudflare and Google may process information outside the European Economic Area. You can ask the operator about the safeguards applicable to a particular service. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a> and <a href="https://policies.google.com/privacy/frameworks">Google transfer information</a>. Opening third-party sites transfers you to their respective privacy practices.</p><a class="biglink" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub privacy statement ↗</a></div>'+
 '<div class="card"><h2>Your local controls</h2><p>Tax receipts can be stored separately in this browser as PDF, JPEG or PNG originals. They are not uploaded or processed by AI. Use the tax workspace ZIP backup to include receipt bytes; the general JSON backup contains record metadata only.</p><p>You can export a backup as JSON, restore it or clear all AtlasEveryday local records using the Privacy & backup page. Clearing your browser’s site data may also remove them, and the records do not automatically reappear on another device.</p><a class="button secondary" href="#settings">Open local data controls →</a></div>'+
@@ -2982,64 +2982,33 @@ function fbInsightsSend(source,topic,outcome){
 }
 
 const fbAiTopics={healthcare:'Healthcare qualifications and recognition',immigration:'Immigration, PR and citizenship',salary:'Salary and payroll',budget:'Money and expenses',taxclasses:'Tax classes and salary',tax:'Tax expenses'};
-const fbAiThreads=new Map();
-function fbAiWidget(topic){
-if(!Object.hasOwn(fbAiTopics,topic))return '';
-const enabled=Boolean(finbridgeAiEndpoint);
-return '<div class="card fb-ai-card" id="fbAiCard"><details id="fbAiDetails"><summary><span class="fb-ai-heading"><span aria-hidden="true">✦</span> Ask AtlasEveryday AI <small>About '+escapeHTML(fbAiTopics[topic])+'</small></span><span class="fb-ai-chevron" aria-hidden="true">⌄</span></summary><div class="fb-ai-body">'+
-'<p class="muted">Ask a short follow-up about this guide. General explanations only—not legal, tax or financial advice. Do not enter bank details, passport numbers, addresses or other private information. Your question is sent to Cloudflare AI only when you submit it, not stored by AtlasEveryday, and the conversation is cleared on page reload.</p>'+
-'<div id="fbAiConversation" class="fb-ai-conversation" role="log" aria-live="polite" aria-label="AI conversation"></div>'+
-(enabled?'<form id="fbAiForm"><label class="sr" for="fbAiQuestion">Question for AtlasEveryday AI</label><div class="fb-ai-input"><input id="fbAiQuestion" name="question" maxlength="700" required placeholder="Ask a follow-up question…" autocomplete="off"><button class="button" type="submit" id="fbAiSend" aria-label="Send question" title="Send question">➤</button></div></form>':'<div class="note">AI assistant setup pending. The separate Cloudflare AI Worker must be deployed and its endpoint configured before questions can be sent.</div>')+
-'<div class="fb-ai-footer"><span class="muted">Answers may be incomplete or outdated. Verify requirements with the official sources.</span><button class="quiet" id="fbAiClear" type="button">Clear chat</button></div></div></details></div>';
-}
-function fbAiRender(topic){
-const target=document.getElementById('fbAiConversation');if(!target)return;
-target.replaceChildren();
-const history=fbAiThreads.get(topic)||[];
-for(const message of history){
- const item=document.createElement('div');item.className='fb-ai-message fb-ai-'+message.role;
- const title=document.createElement('b');title.textContent=message.role==='assistant'?'AtlasEveryday AI':'You';
- const text=document.createElement('p');
- const sourceUrls=Array.isArray(message.sources)?message.sources.filter(x=>x&&typeof x.url==='string').map(x=>x.url):[];
- let displayed=String(message.content||'');
- for(const url of sourceUrls){
-   displayed=displayed.split('['+url+']('+url+')').join('the official source linked below');
-   displayed=displayed.split('('+url+')').join('');
-   displayed=displayed.split(url).join('the official source linked below');
- }
- text.textContent=displayed;
- item.append(title,text);
- if(message.role==='assistant'&&Array.isArray(message.sources)){
-  const src=document.createElement('div');src.className='fb-ai-sources';
-  for(const v of message.sources){if(!v||!/^https:\/\//.test(v.url)||!v.url.startsWith('https://www.')&&!v.url.startsWith('https://www.bmf-')&&!v.url.startsWith('https://www.deutsche-'))continue;const link=document.createElement('a');link.href=v.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=v.name+' ↗';src.appendChild(link)}
-  item.appendChild(src);
- }
- target.append(item);
-}
-requestAnimationFrame(()=>{if(target.isConnected)target.scrollTop=target.scrollHeight});
-}
-async function fbAiAsk(form){
-const page=decodeURIComponent(location.hash.replace(/^#\/?/,'')||document.body.dataset.page||'overview').split('/')[0];
-if(!Object.hasOwn(fbAiTopics,page)||!finbridgeAiEndpoint)return;
-const question=String(new FormData(form).get('question')||'').trim();
-if(question.length<3||question.length>700)return;
-const button=form.querySelector('button[type="submit"]');button.disabled=true;button.textContent='…';
-const past=fbAiThreads.get(page)||[];
-fbAiThreads.set(page,[...past,{role:'user',content:question}]);fbAiRender(page);form.reset();
-try{
- const response=await fetch(finbridgeAiEndpoint,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({topic:page,question,history:past.slice(-4).map(x=>({role:x.role,content:x.content.slice(0,600)}))}),credentials:'omit'});
- const result=await response.json().catch(()=>({ok:false,error:'invalid_response'}));
- if(!response.ok||!result.ok||typeof result.answer!=='string')throw Error(response.status===429?'Too many requests. Try again later.':response.status===503?'AI is temporarily unavailable.':'Could not get a response. Please try again.');
- const existing=fbAiThreads.get(page)||[];
- fbAiThreads.set(page,[...existing,{role:'assistant',content:result.answer,sources:Array.isArray(result.sources)?result.sources:[]}].slice(-10));
- fbAiRender(page);fbInsightsSend('ai_question',fbInsightsTopicForRoute(page),'success');
-}catch(err){
- const existing=fbAiThreads.get(page)||[];
- fbAiThreads.set(page,[...existing,{role:'assistant',content:'Sorry, '+err.message}]);
- fbAiRender(page);fbInsightsSend('ai_question',fbInsightsTopicForRoute(page),'error');
-}finally{
- if(document.contains(button)){button.disabled=false;button.textContent='➤'}
-}
+let atlasTransfer;
+const atlas = mountAtlas({
+  states:fbStates, explainLetter,
+  report:(topic,outcome)=>fbInsightsSend('ai_question',fbInsightsTopicForRoute(topic),outcome),
+  openCalculator(page,values) {
+    atlasTransfer={page,values};
+    if(location.hash==='#'+page) render();
+    else location.hash=page;
+  }
+});
+function applyAtlasTransfer(page){
+  const transfer=atlasTransfer;
+  atlasTransfer=null;
+  if(!transfer || transfer.page!==page) return false;
+  const form=document.getElementById(page+'Form');
+  for(const [name,value] of Object.entries(transfer.values)) form.elements[name].value=value;
+  if(page==='salary'){
+    salaryRequestSeq++;
+    form.elements.taxClass.dispatchEvent(new Event('change',{bubbles:true}));
+    document.getElementById('salaryResult').textContent='Review your inputs, including any saved settings, then calculate.';
+  }
+  const note=document.createElement('p');
+  note.className='note';
+  note.textContent='Ask Atlas filled in your figures. Review all fields and submit the form to apply them.';
+  form.before(note);
+  requestAnimationFrame(()=>note.scrollIntoView({block:'center'}));
+  return true;
 }
 // Navigation uses one sidebar on all devices: collapsible desktop and modal mobile drawer.
 const fbMobileNavQuery=window.matchMedia('(max-width:700px)');
@@ -3188,11 +3157,16 @@ if(['overview','salary','healthcompare','immigration','taxguide','taxplan/prepar
  const reminder=['taxguide','taxplan/prepare'].includes(hash)&&Date.now()<Date.parse('2026-12-31T23:00:00Z')?filingReminder:'';
  heading.insertAdjacentHTML(heading.id==='content'?'afterbegin':'afterend',reminder+'<p>'+yearLink+'</p>');
 }
-if(Object.hasOwn(fbAiTopics,page)){
- const aiAnchor=$('#content .lead')||$('#content h1')||document.getElementById('fbStartPageTools');
- aiAnchor.insertAdjacentHTML('afterend',fbAiWidget(page));
- fbAiRender(page);
+atlas.setPage(hash);
+if(Object.hasOwn(fbAiTopics,page)||page==='ask'){
+ const anchor=$('#content .lead')||$('#content h1')||$('#content');
+ const askButton=document.createElement('button');
+ askButton.className='biglink atlas-inline';
+ askButton.textContent='✦ Ask Atlas · '+(fbAiTopics[page]||'Ask a question');
+ askButton.onclick=()=>atlas.open('chat');
+ anchor.after(askButton);
 }
+const transferred=applyAtlasTransfer(page);
 if(page==='immigration'&&id)requestAnimationFrame(()=>fbJumpToImmigrationSection(id));
 fbUpdateLocationHeader();
 if(page==='taxclasses'&&fbGeoState.country==='Germany'&&fbGeoState.state){const field=document.querySelector('#taxClassForm [name=state]');if(field)field.value=fbGeoState.state;}
@@ -3215,7 +3189,7 @@ if(page==='feedback')setupFeedbackWidget();
 mountPageFeedback({root:document.getElementById('content'),route:hash,endpoint:feedbackEndpoint,siteKey:turnstileSiteKey});
 if(page==='taxplan'||page==='residency')mountTaxPlanning({state,save});
 if(page==='invest')mountInvestmentPlanner({state,save});if(page==='propertyplan')mountPropertyPlanner({state,save});
-if(page==='immigration')fbImmigrationToolResult();if(page==='healthcare')fbHealthcareResult();if(page==='salary')salaryCalculate();
+if(page==='immigration')fbImmigrationToolResult();if(page==='healthcare')fbHealthcareResult();if(page==='salary'&&!transferred)salaryCalculate();
 if(page==='tax'){updateExpensePreview();mountExpenseWorkspace({state,save,render,updateExpenseFields,updateExpensePreview});}if(page==='doublehousehold')mountRelocation({state,save});if(page==='taxclasses'){updateTaxHealthOption();renderTaxClassResults();}if(page==='healthcompare')renderHealthCompare();
 const locationTab=document.getElementById('fbLocationButton');if(locationTab)locationTab.hidden=(page==='overview');
 renderTopicNavigation(hash,{sections,articles,startPages:fbStartPages});
@@ -3235,7 +3209,7 @@ document.addEventListener('change',e=>{if(e.target.matches('#salaryForm select[n
 document.addEventListener('input',e=>{if(e.target.closest('#expenseForm'))updateExpensePreview();if(e.target.closest('#taxClassForm'))renderTaxClassResults();if(e.target.closest('#healthCompareForm'))renderHealthCompare()});
 document.addEventListener('submit',async e=>{
 if(e.target.id==='fbStartPageForm'){e.preventDefault();fbSaveStartPage(new FormData(e.target).get('startPage'));return}
-if(e.target.id==='fbAiForm'){e.preventDefault();await fbAiAsk(e.target);return}
+
 if(['fbDiscoverSearchForm','fbOverviewQuestionForm'].includes(e.target.id)){
  e.preventDefault();
  const home=e.target.id==='fbOverviewQuestionForm';
@@ -3292,7 +3266,7 @@ const rm=e.target.closest('[data-delete-expense]');if(rm){state.expenses.splice(
 if(e.target.dataset.saveinsight!==undefined){const i=Number(e.target.dataset.saveinsight);state.savedInsights=state.savedInsights||[];state.savedInsights=state.savedInsights.includes(i)?state.savedInsights.filter(x=>x!==i):[...state.savedInsights,i];save();render()}
 if(e.target.dataset.dismissinsight!==undefined){const i=Number(e.target.dataset.dismissinsight);state.dismissedInsights=[...(state.dismissedInsights||[]),i];save();render()}
 if(e.target.dataset.unsaveinsight!==undefined){state.savedInsights=(state.savedInsights||[]).filter(x=>x!==Number(e.target.dataset.unsaveinsight));save();render()}
-if(e.target.id==='fbAiClear'){const topic=location.hash.replace(/^#\/?/,'').split('/')[0]||document.body.dataset.page;fbAiThreads.delete(topic);fbAiRender(topic);return}
+if(e.target.id==='openAtlasLetters'){atlas.open('letter');return}
 if(e.target.id==='fbDiscoverClear'){fbDiscoverQuery='';render();document.getElementById('fbDiscoverSearch')?.focus();return}
 if(e.target.id==='financeCsv'){fbFinanceCsv();return}
 if(e.target.id==='financeUseSalary'){if(!Number.isFinite(state.salaryEstimatedNet))return;state.budget.income=state.salaryEstimatedNet;save();render();return}
@@ -3354,3 +3328,5 @@ const fbInitialHash=startPageHash(location.hash,fbStartPages);
 if(!document.body.dataset.page && location.hash!==fbInitialHash)history.replaceState(null,'',location.pathname+location.search+fbInitialHash);
 window.addEventListener('storage',e=>{if(e.key===START_PAGE_KEY||e.key===null)fbUpdateStartPage()});
 nav();render();setupNoticeRotation();fbUpdateLocationHeader();fbInitNavigation();fbRequestLocationOnLoad();
+
+if(location.hash==='#ask') atlas.open();

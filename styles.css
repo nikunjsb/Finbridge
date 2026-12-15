@@ -1058,3 +1058,62 @@
 
 /* Long addresses in calculator status messages must fit the result panel. */
 #salaryResult{overflow-wrap:anywhere}
+
+/* Ask Atlas */
+#atlas-launch, #atlas-chat .primary {
+  background:#244c3c; color:white; border:0; border-radius:24px;
+  font-weight:600; padding:12px 18px; cursor:pointer;
+}
+#atlas-launch {
+  position:fixed; z-index:40; bottom:calc(16px + env(safe-area-inset-bottom)); right:18px;
+  font:inherit; font-weight:650; font-size:14px; box-shadow:0 3px 14px #152d2530;
+}
+body:has(#atlas-chat[open]) {overflow:hidden}
+body:has(#atlas-chat[open]) #atlas-launch, body.fb-mobile-nav-open #atlas-launch {visibility:hidden}
+.atlas-inline {background:none; border:none; padding:6px 0; cursor:pointer; font:inherit; font-weight:600}
+#atlas-chat {
+  position:fixed; inset:auto 18px calc(16px + env(safe-area-inset-bottom)) auto; margin:0;
+  border:1px solid #d5dfd8; border-radius:20px; padding:0; width:min(440px,calc(100vw - 36px));
+  max-width:none; max-height:88dvh; color:#20392f; background:#fff; font:inherit;
+  font-size:15px; line-height:1.55; box-shadow:0 12px 54px #102e232e;
+}
+#atlas-chat::backdrop {background:#162e232e}
+#atlas-chat[open] {display:flex;flex-direction:column}
+#atlas-chat header, #atlas-chat .atlas-row {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#atlas-chat header {padding:12px 18px;background:#eef3ed;flex-wrap:nowrap}
+#atlas-title {flex:1;font-size:17px}
+#atlas-chat main {padding:18px;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+#atlas-chat :is(select,button,textarea,input) {
+  font:inherit; font-size:16px; border:1px solid #cbd9cf; border-radius:10px;
+  padding:10px; background:white; color:inherit; margin:0; min-height:42px; max-width:100%;
+}
+#atlas-chat button {cursor:pointer;font-size:14px;font-weight:600}
+#atlas-chat button:disabled {opacity:.55}
+#atlas-chat button:hover:not(.primary) {background:#edf4ee}
+#atlas-chat .dismiss,#atlas-chat .plain {background:none;border:0;padding:4px;text-align:left}
+#atlas-chat .dismiss {font-size:25px;line-height:1;width:36px;text-align:center}
+#atlas-chat .atlas-row {margin-bottom:12px}
+#atlas-chat .atlas-tasks {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:16px 0}
+#atlas-chat .atlas-tasks button {background:#f3f6f1;line-height:1.35;padding:12px 5px}
+#atlas-chat main>h2:first-child {margin:0 0 16px}
+#atlas-chat form .plain {color:#35624e;font-weight:500;line-height:1.4}
+#atlas-chat .atlas-row select {flex:1;min-width:0}
+#atlas-chat :is(input,textarea,form select) {display:block;width:100%;margin:5px 0 12px}
+#atlas-chat textarea {resize:vertical;min-height:72px}
+#atlas-chat small {display:block;font-size:13px;color:#516458;margin:6px 0 14px}
+#atlas-chat :is(article,p) {white-space:pre-wrap;margin:10px 0;line-height:1.55}
+#atlas-chat article,#atlas-chat .mine {border-radius:14px;padding:12px;background:#f3f5f2}
+#atlas-chat .mine {background:#ddede4;margin-left:12%}
+#atlas-chat a {display:inline-block;font-size:14px;color:#276044;text-decoration:underline}
+#atlas-chat article a {display:block;margin-top:8px}
+#atlas-chat h2 {margin:10px 0;font:normal 28px/1.2 Georgia,serif}
+#atlas-chat form {margin:0;display:block}
+#atlas-chat .primary {background:#244c3c;color:white;border:0;padding:12px 16px}
+#atlas-chat form .primary {width:100%}
+#atlas-chat section {margin:14px 0}
+.main footer {padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+@media(max-width:600px){
+  #atlas-chat {width:100%;inset:auto 0 0;border-radius:20px 20px 0 0;max-height:92dvh}
+  #atlas-chat main {padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+  #atlas-launch {right:12px;bottom:calc(10px + env(safe-area-inset-bottom))}
+}

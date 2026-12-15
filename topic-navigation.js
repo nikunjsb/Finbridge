@@ -1,53 +1,162 @@
 import { portalTopics } from './portal.js?v=7db2152e7223';
+import { topics as publicPages } from './topic-pages.js?v=b7096e8bd7dd';
 
-const escapeHTML=(s)=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-// A topic's ordered tabs in portal.js drive both the header and the reading sequence.
-let lastTopic;
-export function renderTopicNavigation(route,{sections, articles, startPages}){
- const [page,id]=route.split("/");
- const home=t=>'topic/'+t.id;
- const belongs=t=>t.tabs.some(([key])=>key===route)||t.guides.includes(page==='guide'?id:null)
-  ||[t.start,...t.steps,...t.tools].some(([key])=>key===route);
- const candidates=portalTopics.filter(belongs);
- const preferred=history.state?.atlasTopic||lastTopic;
- const group=sections.find(([key])=>key===page)?.[3];
- const fallback={'WORK & MONEY':'money','LIVING IN GERMANY':'living','CROSS-BORDER':'crossborder','START HERE':'moving'};
- const category=page==='guide'?articles.find(a=>a.id===id)?.cat:'';
- const byCategory={'Cross-border':'crossborder','Family':'family','German tax':'money','Investing':'money','Work':'money','Property':'money','Starting out':'moving','Immigration':'moving'};
- let topic=page==='topic'?portalTopics.find(t=>t.id===id):candidates.find(t=>t.id===preferred)||candidates[0];
- if(!topic&&!['overview','news','discover','topic'].includes(page)){
-  const owner=byCategory[category]||(category?'living':page==='journey'?'moving':page==='term'?'living':fallback[group]);
-  topic=portalTopics.find(t=>t.id===owner);
- }
- lastTopic=topic?.id;
- if(history.state?.atlasTopic!==lastTopic)history.replaceState({...history.state,atlasTopic:lastTopic},'');
- const currentTitle=startPages.get(route)||document.querySelector('#content h1')?.textContent||startPages.get(page)||'Overview';
- const link=(key,label)=>'<a href="#'+escapeHTML(key)+'"'+(key===route?' aria-current="page"':'')+'>'+escapeHTML(label)+'</a>';
- const tabs=topic?[[home(topic),'Overview'],...topic.tabs]:[];
- if(topic&&!tabs.some(([key])=>key===route))tabs.push([route,currentTitle]);
- const drawer=document.getElementById('atlasDrawerPages');
- drawer.hidden=!topic;
- drawer.innerHTML=topic?'<div class="navgroup">'+escapeHTML(topic.label)+'</div>'+tabs.map(([key,label])=>link(key,label)).join(''):'';
- const header=document.createElement('div');
- header.id='atlasTopicNav';
- document.getElementById('content').prepend(header);
- header.hidden=!topic;
- header.innerHTML=topic?'<nav class="atlas-topic-nav atlas-guide-tabs" aria-label="Pages in '+escapeHTML(topic.label)+'">'+tabs.map(([key,label])=>link(key,label)).join('')+'</nav><label class="atlas-mobile-pages"><span>Pages in '+escapeHTML(topic.label)+'</span><select>'+tabs.map(([key,label])=>'<option value="'+escapeHTML(key)+'"'+(key===route?' selected':'')+'>'+escapeHTML(label)+'</option>').join('')+'</select></label>':'';
- const select=header.querySelector('select');
- if(select)select.onchange=()=>location.assign(new URL('#'+select.value,document.baseURI));
- document.getElementById('breadcrumb').textContent=topic&&page!=='topic'?topic.label+' / '+currentTitle:currentTitle;
- const active=topic?home(topic):page;
- for(const anchor of document.querySelectorAll('#navigation a')){
-  const selected=anchor.hash==='#'+active;
-  anchor.classList.toggle('active',selected);
-  if(selected)anchor.setAttribute('aria-current',active===route?'page':'location');else anchor.removeAttribute('aria-current');
- }
- const index=tabs.findIndex(([key])=>key===route);
- const controls=[];
- if(index>1)controls.push(link(tabs[index-1][0],'Previous · '+tabs[index-1][1]));
- if(index>=0&&index+1<tabs.length)controls.push(link(tabs[index+1][0],'Next · '+tabs[index+1][1]));
- if(topic&&page!=='topic')controls.push(link(home(topic),'Back to '+topic.label+' overview'));
- if(page==='news'&&id)controls.push(link('news','Back to news overview'));
- if(page!=='overview')controls.push(link('overview','Home'));
- document.getElementById('content').insertAdjacentHTML('beforeend','<div class="atlas-page-end"><nav aria-label="Page navigation">'+controls.join('')+'</nav><div class="fb-start-tools" id="fbStartPageTools" aria-label="Start page preference"></div></div>');
+const escapeHTML = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const home = topic => 'topic/' + topic.id;
+const topicById = id => portalTopics.find(t => t.id === id);
+const pagesByPath = new Map(publicPages.map(([path, route]) => [path + '/', route]));
+pagesByPath.set('tools/german-net-salary-calculator/', 'salary');
+
+// The same page can be a tab in more than one section. Keep its entry point
+// in the fragment so reload, history and opening a link in a new tab agree.
+// Existing unscoped bookmarks and public guide paths still resolve normally.
+export function readTopicRoute(raw) {
+  const match = /^topic\/([^/]+)\/(.+)$/.exec(raw);
+  if (match && topicById(match[1])) return { section: match[1], route: match[2] };
+  return { route: raw };
+}
+
+export function topicHref(topic, route) {
+  return '#' + (topic && !route.startsWith('topic/') ? home(topic) + '/' : '') + route;
+}
+
+const byGroup = {'WORK & MONEY':'money','LIVING IN GERMANY':'living','CROSS-BORDER':'crossborder','START HERE':'moving'};
+const byCategory = {'Cross-border':'crossborder','Family':'family','German tax':'money','Investing':'money','Work':'money','Property':'money','Starting out':'moving','Immigration':'moving'};
+
+function defaultTopic(route, sections, articles) {
+  const [page, id] = route.split('/');
+  const group = sections.find(([key]) => key === page)?.[3];
+  if (group === 'RESOURCES & SETTINGS') return;
+  // A real tab outranks a suggestion or tool card on another overview.
+  const tabs = portalTopics.filter(t => t.tabs.some(([key]) => key === route || key === page));
+  if (tabs.length) return tabs.find(t => t.id === byGroup[group]) || tabs[0];
+  const listed = portalTopics.find(t => page === 'guide' ? t.guides.includes(id)
+    : [t.start, ...t.steps, ...t.tools].some(([key]) => key === route));
+  if (listed) return listed;
+  const category = page === 'guide' && articles.find(a => a.id === id)?.cat;
+  return topicById(byCategory[category] || (category ? 'living' : page === 'journey' ? 'moving' : page === 'term' ? 'living' : byGroup[group]));
+}
+
+export function navigationFor(route, { section, sections = [], articles = [], parentTab } = {}) {
+  const [page, id] = route.split('/');
+  if (['overview','news','discover'].includes(page)) return;
+  const topic = page === 'topic' ? topicById(id) : topicById(section) || defaultTopic(route, sections, articles);
+  if (!topic) return;
+  const tabs = [[home(topic), 'Overview'], ...topic.tabs];
+  // Details keep their parent highlight. They never add, remove or reorder tabs.
+  const exact = tabs.find(([key]) => key === route);
+  const family = tabs.find(([key]) => key === page ||
+    (['language','taxplan'].includes(page) && key.startsWith(page + '/')));
+  const active = exact || family || tabs.find(([key]) => key === parentTab) || tabs[0];
+  return { topic, tabs, active: active[0], exact: Boolean(exact) };
+}
+
+// Scope only Atlas page links. Leave global exits, in-page anchors, external
+// sources, downloads and standalone tools untouched.
+export function contentRoute(href, sections, topic) {
+  const route = href.startsWith('#') ? href.slice(1) : pagesByPath.get(href.replace(/^\.\//, ''));
+  if (!route) return;
+  const page = route.split('/')[0];
+  if (['guide','journey','term','year2027','anmeldung'].includes(page)) return route;
+  if (['overview','news','discover'].includes(page)) return;
+  if (topic && [...topic.steps, ...topic.tools].some(([key]) => key === route)) return route;
+  if (sections.some(([key,,,group]) => key === page && group !== 'RESOURCES & SETTINGS')) return route;
+}
+
+function scopeLink(link, topic, sections) {
+  const route = contentRoute(link.getAttribute('href'), sections, topic);
+  if (route) link.setAttribute('href', topicHref(topic, route));
+}
+
+const internalLink = 'a[href]:not([download]):not([target])';
+
+// Also cover links created after the initial render by searches or form results.
+export function watchTopicLinks(root, sections) {
+  function prepare(event) {
+    const link = event.target.closest(internalLink);
+    if (!link || link.closest('#atlasTopicNav,.atlas-page-end')) return;
+    const topic = topicById(root.querySelector('#atlasTopicNav')?.dataset.section);
+    if (topic) scopeLink(link, topic, sections);
+  }
+  for (const type of ['click', 'auxclick', 'contextmenu']) root.addEventListener(type, prepare);
+}
+
+function alignIntro(root, topic) {
+  const title = root.querySelector('h1');
+  if (!title || root.querySelector('.atlas-topic-intro')) return;
+  let label = title.previousElementSibling;
+  if (!label?.matches('.page-kicker,.kicker')) {
+    label = document.createElement('div');
+    label.textContent = topic.label;
+    title.before(label);
+  }
+  label.classList.add('atlas-page-label');
+}
+
+export function renderTopicNavigation(route, { section, sections, articles, startPages, previous }) {
+  const [page, id] = route.split('/');
+  const root = document.getElementById('content');
+  const currentTitle = startPages.get(route) || root.querySelector('h1')?.textContent || startPages.get(page) || 'Overview';
+  const saved = history.state;
+  const parentTab = saved?.atlasTopic === section ? saved?.atlasTab : previous?.section === section ? previous?.tab : undefined;
+  const nav = navigationFor(route, { section, sections, articles, parentTab });
+  const topic = nav?.topic;
+  const sidebarRoute = topic ? home(topic) : page;
+  const controls = [];
+  const link = (href, label, current = '') => '<a href="' + escapeHTML(href) + '"' +
+    (current ? ' aria-current="' + current + '"' : '') + '>' + escapeHTML(label) + '</a>';
+
+  if (saved?.atlasTopic !== topic?.id || saved?.atlasTab !== nav?.active) {
+    history.replaceState({ ...saved, atlasTopic: topic?.id, atlasTab: nav?.active }, '');
+  }
+  // The drawer's page list is a separate navigation level, not a sidebar item.
+  for (const anchor of document.querySelectorAll('#navigation a.navitem')) {
+    const selected = anchor.hash === '#' + sidebarRoute;
+    anchor.classList.toggle('active', selected);
+    if (selected) anchor.setAttribute('aria-current', sidebarRoute === route ? 'page' : 'location');
+    else anchor.removeAttribute('aria-current');
+  }
+  const header = document.createElement('div');
+  header.id = 'atlasTopicNav';
+  const drawer = document.getElementById('atlasDrawerPages');
+  header.hidden = drawer.hidden = !topic;
+  drawer.replaceChildren();
+  const breadcrumb = document.getElementById('breadcrumb');
+  breadcrumb.textContent = topic?.label || currentTitle;
+  if (topic) {
+    const { tabs, active, exact } = nav;
+    const href = key => topicHref(topic, key);
+    const index = tabs.findIndex(([key]) => key === active);
+    const label = escapeHTML(topic.label);
+    const links = tabs.map(([key, text]) => link(href(key), text, key === active ? (exact ? 'page' : 'location') : '')).join('');
+    const options = tabs.map(([key, text]) => '<option value="' + escapeHTML(key) + '"' +
+      (key === route ? ' selected' : '') + '>' + escapeHTML(text) + '</option>').join('');
+    for (const anchor of root.querySelectorAll(internalLink)) scopeLink(anchor, topic, sections);
+    alignIntro(root, topic);
+    header.dataset.section = topic.id;
+    header.dataset.tab = active;
+    drawer.innerHTML = '<div class="navgroup">' + label + '</div>' + links;
+    header.innerHTML = '<nav class="atlas-topic-nav atlas-guide-tabs" aria-label="Pages in ' + label + '">' + links + '</nav>' +
+      '<label class="atlas-mobile-pages"><span>' + label + '</span><span class="atlas-short-label">' +
+      escapeHTML(topic.short) + '</span><select aria-label="Pages in ' + label + '">' +
+      '<option hidden disabled value=""' + (exact ? '' : ' selected') + '>Choose a page</option>' + options + '</select></label>';
+    const select = header.querySelector('select');
+    select.onchange = () => location.assign(new URL(href(select.value), document.baseURI));
+    if (page !== 'topic') {
+      const current = document.createElement('span');
+      if (exact) current.className = 'atlas-breadcrumb-tab';
+      current.textContent = ' / ' + (exact ? tabs[index][1] : currentTitle);
+      breadcrumb.append(current);
+    }
+    if (index > 1) controls.push(link(href(tabs[index-1][0]), 'Previous · ' + tabs[index-1][1]));
+    if (index + 1 < tabs.length) controls.push(link(href(tabs[index+1][0]), 'Next · ' + tabs[index+1][1]));
+    if (page !== 'topic') controls.push(link(href(home(topic)), 'Back to ' + topic.label + ' overview'));
+    if (page === 'journey') controls.push(link(href('journeys'), 'All journeys'));
+    if (page === 'guide') controls.push(link('#discover', 'All topics'));
+  }
+  root.prepend(header);
+  if (page === 'news' && id) controls.push(link('#news', 'Back to news overview'));
+  if (page !== 'overview') controls.push(link('#overview', 'Home'));
+  root.insertAdjacentHTML('beforeend', '<div class="atlas-page-end"><nav aria-label="Page navigation">' + controls.join('') +
+    '</nav><div class="fb-start-tools" id="fbStartPageTools" aria-label="Start page preference"></div></div>');
 }

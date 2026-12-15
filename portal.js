@@ -1,5 +1,5 @@
-import { india, tabsForCountry } from './country-data.js?v=964a22083777';
-import { countryIntro, countryLinks } from './country-guides.js?v=75de505ce8dc';
+import { india, tabsForCountry } from './country-data.js?v=b0ac3ea10f37';
+import { countryIntro, countryLinks } from './country-guides.js?v=65216e627240';
 import { newsArt } from './illustrations.js?v=bda5255e7126';
 import { newsArtKind } from './news-reader.js?v=d29b7ae82878';
 // Editorial navigation over the existing guides and tools. No additional tracking or services.
@@ -73,7 +73,7 @@ export const portalTopics = [
   {
     id: 'crossborder', label: 'Germany ↔ World', short: 'Germany ↔ World', icon: 'globe', tone: 'sage',
     tabs: tabsForCountry(india).slice(1),
-    description: 'Compare transfers and explore banking, tax and moving back for India, Türkiye, the UK, Pakistan and Nepal.',
+    description: 'Compare transfers and explore banking, tax and moving back for India, Türkiye, the UK, Pakistan, Nepal and Brazil.',
     intro: india.intro,
     start: ['cross', 'How much will arrive?', 'Compare two quotes for the same euro amount, including fees at both ends.'],
     steps: [
@@ -84,7 +84,7 @@ export const portalTopics = [
     guides: ['accounts', 'remittance', 'incoming', 'support', 'gift', 'residency', 'pension', 'property'],
     tools: [['taxplan/cross', 'Residence & transfer planning', 'Screen residence questions and compare transfer quotes.', 'globe'], ['parentsguide', 'Parent-support preparation', 'Organize the eligibility questions and supporting evidence.', 'family'], ['journey/return', 'Return-to-India checklist', 'Track the departure and arrival steps that apply to you.', 'plane']],
     sources: [['Reserve Bank of India', 'https://www.rbi.org.in/'], ['Indian Income Tax Department', 'https://www.incometax.gov.in/'], ['German Pension Insurance', 'https://www.deutsche-rentenversicherung.de/']],
-    keywords: 'international world germany india turkey turkiye uk pakistan nepal cross border nre nro fcnr fema nr rnor ror residency transfer remittance parents pension return'
+    keywords: 'international world germany india turkey turkiye uk pakistan nepal brazil brasil cross border nre nro fcnr fema nr rnor ror residency transfer remittance parents pension return'
   },
   {
     id: 'tools', label: 'Calculators & checklists', short: 'Tools', icon: 'chart', tone: 'blue',

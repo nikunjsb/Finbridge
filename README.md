@@ -16,7 +16,7 @@ The homepage brings a featured arrival guide, three reviewed news updates, four 
 
 ### Germany ↔ World
 
-The five country guides share one sidebar entry and six ordered tabs. Add a profile and official references in `country-data.js` to extend the list. The country picker keeps the current tab. The original India bookmarks and screening tools stay available. The comparison uses the visitor’s own quotes and makes no live exchange-rate requests. Checklist progress is kept in session storage by country and page.
+The country guides share one sidebar entry and six ordered tabs. Add a profile and official references in `country-data.js` to extend the list. The country picker keeps the current tab. The original India bookmarks and screening tools stay available. The comparison uses the visitor’s own quotes and makes no live exchange-rate requests. Checklist progress is kept in session storage by country and page.
 
 `country-guides.js` renders the checklists, comparison and public overviews. Run `node tools/version-assets.mjs` to regenerate the guide pages and sitemap. Test with `node --test tests/country-guides.test.mjs`.
 

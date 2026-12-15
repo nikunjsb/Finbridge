@@ -1,4 +1,4 @@
-import { countries, countrySections, countryHref, references, india, tabsForCountry } from './country-data.js?v=964a22083777';
+import { countries, countrySections, countryHref, references, india, tabsForCountry } from './country-data.js?v=b0ac3ea10f37';
 import { destinationQuote } from './tax-rules.js?v=0b2b4234ad17';
 
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -55,15 +55,16 @@ export const publicCountryPages = countries.map(country => [
 
 // The caller passes the same normalised terms used by site search.
 export function countrySearchMatches(query) {
+  query = query.replace(/\bsaida definitiva\b/g, 'brasil saida definitiva');
   const terms = new Set(query.replace(/\b(united kingdom|northern ireland|u k)\b/g, 'uk').split(' '));
   const country = countries.find(c => c.aliases.split(' ').some(word => terms.has(word)));
   if (!country) return [];
   const kinds = [
     ['support', /parent|unterhalt|family support|maintenance/],
-    ['return', /moving back|move back|leaving germany|returning|return home|pension/],
-    ['tax', /tax|residen|dba|treaty|hmrc|fbr/],
-    ['transfers', /transfer|send|quote|remit|exchange|money/],
-    ['accounts', /bank|account|iban|roshan|\b(isa|rda|nr[eo]|fcnr)\b/],
+    ['return', /moving back|move back|leaving germany|returning|return home|pension|\b(inss|cnis)\b/],
+    ['tax', /tax|residen|dba|treaty|hmrc|fbr|saida definitiva|\b(csdp|dsdp)\b/],
+    ['transfers', /transfer|send|quote|remit|exchange|money|\bpix\b/],
+    ['accounts', /bank|account|iban|roshan|\b(cpf|isa|rda|nr[eo]|fcnr)\b/],
     ['return', /return/]
   ];
   const kind = kinds.find(([,pattern]) => pattern.test(query))?.[0] || 'overview';

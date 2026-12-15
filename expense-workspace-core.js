@@ -1,5 +1,5 @@
 import { friendlyExpenseRecord } from './expense-records-report.js?v=2e6c155d32f5';
-import { tariff2026 } from './tax-rules.js?v=d0f9ef0e481f';
+import { tariff2026 } from './tax-rules.js?v=0b2b4234ad17';
 
 export const workCategories = ['Commuting + home office','Commuting','Home office','Work equipment','Professional education','Business travel'];
 export const expenseYear = r => Number(r.year);

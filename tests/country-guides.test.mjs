@@ -68,6 +68,8 @@ test('public landing pages have canonical URLs and appear in the sitemap', () =>
 
 test('search resolves country names, local terms and purposes without matching unrelated words', () => {
   for (const [query,target] of [
+    ['brasil','brazil'], ['pix','brazil/transfers'], ['brazilian parents','brazil/support'],
+    ['cpf','brazil/accounts'], ['saida definitiva','brazil/tax'], ['inss','brazil/return'],
     ['turkiye', 'turkiye'], ['turkey iban', 'turkiye/accounts'], ['uk tax return','uk/tax'],
     ['united kingdom isa','uk/accounts'], ['moving back to britain','uk/return'],
     ['send money to pakistan', 'pakistan/transfers'], ['roshan digital account','pakistan/accounts'],

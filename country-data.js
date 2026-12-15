@@ -31,6 +31,12 @@ export const references = {
   npBank: ["Nepal Rastra Bank · Licensed foreign exchange providers","https://www.nrb.org.np/fxm/"],
   npTax: ["Inland Revenue Department · Income Tax Act","https://www.ird.gov.np/category/incometaxact/"],
   npPan: ["Nepal Inland Revenue Department · Taxpayer services","https://www.ird.gov.np/"],
+  brPix: ["Banco Central do Brasil · Pix and international payments","https://www.bcb.gov.br/content/estabilidadefinanceira/pix/relatorio_de_gestao_pix/relatorio_gestao_pix_2026.pdf#page=14"],
+  brCpf: ["Receita Federal · CPF registration and status","https://www.gov.br/receitafederal/pt-br/assuntos/meu-cpf"],
+  brResidence: ["Receita Federal · Resident and non-resident status","https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/preenchimento/dsdp/nao-residente"],
+  brExit: ["Receita Federal · Leaving Brazil","https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/preenchimento/dsdp/saida"],
+  brCnis: ["Meu INSS · Contribution record (CNIS)","https://www.gov.br/pt-br/servicos/emitir-extrato-de-contribuicao-cnis"],
+  brPension: ["German Pension Insurance · Working in Germany and Brazil","https://www.deutsche-rentenversicherung.de/SharedDocs/Downloads/DE/Broschueren/international/weitere_abkommen/01_arbeiten_deutschland_brasilien.pdf?__blob=publicationFile&v=12#page=19"],
   inBank: ["Reserve Bank of India · Accounts for non-residents","https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=3"],
 };
 
@@ -124,6 +130,27 @@ export const countries = [india, {
     ['Check your tax registration', 'Find your Permanent Account Number (PAN) if you have one. Check with the Inland Revenue Department before registering again or starting a new job.'],
     ['Update your bank and payment details', 'Confirm which account will receive foreign payments after the move. Ask your bank about updated identification and phone verification.'],
     ['Match your records to the move date', 'Keep the travel timeline, last German payslip, tax notices and NPR receipts. Note which payments will arrive after you return.']
+  ]
+}, {
+  slug:'brazil', name:'Brazil', currency:'BRL', aliases:'brazil brasil brazilian brazilians brasileiro brasileira brasileiros brasileiras brl reais pix cpf inss cnis dsdp csdp',
+  intro:'Compare how many reais will arrive, check your Brazilian accounts from Germany and organise tax and pension records for a move in either direction.',
+  transfer:'Ask the provider how many reais the recipient will get after conversion, taxes and fees. If it offers Pix for the Brazilian payout, confirm the Pix key and recipient name. Compare the same euro debit and avoid counting charges already included in the rate.',
+  bankSources:['brPix','brCpf','brResidence'], taxSources:['brResidence','brExit'], returnSources:['brCnis','brPension','brResidence'],
+  accounts:[
+    ['Update your bank from Germany', 'Tell your bank where you live and ask which account terms apply to non-residents. Get written confirmation of any changes to fees, Pix access or investments.'],
+    ['Check your CPF details', 'Use Receita Federal’s Meu CPF service to check your registration. Compare your name and identification details with the bank’s records. Check tax residence separately.'],
+    ['Test access before changing phones', 'Confirm which Pix keys point to your account. Ask how to approve a new device from Germany before giving up a Brazilian phone number.']
+  ],
+  support:'For a transfer paid out by Pix, keep the German payment receipt and the matching Brazilian account entry. If the provider’s name appears as sender, save the reference linking the two amounts and your parent’s name.',
+  tax:[
+    ['Establish the departure date for tax purposes', 'Record your last day in Brazil, any return trips and whether you left temporarily or permanently. Check when Receita Federal considers you a non-resident.'],
+    ['Check both Saída Definitiva steps', 'The Comunicação de Saída Definitiva do País (CSDP) is the departure notice. The Declaração de Saída Definitiva do País (DSDP) is a separate tax return. Verify the deadline for each and save both receipts.'],
+    ['Identify income still paid in Brazil', 'List rent, interest and pensions. Check which payers need notice of your non-resident status and keep withholding statements for your German tax review.']
+  ],
+  returning:[
+    ['Compare your two pension records', 'Download the Extrato de Contribuição (CNIS) from Meu INSS and request your German Versicherungsverlauf. Check employment dates and flag missing periods.'],
+    ['Ask about the social security agreement', 'The Germany–Brazil agreement can allow periods in both countries to count towards pension eligibility. Ask INSS and Deutsche Rentenversicherung which periods apply to you.'],
+    ['Document the date of your return', 'Check when Brazilian tax residence resumes. Update your bank and income payers and retain records of any German payments received after your return.']
   ]
 }];
 

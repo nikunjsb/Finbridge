@@ -1,7 +1,7 @@
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=b0ac3ea10f37';
 import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=65216e627240';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=12f7cd5968a0';
-import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=8faa3643cf4e';
+import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=599fbb8338c7';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=36c9fa163bf7';
 import { mountCampusFinder } from './student-city-apps.js?v=715de7a81c34';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
@@ -9,7 +9,7 @@ import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=32c27cd249e4';
 import { yearLink, filingReminder, mountYearGuide, yearGuide } from './year-change.js?v=cb0af2f8ddae';
 import { registrationChecklist } from './topic-pages.js?v=e1e3df42cd78';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=d29b7ae82878';
+import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=dcc05031de14';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=a70691fcdc7a';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=aafa5224f198';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -22,7 +22,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=cd793141d89c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=9c281cc28ea2';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=b22aa13b98fe';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=ecb30e7573a9';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=79bf2b2b103f';
 import { calculateExpenseCore } from './expense-rules.js?v=b4e4b64fc50b';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=0b2b4234ad17';
@@ -218,6 +218,44 @@ return title('DISCOVER OPPORTUNITIES','Did you know?','Practical tax, investment
 
 
 const expatNews=[
+  {
+    "id": "minijob-limit-january-2027",
+    "category": "Employment",
+    "title": "Minijob earnings limit rises to €633 a month in January",
+    "summary": "From 1 January 2027, the statutory minimum wage rises from €13.90 to €14.60 an hour. The Minijob earnings limit rises with it.",
+    "detail": "The €633 limit applies to average monthly earnings. For a full year that comes to €7,596. At €15 an hour, 42 hours a month would pay €630 before any extra payments. A regular 43 hours would pay €645, above the limit.",
+    "who": "People planning their January shifts in a German Minijob with an earnings limit.",
+    "action": "Multiply your hourly rate by your planned monthly hours. If your shifts vary or you expect a bonus, ask payroll to check your projected earnings before you agree to extra shifts.",
+    "effective": "From 1 January 2027",
+    "url": "https://magazin.minijob-zentrale.de/minijob-grenze-2027/",
+    "sourceName": "Minijob-Zentrale · 2027 earnings limit",
+    "sourcePublished": "2026-10-07",
+    "status": "Approved",
+    "sourceLanguage": "de",
+    "route": "#salary",
+    "published": "2026-12-15",
+    "publishedAt": "2026-12-15T17:59:17.580Z",
+    "verified": "2026-12-15"
+  },
+  {
+    "id": "aok-bayern-contribution-2027",
+    "category": "Insurance",
+    "title": "AOK Bayern keeps its 2027 additional contribution at 2.69%",
+    "summary": "On 15 December, the AOK Bayern board confirmed that members will pay the same additional contribution rate for a third year.",
+    "detail": "The 2.69% figure is the additional rate (Zusatzbeitrag) for AOK Bayern. Other regional AOK funds set their own rates, so living or working in Bavaria alone does not determine which figure to use.",
+    "who": "Employees insured with AOK Bayern who are estimating their January take-home pay.",
+    "action": "Check the fund name on your health insurance card. If it says AOK Bayern, select 2027 in the salary calculator and enter 2.69 in the additional contribution field.",
+    "effective": "2027 contributions",
+    "url": "https://www.aok.de/pp/bayern/pm/verwaltungsrat-der-aok-bayern-beschliesst-stabilen-zusatzbeitrag-fuer-2027/",
+    "sourceName": "AOK Bayern · board decision",
+    "sourcePublished": "2026-12-15",
+    "status": "Approved",
+    "sourceLanguage": "de",
+    "route": "#salary",
+    "published": "2026-12-15",
+    "publishedAt": "2026-12-15T17:59:17.580Z",
+    "verified": "2026-12-15"
+  },
   {
     "id": "aok-rps-contribution-2027",
     "category": "Insurance",

@@ -1,4 +1,4 @@
-import { renderTopicNavigation } from './topic-navigation.js?v=4d77f98574af';
+import { renderTopicNavigation } from './topic-navigation.js?v=845b9b868fae';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=36c9fa163bf7';
 import { mountCampusFinder } from './student-city-apps.js?v=715de7a81c34';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
@@ -6,7 +6,7 @@ import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=32c27cd249e4';
 import { yearLink, filingReminder, mountYearGuide, yearGuide } from './year-change.js?v=cb0af2f8ddae';
 import { registrationChecklist } from './topic-pages.js?v=cc8d253c4257';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=8c19a457443b';
+import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=d29b7ae82878';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=a70691fcdc7a';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=aafa5224f198';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -19,7 +19,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=08950568509c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=9c281cc28ea2';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=624c2ad7f88c';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=7db2152e7223';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=6dd964ea3d5c';
 import { calculateExpenseCore } from './expense-rules.js?v=8a74b78a1ea1';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=d0f9ef0e481f';
@@ -212,6 +212,62 @@ return title('DISCOVER OPPORTUNITIES','Did you know?','Practical tax, investment
 
 
 const expatNews=[
+  {
+    "id": "aok-rps-contribution-2027",
+    "category": "Insurance",
+    "title": "AOK Rheinland-Pfalz/Saarland sets its 2027 additional rate at 2.68%",
+    "summary": "The regional insurer’s board confirmed the rate on 14 December. It applies to members of AOK Rheinland-Pfalz/Saarland.",
+    "detail": "The additional rate sits on top of the standard 14.6% health insurance rate. Together they come to 17.28% before the employer and employee split. Other regional AOK funds set their own rates.",
+    "who": "Employees insured with AOK Rheinland-Pfalz/Saarland who are checking their January payslip.",
+    "action": "Check the full insurer name on your membership record. If it matches, enter 2.68 in the salary calculator’s 2027 additional rate field. Entering the combined rate would count the standard contribution twice.",
+    "status": "Approved",
+    "effective": "2027 contributions",
+    "url": "https://www.aok.de/pp/rps/pm/zusatzbeitrag-2027/",
+    "sourceName": "AOK Rheinland-Pfalz/Saarland · board decision",
+    "sourceLanguage": "de",
+    "route": "#salary",
+    "published": "2026-12-15",
+    "publishedAt": "2026-12-15T08:07:29.906Z",
+    "verified": "2026-12-15",
+    "sourcePublished": "2026-12-14"
+  },
+  {
+    "id": "voluntary-2022-tax-return-deadline",
+    "category": "Tax",
+    "title": "Voluntary 2022 tax return due by 31 December 2026",
+    "summary": "Employees who qualify for voluntary filing have until the end of December to submit their 2022 German income tax return.",
+    "detail": "The four-year period runs from the end of the tax year. The tax office must receive the return by the deadline. If you were required to file, different deadlines apply.",
+    "who": "Employees considering a voluntary return for 2022, including people who worked only part of that year.",
+    "action": "Check your filing obligation first. For a voluntary return, select 2022 directly in Mein ELSTER, submit before the deadline and keep the transmission receipt. The AtlasEveryday walkthrough starts with 2023.",
+    "status": "In effect",
+    "effective": "31 December 2026",
+    "url": "https://service.berlin.de/dienstleistung/325685/",
+    "sourceName": "Berlin tax administration · voluntary filing",
+    "sourceLanguage": "de",
+    "route": "#taxplan/prepare",
+    "published": "2026-12-15",
+    "publishedAt": "2026-12-15T08:07:29.906Z",
+    "verified": "2026-12-15"
+  },
+  {
+    "id": "january-2027-payroll-transition",
+    "category": "Tax",
+    "title": "Why your January 2027 wage tax may change on a later payslip",
+    "summary": "The Finance Ministry has instructed employers to use the 2026 wage-tax calculation temporarily from January 2027.",
+    "detail": "The ministry will announce when payroll teams should switch to the 2027 calculation. Employers will generally need to correct withholding once the transition ends. This concerns wage tax. Social insurance contributions have separate rules.",
+    "who": "Employees comparing January take-home pay with a salary estimate or a December payslip.",
+    "action": "Keep your January payslip and check later statements for a correction. Compare the Lohnsteuer line separately from pension and health contributions. The calculator labels 2027 estimates as provisional.",
+    "status": "Official guidance",
+    "effective": "From January 2027 · transitional procedure",
+    "url": "https://www.bundesfinanzministerium.de/Content/DE/Downloads/Steuern/Steuerarten/Lohnsteuer/Programmablaufplan/2026-12-04-berechnung-ermittlung-LSt-ab-Januar-2027.pdf?__blob=publicationFile&v=3",
+    "sourceName": "Federal Ministry of Finance · payroll instructions",
+    "sourceLanguage": "de",
+    "route": "#salary",
+    "published": "2026-12-15",
+    "publishedAt": "2026-12-15T08:07:29.906Z",
+    "verified": "2026-12-15",
+    "sourcePublished": "2026-12-04"
+  },
   {
     "id": "db-ticket-reactivation-december-2026",
     "category": "Transport",
@@ -819,16 +875,16 @@ const expatNews=[
     "id": "wohngeld2027budget",
     "category": "Housing",
     "topic": "Housing & utilities",
-    "status": "Vote scheduled — bill pending",
-    "effective": "Bundestag vote scheduled for 11 December 2026",
-    "title": "Wohngeld 2027: coalition plans revised housing allowance, vote on 11 December",
-    "summary": "The housing minister said current Wohngeld recipients should not receive less in 2027 under the coalition’s revised plans. The scheduled increase for 2027 is still expected to be skipped.",
-    "detail": "The original draft proposed cutting the heating-cost component in half and changing the calculation formula. Parliament is scheduled to vote on the bill on 11 December 2026. The final law and individual benefit calculations remain uncertain.",
+    "status": "Bundestag approved — further steps pending",
+    "effective": "Planned for 1 January 2027",
+    "title": "Bundestag backs a pause in the 2027 Wohngeld increase",
+    "summary": "The Bundestag approved a revised housing allowance bill on 11 December. The planned cuts were scaled back, but the normal two-year increase would be skipped in 2027.",
+    "detail": "The vote concerns the scheduled adjustment to Wohngeld. A household’s own award can still change if its income, eligible housing costs or household size changes.",
     "who": "Households receiving or applying for Germany’s housing allowance (Wohngeld).",
-    "action": "Continue renewing your Wohngeld application as usual and budget using your current award notice. Check with your local Wohngeldstelle once the final rules are available.",
-    "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw48-de-wohnen-1232498",
-    "sourceName": "Bundestag · Housing budget debate",
-    "sourcePublished": "2026-11-27",
+    "action": "Check when your current award ends and apply for renewal in time. Use your latest official award notice for budgeting.",
+    "url": "https://www.bundesregierung.de/breg-de/suche/neuordnung-wohngeld-2445796",
+    "sourceName": "Federal government · Wohngeld vote",
+    "sourcePublished": "2026-12-11",
     "moreSources": [
       {
         "url": "https://dip.bundestag.de/vorgang/gesetz-zur-vereinfachung-und-fortentwicklung-des-wohngeldgesetzes/338373",
@@ -837,15 +893,15 @@ const expatNews=[
       },
       {
         "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw50-de-wohngeldgesetz-1238714",
-        "label": "Bundestag · scheduled vote on 11 December",
+        "label": "Bundestag · 11 December vote",
         "lang": "de"
       }
     ],
     "route": "#guide/housing",
     "sourceLanguage": "de",
     "published": "2026-11-28",
-    "verified": "2026-12-07",
-    "updatedAt": "2026-12-07T14:38:36.079Z"
+    "verified": "2026-12-15",
+    "updatedAt": "2026-12-15T08:07:29.906Z"
   },
   {
     "id": "childsupplements2027vote",

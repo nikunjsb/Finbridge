@@ -152,3 +152,18 @@ test('planner fields escape imported text and unsupported saved inputs fall back
   assert.ok(investmentPage(invalid, { title }).includes('Saved planner inputs could not be used'));
   assert.equal(JSON.stringify(invalid), before);
 });
+
+test('manual foreign currencies convert both ways and legacy quotes remain INR',()=>{
+  const funds={...base,initial:1000,fxEnabled:true,fxRate:5};
+  for(const currency of ['GBP','BRL','TRY','PKR','NPR','INR']){
+    const out=investmentPlan({...funds,currency:'EUR',fxCurrency:currency});
+    assert.equal(out.fx.currency,currency);
+    close(out.fx.value,5000);
+    const back=investmentPlan({...funds,currency});
+    assert.equal(back.fx.currency,'EUR');
+    close(back.fx.value,200);
+  }
+  delete funds.fxCurrency;
+  assert.equal(investmentPlan(funds).fx.currency,'INR');
+  assert.throws(()=>investmentPlan({...funds,currency:'ZZZ'}));
+});

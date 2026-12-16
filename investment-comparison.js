@@ -10,9 +10,9 @@ export const comparisonHTML = `<article class="investment-comparison"><div class
 <p>Use estimated taxable income from your tax calculation and remaining pension room after existing contributions. Gross salary, take-home pay and tax class alone cannot supply either value. This models federal income tax only.</p></fieldset>
 <fieldset><legend>Monthly allocations</legend><p>Enter workplace pension as the drop in take-home pay quoted by payroll. Enter the other allocations as amounts paid from your account.</p>
 <div id="choices"></div>
-<label>Transfer purpose <select name="purpose"><option value="own">Own account or investment</option><option value="gift">Gift</option><option value="support">Support for a dependent parent in India or another eligible dependent</option></select></label>
+<label>Transfer purpose <select name="purpose"><option value="own">Own account or investment</option><option value="gift">Gift</option><option value="support">Support for a dependent parent or relative</option></select></label>
 <label>Annual maintenance deduction already assessed as eligible (€) <input name="eligible" type="number" value="0" min="0" step=".01" required></label>
-<p>Buying physical gold gives no upfront income-tax deduction. For privately held physical gold bars and coins, gains on sale are generally free of German income tax after a holding period of more than one year. Each monthly purchase has its own holding period. Keep dated receipts. Transfers to yourself and ordinary gifts give no German income-tax deduction. For family maintenance, check the legal support obligation, recipient income and assets, country limit, supported months and payment evidence. For monetary support from 2025, generally transfer to the recipient’s account. Enter only the eligible portion after these checks. <a href="../../#guide/support">Supporting parents in India</a> · <a href="https://www.gesetze-im-internet.de/estg/__33a.html">§33a EStG</a> · <a href="https://www.gesetze-im-internet.de/estg/__23.html">Private sales</a></p>
+<p>Buying physical gold gives no upfront income-tax deduction. For privately held physical gold bars and coins, gains on sale are generally free of German income tax after a holding period of more than one year. Each monthly purchase has its own holding period. Keep dated receipts. Transfers to yourself and ordinary gifts give no German income-tax deduction. For family maintenance, check the legal support obligation, recipient income and assets, country limit, supported months and payment evidence. For monetary support from 2025, generally transfer to the recipient’s account. Enter only the eligible portion after these checks. <a href="../../#guide/support">Parent support by country</a> · <a href="https://www.gesetze-im-internet.de/estg/__33a.html">§33a EStG</a> · <a href="https://www.gesetze-im-internet.de/estg/__23.html">Private sales</a></p>
 <label>Annual workplace wage-tax saving from payroll illustration for this exact allocation (€) <input name="payroll" type="number" min="0" value="0" required></label>
 <label>Annual reduction in taxable income from that workplace allocation (€) <input name="reduction" type="number" min="0" value="0" required></label>
 <label>ETF annual growth assumption (%) <input name="growth" type="number" step="any" min="-99" max="100" value="4" required></label>
@@ -24,7 +24,7 @@ export const comparisonHTML = `<article class="investment-comparison"><div class
 
 export function mountComparison() {
   const form=document.getElementById('planner'), out=form.querySelector('output');
-  const products=['Easy-access savings','Fixed-term deposit','ETF savings plan','Workplace pension','Certified Rürup pension','Physical gold purchases','Transfers to India'];
+  const products=['Easy-access savings','Fixed-term deposit','ETF savings plan','Workplace pension','Certified Rürup pension','Physical gold purchases','Transfers abroad'];
   form.querySelector('#choices').innerHTML=products.map((name,i)=>'<label>'+name+' (€) <input required min="0" step=".01" type="number" name="p'+i+'" value="'+(i===0?500:0)+'"></label>').join('');
   const value=name=>Number(form.elements[name].value);
   const euro=n=>n.toLocaleString('en-DE',{style:'currency',currency:'EUR'});
@@ -54,7 +54,7 @@ export function mountComparison() {
    const rate=(1+value('growth')/100)**(1/12)-1;
    const gain=etf*(rate?Math.expm1(12*Math.log1p(rate))/rate-12:0);
    out.textContent='Monthly take-home pay after allocations: '+euro(salary-cost)+'\nUnallocated monthly budget: '+euro(budget-cost)+'\nEstimated annual income-tax saving: '+euro(supportSaving+relief(pension)+(work?value('payroll'):0))+' (including payroll estimate)\nIllustrative ETF gain or loss: '+euro(gain)+'\nAccessible year-end balance from these payments: '+euro(12*(cash+etf)+gain);
-   out.textContent+='\nPhysical gold at purchase cost (resale value varies): '+euro(12*gold)+'\nTransferred to India: '+euro(12*transfer)+'\nEstimated income-tax saving from assessed maintenance: '+euro(supportSaving);
+   out.textContent+='\nPhysical gold at purchase cost (resale value varies): '+euro(12*gold)+'\nTransferred abroad: '+euro(12*transfer)+'\nEstimated income-tax saving from assessed maintenance: '+euro(supportSaving);
    if(mode==='auto'){
      if(!form.elements.living.value){out.textContent+='\nEnter your monthly living costs to calculate an affordable scenario.';return;}
      const fixed=reserve+deposit+etf+work+gold+transfer;

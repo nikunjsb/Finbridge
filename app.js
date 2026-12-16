@@ -1,35 +1,37 @@
-import { countryPage, countryPages, countryHref, india } from './country-data.js?v=b0ac3ea10f37';
-import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=65216e627240';
-import { comparisonHTML, mountComparison } from './investment-comparison.js?v=12f7cd5968a0';
-import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=73235909318c';
+import { detailTopics, detailHTML, selectedContext, mountContext, guideAddress } from './country-context.js?v=79ccb08acd45';
+import { countries, countrySections, tabsForCountry } from './country-data.js?v=d99b1afd0346';
+import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
+import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=0a066460679a';
+import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
+import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=52280e7d705c';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=36c9fa163bf7';
 import { mountCampusFinder } from './student-city-apps.js?v=715de7a81c34';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
 import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=32c27cd249e4';
 import { yearLink, filingReminder, mountYearGuide, yearGuide } from './year-change.js?v=cb0af2f8ddae';
-import { registrationChecklist } from './topic-pages.js?v=e1e3df42cd78';
+import { registrationChecklist } from './topic-pages.js?v=67938c809db1';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
 import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=c618524e060d';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=a70691fcdc7a';
-import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=aafa5224f198';
+import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=43cc30afd9cf';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
-import { propertyPage, mountPropertyPlanner } from './property-planner.js?v=3aa35179acaa';
+import { propertyPage, mountPropertyPlanner } from './property-planner.js?v=ec063120fe54';
 import { questionHistoryHTML, parseGeneralBackup, MAX_BACKUP_BYTES } from './backup-safety.js?v=99c5fe98af0d';
-import { relocationPage, mountRelocation } from './relocation-workbench.js?v=cf2c2808352d';
-import { healthInsuranceGuide } from './health-insurance-guide.js?v=e86586fdeedb';
-import { prepareExpenseWorkspace,workspaceOverview,expenseEditorExtras,workspaceComparison,workspaceRecords,workspacePlanning,workspaceExports,commitExpense,mountExpenseWorkspace } from './expense-workspace.js?v=24d2f4e68de3';
-import { spendingLabel } from './expense-workspace-core.js?v=cd793141d89c';
+import { relocationPage, mountRelocation } from './relocation-workbench.js?v=8a352b881e58';
+import { healthInsuranceGuide } from './health-insurance-guide.js?v=8ebec38df71a';
+import { prepareExpenseWorkspace,workspaceOverview,expenseEditorExtras,workspaceComparison,workspaceRecords,workspacePlanning,workspaceExports,commitExpense,mountExpenseWorkspace } from './expense-workspace.js?v=f950178a60da';
+import { spendingLabel } from './expense-workspace-core.js?v=60c32369964c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
-import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=9c281cc28ea2';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=24055855bc0a';
-import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=79bf2b2b103f';
-import { calculateExpenseCore } from './expense-rules.js?v=b4e4b64fc50b';
-import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=0b2b4234ad17';
-import { payrollYears, taxClassSocial2026, employeeHealthAnnual } from './financial-core.js?v=3b75fced81e9';
+import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=c3c4f03a1211';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=a4b1dba9e987';
+import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=b13392136a8e';
+import { calculateExpenseCore } from './expense-rules.js?v=5c52adf4659d';
+import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=c72c1257fa80';
+import { payrollYears, taxClassSocial2026, employeeHealthAnnual } from './financial-core.js?v=e2b32b2c6724';
 import { extraArticles } from './content.js?v=3c7a749543bd';
-import { moneyCheckItems, moneyCheckPage, moneyCheckProgress, moneyNextSteps, householdEvidence, departureEvidence, moneyEvidencePanel, payslipGuide, healthHouseholdReview } from './money-guidance.js?v=0eab5220322c';
-import { glossary, conceptBridge } from './language-data.js?v=d8d6e7ff2a22';
+import { moneyCheckItems, moneyCheckPage, moneyCheckProgress, moneyNextSteps, householdEvidence, departureEvidence, moneyEvidencePanel, payslipGuide, healthHouseholdReview } from './money-guidance.js?v=0d484353a0cd';
+import { glossary, conceptBridge } from './language-data.js?v=b97967f223d6';
 import { feedbackEndpoint, turnstileSiteKey } from './feedback-config.js?v=e95f1804c02e';
 import { locationTrialEndpoint } from './location-config.js?v=a4d8404b441d';
 import { mountAtlas } from './ask-atlas.js?v=e191693270d9';
@@ -164,7 +166,7 @@ const intro=part==='courses'
 return intro+privacyNote('temporary')+courseFinder()+
 '<div class="card" id="languageGlossary"><form id="languageSearchForm" class="language-search"><label class="field" style="flex:1">Search terms in German or English<input id="languageQuery" name="query" placeholder="Try: Unterhaltserklärung, Werbungskosten, tax assessment" maxlength="160" autocomplete="off"></label><button class="button" type="submit">Find explanation →</button></form><div id="languageResults" style="margin-top:19px">'+glossaryMatches('')+'</div></div>'+
 "<div class=\"card\"><h3 id=\"languageExams\">Take a German exam</h3><p>Enter your city or postcode in the <a href=\"https://www.telc.net/en/language-examinations/find-a-telc-examination-centre/\">telc exam-centre finder</a>, or choose your city and level from the <a href=\"https://www.goethe.de/ins/de/en/m/prf/ort.html\">Goethe exam locations</a>.</p><p>In Mannheim, check <a href=\"https://www.goethe.de/ins/de/en/prf/ort/man.html\">Goethe exam dates and booking</a>. Confirm the certificate you need before booking and check fees and available places with the centre.</p></div>"+
-'<div class="sectionhead"><h2 id="languageConcepts">India ↔ Germany concept bridge</h2></div><div class="grid two">'+conceptBridge.map(([india,germany,note])=>'<div class="card" style="padding:20px"><div class="tag">INDIA</div><h3 style="margin:8px 0">'+escapeHTML(india)+'</h3><div class="tag" style="margin:10px 0">GERMANY</div><b>'+escapeHTML(germany)+'</b><p style="margin:10px 0 0">'+escapeHTML(note)+'</p></div>').join('')+'</div>'+
+'<div class="sectionhead"><h2 id="languageConcepts">Financial terms by country</h2></div><div class="grid two">'+conceptBridge.map(([india,germany,note])=>'<div class="card" style="padding:20px"><div class="tag">INDIA</div><h3 style="margin:8px 0">'+escapeHTML(india)+'</h3><div class="tag" style="margin:10px 0">GERMANY</div><b>'+escapeHTML(germany)+'</b><p style="margin:10px 0 0">'+escapeHTML(note)+'</p></div>').join('')+'</div>'+
 '<div class="sectionhead"><h2 id="languageLetters">Explain a German letter</h2></div><div class="card"><p>Paste a short sentence from an official letter. AtlasEveryday recognizes a few common administrative phrases and explains them in plain English. <b>This is not a general AI translator.</b></p><div class="note">Protect your privacy: remove your name, tax ID, address, reference numbers and any financial or health details before pasting. This tool processes the text in your browser only.</div><form id="letterExplainForm"><label class="field">German sentence<textarea name="letter" rows="4" maxlength="1600" required placeholder="Bitte reichen Sie die entsprechenden Nachweise innerhalb eines Monats ein."></textarea></label><button type="submit" class="button" style="margin-top:14px">Explain sentence</button></form><div class="result" id="letterExplanation" aria-live="polite">Enter a short German sentence to see whether a reviewed phrase matches.</div></div>'+
 '<div class="sectionhead"><h2>What comes next?</h2></div><div class="card"><p>Scan a longer letter, check possible deadlines and prepare a German reply. You can also send redacted text for an AI explanation.</p><button id="openAtlasLetters" type="button" class="button secondary">Open Ask Atlas letters →</button> <a href="#feedback" class="biglink">Request another German term →</a></div>';
 }
@@ -1597,7 +1599,7 @@ const fbGeoChoiceKey='atlas-location-permission-choice';
 const fbGeoDayKey='atlas-location-check-day';
 const fbGeoSessionKey='finbridge-geolocation-prompted';
 let fbGeoState={country:'',state:'',source:''};
-try{const stored=JSON.parse(localStorage.getItem(fbGeoKey)||'{}');if(['Germany','India','Other'].includes(stored.country)){fbGeoState={country:stored.country,state:String(stored.state||''),source:String(stored.source||'manual')}}}catch{}
+try{const stored=JSON.parse(localStorage.getItem(fbGeoKey)||'{}');if(['Germany','Other',...countries.map(c=>c.name)].includes(stored.country)){fbGeoState={country:stored.country,state:String(stored.state||''),source:String(stored.source||'manual')}}}catch{}
 const fbStates=[
 ['Baden-Württemberg','Baden-Württemberg'],['Bavaria (Bayern)','Bayern'],['Berlin','Berlin'],['Brandenburg','Brandenburg'],['Bremen','Bremen'],['Hamburg','Hamburg'],['Hesse (Hessen)','Hessen'],['Lower Saxony (Niedersachsen)','Niedersachsen'],['Mecklenburg-Vorpommern','Mecklenburg-Vorpommern'],['North Rhine-Westphalia','Nordrhein-Westfalen'],['Rhineland-Palatinate','Rheinland-Pfalz'],['Saarland','Saarland'],['Saxony (Sachsen)','Sachsen'],['Saxony-Anhalt','Sachsen-Anhalt'],['Schleswig-Holstein','Schleswig-Holstein'],['Thuringia (Thüringen)','Thüringen']];
 const fbStateCode={'DE-BW':'Baden-Württemberg','DE-BY':'Bavaria (Bayern)','DE-BE':'Berlin','DE-BB':'Brandenburg','DE-HB':'Bremen','DE-HH':'Hamburg','DE-HE':'Hesse (Hessen)','DE-NI':'Lower Saxony (Niedersachsen)','DE-MV':'Mecklenburg-Vorpommern','DE-NW':'North Rhine-Westphalia','DE-RP':'Rhineland-Palatinate','DE-SL':'Saarland','DE-SN':'Saxony (Sachsen)','DE-ST':'Saxony-Anhalt','DE-SH':'Schleswig-Holstein','DE-TH':'Thuringia (Thüringen)'};
@@ -1648,10 +1650,12 @@ function fbLocationStatus(message){
 const target=document.getElementById('fbLocationStatus');
 if(target)target.textContent=message;
 }
+function fbLocationCategory(country){return ['Germany','India','Other',''].includes(country)?country:'Other'}
 function fbGoToLocationGuide(){
+const selected=countries.find(c=>c.name===fbGeoState.country);
 if(fbGeoState.country==='Germany'&&fbGeoState.state){
 location.assign(inSection('taxclasses'));
-}else if(fbGeoState.country==='India'){location.assign(inSection('cross'))}
+}else if(selected){location.assign(new URL(countryHref(selected),document.baseURI))}
 else location.hash='#location';
 }
 function fbUpdateLocationHeader(){
@@ -1666,7 +1670,7 @@ if(target){
 async function fbRecordManualLocation(country,state){
 if(!locationTrialEndpoint)return false;
 try{
- const response=await fetch(locationTrialEndpoint,{method:'POST',headers:{'content-type':'application/json'},credentials:'omit',body:JSON.stringify({action:'manual',country,state:country==='Germany'?state:''})});
+ const response=await fetch(locationTrialEndpoint,{method:'POST',headers:{'content-type':'application/json'},credentials:'omit',body:JSON.stringify({action:'manual',country:fbLocationCategory(country),state:country==='Germany'?state:''})});
  if(!response.ok){console.warn('AtlasEveryday manual location was not recorded (HTTP '+response.status+')');return false}
  const result=await response.json();
  return result.ok===true&&result.recorded===true;
@@ -1742,7 +1746,7 @@ fbTrialMessage('Waiting for browser location permission…');
 navigator.geolocation.getCurrentPosition(async position=>{
 const payload={action:'record',explicitConsent:true,visitorId:fbTrialVisitorId(),
 lat:position.coords.latitude,lon:position.coords.longitude,
-accuracy:position.coords.accuracy,country:fbGeoState.country||'',state:fbGeoState.state||''};
+accuracy:position.coords.accuracy,country:fbLocationCategory(fbGeoState.country||''),state:fbGeoState.state||''};
 try{
 const response=await fetch(locationTrialEndpoint,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload),credentials:'omit'});
 if(!response.ok)throw Error('Upload failed (HTTP '+response.status+').');
@@ -1765,11 +1769,11 @@ return true;
 function fbLocationPage(){
 return title('LOCATION & TAX GUIDANCE','Guidance based on your location','Detect your current German federal state with browser permission, or choose your location manually. Your current location is not necessarily your tax residence.')+
 '<div class="card"><h2>Use device location</h2><p>AtlasEveryday checks location on your first visit each local calendar day. Your browser may apply a saved permission automatically. If permitted, it uses the position only in your browser to identify your German federal state; it does not upload precise coordinates for this check. You can retry here or choose manually. The separate Share my location action below is a distinct 14-day location trial.</p><button class="button" type="button" id="fbLocateNow">Allow device location</button><div class="note" role="status" id="fbLocationStatus">Current setting: '+escapeHTML(fbLocationLabel())+'.</div></div>'+
-'<div class="card"><h2>Share your location with AtlasEveryday</h2><p>Clicking <b>Share my location</b> asks for browser location permission. If allowed, coordinates, accuracy, selected country/state, approximate network region and a random browser ID are stored privately for up to <b>14 days</b>, then automatically deleted. No additional confirmation popup is shown. Only one precise record per browser is accepted within 24 hours. If GPS is denied, approximate city/region/country may still be counted for temporary audience statistics without storing GPS, IP address or a browser identifier. This is explained further under <a href="#privacy">Privacy</a>.</p><button type="button" class="button secondary" id="fbTrialShare" '+(!locationTrialEndpoint?'disabled title="Location sharing unavailable"':'')+'>Share my location</button><p id="fbTrialStatus" class="muted" role="status">Precise GPS is only uploaded with your agreement. Temporary approximate regional visit counts may be recorded without GPS permission.</p></div>'+'<div class="card"><h2>Choose or correct manually</h2><form id="fbLocationForm"><div class="formgrid"><label class="field">Country<select name="country"><option value="Germany" '+(fbGeoState.country==='Germany'?'selected':'')+'>Germany</option><option value="India" '+(fbGeoState.country==='India'?'selected':'')+'>India</option><option value="Other" '+(fbGeoState.country==='Other'?'selected':'')+'>Other / visiting another country</option></select></label>'+
+'<div class="card"><h2>Share your location with AtlasEveryday</h2><p>Clicking <b>Share my location</b> asks for browser location permission. If allowed, coordinates, accuracy, selected country/state, approximate network region and a random browser ID are stored privately for up to <b>14 days</b>, then automatically deleted. No additional confirmation popup is shown. Only one precise record per browser is accepted within 24 hours. If GPS is denied, approximate city/region/country may still be counted for temporary audience statistics without storing GPS, IP address or a browser identifier. This is explained further under <a href="#privacy">Privacy</a>.</p><button type="button" class="button secondary" id="fbTrialShare" '+(!locationTrialEndpoint?'disabled title="Location sharing unavailable"':'')+'>Share my location</button><p id="fbTrialStatus" class="muted" role="status">Precise GPS is only uploaded with your agreement. Temporary approximate regional visit counts may be recorded without GPS permission.</p></div>'+'<div class="card"><h2>Choose or correct manually</h2><form id="fbLocationForm"><div class="formgrid"><label class="field">Country<select name="country"><option value="Germany" '+(fbGeoState.country==='Germany'?'selected':'')+'>Germany</option>'+countries.map(c=>'<option value="'+c.name+'" '+(fbGeoState.country===c.name?'selected':'')+'>'+c.name+'</option>').join('')+'<option value="Other" '+(fbGeoState.country==='Other'?'selected':'')+'>Other / visiting another country</option></select></label>'+
 '<label class="field">German federal state<select name="state" aria-describedby="fbManualStateError"><option value="">Choose federal state…</option>'+fbStates.map(([name])=>'<option value="'+escapeHTML(name)+'" '+(name===fbGeoState.state?'selected':'')+'>'+escapeHTML(name)+'</option>').join('')+'</select></label></div><p id="fbManualStateError" role="alert"></p>'+
-'<p class="muted">When you save a manual location, we count the selected country/state and your approximate network area for temporary statistics, deleted after 14 days. The selection may not be your physical location.</p><button type="submit" class="button secondary">Save and open relevant guides →</button></form></div>'+
+'<p class="muted">When you save a manual location, we count the selected country/state and your approximate network area for temporary statistics, deleted after 14 days. For countries other than Germany and India, your manual choice stays on this device and is reported as Other.</p><button type="submit" class="button secondary">Save and open relevant guides →</button></form></div>'+
 '<div class="note"><b>Important:</b> Your tax liabilities depend on residence, income, employment and treaty rules—not simply your phone location. We save only your selected country and federal state in this browser. Nothing precise is added to Web Analytics.</div>'+
-'<div class="grid two"><div class="card"><h2>Germany</h2><p>Preselect a state for salary calculations and explain state-specific church tax and, where relevant, care-insurance contributions.</p><a href="#taxclasses" class="biglink">Tax classes & salary →</a></div><div class="card"><h2>India / cross-border</h2><p>Explore Indian tax residency, NRE/NRO banking and German–Indian income and pension questions separately.</p><a href="#cross" class="biglink">Cross-border guides →</a></div></div>';
+'<div class="grid two"><div class="card"><h2>Germany</h2><p>Preselect a state for salary calculations and explain state-specific church tax and, where relevant, care-insurance contributions.</p><a href="#taxclasses" class="biglink">Tax classes & salary →</a></div><div class="card"><h2>Cross-border guides</h2><p>Choose your country above to review banking, transfers, family support, tax residence or your return.</p><a href="#cross" class="biglink">Cross-border guides →</a></div></div>';
 }
 // Request native browser permission when the page opens; never transmit GPS in this check.
 function fbCheckDailyLocation(){
@@ -1834,26 +1838,26 @@ const searchableTools=[
 {id:'propertyplan',title:'Property purchase and rental investment planner',summary:'Compare upfront cash, mortgage quotes, rent, vacancy, repayments, building depreciation, conditional 2026 tax effects and difficult scenarios. Local save and yearly exports.',keywords:'property house apartment buy purchase mortgage bank interest refinancing rent rental investment tax cash flow equity return immobilien finanzierung tilgung afa'},
 {id:'taxplan/prepare',title:'ELSTER Help — prepare your return in English',summary:'Overlapping household and work situations, year changes, student and commuting journeys, German section names, documents and downloadable preparation plan. No return submission or refund calculation.',keywords:'elster english filing student single parent married divorce separated working student prepare income tax return help'},
 {id:'invest',title:'Investment and savings goal planner',summary:'Compare lump sums, monthly contributions, annual increases, fees, inflation, EUR/INR illustrations and saved plans. Explore investment types and export yearly figures.',keywords:'investment investing savings goal compound interest ETF SIP portfolio inflation fee retirement plan projection growth lump sum funds'},
-{id:'taxplan/finder',title:'Tax preparation and opportunity finder',summary:'Guided opportunities, insurance and donation checks, family/student cases, Germany–India scenarios, adviser exports and supported 2026 tax-effect illustrations.',keywords:'tax saving opportunity deduction donations insurance pension childcare student first degree part year arrival departure receipts adviser export refund taxable income'},
-{id:'moneycheck',title:'Money and paperwork self-check',summary:'Sixteen locally saved checks with your next three actions for pay, taxes, Indian accounts, insurance and future plans.',keywords:'money check financial health checklist self check paperwork documents next actions'},
+{id:'taxplan/finder',title:'Tax preparation and opportunity finder',summary:'Guided opportunities, insurance and donation checks, family/student cases, cross-border scenarios, adviser exports and supported 2026 tax-effect illustrations.',keywords:'tax saving opportunity deduction donations insurance pension childcare student first degree part year arrival departure receipts adviser export refund taxable income'},
+{id:'moneycheck',title:'Money and paperwork self-check',summary:'Sixteen locally saved checks with your next three actions for pay, taxes, accounts abroad, insurance and future plans.',keywords:'money check financial health checklist self check paperwork documents next actions'},
 {id:'guide/salary',title:'German payslip explainer',summary:'Understand tax and insurance deductions, employee and employer shares, gross figures and bank payout.',keywords:'payslip payroll lohnabrechnung entgeltabrechnung lohnsteuer rv kv pv av steuerbrutto auszahlungsbetrag'},
 {id:'salary',title:'German gross-to-net salary calculator',summary:'Estimate regular monthly net pay after German wage tax and social insurance.',keywords:'salary brutto netto gross net take home payslip payroll wage lohnsteuer monthly pay'},
 {id:'healthcare',title:'Healthcare professional recognition in Germany',summary:'Choose a healthcare occupation, German federal state and qualification background for licensing, documents, exams and visa guidance.',keywords:'doctor surgeon nurse dentist pharmacist midwife physiotherapist radiographer laboratory psychologist foreign trained recognition approbation kenntnisprüfung fachsprachprüfung healthcare medical profession'},
 {id:'immigration',title:'German residence permits, Blue Card, permanent residence and citizenship',summary:'Compare residence titles, settlement-permit routes, naturalisation requirements and documents with official sources.',keywords:'blue card germany residency permanent residence settlement niederlassungserlaubnis citizenship naturalisation einburgerung immigration visa b1 a1'},
-{id:'location',title:'Location-aware Germany and India guides',summary:'Choose your country and German federal state or allow the browser to detect your state.',keywords:'location geolocation bundesland federal state place nearby current location germany india state steuer kirchensteuer tax geography'},
+{id:'location',title:'Location and country guides',summary:'Choose your country and German federal state or allow the browser to detect your state.',keywords:'location geolocation bundesland federal state place nearby current location germany india state steuer kirchensteuer tax geography'},
 {id:'healthcompare',title:'Health insurance comparison (GKV)',summary:'Compare TK, Barmer, DAK, hkk, HEK or Audi BKK by contribution, salary, verified benefits, travel vaccines and 2027 scenarios.',keywords:'krankenkasse krankenversicherung gesundheitsversicherung wechsel zusatzbeitrag beitragssatz 2027 2026 insurance health benefits tk barmer dak hkk hek audi bkk osteopathie zahnreinigung reiseimpfung versicherung wechseln'},
 {id:'taxclasses',title:'Tax classes & salary comparison',summary:'Steuerklasse I II III IV V VI, married salary calculator, gross to net, children, income tax, payroll and IV/IV with factor.',keywords:'tax class steuerklasse steuerklassen taxclasses salary net salary payslip lohnsteuer brutto netto married single single parent divorced separated widow faktorverfahren iii v iv factor kirchensteuer pflegeversicherung krankenversicherung zusatzbeitrag elstam single parent splitting'},
 {id:'tax',title:'Tax return workspace',summary:'Record work expenses, home office, commuting, education and potential deductions by tax year.',keywords:'tax deduction werbungskosten income tax employment expense work from home'},
 {id:'doublehousehold',title:'Double-household expenses',summary:'Doppelte Haushaltsführung: second accommodation and trips home for work.',keywords:'doppelte haushaltsführung zweitwohnung hotel second home travel'},
 {id:'journey/newcomer',title:'Newcomer checklist',summary:'Registration, housing, bank, mobile and insurance after moving to Germany.',keywords:'anmeldung arrival germany visa residence'},
-{id:'journey/return',title:'Return to India checklist',summary:'Departure, banking, taxation, pension, insurance and contracts.',keywords:'return india abmeldung ausland pension bank'},
+{id:'journey/return',title:'Moving back abroad',summary:'Departure, banking, taxation, pension, insurance and contracts.',keywords:'return india abmeldung ausland pension bank'},
 {id:'residency',title:'German and Indian residency screening',summary:'Indian day-count tests, German tax residence and pension guidance.',keywords:'residency rnornr ror tax residence fema'},
 {id:'language/courses',title:'German language classes near you and online',summary:'Find classroom providers by city or browse online German courses.',keywords:'learn learning school lessons VHS Volkshochschule Berlin Munich München Heidelberg Mannheim Kalyan Languages Cube A1 A2 B1 '+courseCities.join(' ')},
 {id:'language/exams',title:'German language exams and test centres',summary:'Find Goethe and telc exam centres, dates and booking information.',keywords:'certificate certification tests examination A1 A2 B1 B2 C1'},
 {id:'language/glossary',title:'German–English language glossary',summary:'Look up German financial terms and their English meanings.',keywords:'Language Bridge vocabulary dictionary translation taxes insurance steuerklasse lohnabrechnung'},
 {id:'language/letters',title:'Understand the language in a German letter',summary:'Look up common phrases from official letters in plain English.',keywords:'language bridge translation translate official paperwork correspondence'},
-{id:'language/concepts',title:'Financial language in India and Germany',summary:'Compare Indian financial terms with their German equivalents.',keywords:'language bridge concept comparison banking translation'},
-{id:'guide/driving-licence',title:'Driving licence exchange in Germany',summary:'Use or exchange an Indian car licence and find the local office.',keywords:'drivers license driving licence Führerschein Fuehrerschein Umschreibung Indian car theory practical test'},
+{id:'language/concepts',title:'Financial terms across countries',summary:'Compare financial terms abroad with their German equivalents.',keywords:'language bridge concept comparison banking translation'},
+{id:'guide/driving-licence',title:'Driving licence exchange in Germany',summary:'Use or exchange a foreign car licence and find the local office.',keywords:'drivers license driving licence Führerschein Fuehrerschein Umschreibung Indian car theory practical test'},
 {id:'guide/'+opportunityGuide.id,title:opportunityGuide.name,summary:opportunityGuide.summary,keywords:opportunityGuide.overview},
 {id:'guide/'+appsGuide.id,title:appsGuide.name,summary:appsGuide.summary,keywords:appsGuide.overview+' apps shopping supermarket groceries offers toogoodtogo ideali kaufda local flyers train tickets furniture electronics'},
 {id:'guide/housing',title:'Rent your first flat or WG room',summary:'Find housing, arrange a viewing and budget for moving in.',keywords:'rent flat apartment Wohnung WG Kaution Warmmiete landlord viewing'}
@@ -2005,7 +2009,7 @@ const taxItems=[
 ['Special expenses','Eligible pension, health and long-term-care contributions; donations; church tax; qualifying education and some family costs.','Often handled through Vorsorgeaufwand or other special-expense information; caps and automatic transmissions matter.',['insurance-tax','familytax']],
 ['Household tax reductions','Qualifying household services and craftsman labor; certain service-charge statement items.','These may reduce tax directly rather than taxable income. Bank payment and documented labor amounts are important.',['household','housing']],
 ['Extraordinary burdens & support','Qualifying medical/care costs and eligible support payments to financially dependent relatives abroad.','Individual eligibility, limits, reasonable burden, country classifications and financial-need evidence may apply.',['support']],
-['Investment & international income','Dividends, ETFs, Indian bank interest, foreign fund transactions, property rent and other foreign income.','Some items are declarations rather than deductions; foreign withholding and treaty analysis require separate attention.',['capitaltax','indianinterest','property']],
+['Investment & international income','Dividends, ETFs, overseas bank interest, foreign fund transactions, property rent and other foreign income.','Some items are declarations rather than deductions; foreign withholding and treaty analysis require separate attention.',['capitaltax','indianinterest','property']],
 ['Family & life changes','Marriage, children, relocation, employment changes, separation and residence changes.','Review joint filing, benefit interactions and arrival/departure year rules.',['familytax','moving','returnindia']]
 ];
 
@@ -2049,7 +2053,7 @@ return title('LIVING IN GERMANY','Everyday life in Germany','Practical tasks, lo
 '<div class="card"><h3>Public transport and getting around</h3><p>Check your local transport association for tickets, service areas and current fares. The Deutschlandticket has its own validity and cancellation conditions, so confirm the current terms before subscribing. Keep rail, bus and work-travel costs separate when tracking expenses.</p><a href="#budget" class="biglink">Plan transport expenses →</a><p>'+ext('https://www.bahn.de/angebot/regio/deutschland-ticket','Official Deutsche Bahn Deutschlandticket information')+'</p></div>'+
 '<div class="card"><h3>Rundfunkbeitrag and household post</h3><p>The public broadcasting contribution generally applies <b>per dwelling</b>, not separately to every person living there. Check whether someone in the household already pays before registering or replying to a letter. Exemptions can apply to certain circumstances.</p>'+ext('https://www.rundfunkbeitrag.de/','Official Beitragsservice')+'</div>'+
 '<div class="card"><h3>Doctors, pharmacies and emergencies</h3><p>Know how to find a Hausarzt and specialist, and keep your health insurance information available. For urgent medical help that is not life-threatening, contact <b>116117</b>; for an emergency, call <b>112</b>.</p><a href="#healthaccess" class="biglink">Family doctor, hospitals and appointments →</a><p><a href="#healthcompare" class="biglink">Compare health insurers →</a></p></div>'+
-'<div class="card"><h3>Driving with an Indian licence</h3><p>Check how long you can drive after moving and how to arrange the exchange.</p><a class="biglink" href="#guide/driving-licence">Driving licence checklist and local office →</a></div>'+
+'<div class="card"><h3>Driving with a foreign licence</h3><p>Check how long you can drive after moving and how to arrange the exchange.</p><a class="biglink" href="#guide/driving-licence">Driving licence checklist and local office →</a></div>'+
 '<div class="card"><h3>Everyday insurance</h3><p>Check cover for your rented home, family or dog.</p><a class="biglink" href="#guide/everyday-insurance">Which policy covers what? →</a></div>'+
 '<div class="card"><h3>Waste sorting, house rules and neighbours</h3><p>Follow local rules for recycling, collection days and bulky waste. Check the building’s <b>Hausordnung</b> for quiet hours, communal facilities and other requirements. Your municipality and building management are the best sources for local rules.</p>'+ext('https://www.make-it-in-germany.com/en/arriving-living/getting-started/housing-registration','Official housing and daily-life guidance')+'</div>'+
 '<div class="card"><h3>Banking, bills and monthly spending</h3><p>Use your bank account for rent and recurring bills, check direct debits (<b>Lastschrift</b>) and set aside money for annual statements and irregular costs. Keep important account and contract information private.</p><a href="#budget" class="biglink">Budget and expense manager →</a></div>'+
@@ -2367,7 +2371,7 @@ try{
 }
 
 const financeEur=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(n)||0);
-const financeCategories=[['housing','Housing & utilities'],['food','Groceries & dining'],['transport','Transport'],['insurance','Insurance'],['shopping','Shopping'],['health','Health'],['subscriptions','Subscriptions'],['india','Family & India transfers'],['leisure','Travel & leisure'],['other','Other']];
+const financeCategories=[['housing','Housing & utilities'],['food','Groceries & dining'],['transport','Transport'],['insurance','Insurance'],['shopping','Shopping'],['health','Health'],['subscriptions','Subscriptions'],['india','Family transfers abroad'],['leisure','Travel & leisure'],['other','Other']];
 const fbFinanceMonth=()=>new Date().toISOString().slice(0,7);
 const fbFinanceMonthValue=()=>state.financeViewMonth&&/^\d{4}-\d{2}$/.test(state.financeViewMonth)?state.financeViewMonth:fbFinanceMonth();
 const fbFinanceRecords=()=>Array.isArray(state.financeTransactions)?state.financeTransactions.filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(String(x.date))&&['expense','income'].includes(x.type)&&Number.isFinite(Number(x.amount))&&Number(x.amount)>=0):[];
@@ -2792,7 +2796,7 @@ const newcomerGroups=[
 ['payslip','Understand first payslip','Review gross salary, wage tax class, health/pension/long-term-care/unemployment contributions and any allowances.'],
 ['bluecard','Review work permit / EU Blue Card conditions','If relevant, check your job title, salary threshold, degree recognition and residence-permit application requirements.'],
 ['jobticket','Compare employer Jobticket and commute options','Ask HR whether discounted local transport or a Deutschlandticket is offered. Keep first-workplace and home-office dates for tax records.'],
-['movejob','Keep evidence of job-related relocation','If moving from India for employment, record the job connection and retain travel, shipment, removal, housing-related and employer reimbursement records; tax treatment requires review.'],
+['movejob','Keep evidence of job-related relocation','If moving from abroad for employment, record the job connection and retain travel, shipment, removal, housing-related and employer reimbursement records; tax treatment requires review.'],
 ['worktax','Prepare first-year tax return evidence','Review arrival-year income, German work expenses, potentially foreign earnings and the correct tax residency analysis.']
 ]},
 {id:'student',name:'Studying in Germany — students',items:[
@@ -2925,7 +2929,7 @@ moneyEvidencePanel('departure',state.moneyEvidence)+
 '<div class="note">Checklist items are planning prompts, not legal determinations. Requirements and cancellation terms vary by provider, tax year, citizenship and immigration status. Verify important decisions before your actual departure.</div>';
 }
 
-const legacyJourneyData=[['support','Supporting family in India',['Identify support versus gift.','Check recipient income and evidence.','Keep bank records and verify the relevant tax rules.','Prepare the tax-return evidence pack.']],['return','Moving back to India',['Check German tax residence and final filing.','Review pension rights with DRV.','Plan bank, insurance and contract changes.','Check Indian residency transition and account updates.']],['invest','Starting to invest',['Set an emergency fund and debt priorities.','Define goal and time horizon.','Understand ETF costs and risk.','Review Germany–India tax reporting if applicable.']]];
+const legacyJourneyData=[['support','Supporting family abroad',['Identify support versus gift.','Check recipient income and evidence.','Keep bank records and verify the relevant tax rules.','Prepare the tax-return evidence pack.']],['return','Moving back abroad',['Check German tax residence and final filing.','Review pension rights with DRV.','Plan bank, insurance and contract changes.','Check Indian residency transition and account updates.']],['invest','Starting to invest',['Set an emergency fund and debt priorities.','Define goal and time horizon.','Understand ETF costs and risk.','Review Germany–India tax reporting if applicable.']]];
 const newcomerLinks=[
 ['Make it in Germany — working and living','https://www.make-it-in-germany.com/en/'],
 ['DAAD — getting started as a student','https://www.daad.de/ziel-deutschland/pages/en/ankommen.html'],
@@ -2947,11 +2951,11 @@ function newcomerJourney(){
  (audience==='jobseeker'?'<p><a class="biglink" href="guides/opportunity-card/">Read the Opportunity Card guide for jobseekers →</a></p>':'')+
  '<p class="muted" style="font-size:13px">The phases below are suggested planning windows, not guaranteed legal deadlines. Check your specific residence title and local authority guidance.</p>'+
  '<div class="row" style="justify-content:flex-start;gap:10px;margin-top:15px"><span class="pill">'+done+' of '+count+' completed</span><span class="muted">Saved in this browser only</span></div></div>'+privacyNote('saved')+
- '<p><a class="biglink" href="#guide/housing">Rent your first flat or WG room →</a></p><p><a class="biglink" href="#guide/driving-licence">Using or exchanging an Indian driving licence →</a></p>'+
+ '<p><a class="biglink" href="#guide/housing">Rent your first flat or WG room →</a></p><p><a class="biglink" href="#guide/driving-licence">Using or exchanging a foreign driving licence →</a></p>'+
 "<p><a class=\"biglink\" href=\"#language\">Find German courses and exam centres near you →</a></p>"+
 "<div class=\"card\"><h3>Find second-hand essentials nearby</h3><p>On <a href=\"https://www.kleinanzeigen.de/\">Kleinanzeigen</a>, search for <i>Schreibtisch</i> (desk), <i>Esstisch</i> (dining table) or <i>Fahrrad</i> (bicycle). Enter your city or postcode and choose a <a href=\"https://hilfe.kleinanzeigen.de/hc/de/articles/17105421380764-Wie-funktioniert-die-Umkreissuche\">search radius</a> you can travel for pickup.</p><p><i>Zu verschenken</i> means free. <i>Nur Abholung</i> means pickup only. To ask about pickup: <span lang=\"de\">„Ist der Artikel noch da? Wann könnte ich ihn abholen?“</span></p></div>"+
  guideFlow('registration')+newcomerPhases.map(([phase,label])=>{const items=allTasks.filter(x=>newcomerPhaseFor(x[0])===phase);if(!items.length)return '';return '<div class="sectionhead"><h2>'+label+'</h2><span class="pill">'+items.filter(x=>state['newcomer:'+x[0]]).length+' / '+items.length+'</span></div><div class="card fb-journey-card">'+fbSteps(items,'newcomer',fbNewcomerIcons)+'</div>';}).join('')+
- '<div class="sectionhead"><h2>Moving from India to Germany: can moving costs reduce tax?</h2></div>'+
+ '<div class="sectionhead"><h2>Can moving to Germany from abroad reduce tax?</h2></div>'+
  '<div class="card guidebody"><p><b>Possibly, for a job-related move.</b> German 2026 income-tax guidance (LStR R 9.9) recognizes qualifying employee relocation expenses when a move is professionally motivated, including certain moves from abroad to Germany. The German rules draw on the Bundesumzugskostengesetz and Auslandsumzugskostenverordnung. This is not an automatic refund, and the applicable allowances and actual costs need careful review.</p>'+
  '<p><b>What to document:</b> offer/contract and starting date; flight and transport costs; moving company, luggage and shipment invoices; eligible travel and housing-related costs; relevant exchange rates; and each employer reimbursement. Personal shopping, furniture purchases and unrelated private expenses are not automatically eligible.</p>'+
  '<p><b>Important:</b> Employer tax-free reimbursement generally reduces the amounts you can claim. An international student moving primarily to study does not automatically qualify for this employment-expense treatment; education-related tax treatment is a separate issue.</p>'+
@@ -2960,7 +2964,7 @@ function newcomerJourney(){
  '<div class="sectionhead"><h2>Related AtlasEveryday guides</h2></div>'+cards(articles.filter(x=>['newcomer','salary','commute','accounts'].includes(x.id)));
 }
 function journeys(){
-return title('GUIDED PATHS','Choose a life moment','Get a clear step-by-step plan for important moments between Germany and India.')+privacyNote('saved')+
+return title('GUIDED PATHS','Choose a life moment','Get a clear step-by-step plan for arriving in Germany, supporting family abroad and moving back.')+privacyNote('saved')+
 '<div class="fb-feature-grid"><a class="card link fb-feature-card" href="#journey/newcomer"><span class="fb-card-symbol">'+fbIcon('suitcase')+'</span><h3>Just arrived in Germany</h3><p>Set up housing, registration, banking, internet and more with a simple checklist.</p><span class="arrow">Start arrival guide '+fbIcon('arrow','fb-arrow')+'</span></a>'+
 legacyJourneyData.map(([id,label,steps])=>'<a class="card link fb-feature-card" href="#journey/'+id+'"><span class="fb-card-symbol">'+fbIcon(id==='return'?'plane':id==='support'?'family':'chart')+'</span><h3>'+escapeHTML(label)+'</h3><p>'+(id==='return'?'Detailed departure stages for employees and students.':steps.length+' practical steps to help you plan and track progress.')+'</p><span class="arrow">Open journey '+fbIcon('arrow','fb-arrow')+'</span></a>').join('')+'</div>';
 }
@@ -2982,7 +2986,7 @@ return title('BUILD ATLASEVERYDAY TOGETHER','Share private feedback','Report a b
 '<div class="split"><div class="card"><h3>Send your suggestion</h3><p>Your feedback goes through a Cloudflare Worker to AtlasEveryday’s private GitHub feedback repository after an anti-spam check. Please avoid names, addresses, account numbers, tax IDs or confidential documents.</p>'+
 '<form id="feedbackForm" class="formgrid">'+
 '<label class="field">Type<select name="kind"><option>Missing guide</option><option>Feature request</option><option>Incorrect or unclear information</option><option>Bug / technical issue</option></select></label>'+
-'<label class="field">Area<select name="area"><option>German tax</option><option>Germany–India</option><option>Investments and savings</option><option>Personal finances</option><option>Family and life events</option><option>Forms and documents</option><option>Other</option></select></label>'+
+'<label class="field">Area<select name="area"><option>German tax</option><option>Germany–India</option><option value="Other">Other cross-border guides</option><option>Investments and savings</option><option>Personal finances</option><option>Family and life events</option><option>Forms and documents</option><option>Other</option></select></label>'+
 '<label class="field" style="grid-column:1/-1">Short title<input name="title" maxlength="100" minlength="4" required placeholder="What should we improve?"></label>'+
 '<label class="field" style="grid-column:1/-1">Details<textarea name="details" maxlength="1800" minlength="10" required placeholder="What happened, or what would you like to see? Please avoid personal and financial information."></textarea></label>'+
 '<label class="field" style="grid-column:1/-1">Why would it help? (optional)<textarea name="benefit" maxlength="800"></textarea></label>'+
@@ -3017,7 +3021,7 @@ function setupFeedbackWidget(){
  }
 }
 
-function ask(){return title('QUESTIONS & INSIGHTS','Ask better questions','Search published guides, or save a question locally for later research. This page searches guides locally. Use Ask Atlas on any page for an AI conversation.')+privacyNote('optional')+'<div class="split"><div class="card"><h3>Find guidance</h3><form id="questionForm"><label class="field">Your question<textarea name="question" maxlength="1000" required placeholder="Can I deduct the money I send to my parents in India?"></textarea></label><label class="field" style="margin:12px 0"><input type="checkbox" name="store" '+(state.consent?'checked':'')+'/> Also save this question to my local history</label><button class="button">Find matching guides</button></form><div id="questionResult" class="result">Enter a question to match related educational guides.</div></div><div class="card"><h3>Local question history</h3><p>Opt-in only. Questions remain on this device unless you explicitly export them.</p><div id="questionHistory">'+questionHistoryHTML(state.questions)+'</div></div></div>'}
+function ask(){return title('QUESTIONS & INSIGHTS','Ask better questions','Search published guides, or save a question locally for later research. This page searches guides locally. Use Ask Atlas on any page for an AI conversation.')+privacyNote('optional')+'<div class="split"><div class="card"><h3>Find guidance</h3><form id="questionForm"><label class="field">Your question<textarea name="question" maxlength="1000" required placeholder="Can I deduct the money I send to my parents abroad?"></textarea></label><label class="field" style="margin:12px 0"><input type="checkbox" name="store" '+(state.consent?'checked':'')+'/> Also save this question to my local history</label><button class="button">Find matching guides</button></form><div id="questionResult" class="result">Enter a question to match related educational guides.</div></div><div class="card"><h3>Local question history</h3><p>Opt-in only. Questions remain on this device unless you explicitly export them.</p><div id="questionHistory">'+questionHistoryHTML(state.questions)+'</div></div></div>'}
 function sources(){
   return title('TRANSPARENCY','Official sources and update status','Find the primary sources for AtlasEveryday guides and see what changed in the latest release.')+
   '<div class="card guidebody"><h2>Latest updates · 28 November 2026</h2><ul>'+
@@ -3070,7 +3074,7 @@ const fbStartPages=new Map([
  ['invest/compare','Investments and income tax'],
  ['journey/newcomer','Just arrived in Germany'],
  ...legacyJourneyData.map(([id,label])=>['journey/'+id,label]),
- ...[['prepare','Find your situation / ELSTER'],['finder','Find tax opportunities'],['work','Work expenses'],['parents','Parent support'],['household','Household services'],['checks','Insurance & donations'],['cases','Family & studies'],['cross','Germany–India tax preparation'],['export','Adviser pack'],['effect','Tax effect']].map(([id,label])=>['taxplan/'+id,label])
+ ...[['prepare','Find your situation / ELSTER'],['finder','Find tax opportunities'],['work','Work expenses'],['parents','Parent support'],['household','Household services'],['checks','Insurance & donations'],['cases','Family & studies'],['cross','Cross-border tax preparation'],['export','Adviser pack'],['effect','Tax effect']].map(([id,label])=>['taxplan/'+id,label])
 ]);
 // Save a tab in the section where the reader marked it. Only published
 // routes and known sections can become start-page preferences.
@@ -3084,6 +3088,11 @@ for(const page of countryPages){
  const title='Germany ↔ '+page.country.name+' / '+page.label;
  fbStartPages.set(countryHref(page.country,page.index).slice(1),title);
 }
+for(const [key,label] of [...fbStartPages]){
+ const bare=key.replace(/^topic\/[^/]+\//,'');
+ if(!Object.hasOwn(detailTopics,bare)&&bare!=='taxplan/parents'&&!countrySections.slice(1).some(x=>x[2]===bare))continue;
+ for(const c of countries.slice(1))fbStartPages.set(guideAddress(key,c).slice(1),c.name+' / '+(bare==='taxplan/parents'?'Parent support':countrySections[detailTopics[bare]??countrySections.findIndex(x=>x[2]===bare)][1]));
+}
 function fbStartPageSettings(){
  const preferred=readStartPage(fbStartPages);
  const choices=sections.map(([id,label])=>[id,label]);
@@ -3096,7 +3105,7 @@ function fbUpdateStartPage(){
  const page=fbStartPages.has(raw)?raw:(fbStartPages.has(raw.split('/')[0])?raw.split('/')[0]:'overview');
  const scoped=topicHref(currentTopic(),page).slice(1);
  const international=countryPage(raw);
- const route=international?countryHref(international.country,international.index).slice(1):section && fbStartPages.has(scoped)?scoped:page;
+ const route=fbStartPages.has(location.hash.slice(1)) && location.hash.includes('?country=') ? location.hash.slice(1) : international?countryHref(international.country,international.index).slice(1):section && fbStartPages.has(scoped)?scoped:page;
  const preferred=readStartPage(fbStartPages),selected=route===preferred;
  tools.innerHTML='<button class="fb-start-button" type="button" id="fbStartMark"'+(selected?' disabled':'')+'><span aria-hidden="true">'+(selected?'★':'☆')+'</span> '+(selected?'Your start page':'Make this my start page')+'</button><a class="biglink" href="#settings">Change start page</a><span class="sr" id="fbStartPageStatus" role="status"></span>';
  document.getElementById('fbStartMark').addEventListener('click',()=>fbSaveStartPage(route));
@@ -3297,7 +3306,8 @@ function fbInitNavigation(){
 
 function currentPage(){
  const raw=location.hash.replace(/^#\/?/,'')||document.body.dataset.page||'overview';
- return readTopicRoute(decodeURIComponent(raw));
+ const {base,country}=selectedContext(decodeURIComponent(raw));
+ return {...readTopicRoute(base),country};
 }
 function currentTopic(){
  const id=document.getElementById('atlasTopicNav')?.dataset.section;
@@ -3308,12 +3318,20 @@ function inSection(route){
 }
 function render(){
 clearPageFeedback();
-const {route:hash,section:topicId}=currentPage();
+const {route:hash,section:topicId,country:selectedCountry}=currentPage();
 const previous=document.getElementById('atlasTopicNav')?.dataset;
 const [page,id]=hash.split('/');
-const international=countryPage(hash);
+const country=selectedCountry && selectedCountry.slug!=='india'?selectedCountry:null;
+const index=detailTopics[hash]??countrySections.findIndex(([, ,route])=>route===hash);
+const article=country && detailHTML(hash,country);
+const international=countryPage(hash) || (country && !article && index>0 ? countryPage(tabsForCountry(country)[index][0]) : undefined);
 let content='';
-if(international)content=renderCountryPage(international);
+if(article)content=article;
+else if(international && hash==='taxplan/cross'){
+ const alternative=renderCountryPage(international).replace(/<div class="eyebrow page-kicker">.*?<\/div>/,'').replace('<h1 class="h1">','<h2>').replace('</h1>','</h2>');
+ content=taxPlanningPage('cross',state,{title,alternative:alternative+'<div class="world-links">'+[1,2,3,5].map(i=>'<a href="'+countryHref(country,i)+'">'+countrySections[i][1]+' →</a>').join('')+'</div>'});
+}
+else if(international)content=renderCountryPage(international);
 else switch(page){
 case 'year2027':content=yearGuide;break;case 'anmeldung':content=registrationChecklist;break;case 'overview':content=overview();break;case 'location':content=fbLocationPage();break;case 'news':content=renderNews(expatNews,undefined,id);break;case 'discover':content=discover(fbDiscoverQuery);break;case 'language':content=languagePage(id);break;case 'insights':content=insightsPage();break;
 case 'topic':content=portalTopicPage(id,articles,fbIcon);break;
@@ -3324,8 +3342,8 @@ case 'propertyplan':content=propertyPage();break;case 'invest':content=id==='com
 case 'journeys':content=journeys();break;case 'journey':content=journey(id);break;case 'ask':content=ask();break;case 'feedback':content=feedback();break;
 case 'sources':content=sources();break;case 'privacy':content=privacyPage();break;case 'settings':content=settings();break;default:content=overview();
 }
-document.title=international?international.label+' · Germany ↔ '+international.country.name+' | AtlasEveryday':page==='news'?(expatNews.find(item=>item.id===id)?.title||(id==='archive'?'News archive':'Germany Expat Updates'))+' | AtlasEveryday':defaultPageTitle;
-if(['guide','healthcompare','everyday','salary','topic'].includes(page))content+=relatedNews(expatNews,'#'+hash);
+document.title=article?(article.match(/<h1[^>]*>([^<]*)<\/h1>/)?.[1]||country.name)+' | AtlasEveryday':international?international.label+' · Germany ↔ '+international.country.name+' | AtlasEveryday':page==='news'?(expatNews.find(item=>item.id===id)?.title||(id==='archive'?'News archive':'Germany Expat Updates'))+' | AtlasEveryday':defaultPageTitle;
+if(!country&&['guide','healthcompare','everyday','salary','topic'].includes(page))content+=relatedNews(expatNews,'#'+hash);
 $('#content').innerHTML=content;
 if(international||page==='cross')mountCountryTools($('#content'),international);
 if(['tax','salary','taxclasses','doublehousehold','healthcompare'].includes(page)){
@@ -3367,7 +3385,7 @@ if(page==='language'){
  });
 }
 if(page==='feedback')setupFeedbackWidget();
-mountPageFeedback({root:document.getElementById('content'),route:international?'cross/'+hash.replace('/','-'):hash,endpoint:feedbackEndpoint,siteKey:turnstileSiteKey});
+mountPageFeedback({root:document.getElementById('content'),route:country?'cross/'+country.slug+'-'+hash.replace('/','-'):international?'cross/'+hash.replace('/','-'):hash,endpoint:feedbackEndpoint,siteKey:turnstileSiteKey});
 if(page==='taxplan'||page==='residency')mountTaxPlanning({state,save});
 if(page==='invest'){
  if(id==='compare')mountComparison();else mountInvestmentPlanner({state,save});
@@ -3377,7 +3395,8 @@ if(page==='immigration')fbImmigrationToolResult();if(page==='healthcare')fbHealt
 if(page==='tax'){updateExpensePreview();mountExpenseWorkspace({state,save,render,updateExpenseFields,updateExpensePreview});}if(page==='doublehousehold')mountRelocation({state,save});if(page==='taxclasses'){updateTaxHealthOption();renderTaxClassResults();}if(page==='healthcompare')renderHealthCompare();
 const locationTab=document.getElementById('fbLocationButton');if(locationTab)locationTab.hidden=(page==='overview');
 applyPageAccents($('#content'),page,id,portalTopics,articles);
-renderTopicNavigation(hash,{section:topicId,sections,articles,startPages:fbStartPages,previous});
+renderTopicNavigation(hash,{section:topicId,sections,articles,startPages:fbStartPages,previous,selectedCountry});
+mountContext($('#content'),hash,selectedCountry);
 fbUpdateStartPage();
 if(page==='guide' && id===appsGuide.id)mountCampusFinder($('#content'));
 mountIllustrations($('#content'));

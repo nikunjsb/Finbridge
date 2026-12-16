@@ -1,4 +1,4 @@
-import { nonnegative } from './tax-rules.js?v=0b2b4234ad17';
+import { nonnegative } from './tax-rules.js?v=c72c1257fa80';
 
 export function employeeHealthAnnual(gross, additionalRate, ceiling = 69750) {
   return Math.min(nonnegative(gross, 'annual gross'), nonnegative(ceiling, 'contribution ceiling')) * (.146 + nonnegative(additionalRate, 'additional contribution rate', 10) / 100) / 2;

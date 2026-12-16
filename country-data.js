@@ -172,3 +172,17 @@ export const countryHref = (country, index = 0) => {
   const route = tabsForCountry(country)[index][0];
   return '#' + (route === 'topic/crossborder' ? route : 'topic/crossborder/' + route);
 };
+
+// Relocation previously stored India as "in". Keep existing backups readable.
+export const homeCountries = countries.map(c => [c.slug === 'india' ? 'in' : c.slug, c.name]);
+export const countryCurrencies = countries.map(c => [c.currency, c.currency + ' · ' + c.name]);
+
+// BMF annexes of 2 Dec 2025 and 23 Nov 2026. Limited to the worksheet years.
+export const groupTables = {
+  2025:'https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Einkommensteuer/2025-12-02-beruecks-auslaendischer-verhaeltnisse.pdf?__blob=publicationFile&v=4',
+  2026:'https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Einkommensteuer/2026-11-23-beruecks-auslaendischer-verhaeltnisse.pdf?__blob=publicationFile&v=4'
+};
+const groups = {germany:1, uk:1, brazil:.5, turkiye:.5, pakistan:.25, nepal:.25, india:.25};
+export function maintenanceFactor(year, country) {
+  if (Object.hasOwn(groupTables, year) && Object.hasOwn(groups, country)) return groups[country];
+}

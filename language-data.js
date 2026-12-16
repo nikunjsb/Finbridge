@@ -22,7 +22,7 @@ export const glossary=[
     "en": "Spousal maintenance tax annex",
     "deMeaning": "Anlage für bestimmte Unterhaltsleistungen an geschiedene oder dauernd getrennte Ehegatten.",
     "meaning": "A different form primarily concerning certain support paid to a spouse or former spouse.",
-    "action": "Do not confuse this with support for parents in India.",
+    "action": "Do not confuse this with support for parents abroad.",
     "link": "taxguide",
     "aliases": "ex spouse separation"
   },
@@ -274,7 +274,7 @@ export const glossary=[
     "en": "Tax residency",
     "deMeaning": "Steuerrechtliche Zugehörigkeit einer Person zu einem Staat.",
     "meaning": "Tax residence may depend on home, duration, domestic rules and treaties.",
-    "action": "Assess Germany and India separately before treaty rules.",
+    "action": "Assess each country separately before treaty rules.",
     "link": "guide/residency",
     "aliases": "tax residence ansaessigkeit"
   },
@@ -354,7 +354,7 @@ export const glossary=[
     "de": "SCHUFA",
     "en": "German credit-information agency",
     "deMeaning": "Auskunftei für Bonitätsinformationen.",
-    "meaning": "A German credit-information system; Indian credit history does not automatically transfer.",
+    "meaning": "A German credit-information system; foreign credit history does not automatically transfer.",
     "action": "Learn your report rights and correct inaccurate records.",
     "link": "guide/credit",
     "aliases": "cibil credit score"
@@ -580,7 +580,7 @@ export const glossary=[
     "en": "Licensed tax adviser",
     "deMeaning": "Zur geschäftsmäßigen Hilfeleistung in Steuersachen befugter Berufsträger.",
     "meaning": "A regulated German tax professional.",
-    "action": "Seek help for complicated Germany–India situations.",
+    "action": "Seek help for complicated cross-border situations.",
     "link": "sources",
     "aliases": "tax adviser ca"
   },

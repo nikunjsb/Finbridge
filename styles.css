@@ -1231,3 +1231,14 @@ body:has(#atlas-chat[open]) #atlas-launch, body.fb-mobile-nav-open #atlas-launch
   .abroad-quotes fieldset{padding:12px}
   .abroad-links a{min-height:44px;padding-inline:7px;justify-content:center;text-align:center;flex:1 1 124px}
 }
+
+/* Local country choices fit below the introduction without moving topic tabs. */
+.world-context,.world-more,.world-choice{margin:16px 0}
+.world-choice{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border:1px solid #c9d6ce;background:#eef3eb;border-radius:10px;color:#294a3b;font-size:.95rem;font-weight:650}
+.world-choice select{width:min(54%,230px);min-width:0;min-height:44px;background:white;color:#243f34;border:1px solid #aebfb4;border-radius:7px;font:inherit;font-size:1rem;padding:0 6px}
+.world-links{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+.world-links a,.world-note a{font-weight:650;color:#27503b;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.world-links a{padding:10px 0}
+.world-note p,.world-result p{line-height:1.65;margin:10px 0}
+.world-note{margin-block:16px}
+@media(max-width:370px){.world-choice{flex-wrap:wrap;gap:5px}.world-choice select{width:100%}}

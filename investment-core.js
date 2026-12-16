@@ -1,6 +1,7 @@
+import { countryCurrencies } from './country-data.js?v=d99b1afd0346';
 // Currency-neutral, before-tax illustrations. Annual growth rates are effective annual rates.
 export const investmentDefaults = Object.freeze({
-  name: 'My investment plan', currency: 'EUR', initial: 2000, monthly: 300, years: 15,
+  name: 'My investment plan', currency: 'EUR', fxCurrency: 'INR', initial: 2000, monthly: 300, years: 15,
   rate: 5, spread: 3, annual: 0, step: 0, annualFee: .25, purchaseFee: 0,
   inflation: 2, timing: 'end', goal: 100000, goalMode: 'future', fxEnabled: false, fxRate: null
 });
@@ -19,13 +20,14 @@ export function normalizeInvestment(input = {}) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) throw Error('Choose valid planner inputs.');
   const get = key => input[key] === undefined ? investmentDefaults[key] : input[key];
   const currency = get('currency'), timing = get('timing'), goalMode = get('goalMode'), fxEnabled = get('fxEnabled');
-  if (!['EUR', 'INR'].includes(currency)) throw Error('Choose EUR or INR as the plan currency.');
+  const fxCurrency = currency === 'EUR' ? get('fxCurrency') : currency;
+  if (!countryCurrencies.some(([code])=>code===fxCurrency)) throw Error('Choose a supported currency.');
   if (!['begin', 'end'].includes(timing)) throw Error('Choose the beginning or end of the month.');
   if (!['future', 'today'].includes(goalMode)) throw Error('Choose future money or today’s purchasing power for the goal.');
   if (typeof fxEnabled !== 'boolean') throw Error('Choose whether to show a currency illustration.');
   const name = typeof get('name') === 'string' ? get('name').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 60) : '';
   return {
-    name: name || investmentDefaults.name, currency, timing, goalMode, fxEnabled,
+    name: name || investmentDefaults.name, currency, fxCurrency, timing, goalMode, fxEnabled,
     initial: numeric(get('initial'), 'Initial amount', 0, investmentLimits.initial),
     monthly: numeric(get('monthly'), 'Starting monthly contribution', 0, investmentLimits.monthly),
     annual: numeric(get('annual'), 'Extra year-end contribution', 0, investmentLimits.annual),
@@ -37,7 +39,7 @@ export function normalizeInvestment(input = {}) {
     purchaseFee: numeric(get('purchaseFee'), 'Charge on each contribution', 0, 20),
     inflation: numeric(get('inflation'), 'Annual inflation assumption', -5, 30),
     goal: numeric(get('goal'), 'Goal amount', 0, investmentLimits.amount),
-    fxRate: fxEnabled ? numeric(get('fxRate'), 'Manual INR per EUR rate', .0001, 1e6) : null
+    fxRate: fxEnabled ? numeric(get('fxRate'), 'Manual ' + fxCurrency + ' per EUR rate', .0001, 1e6) : null
   };
 }
 
@@ -112,7 +114,7 @@ export function investmentPlan(input) {
     };
   }
   const fx = a.fxEnabled ? {
-    currency: a.currency === 'EUR' ? 'INR' : 'EUR',
+    currency: a.currency === 'EUR' ? a.fxCurrency : 'EUR',
     value: supported(a.currency === 'EUR' ? central.balance * a.fxRate : central.balance / a.fxRate)
   } : null;
   return { assumptions: a, central, lower, higher, goal, fx };
@@ -126,7 +128,7 @@ export function investmentCSV(plan) {
     return '"' + text.replace(/"/g, '""') + '"';
   };
   const cents = value => Number(value.toFixed(2));
-  const headings = ['Plan', 'Currency', 'Duration years', 'Initial amount', 'Starting monthly contribution', 'Extra year-end contribution', 'Annual contribution change percent', 'Monthly deposit timing', 'Effective annual growth percent', 'Return variation percentage points', 'Annual ongoing fee percent', 'Charge per contribution percent', 'Annual inflation percent', 'Goal input', 'Goal money basis', 'Goal at horizon', 'Manual goal-date INR per EUR', 'Year', 'Total cash contributed', 'Balance after modelled fees before tax', 'Purchasing power in today money', 'Actual modelled fees paid', 'Balance without modelled fees', 'Fee impact including missed growth', 'Lower assumption balance', 'Higher assumption balance', 'Nominal final balance in other currency'];
+  const headings = ['Plan', 'Currency', 'Duration years', 'Initial amount', 'Starting monthly contribution', 'Extra year-end contribution', 'Annual contribution change percent', 'Monthly deposit timing', 'Effective annual growth percent', 'Return variation percentage points', 'Annual ongoing fee percent', 'Charge per contribution percent', 'Annual inflation percent', 'Goal input', 'Goal money basis', 'Goal at horizon', 'Manual goal-date ' + a.fxCurrency + ' per EUR', 'Year', 'Total cash contributed', 'Balance after modelled fees before tax', 'Purchasing power in today money', 'Actual modelled fees paid', 'Balance without modelled fees', 'Fee impact including missed growth', 'Lower assumption balance', 'Higher assumption balance', 'Nominal final balance in other currency'];
   const rows = plan.central.rows.map((r, i) => [a.name, a.currency, a.years, a.initial, a.monthly, a.annual, a.step, a.timing, a.rate, a.spread, a.annualFee, a.purchaseFee, a.inflation, a.goal, a.goalMode, plan.goal ? cents(plan.goal.futureTarget) : '', a.fxRate ?? '', r.year, cents(r.contributed), cents(r.balance), cents(r.realValue), cents(r.feesPaid), cents(r.beforeFees), cents(r.costDrag), cents(plan.lower.rows[i].balance), cents(plan.higher.rows[i].balance), plan.fx && r.year === a.years ? cents(plan.fx.value) : '']);
   return '\uFEFF' + [headings, ...rows].map(row => row.map(cell).join(',')).join('\r\n');
 }

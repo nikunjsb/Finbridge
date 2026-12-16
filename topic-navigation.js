@@ -1,6 +1,7 @@
-import { countries, countryPage, countryHref, india, tabsForCountry } from './country-data.js?v=b0ac3ea10f37';
-import { portalTopics } from './portal.js?v=24055855bc0a';
-import { topics as publicPages } from './topic-pages.js?v=e1e3df42cd78';
+import { countrySections, countries, countryPage, countryHref, india, tabsForCountry } from './country-data.js?v=d99b1afd0346';
+import { detailTopics } from './country-context.js?v=79ccb08acd45';
+import { portalTopics } from './portal.js?v=a4b1dba9e987';
+import { topics as publicPages } from './topic-pages.js?v=67938c809db1';
 
 const escapeHTML = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const home = topic => 'topic/' + topic.id;
@@ -38,20 +39,22 @@ function defaultTopic(route, sections, articles) {
   return topicById(byCategory[category] || (category ? 'living' : page === 'journey' ? 'moving' : page === 'term' ? 'living' : byGroup[group]));
 }
 
-export function navigationFor(route, { section, sections = [], articles = [], parentTab } = {}) {
+export function navigationFor(route, { section, sections = [], articles = [], parentTab, selectedCountry } = {}) {
   const [page, id] = route.split('/');
   if (['overview','news','discover'].includes(page)) return;
   const international = countryPage(route);
   const topic = international ? topicById('crossborder') : page === 'topic' ? topicById(id) : topicById(section) || defaultTopic(route, sections, articles);
   if (!topic) return;
-  const country = topic.id === 'crossborder' ? international?.country || india : undefined;
+  const country = topic.id === 'crossborder' ? selectedCountry || international?.country || india : undefined;
   const tabs = country ? tabsForCountry(country) : [[home(topic), 'Overview'], ...topic.tabs];
   // Details keep their parent highlight. They never add, remove or reorder tabs.
   const exact = tabs.find(([key]) => key === route);
   const family = tabs.find(([key]) => key === page ||
     (['language','taxplan'].includes(page) && key.startsWith(page + '/')));
-  const active = exact || family || tabs.find(([key]) => key === parentTab) || tabs[0];
-  return { topic, tabs, active: active[0], exact: Boolean(exact), country };
+  const index = country && (route==='taxplan/parents' ? 3 : Object.hasOwn(detailTopics,route) ? detailTopics[route] : tabsForCountry(india).findIndex(([r])=>r===route));
+  const related = country && index>=0 ? tabs[index] : undefined;
+  const active = exact || related || family || tabs.find(([key]) => key === parentTab) || tabs[0];
+  return { topic, tabs, active: active[0], exact: Boolean(exact || (selectedCountry && country && countrySections.some(([, ,r])=>r===route))), country };
 }
 
 function countryPicker(country, index, compact = false) {
@@ -108,13 +111,13 @@ function alignIntro(root, topic) {
   label.classList.add('atlas-page-label');
 }
 
-export function renderTopicNavigation(route, { section, sections, articles, startPages, previous }) {
+export function renderTopicNavigation(route, { section, sections, articles, startPages, previous, selectedCountry }) {
   const [page, id] = route.split('/');
   const root = document.getElementById('content');
-  const currentTitle = startPages.get(route) || root.querySelector('h1')?.textContent || startPages.get(page) || 'Overview';
+  const currentTitle = (selectedCountry && root.querySelector('h1')?.textContent) || startPages.get(route) || root.querySelector('h1')?.textContent || startPages.get(page) || 'Overview';
   const saved = history.state;
   const parentTab = saved?.atlasTopic === section ? saved?.atlasTab : previous?.section === section ? previous?.tab : undefined;
-  const nav = navigationFor(route, { section, sections, articles, parentTab });
+  const nav = navigationFor(route, { section, sections, articles, parentTab, selectedCountry });
   const topic = nav?.topic;
   const sidebarRoute = topic ? home(topic) : page;
   const controls = [];
@@ -150,7 +153,7 @@ export function renderTopicNavigation(route, { section, sections, articles, star
     const label = escapeHTML(sectionName);
     const links = tabs.map(([key, text]) => link(href(key), text, key === active ? (exact ? 'page' : 'location') : '')).join('');
     const options = tabs.map(([key, text]) => '<option value="' + escapeHTML(key) + '"' +
-      (key === route ? ' selected' : '') + '>' + escapeHTML(text) + '</option>').join('');
+      (exact && key === active ? ' selected' : '') + '>' + escapeHTML(text) + '</option>').join('');
     for (const anchor of root.querySelectorAll(internalLink)) scopeLink(anchor, topic, sections);
     alignIntro(root, topic);
     header.dataset.section = topic.id;

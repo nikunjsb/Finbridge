@@ -4,7 +4,7 @@
 
 **Your guide to life in Germany** — practical information about arriving, working, managing money, residence/citizenship, healthcare-profession recognition, and decisions between Germany and India.
 
-**Live public beta:** https://nikunjsb.github.io/Finbridge/
+**Live website** https://atlas-everyday.com/
 
 ## Current status
 AtlasEveryday is a publicly accessible beta, hosted on GitHub Pages. It includes an interactive home page, guide search, arrival/departure journeys, salary and tax class calculators, budget and expense planning, healthcare recognition, immigration guidance and contextual AtlasEveryday AI powered by a separate Cloudflare Worker. These are educational tools, not individualized legal, tax or medical advice.
@@ -48,7 +48,7 @@ Serve the repository as a static HTTP site (e.g. `python -m http.server 8000`), 
 - The daily Release QA report also reviews the separate private feedback repository through 19 December 2026. The older standalone feedback task stays paused to fit the five-active-task limit. Private feedback must not be copied into public issues or commits.
 
 ## Hosting and deployment
-The production beta runs on **GitHub Pages**. It is a static site; the AI, location, feedback and insights endpoints are independent Cloudflare Workers. Domain/hosting work is deferred until **22 November 2026**, with the existing tester link preserved. A later custom-domain move requires reviewing Worker origins and providing a way for users to export their browser-only records.
+The website runs on **GitHub Pages**. It is a static site; the AI, location, feedback and insights endpoints are independent Cloudflare Workers. Share the HTTPS address above. The original GitHub Pages tester address redirects to HTTP as of 16 December 2026. See item 18 in [the checklist](PENDING_TASKS.md). Browser storage is specific to the origin. Review Worker origins and export options before any further domain change.
 
 Before creating or pushing a release commit, read the current `main` head and its Pages workflow. Proceed only after the previous head has a successful deployment and no Pages deployment is queued or in progress. Combine related edits into one tested release; wait for its deployment before another commit. Recheck the branch head immediately before writing so concurrent work is preserved.
 

@@ -24,11 +24,11 @@ function date(value) {
 }
 // Record the actual end of the editorial check, including a check that could not finish verification.
 const newsReview = {
-  "checkedAt": "2026-12-15T17:59:17.580Z",
+  "checkedAt": "2026-12-16T18:06:50.722Z",
   "outcome": "published",
-  "lastCompletedDate": "2026-12-15",
+  "lastCompletedDate": "2026-12-16",
   "previousAttempt": {
-    "checkedAt": "2026-12-15T08:07:29.906Z",
+    "checkedAt": "2026-12-15T17:59:17.580Z",
     "outcome": "published"
   }
 };
@@ -70,7 +70,7 @@ export const newsArtKind = item => item.art || (item.id === 'healthrecognition20
   (groupOf(item) === 'Approved or scheduled' ? 'calendar' : 'paper');
 
 function comparison(item) {
-  if (item.metrics) return '<figure class="news-comparison"><figcaption>Changes in registered unemployment</figcaption><dl>' +
+  if (item.metrics) return '<figure class="news-comparison"><figcaption>' + escape(item.metricsCaption || 'Changes in registered unemployment') + '</figcaption><dl>' +
     item.metrics.map(([label,value])=>'<div><dt>'+escape(label)+'</dt><dd>'+escape(value)+'</dd></div>').join('')+'</dl></figure>';
   if (!item.comparison) return '';
   const {caption,values,unit} = item.comparison;

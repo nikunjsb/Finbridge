@@ -1,7 +1,7 @@
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=b0ac3ea10f37';
 import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=65216e627240';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=12f7cd5968a0';
-import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=599fbb8338c7';
+import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=73235909318c';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=36c9fa163bf7';
 import { mountCampusFinder } from './student-city-apps.js?v=715de7a81c34';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
@@ -9,7 +9,7 @@ import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=32c27cd249e4';
 import { yearLink, filingReminder, mountYearGuide, yearGuide } from './year-change.js?v=cb0af2f8ddae';
 import { registrationChecklist } from './topic-pages.js?v=e1e3df42cd78';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=dcc05031de14';
+import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=c618524e060d';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=a70691fcdc7a';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=aafa5224f198';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -22,7 +22,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=cd793141d89c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=9c281cc28ea2';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=ecb30e7573a9';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=24055855bc0a';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=79bf2b2b103f';
 import { calculateExpenseCore } from './expense-rules.js?v=b4e4b64fc50b';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=0b2b4234ad17';
@@ -218,6 +218,118 @@ return title('DISCOVER OPPORTUNITIES','Did you know?','Practical tax, investment
 
 
 const expatNews=[
+  {
+    "id": "fuel-price-ceilings",
+    "category": "Transport",
+    "status": "Cabinet approved · Bundesrat vote pending",
+    "effective": "Planned for 6 January 2027",
+    "title": "Germany plans first petrol and diesel price caps for 6 January",
+    "summary": "The cabinet approved a revised regulation on 16 December after the Bundestag vote on 11 December. Bundesrat approval is still pending.",
+    "detail": "Under the proposed timetable, the first maximum prices for Super E5, Super E10 and diesel would be published on 5 January and apply from 6 January 2027. Stations could charge less. The ceilings could change over time, and regional exceptions would be possible.",
+    "who": "Drivers comparing petrol and diesel prices in Germany.",
+    "action": "Keep comparing posted prices before you fill up. A ceiling limits what a station can charge, so two stations may still offer different prices for the same fuel.",
+    "url": "https://www.bundesregierung.de/breg-de/aktuelles/bundeskabinett-ergebnisse-2466770",
+    "sourceName": "Federal Government · 16 December cabinet meeting",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-16",
+    "route": "#everyday",
+    "published": "2026-12-04",
+    "publishedAt": "2026-12-04T18:02:43Z",
+    "verified": "2026-12-16",
+    "updatedAt": "2026-12-16T18:06:50.722Z",
+    "moreSources": [
+      {
+        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw50-de-kassenaufzeichnungen-1243526",
+        "label": "German Bundestag",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.adac.de/verkehr/tanken-kraftstoff-antrieb/benzin-und-diesel/spritpreisdeckel/",
+        "label": "ADAC · proposed start dates and fuels covered",
+        "lang": "de"
+      }
+    ]
+  },
+  {
+    "id": "kindergeld-january-2027",
+    "category": "Family",
+    "title": "January 2027 Kindergeld payments run from 8 to 26 January",
+    "summary": "The last digit of your Kindergeld number determines your transfer date. If you also receive Kinderzuschlag, the Familienkasse pays both benefits together.",
+    "detail": "For a number ending in 9, the December transfer is scheduled for 16 December and the next one for 26 January. That leaves 41 days between payments, which matters if rent is due early in January.",
+    "metricsCaption": "January 2027 transfers by final digit (Endziffer)",
+    "metrics": [
+      [
+        "Digit 0",
+        "8 January"
+      ],
+      [
+        "Digit 1",
+        "11 January"
+      ],
+      [
+        "Digit 2",
+        "12 January"
+      ],
+      [
+        "Digit 3",
+        "14 January"
+      ],
+      [
+        "Digit 4",
+        "15 January"
+      ],
+      [
+        "Digit 5",
+        "18 January"
+      ],
+      [
+        "Digit 6",
+        "19 January"
+      ],
+      [
+        "Digit 7",
+        "22 January"
+      ],
+      [
+        "Digit 8",
+        "25 January"
+      ],
+      [
+        "Digit 9",
+        "26 January"
+      ]
+    ],
+    "who": "Families receiving German child benefit or the child supplement.",
+    "action": "Find the Kindergeldnummer on your Familienkasse letter. Match its last digit to the schedule above and plan any early January bills around that date. Weekends and holidays can affect when the money arrives.",
+    "status": "Official schedule",
+    "effective": "January 2027",
+    "url": "https://www.arbeitsagentur.de/familie-und-kinder/auszahlungstermine",
+    "sourceName": "Federal Employment Agency · payment calendar",
+    "route": "#budget",
+    "sourceLanguage": "de",
+    "published": "2026-12-16",
+    "publishedAt": "2026-12-16T18:06:50.722Z",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "health-commission-december-2026",
+    "category": "Healthcare",
+    "title": "Germany reviews 76 proposals for statutory health insurance",
+    "summary": "On 15 December, Germany’s Health Ministry received a second report from the independent FinanzKommission Gesundheit on how to fund healthcare over the longer term.",
+    "detail": "The commission looked at how statutory insurers could use contributions more efficiently while maintaining access to care. The ministry will review the proposals. The report itself changes neither your coverage nor your payroll deductions.",
+    "who": "Members of statutory health insurance funds checking what will change in January.",
+    "action": "For a January salary estimate, use the additional contribution rate confirmed by your own health insurer. You do not need to change your membership because of this report.",
+    "status": "Recommendations under review",
+    "effective": "No effective date",
+    "url": "https://www.bundesgesundheitsministerium.de/presse/pressemitteilungen/zweiter-bericht-finanzkommission-gesundheit",
+    "sourceName": "Federal Ministry of Health · second commission report",
+    "sourcePublished": "2026-12-15",
+    "route": "#healthcompare",
+    "sourceLanguage": "de",
+    "published": "2026-12-16",
+    "publishedAt": "2026-12-16T18:06:50.722Z",
+    "verified": "2026-12-16"
+  },
   {
     "id": "minijob-limit-january-2027",
     "category": "Employment",
@@ -793,26 +905,6 @@ const expatNews=[
     "publishedAt": "2026-12-04T18:02:43Z",
     "verified": "2026-12-04",
     "updatedAt": "2026-12-07T14:38:36.079Z"
-  },
-  {
-    "id": "fuel-price-ceilings",
-    "category": "Transport",
-    "status": "Bundestag approved — further steps pending",
-    "effective": "Start date pending",
-    "title": "Bundestag backs temporary limits on petrol and diesel prices",
-    "summary": "On 11 December, the Bundestag voted to allow temporary maximum prices at public filling stations. The vote itself sets no pump price.",
-    "detail": "The measure would initially run for three months, with an extension possible through the end of 2027. Limits could vary by region. Some motorway and island stations could qualify for exceptions.",
-    "who": "Drivers comparing petrol and diesel prices in Germany.",
-    "action": "Check the price at your station before filling up. Wait for the applicable regional limit and start date before budgeting for savings.",
-    "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw50-de-kassenaufzeichnungen-1243526",
-    "sourceName": "German Bundestag",
-    "sourceLanguage": "de",
-    "sourcePublished": "2026-12-11",
-    "route": "#everyday",
-    "published": "2026-12-04",
-    "publishedAt": "2026-12-04T18:02:43Z",
-    "verified": "2026-12-13",
-    "updatedAt": "2026-12-13T22:49:53.695Z"
   },
   {
     "id": "flixtrain-db-booking",

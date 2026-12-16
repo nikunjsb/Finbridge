@@ -8,12 +8,12 @@ Baseline: 13 November 2026. The owner selected items 1, 2, 4, 9, 10, 11, 12 and 
 
 | Update type | Destination | Verification needed |
 |---|---|---|
-| Public guides, tax tools and website UI | Existing GitHub Pages site: https://nikunjsb.github.io/Finbridge/ | Matching successful Pages deployment plus relevant live checks |
+| Public guides, tax tools and website UI | GitHub Pages at https://atlas-everyday.com/ | Matching successful Pages deployment plus relevant live checks |
 | Backlog, task statuses, tests and source documentation | `nikunjsb/Finbridge` repository and its existing GitHub issues | Evidence for the status change; docs commits follow the same Pages release interlock |
 | Analytics/location/feedback backend changes | The existing, separate Cloudflare Workers and D1 databases | Separate authenticated backend deployment and verification; Pages success alone is insufficient |
 | Private owner dashboard | Owner-authenticated reporting service; final endpoint not selected | Server-side authentication and private database access before publication |
 
-Keep the existing tester URL working. Domain, DNS and hosting migration work is deferred until 22 November.
+Keep the existing tester URL working. Check HTTPS on each redirect as described in checklist item 18.
 
 ## Completed release — 13 November 2026
 
@@ -45,7 +45,7 @@ Keep the existing tester URL working. Domain, DNS and hosting migration work is 
 | PRIVACY | Complete operator-specific public identity/contact notices | Awaiting the owner's chosen public operator/contact details and review | Public information update once supplied | Not scheduled | Existing public website |
 | QA | Full desktop/mobile, accessibility and performance checks | Partial browser pass completed 17 November; [BQA-01–04 findings and limits](REVIEWS/2026-11-17-browser-qa.md) | Drawer and route focus [fixed and retested](REVIEWS/2026-11-18-mobile-navigation.md). Performance, device and assistive technology coverage remains | 17 November evidence; follow-up fixes not scheduled | Repository checks and public website fixes |
 | CONTENT | Wider immigration/healthcare source review and further case coverage | Residence/account scenarios, investment literacy and two-quote transfer worksheet delivered in TAX-PREP-1; wider audit continues | Following visitor-feature releases | Not scheduled | Existing public website |
-| HOSTING | Revisit AtlasEveryday/domain/hosting and tester-link continuity | Deferred; reminder set | Planning review only | 22 November 2026 — confirmed review | Hosting/domain choice remains to be agreed |
+| HOSTING | Preserve the original tester links | HTTPS redirect check open | Verify each redirect hop | Reviewed 16 December 2026 | Custom domain live. Tester links still redirect to HTTP. |
 
 Tax details and individual completion criteria: [tax-saving roadmap](TAX_SAVINGS_ROADMAP.md) and [issue #6](https://github.com/nikunjsb/Finbridge/issues/6). The monitor must retain the incomplete TS IDs when a tax group is partly finished.
 

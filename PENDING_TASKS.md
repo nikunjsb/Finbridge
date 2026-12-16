@@ -1,6 +1,6 @@
 # AtlasEveryday selected-task checklist
 
-Public website name: **AtlasEveryday — Germany · Deutschland** (approved 13 November 2026). Existing FinBridge repository/service identifiers and the tester link are retained; the scheduled security, Sunday and hosting work below keeps its existing scope.
+Public website name: **AtlasEveryday — Germany · Deutschland** (approved 13 November 2026). Existing FinBridge repository/service identifiers and the tester link are retained; the open items below track remaining verification work.
 
 Owner selection: 13 November 2026. IDs 1–18 match the original chat checklist; items 19–22 record the security work, homepage/topic organization, investment-planner expansion and shared colour accents approved on 13 November. Check an item only after its implementation and relevant published-site verification. The wider roadmap can retain additional coverage even when a bounded release item is complete.
 
@@ -56,14 +56,14 @@ Local and live verification evidence: [self-filing companion review](REVIEWS/202
 
 - [x] **6. Relocation/double-household expansion (bounded 2026 preparation):** own-household/centre-of-life/financial participation screening; dated land/air and first/final journeys; furnishing depreciation; domestic meals; moving actuals; reimbursements; overlaps; local save and readable adviser exports. Published and live-verified after successful Pages deployment; 203 tests pass, including 25 new reference/security/data-consistency checks. [Scope, evidence and advanced cases](REVIEWS/2026-11-16-relocation.md). Advanced cases remain **6b**, rather than being represented as supported calculations. Focused question-history/backup fixes do not complete the broader security review.
 
-## Scheduled for Sunday, 15 November 2026
+## Operations and quality checks
 
-- [ ] **15. Cloudflare verification:** deployed versions/bindings, logging, cron executions and retention. Authenticated owner evidence is still required; local tests do not complete this task.
+- [ ] **15. Cloudflare verification:** deployed versions/bindings, logging, cron executions and retention. The owner confirmed deletion after 14 days. Verify the deployed bindings, recent cleanup runs and new entries, including the reported gap in visit records. Keep visitor data out of public evidence.
 - [ ] **14. Wider accessibility and performance checks:** partially tested 17 November: 17 routes × four widths, actual 200%/400% zoom and representative forms. Mobile drawer focus, navigation bypass and route focus were fixed and [browser-tested on 18 November](REVIEWS/2026-11-18-mobile-navigation.md); the 24 November production Lighthouse run traced mobile startup movement to the footer. See [24 November review](REVIEWS/2026-11-24-privacy-accessibility.md) for the contrast, layout and missing-state fixes. Screen-reader, contrast, device and error-state coverage remains incomplete. [Browser evidence and BQA-01–04](REVIEWS/2026-11-17-browser-qa.md).
 
-## Scheduled for Friday, 20 November 2026
+## Security and repository access
 
-- [ ] **19. Security review and hardening:** backup/import and rendering safety, browser policy/headers, third-party scripts, Worker validation/rate limits, repository protection and secret/account controls. Assigned to Friday’s existing Release QA run. [Scope and completion criteria](SECURITY_PLAN.md). Account access and verified deployment may leave some items blocked; the date is a work target, not a security certification.
+- [ ] **19. Security review and hardening:** backup/import and rendering safety, browser policy/headers, third-party scripts, Worker validation/rate limits, repository protection and secret/account controls. [Scope and completion criteria](SECURITY_PLAN.md). Review whether the source repository can be private while keeping the public website available. Document which files visitors can still download and verify the deployment plan before changing repository visibility.
 
 ## Other pending work
 
@@ -74,7 +74,7 @@ Local and live verification evidence: [self-filing companion review](REVIEWS/202
   - [ ] At 08:00 Europe/Berlin, report the previous day’s visits, page views, growth, countries, popular pages, referrers, devices and browsers. Include aggregate D1 regions and cities where available, opt-in topic counts and unsuccessful searches. Keep location events distinct from visits and unique people. Exclude individual coordinates and browser identifiers.
   - [ ] Summarise weekly growth and top content on Sundays. On the first of each month, report the previous month’s performance and suggested improvements. Use aggregate history for comparisons and preserve 14-day location retention.
 - [ ] **17. Operator/contact and legal notices:** operator name, postal address and tested email published. Owner confirmed final editorial responsibility for Expat updates. Privacy notice now identifies the controller, Gmail, and the purposes/bases for hosting, abuse protection, statutory requests and optional precise-location/topic reporting. Outstanding: substantiate the remaining bases, especially regional counts after denial, optional device storage, retention for email/feedback and provider-specific transfer safeguards. See [24 November review](REVIEWS/2026-11-24-privacy-accessibility.md).
-- [ ] **18. Hosting/domain review:** **22 November 2026**, preserving the existing tester link. This is a review date, not a migration commitment.
+- [ ] **18. Hosting and HTTPS redirects.** Checked 16 December 2026. https://atlas-everyday.com/ served the site over HTTPS and www redirected to that address. The original GitHub Pages tester links for the homepage and /news/ preserved their paths but redirected to HTTP. Check HTTPS enforcement and verify both paths stay on HTTPS throughout the redirect chain.
 
 Release destinations and dependencies: [RELEASE_PLAN.md](RELEASE_PLAN.md). Detailed tax criteria: [TAX_SAVINGS_ROADMAP.md](TAX_SAVINGS_ROADMAP.md). Validation: [13 November review](REVIEWS/2026-11-13-tax-planning.md).
 

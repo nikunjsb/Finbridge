@@ -75,3 +75,15 @@ test('article editions keep their own dates on the direct link and in the app', 
     }
   }
 });
+
+test('January family payment dates are grouped by final digit in both article views', () => {
+  const item = data.find(entry => entry.id === 'kindergeld-january-2027');
+  const page = readFileSync(new URL('../news/' + item.id + '/index.html', import.meta.url), 'utf8');
+  for (const html of [page, renderNews(data, edition, item.id)]) {
+    assert.ok(html.includes('January 2027 transfers by final digit'));
+    assert.ok(!html.includes('Changes in registered unemployment'));
+    [8,11,12,14,15,18,19,22,25,26].forEach((day, digit) => {
+      assert.ok(html.includes(`<dt>Digit ${digit}</dt><dd>${day} January</dd>`));
+    });
+  }
+});

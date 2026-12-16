@@ -79,3 +79,20 @@ test('search resolves country names, local terms and purposes without matching u
     assert.deepEqual(countrySearchMatches(q), []);
   }
 });
+
+import { selectedContext, detailTopics, detailHTML, guideAddress } from '../country-context.js';
+test('country changes preserve the original section and topic for every specialised guide',()=>{
+  for(const c of countries){
+    for(const [route,index] of Object.entries(detailTopics)){
+      const path='topic/money/'+route;
+      const result=selectedContext(guideAddress(path,c).slice(1));
+      assert.equal(result.base,path);
+      assert.equal(result.country?.slug??'india',c.slug);
+      const nav=navigationFor(route,{section:'crossborder',selectedCountry:c});
+      assert.equal(nav.active,tabsForCountry(c)[index][0]);
+      if(c.slug!=='india')assert.doesNotMatch(detailHTML(route,c),/\bindia(n)?\b|\bINR\b/i);
+    }
+    assert.equal(navigationFor('taxplan/parents',{section:'crossborder',selectedCountry:c}).active,tabsForCountry(c)[3][0]);
+  }
+  for(const raw of ['salary?country=brazil','guide/property?country=unknown','gold?country=<script>'])assert.deepEqual(selectedContext(raw),{base:raw});
+});

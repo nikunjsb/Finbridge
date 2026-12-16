@@ -1,5 +1,5 @@
-import { publicCountryPages } from './country-guides.js?v=65216e627240';
-import { comparisonHTML } from './investment-comparison.js?v=12f7cd5968a0';
+import { publicCountryPages } from './country-guides.js?v=0a066460679a';
+import { comparisonHTML } from './investment-comparison.js?v=1bde7c75ac41';
 import { yearGuide } from './year-change.js?v=cb0af2f8ddae';
 export const registrationChecklist = '<h1>Anmeldung in Germany: address registration checklist</h1><p>Normally, register within <strong>two weeks of moving in</strong> under <a href="https://www.gesetze-im-internet.de/bmg/__17.html">§17 BMG</a>. Start with the registration instructions for the city where you moved. Search its official website for “Wohnsitz anmelden” to find the Bürgeramt, booking options and local document list.</p><h2>Prepare for your appointment</h2><ul><li>Check which passport or identity document to bring for each person registering.</li><li>Ask your housing provider for the Wohnungsgeberbestätigung confirming your move-in.</li><li>Check whether your city asks for a registration form or additional family documents.</li></ul><p><a href="https://verwaltung.bund.de/">Find registration services on the federal portal</a> · <a href="#journey/newcomer">Open the newcomer checklist</a></p>';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';

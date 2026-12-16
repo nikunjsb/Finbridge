@@ -1,3 +1,4 @@
+import { homeCountries } from './country-data.js?v=d99b1afd0346';
 // Bounded 2026 employee preparation model. Values are candidates, never filing decisions.
 export const relocationSources = {
   law:'https://www.gesetze-im-internet.de/estg/__9.html',
@@ -34,7 +35,7 @@ export function validateRelocationInput(raw) {
   x.resume=raw.resume?date(raw.resume,'first day back'):'';
   x.pool=yn(raw.pool,'pooling');
   for(const k of ['own','centre','participation','job','near','germany','duplicates','moveJob','germanIncome','mealWindow'])x[k]=yn(raw[k],k);
-  x.mainCountry=choice(raw.mainCountry??'de',['de','in','other'],'main household country');
+  x.mainCountry=choice(raw.mainCountry??'de',['de',...homeCountries.map(([code])=>code),'other'],'main household country');
   x.start=date(raw.start,'arrangement start date');x.end=date(raw.end,'arrangement end date');
   if(x.start>x.end||x.start>'2026-12-31'||x.end<'2026-01-01'||x.end>'2026-12-31')throw Error('The arrangement must intersect 2026 and end by 31 December 2026. Split later years into separate records.');
   x.mealStart=raw.mealStart?date(raw.mealStart,'meal-clock start date'):x.start;

@@ -1,5 +1,6 @@
-import { countries, countrySections, countryHref, references, india, tabsForCountry } from './country-data.js?v=b0ac3ea10f37';
-import { destinationQuote } from './tax-rules.js?v=0b2b4234ad17';
+import { countries, countrySections, countryHref, references, india, tabsForCountry } from './country-data.js?v=d99b1afd0346';
+import { extraSteps, guideAddress } from './country-context.js?v=79ccb08acd45';
+import { destinationQuote } from './tax-rules.js?v=c72c1257fa80';
 
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const destination = country => country.slug === 'uk' ? 'the UK' : country.name;
@@ -42,7 +43,7 @@ export function countryOverview(country) {
   return '<div class="atlas-portal atlas-topic-page abroad-overview">' + countryIntro(country) +
     '<div class="atlas-tool-grid abroad-topics">' + items.map((copy,i) =>
       '<a class="atlas-link-card" href="' + countryHref(country,i+2) + '"><div><h3>' + tabs[i+2][1] + ' →</h3><p>' + esc(copy) + '</p></div></a>'
-    ).join('') + '</div>' + sources([...country.bankSources, ...(country.taxSources || [])]) + '</div>';
+    ).join('') + '</div>' + (country.slug === 'india' ? '' : extraSteps(country,'overview')) + sources([...country.bankSources, ...(country.taxSources || [])]) + '</div>';
 }
 
 // Each landing page has real, crawlable links and the same route as the app.
@@ -59,6 +60,15 @@ export function countrySearchMatches(query) {
   const terms = new Set(query.replace(/\b(united kingdom|northern ireland|u k)\b/g, 'uk').split(' '));
   const country = countries.find(c => c.aliases.split(' ').some(word => terms.has(word)));
   if (!country) return [];
+  const specific = [
+    [/licen[cs]e|fuhrerschein|driving/, 'driving-licence','Driving licence'],
+    [/inherit|gift/, 'gift','Gifts and inheritance'],
+    [/property|rent(al)? income/, 'property','Property abroad'],
+    [/gold|jewellery/,'gold','Gold and customs'],
+    [/bank interest/,'indianinterest','Bank interest'],
+    [/invest|funds/,'indianfunds','Investments'],
+    [/pension/,'pension','Pension records']
+  ].find(([re])=>re.test(query));
   const kinds = [
     ['support', /parent|unterhalt|family support|maintenance/],
     ['return', /moving back|move back|leaving germany|returning|return home|pension|\b(inss|cnis)\b/],
@@ -75,6 +85,10 @@ export function countrySearchMatches(query) {
       summary:index ? label + ' between Germany and ' + destination(country) + '.' : country.intro,
       country:country.slug};
   };
+  if(specific){
+    const [,id,label]=specific;
+    return [{id:guideAddress(id==='gold'?id:'guide/'+id,country).slice(1),title:country.name+' · '+label,summary:'Germany ↔ '+country.name,country:country.slug},result('overview')];
+  }
   return kind === 'overview' ? [result(kind)] : [result(kind), result('overview')];
 }
 
@@ -162,7 +176,10 @@ export function mountCountryTools(root, page) {
   };
 }
 
-export function renderCountryPage({country,key}) {
+export function renderCountryPage(page) {
+  return countryBody(page) + (page.key==='overview'?'':extraSteps(page.country,page.key));
+}
+function countryBody({country,key}) {
   if (key === 'overview') return countryOverview(country);
   const place = destination(country);
   const section = (heading,lead) => '<div class="eyebrow page-kicker">Germany ↔ ' + esc(country.name) +

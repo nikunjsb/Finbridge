@@ -217,3 +217,15 @@ test('saved 2025 and 2026 worksheets coexist and export only their selected year
   assert.doesNotMatch(adviserText(state,2025),/Potential DIRECT tax credit EUR 200.00/);
   assert.match(adviserText(state,2026),/Potential DIRECT tax credit EUR 200.00/);
 });
+
+test('maintenance ceilings follow the recipient country and tax year',()=>{
+  for(const [country,factor] of Object.entries({uk:1,brazil:.5,turkiye:.5,india:.25,pakistan:.25,nepal:.25})){
+    for(const year of [2025,2026]){
+      const result=parentSupport({...parent,year,country,payments:[payment(year+'-01-10',6000)]});
+      assert.equal(result.factor,factor);
+      assert.equal(result.ceiling,(year===2025?12096:12348)*factor);
+      assert.equal(result.allowance,624*factor);
+    }
+  }
+  assert.throws(()=>parentSupport({...parent,country:''}),/country/);
+});

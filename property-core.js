@@ -1,4 +1,4 @@
-import { tariff2026 } from './tax-rules.js?v=0b2b4234ad17';
+import { tariff2026 } from './tax-rules.js?v=c72c1257fa80';
 // Full-year scenarios, not a filing assessment. No future tax law or bank quote is inferred.
 export const propertySources={
  tariff:'https://www.gesetze-im-internet.de/estg/__32a.html',

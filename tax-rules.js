@@ -1,6 +1,6 @@
-import { relocationReport } from './relocation-core.js?v=661fa1c11456';
+import { relocationReport } from './relocation-core.js?v=1cf7bc430d90';
 import { friendlyExpenseSection } from './expense-records-report.js?v=2e6c155d32f5';
-import { workbenchSummary, workbenchLabels, workbenchSources } from './tax-workbench-rules.js?v=c391eb9cc29c';
+import { workbenchSummary, workbenchLabels, workbenchSources } from './tax-workbench-rules.js?v=2a17975b3f77';
 // Reviewed 13 November 2026. Pure preparation/screening models; never a filing decision.
 export const TAX_RULES_VERSION = '20261113-tax1';
 export const taxSources = {

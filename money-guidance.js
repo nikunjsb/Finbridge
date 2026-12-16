@@ -15,17 +15,17 @@ export const moneyCheckGroups = [
     {id:'expenses',name:'Sort work expenses and reimbursements',detail:'Keep invoices, work-use evidence and employer payments for equipment, professional training and relocation. A deduction is not the same as cash back.',route:'taxguide',action:'Explore possible claims'},
     {id:'workdays',name:'Keep a dated work-location record',detail:'Separate office attendance, home working and business trips. Check overlap rules and employer subsidies before using the tax workspace.',route:'guide/commute',action:'Review work-day records'}
   ]},
-  {name:'Your Germany–India paperwork',items:[
-    {id:'twohomes',name:'Check any household you maintain away from work',detail:'If you maintain a main household in India or elsewhere, review your own household, centre of life, running-cost contributions and work-related second accommodation.',route:'doublehousehold',action:'Check double-household evidence'},
+  {name:'Your cross-border paperwork',items:[
+    {id:'twohomes',name:'Check any household you maintain away from work',detail:'If you maintain a main household abroad, review your own household, centre of life, running-cost contributions and work-related second accommodation.',route:'doublehousehold',action:'Check double-household evidence'},
     {id:'parents',name:'Document financial support to relatives',detail:'Separate essential support from gifts. Collect the recipient’s financial evidence, declarations and payment trail before considering a claim.',route:'parentsguide',action:'Prepare family-support documents'},
-    {id:'banking',name:'Review your Indian bank-account status',detail:'Check account redesignation and KYC with your bank when your FEMA status changes. Banking status and income-tax residence are separate questions.',route:'guide/accounts',action:'Review Indian accounts'},
-    {id:'foreignincome',name:'Collect statements for Indian income',detail:'List interest, rent, dividends and investment income. An Indian tax exemption does not settle German reporting or treaty treatment.',route:'guide/indianinterest',action:'Review cross-border income'}
+    {id:'banking',name:'Review bank accounts abroad',detail:'Ask your bank about account eligibility and identification checks after a move. Banking status and income-tax residence are separate questions.',route:'guide/accounts',action:'Review bank accounts'},
+    {id:'foreignincome',name:'Collect statements for foreign income',detail:'List interest, rent, dividends and investment income. A foreign tax exemption does not settle German reporting or treaty treatment.',route:'guide/indianinterest',action:'Review cross-border income'}
   ]},
   {name:'Your family and longer-term plans',items:[
     {id:'health',name:'Review health cover for the whole household',detail:'Consider who may join you, their income, eligibility and cover during a move. Ask the insurer to confirm family-cover conditions.',route:'healthcompare',action:'Review health insurance'},
     {id:'pension',name:'Check your pension record and employer plan',detail:'Locate your statutory record or relevant professional pension records, and any company-pension documents. Review gaps, employer contributions and what happens if you leave.',route:'guide/retirement',action:'Review pension arrangements'},
     {id:'investments',name:'Check investment costs, tax and access',detail:'Locate broker statements, fees and cancellation or residency restrictions. Moving abroad can also require an exit-tax review.',route:'guide/capitaltax',action:'Review investment-tax questions'},
-    {id:'departure',name:'Review contracts before a possible move',detail:'List insurance, pension, banking and other contracts with their contact details. Ask what can continue, change or end when you return to India.',route:'journey/return',action:'Plan a return to India'}
+    {id:'departure',name:'Review contracts before a possible move',detail:'List insurance, pension, banking and other contracts with their contact details. Ask what can continue, change or end when you leave Germany.',route:'journey/return',action:'Plan your move back'}
   ]}
 ];
 export const moneyCheckItems = moneyCheckGroups.flatMap(group => group.items);
@@ -50,7 +50,7 @@ export function moneyNextSteps(answers) {
 }
 export function moneyCheckPage(answers, {title}) {
   const safe = answers && typeof answers === 'object' && !Array.isArray(answers) ? answers : {};
-  return title('WORK & MONEY / PERSONAL CHECKLIST','Check your money and paperwork','Sixteen practical checks for life between Germany and India. Use your documents to decide what you have checked and what needs attention.')+
+  return title('WORK & MONEY / PERSONAL CHECKLIST','Check your money and paperwork','Sixteen practical checks for life in Germany and abroad. Use your documents to decide what you have checked and what needs attention.')+
     '<div class="note"><b>Your answers stay in this browser.</b> Only checklist choices are saved. Keep payslips, account numbers and documents privately; no upload is needed. Use <a class="biglink" href="#settings">Privacy & backup</a> to export or clear local data.</div>'+
     '<div class="card fb-money-summary"><h2>Your next three actions</h2><p>Items marked “Need to check” appear first, followed by unanswered items in checklist order. Choose “Not relevant to me” only after considering your situation.</p><p id="moneyCheckProgress" role="status">'+moneyCheckProgress(safe)+'</p></div><div id="moneyCheckNextSteps">'+moneyNextSteps(safe)+'</div>'+
     moneyCheckGroups.map((group,index) => '<section class="fb-money-group" aria-labelledby="moneyGroup'+index+'"><div class="sectionhead"><h2 id="moneyGroup'+index+'">'+escape(group.name)+'</h2></div><div class="card">'+group.items.map(item => '<div class="fb-money-item"><div><label for="moneyCheck-'+item.id+'"><b>'+escape(item.name)+'</b></label><p class="muted" id="moneyHelp-'+item.id+'">'+escape(item.detail)+'</p><a class="biglink" href="#'+item.route+'">'+escape(item.action)+' →</a></div><select id="moneyCheck-'+item.id+'" data-money-check="'+item.id+'" aria-describedby="moneyHelp-'+item.id+'">'+moneyCheckOptions.map(([value,label]) => '<option value="'+value+'" '+((safe[item.id] === value || (!['review','done','na'].includes(safe[item.id]) && value === ''))?'selected':'')+'>'+label+'</option>').join('')+'</select></div>').join('')+'</div></section>').join('')+
@@ -58,7 +58,7 @@ export function moneyCheckPage(answers, {title}) {
 }
 
 export const householdEvidence = [
-  ['mainhome','Main household and centre of life','Keep household and address records, your living arrangements and evidence explaining why this is your main home. Having family or property in India alone does not establish the complete claim.'],
+  ['mainhome','Main household and centre of life','Keep household and address records, your living arrangements and evidence explaining why this is your main home. Having family or property abroad alone does not establish the complete claim.'],
   ['contribution','Your share of household running costs','Retain bank payments and records of household costs showing your financial participation. Distinguish these from gifts or investment transfers.'],
   ['workreason','Reason for the accommodation near work','Keep the employment and first-workplace details together with the second rental agreement or hostel invoices.'],
   ['monthlycosts','Monthly second-accommodation costs','Itemize qualifying bills and payments by month. Keep furniture and other separately assessed costs distinguishable.'],

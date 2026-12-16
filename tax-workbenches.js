@@ -1,4 +1,5 @@
-import { workExpenses, parentSupport, householdServices, workbenchSummary, workbenchSources, workbenchLabels } from './tax-workbench-rules.js?v=c391eb9cc29c';
+import { countries, groupTables, maintenanceFactor } from './country-data.js?v=d99b1afd0346';
+import { workExpenses, parentSupport, householdServices, workbenchSummary, workbenchSources, workbenchLabels } from './tax-workbench-rules.js?v=2a17975b3f77';
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const euro = value => new Intl.NumberFormat('en-IE', {style:'currency',currency:'EUR'}).format(value);
@@ -70,8 +71,8 @@ function workForm(input) {
 }
 function parentsForm(input) {
   const months = Array.from({length:12},(_,i)=>[String(i+1),String(i+1)]);
-  return '<p>Screen one parent, or two married parents sharing a household and support period. Prepare one Unterhaltserklärung for each parent; Anlage Unterhalt is the tax-return annex. This worksheet does not replace either form.</p>' +
-    group('Year, country and period',years(input.year) + select('country','Recipients’ residence',[['india','India — one-quarter BMF group'],['germany','Germany — full amount'],['other','Other country — verified BMF group']],val(input,'country','india')) + select('factor','Factor for another country',[['1','Full'],['0.75','Three-quarters'],['0.5','Half'],['0.25','Quarter']],val(input,'factor','0.25')) + confirm('countryVerified','For another country: classification and year verified?',input.countryVerified) + select('start','First support month (1–12)',months,val(input,'start','1')) + select('end','Last support month (1–12)',months,val(input,'end','12')) + num('people','All people sharing the supported household pot',val(input,'people',1),30,false,'1') + num('otherDonors','Other unlimited-German-tax donors’ support to this household/period (€)',val(input,'otherDonors',0))) +
+  return '<p>Choose where your parents live. The percentage adjusts the German maintenance ceiling and income allowance. It is not a refund rate. Check the BMF tables for <a class="biglink" target="_blank" rel="noopener" href="'+esc(groupTables[2025])+'">2025</a> or <a class="biglink" target="_blank" rel="noopener" href="'+esc(groupTables[2026])+'">2026</a>.</p><p>Screen one parent, or two married parents sharing a household and support period. Prepare one Unterhaltserklärung for each parent; Anlage Unterhalt is the tax-return annex. This worksheet does not replace either form.</p>' +
+    group('Year, country and period',years(input.year) + select('country','Recipients’ residence',[['','Choose a country'],['germany','Germany · 100%'],...countries.map(c=>[c.slug,c.name+' · '+(100*maintenanceFactor(input.year || 2026,c.slug))+'%']),['other','Other country · verify group']],val(input,'country','')) + select('factor','Factor for another country',[['1','Full'],['0.75','Three-quarters'],['0.5','Half'],['0.25','Quarter']],val(input,'factor','0.25')) + confirm('countryVerified','For another country: classification and year verified?',input.countryVerified) + select('start','First support month (1–12)',months,val(input,'start','1')) + select('end','Last support month (1–12)',months,val(input,'end','12')) + num('people','All people sharing the supported household pot',val(input,'people',1),30,false,'1') + num('otherDonors','Other unlimited-German-tax donors’ support to this household/period (€)',val(input,'otherDonors',0))) +
     '<h3>Each recipient</h3><p>All amounts are EUR under the applicable German conversion rules. For foreign income/receipts, review the end-September ECB reference rate from the preceding year (§33a). Do not use an arbitrary current transfer rate. Include non-German-tax donor support in recipient receipts, not in the donor-sharing field above.</p>' + collection('recipients',input.recipients,'Add a parent (maximum two)') +
     group('Recipient and period checks',confirm('marriedParents','If two parents: married, same household and same support period?',input.marriedParents) + confirm('eligibility','Legal entitlement, actual need, employment efforts/exemption and supporting declarations verified?',input.eligibility) + confirm('incomeVerified','Income, receipts, assets, grants, allowable costs and currency conversion reviewed for these months?',input.incomeVerified) + confirm('periodVerified','Need throughout these months and shared-pot/payment allocation verified; no cross-year advance claimed?',input.periodVerified)) +
     '<h3>Your dated payments</h3><p>The first positive payment sets the earliest support month. Keep transfer/receipt evidence privately. A late-year payment does not support earlier months or create a deduction in the next year.</p>' + collection('payments',input.payments,'Add a support payment') +
@@ -128,6 +129,13 @@ export function mountWorkbench({state,save}) {
   let snapshot=null;
   const invalidate=()=>{snapshot=null;root.querySelector('#twSave').disabled=true;root.querySelector('#twDownload').disabled=true;status.textContent='Inputs changed. Recalculate to update the result.';out.textContent='Inputs changed — the previous result is no longer current. Recalculate the worksheet.';};
   const visibility=()=>{
+    if(kind==='parents'){
+      const country=form.elements.country.value;
+      for(const field of [form.elements.factor,form.elements.countryVerified]){
+        field.disabled=country!=='other';
+        field.closest('label').style.display=field.disabled?'none':'';
+      }
+    }
     for(const row of form.querySelectorAll('[data-tw-row="days"]')) row.querySelector('[data-tw-travel]').hidden=!row.querySelector('[data-field="kind"]').value.startsWith('travel');
     for(const row of form.querySelectorAll('[data-tw-row="costs"]')) {
       const type=row.querySelector('[data-field="kind"]').value;

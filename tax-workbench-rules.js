@@ -1,3 +1,4 @@
+import { maintenanceFactor } from './country-data.js?v=d99b1afd0346';
 // Reviewed 14 November 2026. Bounded preparation models, not filing decisions.
 export const WORKBENCH_VERSION = '20261114';
 export const workbenchSources = {
@@ -127,10 +128,11 @@ export function parentSupport(input) {
   const recipients = list(input.recipients, 'recipient records', 2);
   if (![1, 2].includes(recipients.length)) throw Error('Use one parent, or two married parents sharing the same household and support period.');
   const people = integer(input.people, 'people sharing the supported household', 30, recipients.length);
-  const factor = input.country === 'india' ? .25 : input.country === 'germany' ? 1 : n(input.factor, 'verified country factor', 1);
+  if (!input.country || typeof input.country !== 'string') throw Error('Choose the country where the recipients live.');
+  const factor = input.country === 'other' ? n(input.factor, 'verified country factor', 1) : maintenanceFactor(year, input.country);
   if (![.25, .5, .75, 1].includes(factor)) throw Error('Choose a verified BMF country-group factor.');
   if (input.country === 'other' && !yes(input.countryVerified)) result.issues.push('Verify the country group for the selected year.');
-  if (!['india', 'germany', 'other'].includes(input.country)) throw Error('Choose the residence country.');
+
   const start = integer(input.start, 'first support month', 12, 1), end = integer(input.end, 'last support month', 12, start), months = end - start + 1;
   const payments = list(input.payments, 'payment records', 120), seen = new Set();
   let paid = 0;

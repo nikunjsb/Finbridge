@@ -1,6 +1,6 @@
 import { guideFlow } from './illustrations.js?v=bda5255e7126';
 export const taxAdviserHelp = `<details class="card"><summary>Find a tax adviser (Steuerberater)</summary>
-<p>Search by town or postcode in the German Federal Chamber of Tax Advisers’ register. Use it to check a person or firm’s registration. Ask the practice directly about languages, fees, availability and experience with German returns involving Indian income or assets.</p>
+<p>Search by town or postcode in the German Federal Chamber of Tax Advisers’ register. Use it to check a person or firm’s registration. Ask the practice directly about languages, fees, availability and experience with German returns involving foreign income or assets.</p>
 <p>Before sharing receipts, agree which documents the adviser needs and how to send them securely.</p>
 <a class="biglink" href="https://steuerberaterverzeichnis.berufs-org.de/?lang=en" target="_blank" rel="noopener noreferrer">Open the official tax adviser register ↗</a></details>`;
 

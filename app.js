@@ -3,7 +3,7 @@ import { countries, countrySections, tabsForCountry } from './country-data.js?v=
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
 import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=0a066460679a';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
-import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=52280e7d705c';
+import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=0eba881d0366';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=36c9fa163bf7';
 import { mountCampusFinder } from './student-city-apps.js?v=715de7a81c34';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
@@ -11,7 +11,7 @@ import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=32c27cd249e4';
 import { yearLink, filingReminder, mountYearGuide, yearGuide } from './year-change.js?v=cb0af2f8ddae';
 import { registrationChecklist } from './topic-pages.js?v=67938c809db1';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=c618524e060d';
+import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=39f97dd4b5f9';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=a70691fcdc7a';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=43cc30afd9cf';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -24,7 +24,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=60c32369964c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=c3c4f03a1211';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=a4b1dba9e987';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=db0c62bbae1c';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=b13392136a8e';
 import { calculateExpenseCore } from './expense-rules.js?v=5c52adf4659d';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=c72c1257fa80';
@@ -220,6 +220,82 @@ return title('DISCOVER OPPORTUNITIES','Did you know?','Practical tax, investment
 
 
 const expatNews=[
+  {
+    "id": "rental-reform-bundestag-2026",
+    "category": "Housing",
+    "title": "Bundestag backs tighter rules for furnished flats and index rents",
+    "summary": "MPs approved changes on 17 December covering furniture charges, temporary rentals and rent increases tied to inflation. The vote alone does not change your rent.",
+    "detail": "The bill would link furniture surcharges to the current value of the furnishings. It would also limit how much of a sharp rise in inflation could be passed on through an Indexmiete in areas with tight housing markets. These are separate checks. A furnished flat can also have an index clause.",
+    "who": "Tenants comparing furnished flats or reviewing an index-linked rent increase.",
+    "action": "Ask for the base rent, furniture charge and running costs separately. Keep the listing, inventory and lease. If you have received a rent increase, seek advice promptly before changing your payment.",
+    "route": "#guide/housing",
+    "status": "Bundestag approved — further steps pending",
+    "effective": "Vote on 17 December 2026",
+    "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-mietrecht-1245302",
+    "sourceName": "German Bundestag",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-17",
+    "published": "2026-12-17",
+    "publishedAt": "2026-12-17T12:55:06.563Z",
+    "verified": "2026-12-17"
+  },
+  {
+    "id": "fibre-expansion-vote-2026",
+    "category": "Everyday life",
+    "title": "Bundestag backs faster fibre rollout inside apartment buildings",
+    "summary": "A bill approved on 17 December aims to speed up fibre and mobile network expansion, including the final connection from a building entrance to individual flats.",
+    "detail": "The bill addresses when providers can extend fibre throughout a building and sets out common technical standards for new internal networks. A fibre connection in the basement does not tell you when service can start in your flat.",
+    "who": "Renters moving home or considering a switch from DSL or cable.",
+    "action": "Ask the provider whether the fibre socket is already in your flat, who arranges access and when activation is confirmed. Check the end date of your existing contract before agreeing to a switch.",
+    "route": "#everyday",
+    "status": "Bundestag approved — further steps pending",
+    "effective": "Vote on 17 December 2026",
+    "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-telekommunikationsgesetz-1244626",
+    "sourceName": "German Bundestag",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-17",
+    "published": "2026-12-17",
+    "publishedAt": "2026-12-17T12:55:06.563Z",
+    "verified": "2026-12-17"
+  },
+  {
+    "id": "home-care-statistics-2025",
+    "category": "Healthcare",
+    "title": "Nearly nine in ten people needing long-term care receive it at home",
+    "summary": "New figures from Destatis show that 5.6 million people in Germany received care at home in December 2025, representing 87% of those recognised as needing long-term care.",
+    "detail": "Of the people cared for at home, 3.7 million with care grades 2 to 5 received only the cash care allowance (Pflegegeld) and were mainly supported by relatives. Another 1.1 million received some or all of their care from outpatient services. These figures describe care arrangements in 2025.",
+    "who": "Families organising care for a relative living in Germany.",
+    "action": "Write down the everyday tasks your relative needs help with. Ask their Pflegekasse for a care consultation and compare support from relatives with visits from a local care service.",
+    "route": "#healthcare",
+    "status": "Official statistics",
+    "effective": "December 2025 data",
+    "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_444_224.html",
+    "sourceName": "Federal Statistical Office (Destatis)",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-17",
+    "published": "2026-12-17",
+    "publishedAt": "2026-12-17T12:55:06.563Z",
+    "verified": "2026-12-17"
+  },
+  {
+    "id": "gender-pay-gap-2026",
+    "category": "Employment",
+    "title": "Germany’s hourly gender pay gap falls to 15% in 2026",
+    "summary": "Women earned an average of €23.80 gross per hour and men €27.92 under the EU comparison method. The unadjusted gap fell from 16% in 2025.",
+    "detail": "The €4.12 difference compares averages across jobs and seniority levels. It cannot tell you what two people doing the same work at one employer earn. Destatis reported a gap of 6% in eastern Germany and 16% in western Germany.",
+    "who": "Employees comparing pay and applicants weighing offers with different working hours.",
+    "action": "Compare guaranteed annual gross pay for the same weekly hours. List discretionary bonuses separately and ask which pay grade and experience step the offer uses.",
+    "route": "#salary",
+    "status": "Official statistics",
+    "effective": "2026 earnings",
+    "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_438_621.html",
+    "sourceName": "Federal Statistical Office (Destatis)",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-16",
+    "published": "2026-12-17",
+    "publishedAt": "2026-12-17T12:55:06.563Z",
+    "verified": "2026-12-17"
+  },
   {
     "id": "fuel-price-ceilings",
     "category": "Transport",

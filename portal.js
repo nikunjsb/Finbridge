@@ -1,7 +1,7 @@
 import { india, tabsForCountry } from './country-data.js?v=d99b1afd0346';
 import { countryIntro, countryLinks } from './country-guides.js?v=0a066460679a';
 import { newsArt } from './illustrations.js?v=bda5255e7126';
-import { newsArtKind } from './news-reader.js?v=c618524e060d';
+import { newsArtKind } from './news-reader.js?v=39f97dd4b5f9';
 // Editorial navigation over the existing guides and tools. No additional tracking or services.
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 

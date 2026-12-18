@@ -11,7 +11,7 @@ export const payrollYears = {
 export function taxClassSocial2026(gross, state, healthRate, careCode, year=2026) {
   const limits = payrollYears[year];
   nonnegative(gross, 'annual gross');
-  const careRates = { none: .024, one: .018, two: .0155, three: .013, four: .0105, five: .008, under23: .018 };
+  const careRates = { none: Number(year) === 2027 ? .027 : .024, one: .018, two: .0155, three: .013, four: .0105, five: .008, under23: .018 };
   if (!Object.hasOwn(careRates, careCode)) throw Error('Choose a valid care-insurance case.');
   const pension = Math.min(gross, limits.pension) * .093;
   const unemployment = Math.min(gross, limits.pension) * .013;

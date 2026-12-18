@@ -155,3 +155,13 @@ test('rendered pack escapes imported text and all preparation sections render wi
   assert.doesNotMatch(html,/<img/);assert.match(html,/&lt;img/);
   for(const part of ['finder','checks','donations','childcare','cases','student','partyear','cross','effect'])assert.match(taxPlanningPage(part,{}, {title}),/id="taxPlanning"/);
 });
+
+test('2027 childless care surcharge changes independently of the Saxony share and ceiling',()=>{
+ const care=(year,code='none',state='Berlin',gross=48000)=>taxClassSocial2026(gross,state,2.69,code,year).care;
+ assert.equal(care(2026),1152);
+ assert.equal(care(2027),1296);
+ assert.equal(care(2027,'none','Saxony (Sachsen)'),1536);
+ assert.equal(care(2027,'none','Berlin',100000),2065.5);
+ assert.equal(care(2027,'one'),care(2026,'one'));
+ assert.equal(care(2027,'under23'),care(2026,'under23'));
+});

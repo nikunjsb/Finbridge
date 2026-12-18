@@ -3,7 +3,7 @@ import { countries, countrySections, tabsForCountry } from './country-data.js?v=
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
 import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=0a066460679a';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
-import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=0eba881d0366';
+import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=40dde197549c';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=36c9fa163bf7';
 import { mountCampusFinder } from './student-city-apps.js?v=715de7a81c34';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
@@ -11,7 +11,7 @@ import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=32c27cd249e4';
 import { yearLink, filingReminder, mountYearGuide, yearGuide } from './year-change.js?v=cb0af2f8ddae';
 import { registrationChecklist } from './topic-pages.js?v=67938c809db1';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=39f97dd4b5f9';
+import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=3d3aa024f8e5';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=a70691fcdc7a';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=43cc30afd9cf';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -24,11 +24,11 @@ import { spendingLabel } from './expense-workspace-core.js?v=60c32369964c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=c3c4f03a1211';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=db0c62bbae1c';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=c326a41d62b3';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=b13392136a8e';
 import { calculateExpenseCore } from './expense-rules.js?v=5c52adf4659d';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=c72c1257fa80';
-import { payrollYears, taxClassSocial2026, employeeHealthAnnual } from './financial-core.js?v=e2b32b2c6724';
+import { payrollYears, taxClassSocial2026, employeeHealthAnnual } from './financial-core.js?v=344147587f91';
 import { extraArticles } from './content.js?v=3c7a749543bd';
 import { moneyCheckItems, moneyCheckPage, moneyCheckProgress, moneyNextSteps, householdEvidence, departureEvidence, moneyEvidencePanel, payslipGuide, healthHouseholdReview } from './money-guidance.js?v=0d484353a0cd';
 import { glossary, conceptBridge } from './language-data.js?v=b97967f223d6';
@@ -221,6 +221,308 @@ return title('DISCOVER OPPORTUNITIES','Did you know?','Practical tax, investment
 
 const expatNews=[
   {
+    "id": "care-insurance-2027",
+    "category": "Insurance",
+    "route": "#salary",
+    "status": "Bundestag and Bundesrat approved",
+    "effective": "From 1 January 2027",
+    "title": "Higher care insurance surcharge for childless employees in 2027",
+    "summary": "The Bundesrat cleared the care reform on 18 December. The surcharge for members who pay the childless rate rises from 0.6 to 0.9 percentage points.",
+    "detail": "At €4,000 monthly gross, the extra 0.3 percentage points cost €12 a month before tax effects. The 2027 monthly contribution ceiling is €6,375. Above the old ceiling, a larger share of earnings can also be subject to contributions.",
+    "who": "Employees in statutory long-term care insurance, particularly those aged 23 or older who pay the childless surcharge.",
+    "action": "Compare the Pflegeversicherung line on your January payslip with December. Check the parent status recorded by payroll if the surcharge looks wrong.",
+    "url": "https://www.bundesgesundheitsministerium.de/service/gesetze-und-verordnungen/guv-21-lp/pnog",
+    "sourceName": "Federal Ministry of Health",
+    "sourceLanguage": "de",
+    "published": "2026-12-18",
+    "publishedAt": "2026-12-18T21:33:55.216Z",
+    "verified": "2026-12-18",
+    "moreSources": [
+      {
+        "url": "https://www.tagesschau.de/inland/innenpolitik/bundesrat-pflege-organspende-zuckersteuer-100.html",
+        "label": "Tagesschau · Bundesrat decisions",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.dihk.de/de/serviceportal/fuer-gewerbetreibende-unternehmer/recht-regeln-und-sicherheit/pflegeneuordnungsgesetz-fuer-wen-die-pflegebeitraege-2027-steigen-sollen-194632",
+        "label": "DIHK",
+        "lang": "de"
+      }
+    ]
+  },
+  {
+    "id": "tk-2027-contribution-decision",
+    "category": "Insurance",
+    "title": "TK confirms its 2027 additional contribution stays at 2.69%",
+    "summary": "Techniker Krankenkasse confirmed on 18 December that its insurer-specific additional contribution will remain at 2.69%.",
+    "detail": "For someone paying the general 14.6% rate, the combined health insurance rate is 17.29% before the employer share. Your euro deduction may still rise if more earnings fall below the higher ceiling. Long-term care insurance is calculated separately.",
+    "who": "TK members comparing January take-home pay or choosing a statutory health insurer.",
+    "action": "If you are insured with TK, use 2.69 in the additional rate field when comparing salaries. Check the insurer name before using this figure.",
+    "status": "Approved",
+    "effective": "1 January 2027",
+    "url": "https://www.tk.de/presse/themen/gesundheitssystem/selbstverwaltung/zusatzbeitrag-2027-stabil-2231500",
+    "sourceName": "Techniker Krankenkasse",
+    "sourceLanguage": "de",
+    "route": "#salary",
+    "published": "2026-12-14",
+    "publishedAt": "2026-12-14T11:23:46.270Z",
+    "verified": "2026-12-18",
+    "updatedAt": "2026-12-18T21:33:55.216Z",
+    "moreSources": [
+      {
+        "url": "https://www.tk.de/presse/themen/gesundheitssystem/selbstverwaltung/zusatzbeitrag-2027-2229450",
+        "label": "Techniker Krankenkasse · 2027 contribution proposal",
+        "lang": "de"
+      }
+    ],
+    "sourcePublished": "2026-12-18"
+  },
+  {
+    "id": "fuel-price-ceilings",
+    "category": "Transport",
+    "status": "Bundestag and Bundesrat approved",
+    "effective": "First caps on 6 January 2027",
+    "title": "Bundesrat approves petrol and diesel price caps from 6 January",
+    "summary": "The Bundesrat approved the fuel price cap on 18 December. The first ceilings will be calculated on 5 January and apply the following day.",
+    "detail": "The fuel market transparency office will calculate maximum prices Monday to Friday. Stations can charge less, so prices at two nearby pumps may still differ.",
+    "who": "Drivers comparing petrol and diesel prices in Germany.",
+    "action": "Compare local prices before filling up. Check the ceiling for your fuel type and date rather than relying on a number from the previous week.",
+    "url": "https://www.bundesregierung.de/breg-de/bundesregierung/bundeskanzleramt/stromsteuer-spritpreisdeckel-2461514",
+    "sourceName": "Federal Government",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-18",
+    "route": "#everyday",
+    "published": "2026-12-04",
+    "publishedAt": "2026-12-04T18:02:43Z",
+    "verified": "2026-12-18",
+    "updatedAt": "2026-12-18T21:33:55.216Z",
+    "moreSources": [
+      {
+        "url": "https://www.bundesregierung.de/breg-de/aktuelles/bundeskabinett-ergebnisse-2466770",
+        "label": "Federal Government · 16 December cabinet meeting",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw50-de-kassenaufzeichnungen-1243526",
+        "label": "German Bundestag",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.adac.de/verkehr/tanken-kraftstoff-antrieb/benzin-und-diesel/spritpreisdeckel/",
+        "label": "ADAC · proposed start dates and fuels covered",
+        "lang": "de"
+      }
+    ]
+  },
+  {
+    "id": "electricitytax2027vote",
+    "category": "Tax",
+    "topic": "Housing & utilities",
+    "status": "Bundestag and Bundesrat approved",
+    "effective": "1 January to 31 December 2027",
+    "title": "Germany approves a one-year cut in household electricity tax",
+    "summary": "The electricity tax for households falls from 2.05 to 0.1 cents per kilowatt-hour for 2027.",
+    "detail": "At 2,500 kWh a year, the difference is €48.75 before VAT. Your total bill also depends on the supplier price, network charges and fixed fees.",
+    "who": "Households with an electricity contract in Germany.",
+    "action": "Compare the Arbeitspreis per kWh and the fixed Grundpreis in your new tariff. Check whether quoted prices already include the reduction.",
+    "url": "https://www.bundesregierung.de/breg-de/bundesregierung/bundeskanzleramt/stromsteuer-spritpreisdeckel-2461514",
+    "sourceName": "Federal Government",
+    "sourcePublished": "2026-12-18",
+    "route": "#guide/housing",
+    "report": "https://www.newsworm.de/news/electricity-tax-cut-german-households-still-face-higher-bills",
+    "reportLabel": "Newsworm · Earlier background on total household bills",
+    "reportLanguage": "en",
+    "sourceLanguage": "de",
+    "published": "2026-11-28",
+    "verified": "2026-12-18",
+    "updatedAt": "2026-12-18T21:33:55.216Z",
+    "moreSources": [
+      {
+        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw48-de-haushaltsgesetz-2027-zweite-lesung-1232354",
+        "label": "Bundestag · 2027 budget and accompanying bill",
+        "lang": "de"
+      }
+    ]
+  },
+  {
+    "id": "wohngeld2027budget",
+    "category": "Housing",
+    "topic": "Housing & utilities",
+    "status": "Bundestag and Bundesrat approved",
+    "effective": "2027 adjustment",
+    "title": "Wohngeld’s regular increase will be skipped in 2027",
+    "summary": "The Bundesrat approved a one-time pause in the regular two-year housing allowance adjustment. The final package scaled back earlier proposed cuts.",
+    "detail": "The pause concerns the general adjustment. Your own award can still change with household size, eligible rent or income.",
+    "who": "Households receiving or applying for Germany’s housing allowance (Wohngeld).",
+    "action": "Check the end date on your Wohngeldbescheid and apply for renewal in time. Ask your local Wohngeldstelle about changes in your household.",
+    "url": "https://www.bundesregierung.de/breg-de/aktuelles/neuordnung-wohngeld-2445796",
+    "sourceName": "Federal Government",
+    "sourcePublished": "2026-12-18",
+    "moreSources": [
+      {
+        "url": "https://www.bundesregierung.de/breg-de/suche/neuordnung-wohngeld-2445796",
+        "label": "Federal government · Wohngeld vote",
+        "lang": "de"
+      },
+      {
+        "url": "https://dip.bundestag.de/vorgang/gesetz-zur-vereinfachung-und-fortentwicklung-des-wohngeldgesetzes/338373",
+        "label": "Bundestag · legislative status",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw50-de-wohngeldgesetz-1238714",
+        "label": "Bundestag · 11 December vote",
+        "lang": "de"
+      }
+    ],
+    "route": "#guide/housing",
+    "sourceLanguage": "de",
+    "published": "2026-11-28",
+    "verified": "2026-12-18",
+    "updatedAt": "2026-12-18T21:33:55.216Z"
+  },
+  {
+    "id": "organ-donation-2030",
+    "category": "Healthcare",
+    "route": "#healthcare",
+    "status": "Bundestag and Bundesrat approved",
+    "effective": "1 January 2030",
+    "title": "Germany approves an opt-out system for organ donation from 2030",
+    "summary": "The current consent rules continue through 2029. The Bundesrat has approved a change for organ and tissue donation after death from 1 January 2030.",
+    "detail": "Under the new system, eligible adults can be considered for donation unless they have objected. Relatives will still be asked whether they know the person’s wishes. Separate rules apply to children under 18.",
+    "who": "Adults living in Germany and families discussing medical decisions.",
+    "action": "No immediate action is required. You can already record your wishes in the official register or on a donor card and tell someone close to you where to find them.",
+    "url": "https://www.bundesregierung.de/breg-de/aktuelles/faq-organspende-2194126",
+    "sourceName": "Federal Government",
+    "sourceLanguage": "de",
+    "published": "2026-12-18",
+    "publishedAt": "2026-12-18T21:33:55.216Z",
+    "verified": "2026-12-18",
+    "moreSources": []
+  },
+  {
+    "id": "digital-receipts-2028",
+    "category": "Everyday life",
+    "route": "#everyday",
+    "status": "Bundestag and Bundesrat approved",
+    "effective": "From 2028",
+    "title": "Digital receipts to replace automatic paper slips from 2028",
+    "summary": "The Bundesrat approved the switch to digital receipt access. Shops will be able to provide receipts through a QR code, a download link or a customer account.",
+    "detail": "The change concerns how a shop provides your receipt. If you need proof of purchase later, a screenshot of a QR code may be less useful than the receipt itself.",
+    "who": "Shoppers keeping records for returns, work expenses or reimbursements.",
+    "action": "Download the receipt while the link is available. Check the date, merchant and amount before saving it.",
+    "url": "https://www.bundesregierung.de/breg-de/aktuelles/abschaffung-bonpflicht-2453568",
+    "sourceName": "Federal Government",
+    "sourceLanguage": "de",
+    "published": "2026-12-18",
+    "publishedAt": "2026-12-18T21:33:55.216Z",
+    "verified": "2026-12-18",
+    "moreSources": []
+  },
+  {
+    "id": "sugarydrinktax2028vote",
+    "category": "Tax",
+    "status": "Bundestag and Bundesrat approved",
+    "effective": "1 January 2028",
+    "title": "Germany approves a tax on sugary drinks from 2028",
+    "summary": "The Bundesrat approved a levy on qualifying sugar-sweetened drinks starting in January 2028.",
+    "detail": "The Bundestag text sets three rates of 25, 30 and 35 cents per litre, with exceptions for some drinks. The amount depends on sugar content. The final shelf price is still set by sellers, so a tax amount does not predict the exact increase for a particular bottle.",
+    "who": "People buying packaged drinks in Germany and businesses that sell them.",
+    "action": "Compare sugar per 100 ml and the price per litre. The levy does not start in January 2027.",
+    "url": "https://www.bundesregierung.de/breg-de/aktuelles/zuckergetraenkesteuer-2457018",
+    "sourceName": "Federal Government",
+    "sourcePublished": "2026-12-18",
+    "route": "#budget",
+    "sourceLanguage": "de",
+    "published": "2026-11-28",
+    "verified": "2026-12-18",
+    "updatedAt": "2026-12-18T21:33:55.216Z",
+    "moreSources": [
+      {
+        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw48-de-haushaltsgesetz-2027-zweite-lesung-1232354",
+        "label": "Bundestag · 2027 budget and accompanying bill",
+        "lang": "de"
+      }
+    ]
+  },
+  {
+    "id": "customs2026vote",
+    "category": "Banking",
+    "status": "Bundestag and Bundesrat approved",
+    "effective": "Approved on 18 December 2026",
+    "title": "Bundesrat clears stronger customs powers against financial crime",
+    "summary": "Germany’s customs authority will gain additional powers to investigate financial crime and money laundering.",
+    "who": "People and businesses with cross-border financial activity; ordinary remitters should not assume their transfer limits changed",
+    "action": "Keep bank statements and supporting documents for large transfers and respond to verification requests through your bank’s official channels.",
+    "url": "https://www.bundesregierung.de/breg-de/aktuelles/zollfinanzgerechtigkeitsgesetz-2449398",
+    "route": "#tax",
+    "sourceName": "Federal Government",
+    "sourceLanguage": "de",
+    "detail": "The approval concerns enforcement powers. It does not announce a new general limit for ordinary transfers from Germany to India or other countries.",
+    "published": "2026-11-13",
+    "verified": "2026-12-18",
+    "updatedAt": "2026-12-18T21:33:55.216Z",
+    "moreSources": [
+      {
+        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw46-de-finanzkriminalitaet-1231490",
+        "label": "German Bundestag · customs enforcement vote",
+        "lang": "de"
+      }
+    ],
+    "sourcePublished": "2026-12-18"
+  },
+  {
+    "id": "annualtax2026committee",
+    "category": "Tax",
+    "status": "Bundestag and Bundesrat approved",
+    "effective": "Bundesrat approval on 18 December 2026",
+    "title": "Annual Tax Act clears the Bundesrat",
+    "summary": "The Bundesrat approved the 2026 Annual Tax Act after the Bundestag vote in November. The package includes changes to tax relief for energy renovations.",
+    "who": "Employees on longer assignments, cross-border EU/EEA families and taxpayers with tax interest as well as homeowners planning energy upgrades.",
+    "action": "Keep assignment letters or child residence records where relevant. Keep contracts, invoices and payment records. Check the published rules for your project and tax year before counting on a deduction.",
+    "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw46-de-jahressteuergesetz-1232588",
+    "route": "#tax",
+    "sourceName": "German Bundestag · Annual Tax Act vote",
+    "sourceLanguage": "de",
+    "detail": "The Bundestag text retained the 48-month first-workplace assignment period and addressed child allowances for children living elsewhere in the EU or EEA and interest on tax arrears and refunds. The parliamentary vote is separate from the start date of each provision. For renovation work, the relevant dates and eligibility conditions matter when estimating relief.",
+    "published": "2026-11-11",
+    "verified": "2026-12-18",
+    "updatedAt": "2026-12-18T21:33:55.216Z",
+    "moreSources": [
+      {
+        "url": "https://www.welt.de/article6b2526fa8046f03a1d38c29d",
+        "label": "WELT · Bundesrat vote",
+        "lang": "de"
+      }
+    ]
+  },
+  {
+    "id": "childsupplements2027vote",
+    "category": "Family",
+    "status": "Bundestag and Bundesrat approved",
+    "effective": "From January 2027",
+    "title": "Budget package keeps the supplement alongside Kinderzuschlag",
+    "summary": "The approved budget package retains the immediate supplement paid with Kinderzuschlag. A separate supplement under the Asylum Seekers’ Benefits Act is ending.",
+    "detail": "The two payments share the name Sofortzuschlag. For existing asylum-benefit awards, transitional arrangements can affect the final payment month. The Bundestag text allows transitional payments for qualifying existing awards through May 2027 at the latest.",
+    "who": "Families receiving Kinderzuschlag or the Sofortzuschlag under the Asylum Seekers’ Benefits Act.",
+    "action": "Check which benefit is named on your notice. Ask the issuing office to confirm your last payment month if you receive the asylum-benefit supplement.",
+    "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw48-de-haushaltsgesetz-2027-dritte-lesung-1232350",
+    "sourceName": "Bundestag · 2027 budget and accompanying bill vote",
+    "sourcePublished": "2026-11-27",
+    "route": "#everyday",
+    "sourceLanguage": "de",
+    "published": "2026-11-28",
+    "verified": "2026-12-18",
+    "updatedAt": "2026-12-18T21:33:55.216Z",
+    "moreSources": [
+      {
+        "url": "https://www.bundesregierung.de/breg-de/bundesregierung/bundeskanzleramt/stromsteuer-spritpreisdeckel-2461514",
+        "label": "Federal Government",
+        "lang": "de"
+      }
+    ]
+  },
+  {
     "id": "rental-reform-bundestag-2026",
     "category": "Housing",
     "title": "Bundestag backs tighter rules for furnished flats and index rents",
@@ -295,38 +597,6 @@ const expatNews=[
     "published": "2026-12-17",
     "publishedAt": "2026-12-17T12:55:06.563Z",
     "verified": "2026-12-17"
-  },
-  {
-    "id": "fuel-price-ceilings",
-    "category": "Transport",
-    "status": "Cabinet approved · Bundesrat vote pending",
-    "effective": "Planned for 6 January 2027",
-    "title": "Germany plans first petrol and diesel price caps for 6 January",
-    "summary": "The cabinet approved a revised regulation on 16 December after the Bundestag vote on 11 December. Bundesrat approval is still pending.",
-    "detail": "Under the proposed timetable, the first maximum prices for Super E5, Super E10 and diesel would be published on 5 January and apply from 6 January 2027. Stations could charge less. The ceilings could change over time, and regional exceptions would be possible.",
-    "who": "Drivers comparing petrol and diesel prices in Germany.",
-    "action": "Keep comparing posted prices before you fill up. A ceiling limits what a station can charge, so two stations may still offer different prices for the same fuel.",
-    "url": "https://www.bundesregierung.de/breg-de/aktuelles/bundeskabinett-ergebnisse-2466770",
-    "sourceName": "Federal Government · 16 December cabinet meeting",
-    "sourceLanguage": "de",
-    "sourcePublished": "2026-12-16",
-    "route": "#everyday",
-    "published": "2026-12-04",
-    "publishedAt": "2026-12-04T18:02:43Z",
-    "verified": "2026-12-16",
-    "updatedAt": "2026-12-16T18:06:50.722Z",
-    "moreSources": [
-      {
-        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw50-de-kassenaufzeichnungen-1243526",
-        "label": "German Bundestag",
-        "lang": "de"
-      },
-      {
-        "url": "https://www.adac.de/verkehr/tanken-kraftstoff-antrieb/benzin-und-diesel/spritpreisdeckel/",
-        "label": "ADAC · proposed start dates and fuels covered",
-        "lang": "de"
-      }
-    ]
   },
   {
     "id": "kindergeld-january-2027",
@@ -516,24 +786,6 @@ const expatNews=[
     "sourceName": "Deutsche Bahn · subscription FAQ",
     "sourceLanguage": "de",
     "route": "#everyday",
-    "published": "2026-12-14",
-    "publishedAt": "2026-12-14T11:23:46.270Z",
-    "verified": "2026-12-14"
-  },
-  {
-    "id": "tk-2027-contribution-decision",
-    "category": "Insurance",
-    "title": "TK proposes keeping its 2027 additional contribution at 2.69%",
-    "summary": "Techniker Krankenkasse’s executive board has recommended keeping the current additional health insurance contribution rate for 2027. The final vote is scheduled for 18 December.",
-    "detail": "The 2.69% figure is TK’s proposed insurer-specific rate. The national average of 2.9% is a reference figure. Your own insurer sets its rate.",
-    "who": "TK members comparing January take-home pay or choosing a statutory health insurer.",
-    "action": "For a provisional salary comparison, enter 2.69 in the 2027 additional rate field. Check TK’s decision after 18 December before relying on the estimate.",
-    "status": "Proposal",
-    "effective": "Decision scheduled for 18 December 2026",
-    "url": "https://www.tk.de/presse/themen/gesundheitssystem/selbstverwaltung/zusatzbeitrag-2027-2229450",
-    "sourceName": "Techniker Krankenkasse · 2027 contribution proposal",
-    "sourceLanguage": "de",
-    "route": "#salary",
     "published": "2026-12-14",
     "publishedAt": "2026-12-14T11:23:46.270Z",
     "verified": "2026-12-14"
@@ -1086,98 +1338,6 @@ const expatNews=[
     "updatedAt": "2026-12-02T08:03:15Z"
   },
   {
-    "id": "wohngeld2027budget",
-    "category": "Housing",
-    "topic": "Housing & utilities",
-    "status": "Bundestag approved — further steps pending",
-    "effective": "Planned for 1 January 2027",
-    "title": "Bundestag backs a pause in the 2027 Wohngeld increase",
-    "summary": "The Bundestag approved a revised housing allowance bill on 11 December. The planned cuts were scaled back, but the normal two-year increase would be skipped in 2027.",
-    "detail": "The vote concerns the scheduled adjustment to Wohngeld. A household’s own award can still change if its income, eligible housing costs or household size changes.",
-    "who": "Households receiving or applying for Germany’s housing allowance (Wohngeld).",
-    "action": "Check when your current award ends and apply for renewal in time. Use your latest official award notice for budgeting.",
-    "url": "https://www.bundesregierung.de/breg-de/suche/neuordnung-wohngeld-2445796",
-    "sourceName": "Federal government · Wohngeld vote",
-    "sourcePublished": "2026-12-11",
-    "moreSources": [
-      {
-        "url": "https://dip.bundestag.de/vorgang/gesetz-zur-vereinfachung-und-fortentwicklung-des-wohngeldgesetzes/338373",
-        "label": "Bundestag · legislative status",
-        "lang": "de"
-      },
-      {
-        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw50-de-wohngeldgesetz-1238714",
-        "label": "Bundestag · 11 December vote",
-        "lang": "de"
-      }
-    ],
-    "route": "#guide/housing",
-    "sourceLanguage": "de",
-    "published": "2026-11-28",
-    "verified": "2026-12-15",
-    "updatedAt": "2026-12-15T08:07:29.906Z"
-  },
-  {
-    "id": "childsupplements2027vote",
-    "category": "Family",
-    "status": "Bundestag approved — further steps pending",
-    "effective": "2027 under the Bundestag-approved bill",
-    "title": "2027 child benefits: Bundestag votes to retain one supplement and end another",
-    "summary": "The Bundestag’s budget bill retains the immediate supplement (Sofortzuschlag) paid alongside Kinderzuschlag, but would end the separate supplement under the Asylum Seekers’ Benefits Act at the end of 2026.",
-    "detail": "Under the bill, recipients of the asylum-benefit supplement whose awards were approved before the end of 2026 could receive transitional payments through May 2027 at the latest. Remaining legislative steps still matter.",
-    "who": "Families receiving Kinderzuschlag or the Sofortzuschlag under the Asylum Seekers’ Benefits Act.",
-    "action": "Check the exact benefit name on your award notice. If you receive the asylum-benefit supplement, ask the issuing office whether the proposed transition applies.",
-    "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw48-de-haushaltsgesetz-2027-dritte-lesung-1232350",
-    "sourceName": "Bundestag · 2027 budget and accompanying bill vote",
-    "sourcePublished": "2026-11-27",
-    "route": "#everyday",
-    "sourceLanguage": "de",
-    "published": "2026-11-28",
-    "verified": "2026-12-02",
-    "updatedAt": "2026-12-07T14:38:36.079Z"
-  },
-  {
-    "id": "electricitytax2027vote",
-    "category": "Tax",
-    "topic": "Housing & utilities",
-    "status": "Bundestag approved — further steps pending",
-    "effective": "2027 under the Bundestag-approved bill",
-    "title": "Bundestag votes to reduce household electricity tax for one year",
-    "summary": "The Bundestag voted on 27 November to cut the regular electricity tax for 2027 from €20.50 to €1 per megawatt-hour. The bill would generally require suppliers to pass on the tax relief.",
-    "detail": "The estimated tax relief is around 2.3 cents per kWh including VAT. For a household using 2,500 kWh annually, that would be about €58 if the relief is passed through. This is not a guaranteed reduction in the overall bill: supplier prices and network charges may also change.",
-    "who": "Households with an electricity contract in Germany.",
-    "action": "Compare the total tariff on your 2027 electricity contract and check the final legal status before assuming a saving.",
-    "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw48-de-haushaltsgesetz-2027-zweite-lesung-1232354",
-    "sourceName": "Bundestag · 2027 budget and accompanying bill",
-    "sourcePublished": "2026-11-27",
-    "route": "#guide/housing",
-    "report": "https://www.newsworm.de/news/electricity-tax-cut-german-households-still-face-higher-bills",
-    "reportLabel": "Newsworm · Earlier background on total household bills",
-    "reportLanguage": "en",
-    "sourceLanguage": "de",
-    "published": "2026-11-28",
-    "verified": "2026-12-02",
-    "updatedAt": "2026-12-07T14:38:36.079Z"
-  },
-  {
-    "id": "sugarydrinktax2028vote",
-    "category": "Tax",
-    "status": "Bundestag approved — further steps pending",
-    "effective": "Proposed start: 1 January 2028",
-    "title": "Bundestag votes for a tax on sugary drinks from 2028",
-    "summary": "The 2027 budget accompanying bill includes a new levy on qualifying sugary drinks from 1 January 2028. The rate in the Bundestag text is 25, 30 or 35 cents per litre, depending on sugar content.",
-    "detail": "The Bundestag summary puts the starting threshold at five grams of sugar per 100 ml and lists exceptions, including certain fruit and vegetable juices without added sugar. The levy rate gives the tax amount per litre. The final shelf price will depend on how producers and retailers respond.",
-    "who": "People buying packaged drinks in Germany and businesses that sell them.",
-    "action": "Use the final published rules to check which drinks qualify. The Bundestag vote gives no reason to expect a new charge on today’s receipt.",
-    "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw48-de-haushaltsgesetz-2027-zweite-lesung-1232354",
-    "sourceName": "Bundestag · 2027 budget and accompanying bill",
-    "sourcePublished": "2026-11-27",
-    "route": "#budget",
-    "sourceLanguage": "de",
-    "published": "2026-11-28",
-    "verified": "2026-12-02"
-  },
-  {
     "id": "metalelectropay2026",
     "category": "Employment",
     "status": "Regional agreements reached",
@@ -1522,40 +1682,6 @@ const expatNews=[
     "reportLabel": "Tagesschau · reporting on the proposal (German)",
     "reportLanguage": "de",
     "published": "2026-11-20",
-    "verified": "2026-12-02"
-  },
-  {
-    "id": "customs2026vote",
-    "category": "Banking",
-    "status": "Bundestag approved — not yet in effect",
-    "effective": "12 November 2026 (Bundestag vote)",
-    "title": "Bundestag approves customs and financial-crime enforcement reform",
-    "summary": "The Bundestag approved legislation strengthening customs enforcement and financial-crime investigations. This does not itself establish a new ordinary Germany–India bank transfer limit or an immediately applicable remittance rule.",
-    "who": "People and businesses with cross-border financial activity; ordinary remitters should not assume their transfer limits changed",
-    "action": "Continue existing bank verification and documentation practices; check final publication and commencement before treating proposed powers as active.",
-    "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw46-de-finanzkriminalitaet-1231490",
-    "route": "#tax",
-    "sourceName": "German Bundestag · customs enforcement vote",
-    "sourceLanguage": "de",
-    "detail": "The bill concerns the powers of investigators. If you are sending money to family, your immediate practical questions remain the exchange rate, fees, transfer receipt and any documents your bank requests. The parliamentary vote does not give you a new transfer allowance.",
-    "published": "2026-11-13",
-    "verified": "2026-12-02"
-  },
-  {
-    "id": "annualtax2026committee",
-    "category": "Tax",
-    "status": "Bundestag approved — further steps pending",
-    "effective": "12 November 2026 (Bundestag vote)",
-    "title": "Bundestag approves the 2026 Annual Tax Act",
-    "summary": "The Bundestag approved the amended 2026 Annual Tax Act bill on 12 November. It drops a proposed reduction of the first-workplace assignment period from 48 to 24 months; proposes full child tax allowances for children living in another EU/EEA country; and proposes raising tax arrears/refund interest from 1.8% to 3.6% annually from 2027. The vote alone does not establish that these measures are in force.",
-    "who": "Employees on longer assignments, cross-border EU/EEA families and taxpayers with tax interest",
-    "action": "No immediate change to tax filings. Check remaining legislative steps, publication and the applicable effective dates before applying these measures.",
-    "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw46-de-jahressteuergesetz-1232588",
-    "route": "#tax",
-    "sourceName": "German Bundestag · Annual Tax Act vote",
-    "sourceLanguage": "de",
-    "detail": "For a worker on a long assignment, the useful record is the employer’s written assignment, including its start date and expected duration. For a family with a child elsewhere in the EU or EEA, the relevant question is which tax year and residence conditions the final text covers.",
-    "published": "2026-11-11",
     "verified": "2026-12-02"
   },
   {
@@ -2395,7 +2521,7 @@ const p=state.salaryInputs||{};
 const num=(v,d)=>Number.isFinite(Number(v))?Number(v):d;
 const options=(items,value)=>items.map(([k,l])=>'<option value="'+escapeHTML(k)+'" '+(String(value)===String(k)?'selected':'')+'>'+escapeHTML(l)+'</option>').join('');
 return title('SALARY / GERMANY','Monthly take-home salary','Compare regular German payslips and plan your annual pay.')+privacyNote('saved')+guideFlow('salary')+
-'<div class="note">2027 is provisional. The Finance Ministry instructs employers to use the 2026 wage-tax procedure temporarily. We apply 2027 insurance ceilings. Payroll corrections may follow. <a href="https://www.bundesfinanzministerium.de/Content/DE/Downloads/Steuern/Steuerarten/Lohnsteuer/Programmablaufplan/2026-12-04-berechnung-ermittlung-LSt-ab-Januar-2027.pdf?__blob=publicationFile&amp;v=3">Ministry guidance</a></div>'+
+'<div class="note">2027 is provisional. The Finance Ministry instructs employers to use the 2026 wage-tax procedure temporarily. We apply 2027 insurance ceilings and the 0.9 percentage point childless care surcharge where applicable. Payroll corrections may follow. <a href="https://www.bundesfinanzministerium.de/Content/DE/Downloads/Steuern/Steuerarten/Lohnsteuer/Programmablaufplan/2026-12-04-berechnung-ermittlung-LSt-ab-Januar-2027.pdf?__blob=publicationFile&amp;v=3">Ministry guidance</a></div>'+
 '<div class="card" style="margin-bottom:18px"><h3>Reading an actual payslip?</h3><p>Understand the seven common tax and insurance lines, gross figures, employer contributions and the amount transferred to your bank.</p><a class="biglink" href="#guide/salary">Read the payslip explainer →</a></div>'+
 '<div class="grid two"><div class="card"><h3>Salary inputs</h3><form id="salaryForm" class="formgrid">'+
 salaryControls(p,options,num)+

@@ -2562,28 +2562,30 @@ salaryControls(p,options,num)+
 salaryExtras(p,options,num)+
 '<div><button class="button">Calculate monthly net →</button></div></form></div><div class="card"><h3>Normal month — estimated</h3><div class="result" id="salaryResult" aria-live="polite">Calculating…</div></div></div>'+
 '<div class="card" style="margin-top:16px"><h3>Annual bonuses and collective agreements</h3><p>IG Metall performance allowances, holiday pay, Christmas bonuses, T-ZUG and other special payments need their own payroll treatment. Include recurring monthly allowances in gross salary; do not add one-time bonuses to the regular monthly net estimate. This calculator displays bonus gross separately, rather than inventing a net bonus amount.</p><p>For couples, <a href="#taxclasses">compare tax classes and partner pay →</a></p></div>'+
-'<div class="note">Regular employees, statutory insurance, no tax allowances or class IV factor. Enter your own insurer rate. Confirm with your payslip and the <a target="_blank" rel="noopener noreferrer" href="https://www.bmf-steuerrechner.de/">official BMF payroll tax calculator ↗</a>. Income tax assessment and salary withholding are not the same.</div>';
+'<div class="note">Estimates assume one job for a full month, statutory cover and no tax allowances or class IV factor. Multiple jobs, short-term work and fluctuating earnings need a separate payroll check. Enter your own insurer rate. Confirm with your payslip and the <a target="_blank" rel="noopener noreferrer" href="https://www.bmf-steuerrechner.de/">official BMF payroll tax calculator ↗</a>. Income tax assessment and salary withholding are not the same.</div>';
 }
-import { salaryControls, salaryExtras, salaryReport } from './salary-options.js?v=43bfce0e9931';
+import { salaryControls, salaryExtras, salaryReport, updateSalaryOptions, needsWageTax } from './salary-options.js?v=d2533f5db237';
 let salaryRequestSeq=0;
 document.addEventListener('input',event=>{
   if(event.target.form?.id !== 'salaryForm')return;
+  updateSalaryOptions(event.target.form);
   salaryRequestSeq++;
   document.getElementById('salaryResult').textContent='Calculate again to see the updated estimate.';
 });
 async function salaryCalculate(){
 const f=document.getElementById('salaryForm'),out=document.getElementById('salaryResult');if(!f||!out)return;
 const p=Object.fromEntries(new FormData(f));
+updateSalaryOptions(f);
 const seq=++salaryRequestSeq;
 try{
   if(!f.checkValidity())throw Error('Check the highlighted inputs');
   out.textContent='Calculating…';
-  const calc=await loadTaxClassPayroll();
+  const calc=needsWageTax(p)?await loadTaxClassPayroll():null;
   if(seq!==salaryRequestSeq||!f.isConnected)return;
-  const estimate=salaryReport(p,(year,annual,rate)=>{
+  const estimate=salaryReport(p,(year,annual,rate,scenario)=>{
     const person={gross:annual,rate,care:p.care,church:p.church==='yes'};
     const monthlyTax=calc(payrollYears[year].taxYear,{
-      ...taxClassPAPInputs(person,p.state,Number(p.taxClass)), LZZ:2, RE4:Math.round(annual*100/12)
+      ...taxClassPAPInputs(person,p.state,Number(p.taxClass)), ...(scenario.student||scenario.kind==='Minijob'?{ALV:1}:{}), LZZ:2, RE4:Math.round(annual*100/12)
     });
     const churchRate=['Bavaria (Bayern)','Baden-Württemberg'].includes(p.state) ? .08 : .09;
     const wage=Number(monthlyTax.LSTLZZ)*12/100;
@@ -3399,6 +3401,7 @@ function applyAtlasTransfer(page){
   const form=document.getElementById(page+'Form');
   for(const [name,value] of Object.entries(transfer.values)) form.elements[name].value=value;
   if(page==='salary'){
+    updateSalaryOptions(form);
     salaryRequestSeq++;
     form.elements.taxClass.dispatchEvent(new Event('change',{bubbles:true}));
     document.getElementById('salaryResult').textContent='Review your inputs, including any saved settings, then calculate.';

@@ -96,7 +96,8 @@ const rows = [
 ];
 // Additional percentage and insurer announcement for 1 January 2027.
 const january = {
-  "aokbw": [2.99, "https://www.aok.de/pk/bw/"],
+  "barmer": [3.29, "https://www.barmer.de/ueberuns/verwaltungsrat/sitzungen/berichte-und-termine-2026-1491120"],
+  "aokbw": [2.99, "https://www.aok.de/pp/bw/pm/beitragssatz-2027/"],
   "aok-niedersachsen": [2.79, "https://www.aok.de/pp/niedersachsen/pm/aok-niedersachsen-senkt-den-beitragssatz/"],
   "aok-hessen": [3.18, "https://www.aok.de/pp/hessen/nachricht/haushaltsplaene-verabschiedet/"],
   "aok-bayern": [2.69, "https://www.aok.de/pp/bayern/pm/verwaltungsrat-der-aok-bayern-beschliesst-stabilen-zusatzbeitrag-fuer-2027/"],

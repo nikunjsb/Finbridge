@@ -1,13 +1,13 @@
 {
   "base": "1e136e59f02f68d53f5f3128acaec32e3c351cd4",
-  "checkedAt": "2026-12-19T19:03:40Z",
+  "checkedAt": "2026-12-19T19:05:09Z",
   "outcome": "published",
   "upserts": [
     {
       "id": "deutsche-post-postage-2027",
       "category": "Everyday life",
-      "status": "Preliminary regulatory approval",
-      "effective": "1 January 2027",
+      "status": "Scheduled",
+      "effective": "1 January 2027 · provisional regulatory approval",
       "title": "Deutsche Post standard letters will cost €1.15 from January",
       "summary": "Germany’s postal regulator provisionally approved new domestic postage rates on 18 December. A standard letter or postcard will cost €1.15 instead of €0.95.",
       "detail": "Compact letters rise from €1.10 to €1.25. A large letter will cost €2.35 under a revised format allowing up to 1 kg; a maxi letter €5.00 with a new 2 kg maximum. At a branch a domestic parcel up to 2 kg will cost €6.79 and a 2–5 kg parcel €8.29. Online parcel rates can differ. The regulator expects final approval in spring 2027 after the ongoing procedure.",
@@ -29,7 +29,7 @@
     {
       "id": "ecb-interest-rates-december-2026",
       "category": "Banking",
-      "status": "Official decision",
+      "status": "Approved",
       "effective": "23 December 2026",
       "title": "ECB raises its key rates by 0.25 percentage points",
       "summary": "The ECB decided on 17 December to raise all three policy rates by 25 basis points, effective 23 December.",
@@ -45,7 +45,7 @@
     {
       "id": "eu-india-fta-december-2026",
       "category": "Trade and customs",
-      "status": "Signed — implementation pending",
+      "status": "Political agreement — formal adoption pending",
       "effective": "Signed 16 December 2026; application date not yet confirmed",
       "title": "EU and India sign free trade agreement",
       "summary": "The EU and India signed their free trade agreement in Brussels on 16 December. It is designed to reduce tariffs and improve access to goods and services markets.",
@@ -73,8 +73,8 @@
     {
       "id": "partial-sick-leave-2028",
       "category": "Healthcare",
-      "status": "G-BA decision — not yet in force",
-      "effective": "Expected July 2028",
+      "status": "Announced",
+      "effective": "G-BA decision; expected July 2028, not yet in force",
       "title": "Germany sets rules for voluntary partial sick leave from 2028",
       "summary": "The Federal Joint Committee set out how eligible workers with longer-term illnesses may be certified as able to work part-time rather than being fully off sick.",
       "detail": "The option is intended for illnesses expected to cause more than four weeks of incapacity. A doctor would assess whether 25%, 50% or 75% of normal working hours is medically appropriate. Participation requires the worker’s consent and employer agreement. Existing gradual reintegration arrangements remain available. The decision requires legal review and the new provision is expected to start in July 2028.",
@@ -89,7 +89,7 @@
     {
       "id": "eu-digital-social-security-pass-2026",
       "category": "Employment",
-      "status": "Council negotiating position",
+      "status": "Under discussion",
       "effective": "Negotiations with European Parliament pending",
       "title": "EU advances digital social security documents for cross-border workers",
       "summary": "European labour ministers agreed on a negotiating position for the European Social Security Pass (ESSPASS) and EU labour authority reforms.",
@@ -121,7 +121,7 @@
     {
       "id": "occupational-pension-reform-2027",
       "category": "Pensions",
-      "status": "Law — remaining provisions scheduled",
+      "status": "Law in force — implementation scheduled",
       "effective": "1 January 2027",
       "title": "Germany expands occupational pension options from January",
       "summary": "The government’s 17 December explanation confirms that the remaining provisions of the second occupational pension strengthening law take effect on 1 January 2027.",

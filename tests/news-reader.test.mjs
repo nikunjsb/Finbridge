@@ -87,3 +87,20 @@ test('January family payment dates are grouped by final digit in both article vi
     });
   }
 });
+
+import { isCurrentNews, groupOf } from '../news-reader.js';
+test('news filters separate pending votes from approvals and available services',()=>{
+ const groups=new Set(['Approved or scheduled','Pending or proposed','Planned or announced','In force or available','Guidance and reminders','Statistics and results']);
+ for(const item of data.filter(isCurrentNews)){
+   assert.ok(groups.has(groupOf(item)),item.status);
+   if(item.relatedStory)assert.ok(renderNews(data,edition,item.id).includes('href="news/'+item.relatedStory+'/"'));
+ }
+ assert.equal(groupOf({status:'Bundestag approved — further steps pending'}),'Pending or proposed');
+ assert.equal(groupOf({status:'Bundestag and Bundesrat approved'}),'Approved or scheduled');
+});
+test('retired local notices remain reachable only in the archive and on direct links',()=>{
+ const id='trier-christmas-market-notice';
+ assert.ok(!renderNews(data).includes('news/'+id+'/'));
+ assert.ok(renderNews(data,edition,'archive').includes('news/'+id+'/'));
+ assert.ok(renderNews(data,edition,id).includes('Archived notice'));
+});

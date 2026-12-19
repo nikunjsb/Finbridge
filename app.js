@@ -3,7 +3,7 @@ import { countries, countrySections, tabsForCountry } from './country-data.js?v=
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
 import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=0a066460679a';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
-import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=40dde197549c';
+import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=fce0a39617e2';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=36c9fa163bf7';
 import { mountCampusFinder } from './student-city-apps.js?v=715de7a81c34';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
@@ -11,7 +11,7 @@ import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=32c27cd249e4';
 import { yearLink, filingReminder, mountYearGuide, yearGuide } from './year-change.js?v=cb0af2f8ddae';
 import { registrationChecklist } from './topic-pages.js?v=67938c809db1';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=3d3aa024f8e5';
+import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=0122dbc5e8da';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=a70691fcdc7a';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=43cc30afd9cf';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -24,7 +24,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=60c32369964c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=c3c4f03a1211';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=c326a41d62b3';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=138cee13f9e4';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=b13392136a8e';
 import { calculateExpenseCore } from './expense-rules.js?v=5c52adf4659d';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=c72c1257fa80';
@@ -220,6 +220,183 @@ return title('DISCOVER OPPORTUNITIES','Did you know?','Practical tax, investment
 
 
 const expatNews=[
+  {
+    "id": "mother-child-fund-2027",
+    "category": "Family",
+    "status": "Bundestag and Bundesrat approved",
+    "effective": "Funding increase from 1 January 2027",
+    "title": "Germany raises funding for pregnancy support in financial hardship",
+    "summary": "The Bundesrat approved more funding for the Bundesstiftung Mutter und Kind on 18 December. If you need help during pregnancy, you can already apply before the birth.",
+    "detail": "Annual federal funding will rise to €101 million in 2027 and €105 million in 2032. These figures are for the whole fund. Individual support depends on your circumstances and can cover maternity clothing, a first set of baby essentials or help with household costs.",
+    "who": "Pregnant people facing financial hardship in Germany.",
+    "action": "Contact a local pregnancy counselling centre (Schwangerschaftsberatungsstelle) during pregnancy. Ask for an appointment to apply for foundation support before the baby arrives and check which documents to bring.",
+    "url": "https://www.bundesregierung.de/breg-de/aktuelles/stiftung-mutter-und-kind-2447910",
+    "sourceName": "Federal Government · Bundesstiftung Mutter und Kind",
+    "sourcePublished": "2026-12-18",
+    "sourceLanguage": "de",
+    "route": "#everyday",
+    "verified": "2026-12-19",
+    "published": "2026-12-19",
+    "publishedAt": "2026-12-19T12:14:21.988Z"
+  },
+  {
+    "id": "digitallicence2026",
+    "category": "Transport",
+    "status": "Available now",
+    "effective": "Launched on 16 December 2026",
+    "art": "licence",
+    "title": "Germany’s digital driving licence is now available in the i-Kfz app",
+    "summary": "Eligible drivers can now show their German driving licence in the i-Kfz app at police checks in Germany. The digital licence initially has no photo, so carry your passport or identity card with it.",
+    "detail": "The transport ministry lists a valid driving entitlement and an identity card with the online ID function activated for setup. Keep your physical licence for trips abroad. The app does not extend the validity of a foreign licence or change exchange deadlines.",
+    "who": "Drivers with a German licence who want a digital option, and people who drive across borders.",
+    "action": "Check that the app displays your licence before leaving home. If you cannot complete setup or your phone is unavailable, take your physical licence.",
+    "url": "https://www.bmv.de/SharedDocs/DE/Pressemitteilungen/2026/119-i-kfz-app-bundesregierung-startet-digitalen-fuehrerschein.html",
+    "sourceName": "Federal Ministry of Transport · digital licence launch",
+    "sourceLanguage": "de",
+    "moreSources": [
+      {
+        "url": "https://www.bmv.de/SharedDocs/DE/Anlage/Gesetze/Gesetze-21/gesetz-zur-aenderung-des-fahrlehrergesetzes-und-andere-strassenverkehrsrechtlicher-gesetze-bgbl.pdf?__blob=publicationFile",
+        "label": "Federal Law Gazette · transitional identification rule (PDF)",
+        "lang": "de"
+      }
+    ],
+    "route": "#guide/driving-licence",
+    "published": "2026-11-27",
+    "verified": "2026-12-19",
+    "sourcePublished": "2026-12-16",
+    "updatedAt": "2026-12-19T12:14:21.988Z"
+  },
+  {
+    "id": "employment-agency-digital-contact",
+    "category": "Employment",
+    "title": "Bundesrat approves wider digital access to employment services",
+    "summary": "The Bundesrat approved changes to how jobseekers apply for benefits and stay in touch with the Federal Employment Agency. Online forms will become the main application route.",
+    "detail": "The changes allow video appointments where an in-person meeting is unnecessary. The agency already offers online registration. Check the invitation for your appointment before assuming you can attend by video.",
+    "who": "People registered as unemployed with an Agentur für Arbeit.",
+    "action": "Keep checking the contact channels your agency currently requires. Follow the deadlines on your notices until the agency confirms how the new arrangements apply to you.",
+    "status": "Bundestag and Bundesrat approved",
+    "effective": "Approved on 18 December 2026",
+    "url": "https://www.bundesregierung.de/breg-de/aktuelles/kabinett-arbeitsvermittlung-digital-2446664",
+    "sourceName": "Federal Government · Bundesrat approves wider digital access to employment services",
+    "sourceLanguage": "de",
+    "route": "#everyday",
+    "published": "2026-12-14",
+    "publishedAt": "2026-12-14T11:23:46.270Z",
+    "verified": "2026-12-19",
+    "sourcePublished": "2026-12-18",
+    "moreSources": [],
+    "updatedAt": "2026-12-19T12:14:21.988Z"
+  },
+  {
+    "id": "drivingreform2026",
+    "category": "Transport",
+    "status": "Approved",
+    "effective": "Most provisions from 1 July 2027",
+    "title": "Driving-school reform clears the Bundesrat’s second vote",
+    "summary": "On 18 December the Bundesrat approved the training regulation that accompanies Germany’s published driving-school reform law. Most provisions of the law start on 1 July 2027.",
+    "who": "Learner drivers and newcomers comparing driving schools",
+    "action": "Ask your Fahrschule which rules apply to your course and request an itemised price estimate.",
+    "url": "https://www.bundesregierung.de/breg-de/aktuelles/kabinett-startet-reform-fahrschulausbildung-2431088",
+    "route": "#guide/driving-licence",
+    "sourceName": "Federal Government · Driving-school reform clears the Bundesrat’s second vote",
+    "sourceLanguage": "de",
+    "detail": "The reform allows more digital theory teaching and introduces supervised practice under specific conditions. Approval does not give learners permission to practise independently on public roads or guarantee a lower course price.",
+    "moreSources": [
+      {
+        "url": "https://www.bmv.de/SharedDocs/DE/Anlage/Gesetze/Gesetze-21/gesetz-zur-aenderung-des-fahrlehrergesetzes-und-andere-strassenverkehrsrechtlicher-gesetze-bgbl.pdf?__blob=publicationFile",
+        "label": "Federal Law Gazette · driving-instructor reform (PDF)",
+        "lang": "de"
+      }
+    ],
+    "published": "2026-11-24",
+    "verified": "2026-12-19",
+    "sourcePublished": "2026-12-18",
+    "updatedAt": "2026-12-19T12:14:21.988Z"
+  },
+  {
+    "id": "digitalproduct2026",
+    "category": "Consumer rights",
+    "status": "In force",
+    "effective": "9 December 2026",
+    "art": "software",
+    "title": "Germany’s product liability rules now cover software and AI",
+    "summary": "From 9 December 2026, expanded product liability rules cover software and AI. They can make manufacturers, and in certain circumstances other businesses, responsible for damage caused by defective products.",
+    "detail": "The new EU directive applies to products placed on the market or put into service after 9 December 2026; older products are subject to transitional rules. For a connected appliance that damages other property because of defective software, the product version, timing and type of damage can matter. A normal return or warranty claim follows a different process.",
+    "who": "People using software or connected products in Germany who experience damage from a defect.",
+    "action": "Keep purchase records, software version details and evidence of the damage. Seek consumer advice if you are unsure which liability rules apply.",
+    "url": "https://www.bundesregierung.de/breg-de/aktuelles/produkthaftung-digitalisierung-ki-2399966",
+    "sourceName": "Federal Government · Germany’s product liability rules now cover software and AI",
+    "sourceLanguage": "de",
+    "route": "#everyday",
+    "published": "2026-11-27",
+    "verified": "2026-12-19",
+    "sourcePublished": "2026-12-09",
+    "moreSources": [
+      {
+        "url": "https://www.bundesregierung.de/breg-de/aktuelles/neuregelungen-dezember-2026-2462734",
+        "label": "Federal government · December rule changes",
+        "lang": "de"
+      },
+      {
+        "url": "https://eur-lex.europa.eu/eli/dir/2024/2853/oj/eng",
+        "label": "EU product liability directive · scope and transitional rules",
+        "lang": "en"
+      }
+    ],
+    "updatedAt": "2026-12-19T12:14:21.988Z"
+  },
+  {
+    "id": "income-tax-2027-payroll-transition",
+    "category": "Tax",
+    "status": "Proposed reform",
+    "effective": "No confirmed start date",
+    "title": "Germany’s 2027 income tax reform still needs parliamentary approval",
+    "summary": "The federal government confirmed on 18 December that the income tax reform still needs both Bundestag and Bundesrat approval. The separate January payroll instruction is already available.",
+    "detail": "The draft raises the annual basic tax-free allowance (Grundfreibetrag) from €12,348 to €12,564 in 2027 and €12,900 in 2028. Monthly child benefit (Kindergeld) would rise from €259 to €267 and then €272 per child. Combined child tax allowances would rise to €10,056 and €10,236 respectively, and the employee expense allowance (Arbeitnehmer-Pauschbetrag) from €1,230 to €1,430. The draft also reduces the tradespeople’s tax credit from 20% to 15% (maximum €1,200 to €900) and raises the uniform flat tax on mini-jobs from 2% to 5%. None of these proposed changes is a guaranteed January take-home-pay increase.",
+    "who": "Employees, families, mini-job workers and households claiming tradespeople's expenses in Germany.",
+    "action": "Keep proposed allowances out of your budget until confirmed. For the temporary wage-tax calculation, see the January payroll guidance.",
+    "url": "https://www.bundesregierung.de/breg-de/aktuelles/einkommensteuerreform-2027-2451192",
+    "sourceName": "Federal Government · Germany’s 2027 income tax reform still needs parliamentary approval",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-18",
+    "route": "#salary",
+    "moreSources": [
+      {
+        "url": "https://www.bundesfinanzministerium.de/Content/DE/Downloads/Steuern/Steuerarten/Lohnsteuer/Programmablaufplan/2026-12-04-berechnung-ermittlung-LSt-ab-Januar-2027.pdf?__blob=publicationFile&v=3",
+        "label": "Federal Ministry of Finance · 4 December payroll instruction",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1221672",
+        "label": "Bundestag · income-tax reform draft",
+        "lang": "de"
+      }
+    ],
+    "published": "2026-12-07",
+    "publishedAt": "2026-12-07T13:48:38.000Z",
+    "verified": "2026-12-19",
+    "updatedAt": "2026-12-19T12:14:21.988Z",
+    "relatedStory": "january-2027-payroll-transition"
+  },
+  {
+    "id": "ticket2027",
+    "category": "Transport",
+    "status": "Scheduled",
+    "effective": "1 January 2027",
+    "title": "Deutschlandticket standard fare rises to €66.80 on 1 January",
+    "summary": "The federal government says the Deutschlandticket is €63/month in 2026 and will rise to €66.80/month in 2027. Existing subscribers should check their provider’s consent and subscription rules.",
+    "who": "Commuters, students and local-transport subscribers",
+    "action": "Check your provider’s notice. DB subscribers facing cancellation can find reactivation instructions in the December update. Compare any employer or university subsidy before changing plans.",
+    "url": "https://www.bundesregierung.de/breg-de/service/fragen-und-anworten/deutschlandticket-2134074",
+    "route": "#journey/newcomer",
+    "sourceName": "Federal government · Deutschlandticket questions and answers",
+    "sourceLanguage": "de",
+    "detail": "Twelve months at the standard rate come to €801.60 in 2027, compared with €756 in 2026. A university or employer subsidy can reduce your own cost.",
+    "published": "2026-11-06",
+    "verified": "2026-12-19",
+    "updatedAt": "2026-12-19T12:14:21.988Z",
+    "relatedStory": "db-ticket-reactivation-december-2026"
+  },
   {
     "id": "care-insurance-2027",
     "category": "Insurance",
@@ -770,7 +947,8 @@ const expatNews=[
     "published": "2026-12-15",
     "publishedAt": "2026-12-15T08:07:29.906Z",
     "verified": "2026-12-15",
-    "sourcePublished": "2026-12-04"
+    "sourcePublished": "2026-12-04",
+    "relatedStory": "income-tax-2027-payroll-transition"
   },
   {
     "id": "db-ticket-reactivation-december-2026",
@@ -789,25 +967,6 @@ const expatNews=[
     "published": "2026-12-14",
     "publishedAt": "2026-12-14T11:23:46.270Z",
     "verified": "2026-12-14"
-  },
-  {
-    "id": "employment-agency-digital-contact",
-    "category": "Employment",
-    "title": "Bundestag backs digital contact with employment agencies",
-    "summary": "On 10 December, the German government reported that the Bundestag had approved a bill to make job placement and applications more digital.",
-    "detail": "Under the bill, jobseekers could meet contact requirements without personally checking their physical letterbox every working day. They would still need to remain reachable, respond to the agency and meet their obligations.",
-    "who": "People registered as unemployed with an Agentur für Arbeit.",
-    "action": "Keep checking the contact channels your agency currently requires. Follow the deadlines on your notices until the agency confirms how the new arrangements apply to you.",
-    "status": "Bundestag approved — further steps pending",
-    "effective": "Start date pending",
-    "url": "https://www.bundesregierung.de/breg-de/aktuelles/kabinett-arbeitsvermittlung-digital-2446664",
-    "sourceName": "Federal government · modernising employment services",
-    "sourceLanguage": "de",
-    "route": "#everyday",
-    "published": "2026-12-14",
-    "publishedAt": "2026-12-14T11:23:46.270Z",
-    "verified": "2026-12-14",
-    "sourcePublished": "2026-12-10"
   },
   {
     "id": "berlin-wustermark-re4-december-2026",
@@ -1138,38 +1297,6 @@ const expatNews=[
     "updatedAt": "2026-12-07T14:38:36.079Z"
   },
   {
-    "id": "income-tax-2027-payroll-transition",
-    "category": "Tax",
-    "status": "Transition announced; reform pending",
-    "effective": "January 2027 payroll; correction later",
-    "title": "2027 income tax reform: what the proposed changes could mean for your January salary",
-    "summary": "Employers have been instructed to use the 2026 wage-tax calculation schedules initially for January 2027. Germany’s proposed income tax reform is still in Parliament, so any later withholding corrections depend on updated official guidance.",
-    "detail": "The draft raises the annual basic tax-free allowance (Grundfreibetrag) from €12,348 to €12,564 in 2027 and €12,900 in 2028. Monthly child benefit (Kindergeld) would rise from €259 to €267 and then €272 per child. Combined child tax allowances would rise to €10,056 and €10,236 respectively, and the employee expense allowance (Arbeitnehmer-Pauschbetrag) from €1,230 to €1,430. The draft also reduces the tradespeople’s tax credit from 20% to 15% (maximum €1,200 to €900) and raises the uniform flat tax on mini-jobs from 2% to 5%. None of these proposed changes is a guaranteed January take-home-pay increase.",
-    "who": "Employees, families, mini-job workers and households claiming tradespeople's expenses in Germany.",
-    "action": "Check your January payslip and any subsequent payroll correction. Continue using confirmed tax rules for budgeting and tax returns.",
-    "url": "https://www.bundesfinanzministerium.de/Content/DE/Downloads/Steuern/Steuerarten/Lohnsteuer/Programmablaufplan/2026-12-04-berechnung-ermittlung-LSt-ab-Januar-2027.pdf?__blob=publicationFile&v=3",
-    "sourceName": "Federal Ministry of Finance · 4 December payroll instruction",
-    "sourceLanguage": "de",
-    "sourcePublished": "2026-12-04",
-    "route": "#salary",
-    "moreSources": [
-      {
-        "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1221672",
-        "label": "Bundestag · income-tax reform draft",
-        "lang": "de"
-      },
-      {
-        "url": "https://www.bundesregierung.de/breg-de/service/fragen-und-anworten/einkommensteuerreform-2027-2451192",
-        "label": "Federal government · proposed tax and benefit amounts",
-        "lang": "de"
-      }
-    ],
-    "published": "2026-12-07",
-    "publishedAt": "2026-12-07T13:48:38.000Z",
-    "verified": "2026-12-07",
-    "updatedAt": "2026-12-07T14:38:36.079Z"
-  },
-  {
     "id": "gebaeudetyp-e-cabinet-2026",
     "category": "Housing",
     "status": "Cabinet decision",
@@ -1335,7 +1462,8 @@ const expatNews=[
     "published": "2026-11-30",
     "publishedAt": "2026-11-30T15:14:17Z",
     "verified": "2026-12-02",
-    "updatedAt": "2026-12-02T08:03:15Z"
+    "updatedAt": "2026-12-02T08:03:15Z",
+    "archived": true
   },
   {
     "id": "metalelectropay2026",
@@ -1428,35 +1556,6 @@ const expatNews=[
     "verified": "2026-12-02"
   },
   {
-    "id": "digitallicence2026",
-    "category": "Transport",
-    "status": "Launch planned",
-    "effective": "Mid-December 2026",
-    "art": "licence",
-    "title": "Germany’s digital driving licence is coming to the i-Kfz app",
-    "summary": "The transport ministry expects the digital licence to launch in mid-December. Drivers who choose it will initially need to carry a passport or identity card when using it in Germany.",
-    "detail": "The app will let drivers present proof from the German driving-licence register at a roadside check. For example, on a trip from Munich to Salzburg, take the physical licence for the Austrian leg. If you hold a foreign licence, its validity and any exchange deadline are separate questions.",
-    "who": "Drivers with a German licence who want a digital option, and people who drive across borders.",
-    "action": "Keep using your existing licence until the feature opens. Before relying on the app, check that you can display your licence and have the required identity document with you.",
-    "url": "https://www.bmv.de/SharedDocs/DE/Anlage/Gesetze/Gesetze-21/gesetz-zur-aenderung-des-fahrlehrergesetzes-und-andere-strassenverkehrsrechtlicher-gesetze-bgbl.pdf?__blob=publicationFile",
-    "sourceName": "Federal Law Gazette · transitional identification rule (PDF)",
-    "sourceLanguage": "de",
-    "moreSources": [
-      {
-        "label": "Tagesschau · transport ministry’s launch timetable (German)",
-        "url": "https://www.tagesschau.de/wirtschaft/verbraucher/digitaler-fuehrerschein-verspaetung-start-mitte-dezember-100.html",
-        "lang": "de"
-      }
-    ],
-    "report": "https://www.newsworm.de/news/germanys-digital-driving-licence-is-coming-who-can-use-it",
-    "reportLabel": "Newsworm · rollout coverage (English)",
-    "reportLanguage": "en",
-    "route": "#guide/driving-licence",
-    "published": "2026-11-27",
-    "verified": "2026-12-02",
-    "sourcePublished": "2026-11-25"
-  },
-  {
     "id": "heatingmeters2026",
     "category": "Housing",
     "status": "Upgrade deadline",
@@ -1483,33 +1582,6 @@ const expatNews=[
     "route": "#guide/housing",
     "published": "2026-11-27",
     "verified": "2026-12-02"
-  },
-  {
-    "id": "digitalproduct2026",
-    "category": "Consumer rights",
-    "status": "Scheduled",
-    "effective": "9 December 2026",
-    "art": "software",
-    "title": "Product liability rules will cover software and AI from December 2026",
-    "summary": "From 9 December 2026, expanded product liability rules cover software and AI. They can make manufacturers, and in certain circumstances other businesses, responsible for damage caused by defective products.",
-    "detail": "The new EU directive applies to products placed on the market or put into service after 9 December 2026; older products are subject to transitional rules. For a connected appliance that damages other property because of defective software, the product version, timing and type of damage can matter. A normal return or warranty claim follows a different process.",
-    "who": "People using software or connected products in Germany who experience damage from a defect.",
-    "action": "Keep purchase records, software version details and evidence of the damage. Seek consumer advice if you are unsure which liability rules apply.",
-    "url": "https://www.bundesregierung.de/breg-de/aktuelles/neuregelungen-dezember-2026-2462734",
-    "sourceName": "Federal government · December rule changes",
-    "sourceLanguage": "de",
-    "route": "#everyday",
-    "published": "2026-11-27",
-    "verified": "2026-12-02",
-    "sourcePublished": "2026-11-26",
-    "moreSources": [
-      {
-        "url": "https://eur-lex.europa.eu/eli/dir/2024/2853/oj/eng",
-        "label": "EU product liability directive · scope and transitional rules",
-        "lang": "en"
-      }
-    ],
-    "updatedAt": "2026-12-07T14:38:36.079Z"
   },
   {
     "id": "broadcast2026",
@@ -1563,32 +1635,6 @@ const expatNews=[
     "detail": "The proposal includes checking children’s language and development by their fifth year and offering support afterwards. Mediation gives the federal and state sides an opportunity to agree on revisions. Parents can continue to use the timetable and contacts supplied by their local daycare provider.",
     "published": "2026-11-13",
     "verified": "2026-12-02"
-  },
-  {
-    "id": "drivingreform2026",
-    "category": "Transport",
-    "status": "Law published",
-    "effective": "Most provisions from 1 July 2027",
-    "title": "Driving-school reform: most new rules start in July 2027",
-    "summary": "The first part of Germany’s driving-school reform has been published. Most provisions start on 1 July 2027, but changes to practical training also depend on a separate regulation.",
-    "who": "Learner drivers and newcomers comparing driving schools",
-    "action": "Ask your Fahrschule which rules apply to your course and request an itemised price estimate.",
-    "url": "https://www.bmv.de/SharedDocs/DE/Anlage/Gesetze/Gesetze-21/gesetz-zur-aenderung-des-fahrlehrergesetzes-und-andere-strassenverkehrsrechtlicher-gesetze-bgbl.pdf?__blob=publicationFile",
-    "route": "#guide/driving-licence",
-    "sourceName": "Federal Law Gazette · driving-instructor reform (PDF)",
-    "sourceLanguage": "de",
-    "detail": "The law includes an earlier effective date for one provision. Learners should not assume that future training changes or lower costs already apply to lessons booked today.",
-    "moreSources": [
-      {
-        "label": "Federal government · reform overview (German)",
-        "url": "https://www.bundesregierung.de/breg-de/aktuelles/kabinett-startet-reform-fahrschulausbildung-2431088",
-        "lang": "de"
-      }
-    ],
-    "published": "2026-11-24",
-    "verified": "2026-12-02",
-    "sourcePublished": "2026-11-25",
-    "updatedAt": "2026-12-07T14:38:36.079Z"
   },
   {
     "id": "wallet2027",
@@ -1683,24 +1729,6 @@ const expatNews=[
     "reportLanguage": "de",
     "published": "2026-11-20",
     "verified": "2026-12-02"
-  },
-  {
-    "id": "ticket2027",
-    "category": "Transport",
-    "status": "Announced",
-    "effective": "1 January 2027",
-    "title": "Deutschlandticket price announced for 2027",
-    "summary": "The federal government says the Deutschlandticket is €63/month in 2026 and will rise to €66.80/month in 2027. Existing subscribers should check their provider’s consent and subscription rules.",
-    "who": "Commuters, students and local-transport subscribers",
-    "action": "Check your provider’s notice. DB subscribers facing cancellation can find reactivation instructions in the December update. Compare any employer or university subsidy before changing plans.",
-    "url": "https://www.bundesregierung.de/breg-de/service/fragen-und-anworten/deutschlandticket-2134074",
-    "route": "#journey/newcomer",
-    "sourceName": "Federal government · Deutschlandticket questions and answers",
-    "sourceLanguage": "de",
-    "detail": "At the announced standard prices, keeping one subscription for twelve months would cost €801.60 in 2027, compared with €756 in 2026. Your own cost can differ if your employer or university subsidises it. Check your provider’s notice for any response deadline.",
-    "published": "2026-11-06",
-    "verified": "2026-12-14",
-    "updatedAt": "2026-12-14T11:23:46.270Z"
   },
   {
     "id": "commute2026",

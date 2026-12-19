@@ -24,11 +24,11 @@ function date(value) {
 }
 // Record the actual end of the editorial check, including a check that could not finish verification.
 const newsReview = {
-  "checkedAt": "2026-12-18T21:33:55.216Z",
+  "checkedAt": "2026-12-19T12:14:21.988Z",
   "outcome": "published",
-  "lastCompletedDate": "2026-12-18",
+  "lastCompletedDate": "2026-12-19",
   "previousAttempt": {
-    "checkedAt": "2026-12-17T12:55:06.563Z",
+    "checkedAt": "2026-12-18T21:33:55.216Z",
     "outcome": "published"
   }
 };
@@ -57,14 +57,17 @@ export function renderNewsReview(review = newsReview, stories = []) {
 }
 
 const topicOf = item => item.topic || (item.category === 'Insurance' ? 'Healthcare & insurance' : item.category);
-const statusGroups = {
-  'Official statistics':'Statistics', 'Approved':'Approved or scheduled', 'Announced':'Announcements and planned launches',
-  'Launch planned':'Announcements and planned launches', 'Scheduled':'Approved or scheduled', 'Upgrade deadline':'Approved or scheduled',
-  'Law published':'Approved or scheduled', 'In force':'In force', 'In effect':'In force', 'In force in stages':'In force',
-  'Under discussion':'Under discussion or in progress', 'In mediation':'Under discussion or in progress',
-  'Bundestag approved — not yet in effect':'Under discussion or in progress', 'Bundestag approved — further steps pending':'Under discussion or in progress'
-};
-const groupOf = item => item.supersededBy ? 'Superseded' : statusGroups[item.status] || item.status;
+export const isCurrentNews = item => !item.supersededBy && !item.archived;
+const statusGroups = new Map();
+for (const [group, statuses] of Object.entries({
+  'Approved or scheduled': ['Approved','Bundestag and Bundesrat approved','Scheduled','Official schedule','Upgrade deadline','Law published','Law in force — implementation scheduled','Regional agreements reached','Commitments accepted — compliance monitored'],
+  'Pending or proposed': ['Under discussion','In mediation','Bundestag approved — not yet in effect','Bundestag approved — further steps pending','Recommendations under review','Provisional agreement','Direction issued · implementation pending','Political agreement — formal adoption pending','Cabinet-approved draft','Cabinet decision','Proposed reform','Proposed pilot','Transition announced; reform pending'],
+  'Planned or announced': ['Announced','Launch planned','Operator plan announced','RBI announcement'],
+  'In force or available': ['Available now','In force','In effect','In force in stages','In force — government clarification'],
+  'Guidance and reminders': ['Official guidance','Current travel reminder'],
+  'Statistics and results': ['Official statistics','State parliament elected']
+})) for (const status of statuses) statusGroups.set(status,group);
+export const groupOf = item => item.supersededBy ? 'Superseded' : item.archived ? 'Archived notice' : statusGroups.get(item.status) || item.status;
 const categoryArt = {Employment:'jobs', Insurance:'recognition', Pensions:'salary', Tax:'expenses', Banking:'transfer'};
 export const newsArtKind = item => item.art || (item.id === 'healthrecognition2026nov' ? 'recognition' : categoryArt[item.category]) ||
   (groupOf(item) === 'Approved or scheduled' ? 'calendar' : 'paper');
@@ -114,17 +117,18 @@ function article(item, items) {
   let sources = sourceLink(item.url, (item.sourceName || 'Official source') + languageLabel, lang);
   for (const link of item.moreSources || []) sources += sourceLink(link.url, link.label, link.lang);
   if (item.report) sources += sourceLink(item.report, item.reportLabel || 'Additional reporting', item.reportLanguage);
+  const related = items.find(other => other.id === item.relatedStory && isCurrentNews(other));
   const newer = items.find(other => other.id === item.supersededBy);
   const history = items.filter(other => other.supersededBy === item.id);
-  const changeNote = newer ? '<aside class="news-edition"><strong>Superseded edition</strong><p>Updated on ' + date(item.supersededOn) +
+  const changeNote = item.archived ? '<aside class="news-edition"><strong>Archived notice</strong><p>This notice concerns a past event. Check current local information before travelling.</p></aside>' : newer ? '<aside class="news-edition"><strong>Superseded edition</strong><p>Updated on ' + date(item.supersededOn) +
     '. <a class="biglink" href="' + articleLink(newer) + '">Read the current article →</a></p></aside>' : '';
   const editions = history.length ? '<section><h2>Update history</h2><ul>' + history.map(old => '<li>' + date(old.supersededOn) +
     ' · Replaced the earlier report. <a class="biglink" href="' + articleLink(old) + '">' + escape(old.title) + '</a></li>').join('') + '</ul></section>' : '';
-  return (newer ? '<a class="biglink news-back" href="#news/archive">← News archive</a>' : '<a class="biglink news-back" href="#news">← All updates</a>') + '<article class="news-story">' + changeNote +
+  return (newer || item.archived ? '<a class="biglink news-back" href="#news/archive">← News archive</a>' : '<a class="biglink news-back" href="#news">← All updates</a>') + '<article class="news-story">' + changeNote +
     '<header class="news-masthead"><div>' + meta(item) + '<h1 class="h1">' + escape(item.title) + '</h1></div>' + illustratedPanel(newsArtKind(item)) + '</header>' + articleDates(item, history) +
     '<div class="news-prose"><p class="news-intro">' + escape(item.summary) + '</p>' +
     comparison(item) + (item.detail ? '<p>' + escape(item.detail) + '</p>' : '') + '<section><h2>Who this affects</h2><p>' + escape(item.who) +
-    '</p></section><section><h2>What to do</h2><p>' + escape(item.action) + '</p><a class="biglink" href="' + escape(item.route) +
+    '</p></section><section><h2>What to do</h2><p>' + escape(item.action) + '</p>' + (related ? '<p><a class="biglink" href="' + articleLink(related) + '">' + escape(related.title) + ' →</a></p>' : '') + '<a class="biglink" href="' + escape(item.route) +
     '">Open the related guide →</a></section><section class="news-sources"><h2>Sources and translation</h2><p>' + translation +
     '</p><ul>' + sources + '</ul></section>' + editions + '</div></article>' + editorialNote();
 }
@@ -134,7 +138,7 @@ export function renderNews(items, _edition, id) {
   if (item) return article(item, items);
   const archive = id === 'archive';
   const missing = id && !archive ? '<p role="status">This article could not be found. Choose a headline below.</p>' : '';
-  const list = archive ? items.slice().sort((a,b)=>(b.published || '').localeCompare(a.published || '')) : items.filter(entry=>!entry.supersededBy);
+  const list = archive ? items.slice().sort((a,b)=>(b.published || '').localeCompare(a.published || '')) : items.filter(isCurrentNews);
   const select = (name,label,all,values) => '<label class="field">'+label+'<select name="'+name+'"><option value="">'+all+'</option>' +
     [...new Set(values)].sort().map(value=>'<option>'+escape(value)+'</option>').join('')+'</select></label>';
   return '<header class="news-masthead"><div><h1 class="h1">' + (archive ? 'News archive' : 'Germany Expat Updates') + '</h1>' +
@@ -168,7 +172,7 @@ export function mountNewsFilters(items) {
     const words = fields.query.toLowerCase().trim().split(/\s+/).filter(Boolean);
     let visible = 0;
     entries.forEach((item,index) => {
-      const context = [item.title,item.summary,item.detail,item.category,topicOf(item),item.action,item.who,item.sourceName,item.status,item.effective].join(' ').toLowerCase();
+      const context = [item.title,item.summary,item.detail,item.category,topicOf(item),item.action,item.who,item.sourceName,groupOf(item),item.status,item.effective].join(' ').toLowerCase();
       const match = (!fields.topic || topicOf(item)===fields.topic) && (!fields.status || groupOf(item)===fields.status) &&
         (!fields.month || item.published?.startsWith(fields.month)) && words.every(w=>context.includes(w));
       rows[index].hidden = !match;
@@ -184,7 +188,7 @@ export function mountNewsFilters(items) {
 }
 
 export function relatedNews(items, route) {
-  const matches = items.filter(item => !item.supersededBy && item.route === route).slice(0, 2);
+  const matches = items.filter(item => isCurrentNews(item) && item.route === route).slice(0, 2);
   if (!matches.length) return '';
   return '<aside class="news-related" aria-label="Related news"><div>' + newsArt(newsArtKind(matches[0])) +
     '</div><div><h2>Related updates</h2><ul>' + matches.map(item => '<li><a href="' + articleLink(item) + '">' +

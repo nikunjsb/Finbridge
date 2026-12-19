@@ -1242,3 +1242,10 @@ body:has(#atlas-chat[open]) #atlas-launch, body.fb-mobile-nav-open #atlas-launch
 .world-note p,.world-result p{line-height:1.65;margin:10px 0}
 .world-note{margin-block:16px}
 @media(max-width:370px){.world-choice{flex-wrap:wrap;gap:5px}.world-choice select{width:100%}}
+
+.exam-detail{border-top:1px solid #d5dfd9;padding:12px 0}
+.exam-detail summary{font-weight:700;cursor:pointer;line-height:1.55}
+.exam-path,#languageExams{overflow-wrap:anywhere;min-width:0}
+#languageExams .card{margin-bottom:18px}
+#languageExams .world-links,.exam-path .world-links{flex-wrap:wrap}
+#languageExams select{font-size:16px;max-width:100%}

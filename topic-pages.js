@@ -1,3 +1,4 @@
+import { examGuide } from './german-exams.js?v=8181f63140bd';
 import { publicCountryPages } from './country-guides.js?v=0a066460679a';
 import { comparisonHTML } from './investment-comparison.js?v=1bde7c75ac41';
 import { yearGuide } from './year-change.js?v=cb0af2f8ddae';
@@ -16,6 +17,7 @@ export const topics = [
   ['guides/german-tax-classes','taxclasses','German tax classes for couples and families','Compare tax class options and explore how payroll withholding affects monthly take-home pay.'],
   ['guides/anmeldung','anmeldung','Anmeldung in Germany: address registration checklist','Prepare your documents and find the registration office for your new address.', registrationChecklist],
   ['guides/healthcare-in-germany','healthaccess','Healthcare in Germany: doctors and appointments','Find a family doctor, arrange a specialist appointment and explore out-of-hours care.'],
+  ['guides/german-exams','language/exams','German exams and test centres','Find German language exams, citizenship testing centres by state and healthcare recognition guidance.','<h1>German exams and test centres</h1>'+examGuide],
   ['guides/german-courses','language/courses','Find German classes online and in person','Browse German courses by city and compare online providers.'],
   ['news','news','German news in English for expats','Read German policy changes, announcements and practical updates with links to official sources.']
 ];

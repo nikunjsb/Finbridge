@@ -5,6 +5,20 @@ const cube = {
   contact: 'https://wa.me/message/57E5CH4LZMHCG1'
 };
 const localCentres = [
+  ["Aachen", "www.vhs-aachen.de/"],
+  ["Dortmund", "vhs.dortmund.de/programm/sprachfoerderung-deutsch"],
+  ["Essen", "www.vhs-essen.de/kurse_und_veranstaltungen/deutsch_als_fremdsprache___german_courses/deutsch_als_fremdsprache.de.html"],
+  ["Duisburg", "www.vhs-duisburg.de/programm/kurse/deutsch-als-zweitsprache"],
+  ["Augsburg", "www.vhs-augsburg.de/programm/sprachen?themenwelt=sprachen&thema=deutsch-integration-482-CAT-KAT200"],
+  ["Regensburg", "www.vhs-regensburg.de/deutsch"],
+  ["Würzburg", "www.vhs-wuerzburg.info/sprachen"],
+  ["Kiel", "www.foerde-vhs.de/programm/sprachen-und-integration"],
+  ["Rostock", "www.vhs-hro.de/"],
+  ["Erfurt", "www.erfurt.de/ef/de/leben/bildung/vhs/"],
+  ["Bielefeld", "www.vhs-bielefeld.de/programm/integration"],
+  ["Wiesbaden", "www.vhs-wiesbaden.de/kurse/deutsch"],
+  ["Darmstadt", "www.darmstadt-vhs.de/deutsch-lernen"],
+
   [
     "Leipzig",
     "www.vhs-leipzig.de/programm/deutsch-und-integration"
@@ -43,7 +57,7 @@ const localCentres = [
   ],
   [
     "Bonn",
-    "www.vhs-bonn.de/info-und-service/fachbereichinfos/deutsch-und-integration.html"
+    "vhs-bonn.de/themen/deutsch-integration"
   ],
   [
     "Freiburg",
@@ -120,7 +134,7 @@ export const courseCities = [...new Set(classrooms.map(item => item.city))];
 export function courseFinder() {
   const cities = courseCities;
   return `<section id="germanCourses"><div class="sectionhead"><h2>Find German classes</h2></div>
-    <div class="card"><div role="tablist" aria-label="Class format">
+    <div class="card"><p>Looking for a certificate or citizenship test? <a class="biglink" href="#language/exams">German exams and test centres →</a></p><p>Browse selected schools below. For towns outside this list, use the nationwide directories.</p><div role="tablist" aria-label="Class format">
     ${['In person','Online'].map((label, i) => `<button type="button" role="tab" class="button${i ? ' secondary' : ''}" id="courseTab${i}" aria-controls="coursePanel" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${label}</button>`).join(' ')}
     </div><div role="tabpanel" id="coursePanel" aria-labelledby="courseTab0">
     <div id="courseLocation"><label class="field">Classroom location<select id="courseCity"><option value="">All cities</option>${cities.map(city => `<option>${city}</option>`).join('')}</select></label></div>
@@ -144,7 +158,7 @@ export function mountCourseFinder() {
       const text = normalize([item.name, item.city, item.detail, item.name.toLowerCase().includes('vhs') || item.name.includes('Volkshochschule') ? 'VHS Volkshochschule' : ''].join(' '));
       return (isOnline || !city.value || city.value === item.city) && words.every(word => text.includes(word));
     });
-    get('courseCount').textContent = matches.length ? matches.length + (matches.length === 1 ? ' provider' : ' providers') : 'No matching providers. Try another search or clear your filters.';
+    get('courseCount').textContent = matches.length ? matches.length + (matches.length === 1 ? ' provider' : ' providers') : 'No local match. Clear your filters or use the VHS and BAMF directories above to search by postcode.';
     get('courseMatches').innerHTML = matches.map(item => `<article class="card"><h3>${item.name}</h3><b>${isOnline ? 'Online' : item.city}</b><p>${item.detail}</p><a href="${item.url}">View courses at ${item.name}</a>${item.contact ? ` · <a href="${item.contact}">Message Languages Cube on WhatsApp</a>` : ''}</article>`).join('');
   }
   function select(index) {

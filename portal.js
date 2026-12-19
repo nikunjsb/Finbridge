@@ -24,7 +24,7 @@ export const portalTopics = [
   },
   {
     id: 'living', label: 'Living in Germany', short: 'Living', icon: 'home', tone: 'sand',
-    tabs: [["everyday", "Household"], ["healthaccess", "Doctors"], ["healthcompare", "Insurance"], ["language/courses", "German courses"], ["guide/everyday-apps", "Useful apps"]],
+    tabs: [["everyday", "Household"], ["healthaccess", "Doctors"], ["healthcompare", "Insurance"], ["language/courses", "German courses"], ["language/exams", "Exams"], ["guide/everyday-apps", "Useful apps"]],
     description: 'Housing, healthcare, local services and the language of everyday life.',
     intro: 'Find practical explanations for running a household, understanding German paperwork and finding the right services.',
     start: ['everyday', 'Get the everyday essentials in order', 'Bring housing, contracts, registration, transport and local guidance into one practical starting point.'],

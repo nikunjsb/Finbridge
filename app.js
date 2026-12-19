@@ -2075,7 +2075,7 @@ const searchableTools=[
 {id:'healthcare',title:'Healthcare professional recognition in Germany',summary:'Choose a healthcare occupation, German federal state and qualification background for licensing, documents, exams and visa guidance.',keywords:'doctor surgeon nurse dentist pharmacist midwife physiotherapist radiographer laboratory psychologist foreign trained recognition approbation kenntnisprüfung fachsprachprüfung healthcare medical profession'},
 {id:'immigration',title:'German residence permits, Blue Card, permanent residence and citizenship',summary:'Compare residence titles, settlement-permit routes, naturalisation requirements and documents with official sources.',keywords:'blue card germany residency permanent residence settlement niederlassungserlaubnis citizenship naturalisation einburgerung immigration visa b1 a1'},
 {id:'location',title:'Location and country guides',summary:'Choose your country and German federal state or allow the browser to detect your state.',keywords:'location geolocation bundesland federal state place nearby current location germany india state steuer kirchensteuer tax geography'},
-{id:'healthcompare',title:'Health insurance comparison (GKV)',summary:'Compare TK, Barmer, DAK, hkk, HEK or Audi BKK by contribution, salary, verified benefits, travel vaccines and 2027 scenarios.',keywords:'krankenkasse krankenversicherung gesundheitsversicherung wechsel zusatzbeitrag beitragssatz 2027 2026 insurance health benefits tk barmer dak hkk hek audi bkk osteopathie zahnreinigung reiseimpfung versicherung wechseln'},
+{id:'healthcompare',title:'Health insurance comparison (GKV)',summary:'Compare statutory health insurers by contribution, salary, verified benefits, travel vaccines and 2027 scenarios.',keywords:'krankenkasse krankenversicherung gesundheitsversicherung wechsel zusatzbeitrag beitragssatz 2027 2026 insurance health benefits tk barmer dak hkk hek audi bkk osteopathie zahnreinigung reiseimpfung versicherung wechseln'},
 {id:'taxclasses',title:'Tax classes & salary comparison',summary:'Steuerklasse I II III IV V VI, married salary calculator, gross to net, children, income tax, payroll and IV/IV with factor.',keywords:'tax class steuerklasse steuerklassen taxclasses salary net salary payslip lohnsteuer brutto netto married single single parent divorced separated widow faktorverfahren iii v iv factor kirchensteuer pflegeversicherung krankenversicherung zusatzbeitrag elstam single parent splitting'},
 {id:'tax',title:'Tax return workspace',summary:'Record work expenses, home office, commuting, education and potential deductions by tax year.',keywords:'tax deduction werbungskosten income tax employment expense work from home'},
 {id:'doublehousehold',title:'Double-household expenses',summary:'Doppelte Haushaltsführung: second accommodation and trips home for work.',keywords:'doppelte haushaltsführung zweitwohnung hotel second home travel'},
@@ -2250,25 +2250,23 @@ const taxClassStates=['Baden-Württemberg','Bavaria (Bayern)','Berlin','Brandenb
 // GKV rates checked 2026-11-16; linked benefit pages checked 2026-11-09.
 // A missing benefit is NEVER displayed as proof that the insurer does not offer it.
 // 2027 insurer-specific rates are unverified as of review date.
-const gkvOptions=[
-{id:'tk',name:'Techniker Krankenkasse (TK)',rate:2.69,scope:'Germany-wide',benefits:{
+import { funds, directory as gkvRateSource, checked as rateChecked, fundOptions, salaryFundField, updateFund } from './gkv-rates.js?v=baf4ae277bc0';
+const benefitDetails=[
+{id:'tk',benefits:{
 dental:{text:'€40 once/year for insured adults aged 18+',url:'https://www.tk.de/techniker/versicherung/tk-leistungen/zaehne/zahnvorsorge-und-bonusheft/zahlt-tk-professionelle-zahnreinigung-2002368'},
 osteopathy:{text:'Up to three sessions × €40 (max €120/year), advance doctor certificate and qualified therapist required',url:'https://www.tk.de/techniker/versicherung/tk-leistungen/weitere-leistungen/alternative-medizin/osteopathie/zuzahlung-osteopathie-2001882'},
 travel:{text:'Eligible STIKO-recommended private-travel vaccinations; statutory vaccine copayment normally €5–€10',url:'https://www.tk.de/techniker/versicherung/tk-leistungen/weitere-leistungen/praevention/impfungen/voraussetzungen-kostenuebernahme-reiseschutzimpfung-2007720'}}},
-{id:'barmer',name:'Barmer',rate:3.29,scope:'Germany-wide',benefits:{
+{id:'barmer',benefits:{
 dental:{text:'Bonus-program reimbursement, or special pregnancy benefit; no universal fixed PZR cash amount confirmed',url:'https://www.barmer.de/unsere-leistungen/leistungen-a-z/zahngesundheit/professionelle-zahnreinigung-1055474'},
 osteopathy:{text:'Bonus-program reimbursement or eligible pregnancy/newborn extras; no general fixed osteopathy amount confirmed',url:'https://www.barmer.de/unsere-leistungen/leistungen-a-z/alternative-medizin/osteopathie-1055466'},
 travel:{text:'100% for qualifying private travel vaccinations; STIKO/medical rules and claims process apply',url:'https://www.barmer.de/unsere-leistungen/leistungen-a-z/vorsorge/reiseschutzimpfungen'}}},
-{id:'dak',name:'DAK-Gesundheit',rate:3.20,scope:'Germany-wide',benefits:{
+{id:'dak',benefits:{
 dental:{text:'Up to €60/year for professional dental cleaning',url:'https://www.dak.de/dak/ihr-anliegen/zaehne/professionelle-zahnreinigung/hoehe-zuschuss-pzr-dak_15030'},
 osteopathy:{text:'Up to 3 × €40 (€120/year), subject to conditions',url:'https://www.dak.de/dak/ihr-anliegen/osteopathie/wieviel-zahlt-die-dak_22794'},
 travel:{text:'100% of qualifying private-travel vaccination costs, subject to eligibility',url:'https://www.dak.de/dak/leistungen/praevention-und-vorsorge/impfungen/reiseimpfungen_20802'}}},
-{id:'hkk',name:'hkk',rate:2.59,scope:'Germany-wide',benefits:{}},
-{id:'hek',name:'HEK',rate:2.89,scope:'Germany-wide',benefits:{}},
-{id:'aokbw',name:'AOK Baden-Württemberg',rate:2.99,scope:'Baden-Württemberg',benefits:{}},
-{id:'audi',name:'Audi BKK',rate:2.60,scope:'Germany-wide',benefits:{}}
 ];
-const gkvRateSource='https://www.gkv-spitzenverband.de/service/krankenkassenliste/krankenkassen.jsp?filter=17&pageNo=2';
+const gkvOptions=funds.map(f=>({...f,benefits:benefitDetails.find(b=>b.id===f.id)?.benefits||{}}));
+
 
 // Public-patient guide, separate from the recognition guide for healthcare workers.
 
@@ -2314,10 +2312,10 @@ return title('LIVING IN GERMANY / HEALTH','Healthcare in Germany: doctors, hospi
 }
 
 function healthPlanFields(side, heading, selected){
-  const options = gkvOptions.map(plan => '<option value="'+plan.id+'" '+(plan.id===selected?'selected':'')+'>'+escapeHTML(plan.name)+'</option>').join('');
+  const options = fundOptions(selected,true);
   return '<fieldset class="card"><legend>'+heading+'</legend>'+
     '<label class="field">Plan<select name="'+side+'"><optgroup label="Public health insurance">'+options+'</optgroup><option value="private">Private health insurance</option></select></label>'+
-    '<div data-public="'+side+'"><label class="field">2027 additional rate (%)<input type="number" min="0" max="10" step="any" name="'+side+'Rate" placeholder="Use 2026 rate"></label></div>'+
+    '<div data-public="'+side+'"><label class="field">2027 additional rate (%)<input type="number" min="0" max="10" step="any" name="'+side+'Rate" placeholder="Use listed rate"></label><p class="muted" data-fund-note="'+side+'"></p></div>'+
     '<div data-private="'+side+'" hidden><label class="field">Private insurer and tariff<input name="'+side+'Name" maxlength="100" placeholder="Name on your offer"></label>'+
     [2026,2027].map(year=>'<label class="field">'+year+' monthly employee share (€)<input type="number" min="0" step="any" name="'+side+year+'" placeholder="Health cover only"></label>').join('')+'</div>'+
     '<label class="field">Source of your 2027 entry<select name="'+side+'Basis"><option>What-if estimate</option><option>Insurer notice or offer</option></select></label></fieldset>';
@@ -2325,7 +2323,7 @@ function healthPlanFields(side, heading, selected){
 function healthCompare(){
 return title('INSURANCE / GERMANY','Public or private health insurance?','Understand GKV and PKV, compare the long-term trade-offs, then compare public contributions or your own private plan amounts.')+
 healthInsuranceGuide()+
-'<div class="note"><b>Important for January 2027:</b> The German Ministry of Health has set the <b>average additional rate at 2.9% for 2027</b>, unchanged from 2026. This is <b>not</b> the rate each insurer will charge: each fund decides separately. Review date: 16 November 2026. This comparison uses verified 2026 insurer rates; its 2027 figures remain scenarios, not confirmed insurer quotes. Check a dated notice from your insurer before switching. The Bundesrat approved the 2027 contribution ceiling of €76,500 on 20 November 2026.</div>'+
+'<div class="note"><b>Important for January 2027:</b> The German Ministry of Health has set the <b>average additional rate at 2.9% for 2027</b>, unchanged from 2026. This is <b>not</b> the rate each insurer will charge: each fund decides separately. The list shows 2026 rates checked on '+rateChecked+'. Where a January 2027 announcement is linked, we use that rate. Other estimates assume no change. SVLFG uses separate rules. Check a dated notice from your insurer before switching. The Bundesrat approved the 2027 contribution ceiling of €76,500 on 20 November 2026.</div>'+
 '<div class="card"><h3>Compare your current provider and a possible switch</h3><form id="healthCompareForm" class="formgrid">'+
 '<label class="field">Annual gross employee salary (€)<input name="salary" type="number" min="0" max="1000000" step="any" value="90000" required></label>'+
  '<p>For one employee, compare health cover after the employer share. Exclude long-term care premiums, family members and optional extras on both sides. Use the breakdown from payroll or your insurer.</p>'+
@@ -2345,7 +2343,7 @@ healthHouseholdReview()+
 '<div class="card guidebody"><p><a href="'+gkvRateSource+'" target="_blank" rel="noopener noreferrer" class="biglink">GKV-Spitzenverband: current insurer-specific Zusatzbeiträge ↗</a></p>'+
 '<p><a href="https://www.bundesgesundheitsministerium.de/presse/pressemitteilungen/zusatzbeitragssatz-gkv-2027-festgelegt" target="_blank" rel="noopener noreferrer" class="biglink">BMG: 2027 average contribution stays at 2.9% ↗</a></p>'+
 '<p><a href="https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/sozialversicherungs-rechengroessenverordnung-2027.html" target="_blank" rel="noopener noreferrer" class="biglink">BMAS: 2027 contribution-ceiling regulation and status ↗</a></p>'+
-'<p><b>2026 rate snapshot checked:</b> 16 November 2026. <b>Benefits:</b> insurer-owned pages checked 9 November 2026. Only the benefits linked directly below were reviewed; no insurer receives an overall quality ranking. Rates, reimbursements, policy conditions and legal limits can change.</p></div>'+
+'<p><b>2026 rate snapshot checked:</b> '+rateChecked+'. <b>Benefits:</b> insurer-owned pages checked 9 November 2026. Only the benefits linked directly below were reviewed; no insurer receives an overall quality ranking. Rates, reimbursements, policy conditions and legal limits can change.</p></div>'+
 '<div class="note"><b>Scope:</b> Model assumes a regular German employee with general statutory health-insurance entitlement and an employer paying half the health contribution, over 12 equal monthly salaries. Care insurance (Pflegeversicherung), pension and income tax are <b>excluded</b>. Self-employed people, pensioners, students and those with special payroll rules need a different calculation. The page does not send salary information to a server or save it.</div>';
 }
 function healthCompareCost(salary,rate,year){return employeeHealthAnnual(salary,rate,year===2027?76500:69750);}
@@ -2370,13 +2368,19 @@ function renderHealthCompare(){
       section.hidden=!active;
       section.querySelectorAll('input').forEach(input=>input.disabled=!active);
     }
+    if(plan){
+      form.elements.namedItem(side+'Rate').placeholder=(plan.next??plan.rate).toFixed(2);
+      form.querySelector('[data-fund-note="'+side+'"]').innerHTML=plan.next!==undefined?
+        '<a href="'+plan.source+'" target="_blank" rel="noopener">1 Jan 2027 · '+plan.next.toFixed(2)+'% ↗</a>':
+        '2027 unverified here. Enter your notice rate or leave blank for a 2026-based estimate.';
+    }
     const basis=value(side+'Basis');
     if(plan && (!salaryField.validity.valid || !form.elements.namedItem(side+'Rate').validity.valid))return {provider:plan};
     if(plan){
       const rate=value(side+'Rate');
       return {name:plan.name, now:healthCompareCost(Number(salaryField.value),plan.rate,2026)/12,
-        future:healthCompareCost(Number(salaryField.value),rate===''?plan.rate:Number(rate),2027)/12,
-        basis:rate===''?'Assumes unchanged 2026 additional rate':basis, provider:plan};
+        future:healthCompareCost(Number(salaryField.value),rate===''?(plan.next??plan.rate):Number(rate),2027)/12,
+        basis:rate===''?(plan.next!==undefined?'Announced · '+plan.next.toFixed(2)+'%':'Assumes unchanged 2026 additional rate'):basis, provider:plan};
     }
     const premium=year=>value(side+year)===''?null:Number(value(side+year));
     return {name:value(side+'Name').trim()||'Private plan',now:premium(2026),future:premium(2027),basis:premium(2027)===null?'Awaiting an estimate or offer':basis};
@@ -2414,7 +2418,7 @@ return title('WORK & SALARY / GERMANY','Tax-class guide for couples and families
 '<label class="field">Federal state of employment (both)<select name="state">'+taxClassStates.map(x=>'<option '+(x==='Hesse (Hessen)'?'selected':'')+'>'+escapeHTML(x)+'</option>').join('')+'</select><small>State affects church-tax rate and the care-insurance contribution in Saxony.</small></label>'+
 '<label class="field">Working arrangement<select name="employment"><option value="regular">Both are regular employees, paid over 12 months</option><option value="different">Other employment arrangements / changing jobs (review manually)</option></select></label>'+
 '</div>'+
-'<div class="grid two" style="margin-top:22px">'+['A','B'].map(p=>'<div class="card" style="background:#fafafa"><h3>Partner '+p+'</h3><label class="field">Health insurance<select name="health'+p+'"><option value="average">Public (GKV) — do not know insurer (2.9% reference)</option><option value="tk">TK (2.69% additional)</option><option value="barmer">Barmer (3.29% additional)</option><option value="dak">DAK (3.20% additional)</option><option value="hkk">hkk (2.59% additional)</option><option value="hek">HEK (2.89% additional)</option><option value="audi">Audi BKK (2.60% additional)</option><option value="custom">Other public insurer (enter own rate)</option><option value="private">Private insurance (PKV) — manual review</option></select></label><label class="field" data-health-custom="'+p+'" hidden>Additional health contribution (Zusatzbeitrag) %<input name="extra'+p+'" type="number" value="2.9" min="0" max="6" step="0.01"></label>'+
+'<div class="grid two" style="margin-top:22px">'+['A','B'].map(p=>'<div class="card" style="background:#fafafa"><h3>Partner '+p+'</h3><label class="field">Health insurance<select name="health'+p+'"><option value="average">Public (GKV) — do not know insurer (2.9% reference)</option>'+fundOptions('',true)+'<option value="custom">Manual rate (enter own rate)</option><option value="private">Private insurance (PKV) — manual review</option></select></label><label class="field" data-health-custom="'+p+'" hidden>Additional health contribution (Zusatzbeitrag) %<input name="extra'+p+'" type="number" value="2.9" min="0" max="6" step="0.01"></label>'+
 '<label class="field" style="margin-top:12px">Church tax<select name="church'+p+'"><option value="no">No</option><option value="yes">Yes</option></select></label>'+
 '<label class="field" style="margin-top:12px">Children for care-insurance purposes<select name="care'+p+'"><option value="none">No children (age 23 or older)</option><option value="one">One or more children, no under-25 sibling discount</option><option value="two">Two eligible children, including 2 under 25</option><option value="three">Three eligible children, including 3 under 25</option><option value="four">Four eligible children, including 4 under 25</option><option value="five">Five or more eligible children under 25</option><option value="under23">Under 23, no children</option></select><small>Only children under 25 count toward the extra 0.25 percentage-point discounts. Parenthood itself removes the childless surcharge permanently.</small></label></div>').join('')+
 '</div>'+
@@ -2433,7 +2437,7 @@ return title('WORK & SALARY / GERMANY','Tax-class guide for couples and families
 '<p><a class="biglink" href="https://www.elster.de/eportal/" target="_blank" rel="noopener noreferrer">ELSTER: request a tax-class change ↗</a></p><p><a class="biglink" href="https://www.bundesfinanzministerium.de/Content/DE/Downloads/Steuern/Steuerarten/Lohnsteuer/Programmablaufplan/2025-11-12-PAP-2026.html" target="_blank" rel="noopener noreferrer">Official 2026 BMF payroll calculation plan ↗</a></p><p><a class="biglink" href="https://www.bundesgesundheitsministerium.de/themen/pflege/online-ratgeber-pflege/die-pflegeversicherung/finanzierung" target="_blank" rel="noopener noreferrer">BMG: care insurance rates by children and Saxony ↗</a></p><p><a class="biglink" href="https://github.com/canida-software/lohnsteuer" target="_blank" rel="noopener noreferrer">Independent open-source PAP implementation and MIT license ↗</a></p><p><b>Source years:</b> 2026 federal rates. The calculator is a planning tool; no professional tax advice or individualized payroll validation is claimed.</p></div>';
 }
 
-const taxClassHealthRates={average:2.9,tk:2.69,barmer:3.29,dak:3.20,hkk:2.59,hek:2.89,audi:2.60};
+const taxClassHealthRates=Object.fromEntries(funds.map(f=>[f.id,f.rate]));
 const taxClassEur=n=>new Intl.NumberFormat('en-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
 function taxClassInput(f,p){
 const number=name=>Number(f.elements.namedItem(name)?.value),healthOption=f.elements.namedItem('health'+p)?.value||'average';
@@ -2556,7 +2560,8 @@ salaryControls(p,options,num)+
 '<label class="field">Tax class<select name="taxClass" aria-describedby="salaryTaxClassHint">'+options([1,2,3,4,5,6].map(n=>[n,'Class '+n]),p.taxClass||1)+'</select></label>'+
 '<div class="note" id="salaryTaxClassHint" aria-live="polite" style="margin:0 0 12px;grid-column:1/-1">'+salaryTaxClassDescription(p.taxClass||1)+'</div>'+
 '<label class="field">Federal state<select name="state">'+options(fbStates.map(row=>[row[0],row[0]]),p.state||fbGeoState.state||'Hesse (Hessen)')+'</select></label>'+
-'<label class="field">Health-insurer additional rate (%)<input name="rate" type="number" required min="0" max="10" step=".01" value="'+num(p.rate,2.9)+'"></label>'+
+salaryFundField(p)+
+'<label class="field">Additional rate · Zusatzbeitrag (%)<input name="rate" type="number" required min="0" max="10" step=".01" value="'+num(p.rate,2.9)+'"></label>'+
 '<label class="field">Care insurance<select name="care">'+options([['none','Childless, 23+'],['under23','Under age 23 / no childless surcharge'],['one','1 child'],['two','2 eligible children under 25'],['three','3 eligible children under 25'],['four','4 eligible children under 25'],['five','5+ eligible children under 25']],p.care||'none')+'</select></label>'+
 '<label class="field">Church tax<select name="church">'+options([['no','No'],['yes','Yes']],p.church||'no')+'</select></label>'+
 salaryExtras(p,options,num)+
@@ -2568,6 +2573,7 @@ import { salaryControls, salaryExtras, salaryReport, updateSalaryOptions, needsW
 let salaryRequestSeq=0;
 document.addEventListener('input',event=>{
   if(event.target.form?.id !== 'salaryForm')return;
+  updateFund(event.target.form,event.target.name);
   updateSalaryOptions(event.target.form);
   salaryRequestSeq++;
   document.getElementById('salaryResult').textContent='Calculate again to see the updated estimate.';
@@ -2575,6 +2581,7 @@ document.addEventListener('input',event=>{
 async function salaryCalculate(){
 const f=document.getElementById('salaryForm'),out=document.getElementById('salaryResult');if(!f||!out)return;
 const p=Object.fromEntries(new FormData(f));
+if(!f.dataset.fundReady){updateFund(f);f.dataset.fundReady='1'}
 updateSalaryOptions(f);
 const seq=++salaryRequestSeq;
 try{
@@ -2595,6 +2602,7 @@ try{
     const social=taxClassSocial2026(annual,p.state,rate,p.care,year);
     return {tax,social};
   },financeEur);
+  p.fundManual=f.elements.fund.dataset.manual==='yes';
   state.salaryInputs=p;
   state.salaryEstimatedNet=Math.round(estimate.net*100)/100;
   save();
@@ -3401,6 +3409,8 @@ function applyAtlasTransfer(page){
   const form=document.getElementById(page+'Form');
   for(const [name,value] of Object.entries(transfer.values)) form.elements[name].value=value;
   if(page==='salary'){
+    updateFund(form);
+    form.dataset.fundReady='1';
     updateSalaryOptions(form);
     salaryRequestSeq++;
     form.elements.taxClass.dispatchEvent(new Event('change',{bubbles:true}));

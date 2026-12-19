@@ -1,0 +1,167 @@
+// GKV-Spitzenverband Krankenkassenliste. The date describes the snapshot, not each fund's start date.
+export const checked = '19 December 2026';
+export const directory = 'https://www.gkv-spitzenverband.de/krankenkassenliste.pdf';
+const rows = [
+  ["aok-niedersachsen", "AOK Niedersachsen", 2.98, "Niedersachsen"],
+  ["aok-hessen", "AOK Hessen", 2.98, "Hessen"],
+  ["aokbw", "AOK Baden-Württemberg", 2.99, "Baden-Württemberg"],
+  ["aok-bayern", "AOK Bayern", 2.69, "Bayern"],
+  ["aok-bremen-bremerhaven", "AOK Bremen / Bremerhaven", 3.29, "Bremen"],
+  ["aok-nordost", "AOK Nordost", 3.5, "Berlin, Brandenburg, Mecklenburg-Vorpommern"],
+  ["aok-nordwest", "AOK NordWest", 2.99, "Nordrhein-Westfalen, Schleswig-Holstein"],
+  ["aok-plus", "AOK PLUS", 3.1, "Sachsen, Thüringen"],
+  ["aok-rheinland-hamburg", "AOK Rheinland/Hamburg", 3.29, "Hamburg, Nordrhein-Westfalen"],
+  ["aok-rheinland-pfalz-saarland", "AOK Rheinland-Pfalz/Saarland", 2.47, "Rheinland-Pfalz, Saarland"],
+  ["aok-sachsen-anhalt", "AOK Sachsen-Anhalt", 2.89, "Sachsen-Anhalt"],
+  ["audi", "Audi BKK", 2.6, "Germany-wide"],
+  ["bahn-bkk", "BAHN-BKK", 3.65, "Germany-wide"],
+  ["barmer", "BARMER", 3.29, "Germany-wide"],
+  ["bergische-krankenkasse", "BERGISCHE KRANKENKASSE", 3.79, "Hamburg, Hessen, Nordrhein-Westfalen"],
+  ["bertelsmann-bkk", "Bertelsmann BKK", 3.2, "Baden-Württemberg, Bayern, Berlin, Hamburg, Hessen, Mecklenburg-Vorpommern, Niedersachsen, Nordrhein-Westfalen, Sachsen, Thüringen"],
+  ["betriebskrankenkasse-der-g-m-pfaff-ag", "Betriebskrankenkasse der G.M. Pfaff AG", 2.78, "Rheinland-Pfalz, Schleswig-Holstein, Thüringen"],
+  ["betriebskrankenkasse-ewe", "Betriebskrankenkasse EWE", 3.19, "Employees of the affiliated company only"],
+  ["betriebskrankenkasse-miele", "Betriebskrankenkasse Miele", 3.2, "Employees of the affiliated company only"],
+  ["betriebskrankenkasse-mobil", "Betriebskrankenkasse Mobil", 3.89, "Germany-wide"],
+  ["betriebskrankenkasse-pricewaterhousecoopers", "Betriebskrankenkasse PricewaterhouseCoopers", 2.8, "Employees of the affiliated company only"],
+  ["betriebskrankenkasse-technoform", "Betriebskrankenkasse Technoform", 3.49, "Baden-Württemberg, Bayern, Niedersachsen, Rheinland-Pfalz"],
+  ["big-direkt-gesund", "BIG direkt gesund", 3.69, "Germany-wide"],
+  ["bkk-akzo-nobel-bayern", "BKK Akzo Nobel Bayern", 3.39, "Bayern"],
+  ["bkk-b-braun-aesculap", "BKK B. Braun Aesculap", 3.65, "Employees of the affiliated company only"],
+  ["bkk-deutsche-bank-ag", "BKK Deutsche Bank AG", 3.4, "Employees of the affiliated company only"],
+  ["bkk-diakonie", "BKK Diakonie", 3.8, "Baden-Württemberg, Bayern, Berlin, Brandenburg, Bremen, Hamburg, Hessen, Mecklenburg-Vorpommern, Niedersachsen, Nordrhein-Westfalen, Rheinland-Pfalz, Sachsen, Sachsen-Anhalt, Schleswig-Holstein"],
+  ["bkk-euregio", "BKK EUREGIO", 3.39, "Hamburg, Nordrhein-Westfalen"],
+  ["bkk-evm", "BKK evm", 2.5, "Employees of the affiliated company only"],
+  ["bkk-exklusiv", "BKK exklusiv", 3.49, "Bremen, Mecklenburg-Vorpommern, Niedersachsen, Nordrhein-Westfalen, Sachsen-Anhalt, Schleswig-Holstein"],
+  ["bkk-faber-castell-partner", "BKK Faber-Castell & Partner", 2.48, "Bayern"],
+  ["bkk-firmus", "BKK firmus", 2.18, "Baden-Württemberg, Bayern, Berlin, Bremen, Hamburg, Hessen, Niedersachsen, Nordrhein-Westfalen, Sachsen, Sachsen-Anhalt"],
+  ["bkk-freudenberg", "BKK Freudenberg", 2.99, "Baden-Württemberg, Bayern, Berlin, Hessen, Niedersachsen, Nordrhein-Westfalen, Rheinland-Pfalz, Sachsen"],
+  ["bkk-gildemeister-seidensticker", "BKK GILDEMEISTER SEIDENSTICKER", 3.4, "Germany-wide"],
+  ["bkk-groz-beckert", "BKK Groz-Beckert", 4.2, "Employees of the affiliated company only"],
+  ["bkk-herkules", "BKK Herkules", 3.48, "Bayern, Hessen, Niedersachsen"],
+  ["bkk-linde", "BKK Linde", 2.99, "Germany-wide"],
+  ["bkk-mahle", "BKK MAHLE", 4.2, "Employees of the affiliated company only"],
+  ["bkk-melitta-hmr", "bkk melitta hmr", 3.9, "Baden-Württemberg, Bayern, Brandenburg, Bremen, Hessen, Niedersachsen, Nordrhein-Westfalen, Sachsen, Sachsen-Anhalt, Schleswig-Holstein"],
+  ["bkk-mkk-meine-krankenkasse", "BKK mkk - meine krankenkasse", 3.5, "Germany-wide"],
+  ["bkk-mtu", "BKK MTU", 2.8, "Employees of the affiliated company only"],
+  ["bkk-pfalz", "BKK Pfalz", 3.9, "Germany-wide"],
+  ["bkk-provita", "BKK ProVita", 3.79, "Germany-wide"],
+  ["bkk-public", "BKK Public", 2.5, "Hamburg, Niedersachsen, Nordrhein-Westfalen"],
+  ["bkk-rieker-ricosta-weisser", "BKK Rieker.RICOSTA.Weisser", 4.2, "Employees of the affiliated company only"],
+  ["bkk-salzgitter", "BKK Salzgitter", 3.5, "Employees of the affiliated company only"],
+  ["bkk-scheufelen", "BKK Scheufelen", 3.99, "Baden-Württemberg"],
+  ["bkk-schwarzwald-baar-heuberg", "BKK Schwarzwald-Baar-Heuberg", 2.79, "Baden-Württemberg"],
+  ["bkk-vdn", "BKK VDN", 3.19, "Hamburg, Nordrhein-Westfalen, Sachsen"],
+  ["bkk-verbundplus", "BKK VerbundPlus", 3.89, "Germany-wide"],
+  ["bkk-werra-meissner", "BKK WERRA-MEISSNER", 4.35, "Bayern, Hessen"],
+  ["bkk-wirtschaft-und-finanzen", "BKK WIRTSCHAFT UND FINANZEN", 3.99, "Baden-Württemberg, Bayern, Berlin, Brandenburg, Bremen, Hamburg, Hessen, Niedersachsen, Nordrhein-Westfalen, Rheinland-Pfalz, Saarland, Sachsen"],
+  ["bkk-durkoppadler", "BKK_DürkoppAdler", 3.88, "Nordrhein-Westfalen"],
+  ["bkk24", "BKK24", 4.39, "Germany-wide"],
+  ["bkk-wurth", "BKK-Würth", 3.4, "Employees of the affiliated company only"],
+  ["bmw-bkk", "BMW BKK", 2.9, "Employees of the affiliated company only"],
+  ["bosch-bkk", "Bosch BKK", 3.18, "Baden-Württemberg, Bayern, Berlin, Brandenburg, Hamburg, Hessen, Mecklenburg-Vorpommern, Niedersachsen, Nordrhein-Westfalen, Rheinland-Pfalz, Saarland, Sachsen, Sachsen-Anhalt, Thüringen"],
+  ["continentale-betriebskrankenkasse", "Continentale Betriebskrankenkasse", 3.33, "Germany-wide"],
+  ["dak", "DAK-Gesundheit", 3.2, "Germany-wide"],
+  ["debeka-bkk", "Debeka BKK", 3.25, "Germany-wide"],
+  ["energie-betriebskrankenkasse", "energie-Betriebskrankenkasse", 3.98, "Germany-wide"],
+  ["ey-betriebskrankenkasse", "EY Betriebskrankenkasse", 2.75, "Employees of the affiliated company only"],
+  ["hkk", "hkk (Handelskrankenkasse)", 2.59, "Germany-wide"],
+  ["heimat-krankenkasse", "Heimat Krankenkasse", 3.9, "Germany-wide"],
+  ["hek", "HEK - Hanseatische Krankenkasse", 2.89, "Germany-wide"],
+  ["ikk-die-innovationskasse", "IKK - Die Innovationskasse", 4.3, "Germany-wide"],
+  ["ikk-classic", "IKK classic", 3.85, "Germany-wide"],
+  ["ikk-gesund-plus", "IKK gesund plus", 3.39, "Germany-wide"],
+  ["ikk-sudwest", "IKK Südwest", 3.87, "Hessen, Rheinland-Pfalz, Saarland"],
+  ["karl-mayer-bkk", "KARL MAYER BKK", 2.99, "Employees of the affiliated company only"],
+  ["kkh-kaufmannische-krankenkasse", "KKH (Kaufmännische Krankenkasse)", 3.78, "Germany-wide"],
+  ["knappschaft", "KNAPPSCHAFT", 4.3, "Germany-wide"],
+  ["koenig-bauer-bkk", "Koenig & Bauer BKK", 3.18, "Employees of the affiliated company only"],
+  ["krones-betriebskrankenkasse", "Krones Betriebskrankenkasse", 2.2, "Employees of the affiliated company only"],
+  ["mercedes-benz-bkk", "Mercedes-Benz BKK", 3.2, "Employees of the affiliated company only"],
+  ["merck-bkk", "Merck BKK", 3.97, "Employees of the affiliated company only"],
+  ["mhplus-betriebskrankenkasse", "mhplus Betriebskrankenkasse", 3.86, "Baden-Württemberg, Bayern, Berlin, Bremen, Hamburg, Hessen, Mecklenburg-Vorpommern, Niedersachsen, Nordrhein-Westfalen, Rheinland-Pfalz, Saarland, Sachsen, Schleswig-Holstein, Thüringen"],
+  ["novitas-bkk", "novitas bkk", 3.6, "Germany-wide"],
+  ["pronova-bkk", "Pronova BKK", 3.7, "Germany-wide"],
+  ["r-v-betriebskrankenkasse", "R+V Betriebskrankenkasse", 3.49, "Germany-wide"],
+  ["salus-bkk", "Salus BKK", 3.29, "Germany-wide"],
+  ["securvita-bkk", "SECURVITA BKK", 3.9, "Baden-Württemberg, Bayern, Berlin, Brandenburg, Hamburg, Hessen, Mecklenburg-Vorpommern, Niedersachsen, Nordrhein-Westfalen, Rheinland-Pfalz, Sachsen, Sachsen-Anhalt, Schleswig-Holstein, Thüringen"],
+  ["sbk-siemens-betriebskrankenkasse", "SBK (Siemens-Betriebskrankenkasse)", 3.8, "Germany-wide"],
+  ["skd-bkk", "SKD BKK", 3.65, "Baden-Württemberg, Bayern, Berlin, Bremen, Hamburg, Hessen, Niedersachsen, Nordrhein-Westfalen, Saarland, Sachsen, Schleswig-Holstein"],
+  ["sudzucker-bkk", "Südzucker BKK", 3.5, "Employees of the affiliated company only"],
+  ["tk", "Techniker Krankenkasse (TK)", 2.69, "Germany-wide"],
+  ["tui-bkk", "TUI BKK", 2.5, "Germany-wide"],
+  ["viactiv-krankenkasse", "VIACTIV Krankenkasse", 4.19, "Germany-wide"],
+  ["vivida-bkk", "vivida bkk", 3.79, "Germany-wide"],
+  ["wmf-bkk", "WMF BKK", 2.85, "Germany-wide"],
+  ["zf-bkk", "ZF BKK", 3.4, "Baden-Württemberg, Bayern, Berlin, Brandenburg, Bremen, Hamburg, Hessen, Niedersachsen, Nordrhein-Westfalen, Rheinland-Pfalz, Saarland, Sachsen, Sachsen-Anhalt, Thüringen"],
+];
+// Additional percentage and insurer announcement for 1 January 2027.
+const january = {
+  "aokbw": [2.99, "https://www.aok.de/pk/bw/"],
+  "aok-niedersachsen": [2.79, "https://www.aok.de/pp/niedersachsen/pm/aok-niedersachsen-senkt-den-beitragssatz/"],
+  "aok-hessen": [3.18, "https://www.aok.de/pp/hessen/nachricht/haushaltsplaene-verabschiedet/"],
+  "aok-bayern": [2.69, "https://www.aok.de/pp/bayern/pm/verwaltungsrat-der-aok-bayern-beschliesst-stabilen-zusatzbeitrag-fuer-2027/"],
+  "aok-bremen-bremerhaven": [3.29, "https://www.aok.de/pk/bremen/news/zusatzbeitrag-bleibt-2027-stabil/"],
+  "aok-nordost": [3.5, "https://www.aok.de/pp/nordost/pm/haushalt-zusatzbeitrag/"],
+  "aok-nordwest": [2.99, "https://www.aok.de/pk/nordwest/news/stabiler-zusatzbeitrag-fuer-2027/"],
+  "aok-plus": [3.38, "https://www.aok.de/pk/plus/beitragssatz-2027/"],
+  "aok-rheinland-hamburg": [3.29, "https://www.aok.de/pp/rh/pm/finanzierung-der-gesetzlichen-krankenversicherung-dauerhaft-sichern/"],
+  "aok-rheinland-pfalz-saarland": [2.68, "https://www.aok.de/pp/rps/pm/zusatzbeitrag-2027/"],
+  "aok-sachsen-anhalt": [2.89, "https://www.aok.de/pp/sachsen-anhalt/pm/zusatzbeitrag-der-aok-sachsen-anhalt-bleibt-stabil/"],
+  "audi": [2.6, "https://www.audibkk.de/portale/presse/default-583df158e2d1a6eb2e58fb1ebaf92bc2"],
+  "dak": [3.2, "https://www.dak.de/presse/bundesthemen/politik-unternehmensnachrichten/dak-gesundheit-haelt-beitragssatz-2027-stabil_241038"],
+  "hkk": [2.59, "https://www.hkk.de/presse/pressemitteilungen/2026-12-17-preisfuehrerschaft-2027"],
+  "ikk-classic": [3.85, "https://www.ikk-classic.de/presse/pressemitteilungen/zusatzbeitrag-2027-bleibt-stabil"],
+  "sbk-siemens-betriebskrankenkasse": [3.29, "https://www.sbk.org/presse/sbk-senkt-zusatzbeitrag-versicherte-profitieren-ab-2027-direkt/"],
+  "tk": [2.69, "https://www.tk.de/presse/themen/gesundheitssystem/selbstverwaltung/zusatzbeitrag-2027-stabil-2231500"],
+};
+
+export const funds = rows.map(([id,name,rate,scope])=>{
+  const [next,source] = january[id] || [];
+  return {id,name,rate,scope,next,source};
+});
+const escape = s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;');
+export function fundOptions(selected='',showRate=false){
+  return funds.map(f=>'<option value="'+f.id+'"'+(selected===f.id?' selected':'')+'>'+escape(f.name)+
+    (showRate?' · '+f.rate.toFixed(2)+'%':'')+'</option>').join('')+
+    '<option disabled>SVLFG · separate agricultural scheme</option>';
+}
+
+export function salaryFundField(p){
+  return '<label class="field">Statutory health insurer<select name="fund" data-manual="'+(p.fundManual?'yes':'no')+'"><option value="">Manual rate / unsure</option>'+
+    fundOptions(p.fund)+'</select></label>'+
+    '<div style="grid-column:1/-1;min-width:0" class="muted" id="fundNote" aria-live="polite"></div>';
+}
+
+export function updateFund(form,changed=''){
+  const {fund,year,rate,nextRate}=form.elements;
+  if(changed==='year'||changed==='fund')fund.dataset.manual='no';
+  const note=form.querySelector('#fundNote');
+  const plan=funds.find(f=>f.id===fund.value);
+  const reference='<a href="'+directory+'" target="_blank" rel="noopener">GKV rates · '+checked+' ↗</a>';
+  const compare=year.value==='compare';
+  const later=year.value==='2027'||compare;
+  if(!plan){
+    if(changed==='fund'){rate.value='';nextRate.value='';}
+    note.innerHTML='Enter only the additional rate (Zusatzbeitrag). The calculator includes the standard 14.6% separately. '+reference;
+    return;
+  }
+  if(year.value==='2025'){
+    if(changed==='year'||changed==='fund')rate.value='';
+    note.textContent='Enter the additional rate from your 2025 payslip. This directory covers 2026.';
+    return;
+  }
+  const main=year.value==='2027'?plan.next??plan.rate:plan.rate;
+  const future=plan.next??plan.rate;
+  if(changed==='fund'||changed==='year'||(!changed&&fund.dataset.manual!=='yes')){
+    rate.value=main.toFixed(2);
+    nextRate.value=compare?future.toFixed(2):'';
+  }
+  const custom=rate.value===''||Number(rate.value)!==main||(compare&&Number(nextRate.value||rate.value)!==future);
+  fund.dataset.manual=custom?'yes':'no';
+  const message=custom?'Using your edited rate. Choose another fund and switch back to reset. ': '';
+  const published=later?(plan.next!==undefined?
+    ' · <a target="_blank" rel="noopener" href="'+plan.source+'">1 Jan 2027 · '+plan.next.toFixed(2)+'% ↗</a>':
+    ' · 2027 unverified here. Check your notice. The default uses the 2026 rate.'):'';
+  note.innerHTML=message+escape(plan.scope)+'. '+reference+' · '+plan.rate.toFixed(2)+'%'+published+
+    (compare?' Edit 2027 under Advanced.':' Edit the rate below if your notice differs.');
+}

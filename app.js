@@ -3,7 +3,7 @@ import { countries, countrySections, tabsForCountry } from './country-data.js?v=
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
 import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=0a066460679a';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
-import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=fce0a39617e2';
+import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=229fe8fb0768';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=36c9fa163bf7';
 import { mountCampusFinder } from './student-city-apps.js?v=715de7a81c34';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
@@ -11,7 +11,7 @@ import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=32c27cd249e4';
 import { yearLink, filingReminder, mountYearGuide, yearGuide } from './year-change.js?v=cb0af2f8ddae';
 import { registrationChecklist } from './topic-pages.js?v=67938c809db1';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=0122dbc5e8da';
+import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=ace1538aaacc';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=a70691fcdc7a';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=43cc30afd9cf';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -24,7 +24,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=60c32369964c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=c3c4f03a1211';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=138cee13f9e4';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=6f5ff271d65d';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=b13392136a8e';
 import { calculateExpenseCore } from './expense-rules.js?v=5c52adf4659d';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=c72c1257fa80';
@@ -220,6 +220,203 @@ return title('DISCOVER OPPORTUNITIES','Did you know?','Practical tax, investment
 
 
 const expatNews=[
+  {
+    "id": "deutsche-post-postage-2027",
+    "category": "Everyday life",
+    "status": "Scheduled",
+    "effective": "1 January 2027 · provisional regulatory approval",
+    "title": "Deutsche Post standard letters will cost €1.15 from January",
+    "summary": "Germany’s postal regulator provisionally approved new domestic postage rates on 18 December. A standard letter or postcard will cost €1.15 instead of €0.95.",
+    "detail": "Compact letters rise from €1.10 to €1.25. A large letter will cost €2.35 under a revised format allowing up to 1 kg; a maxi letter €5.00 with a new 2 kg maximum. At a branch a domestic parcel up to 2 kg will cost €6.79 and a 2–5 kg parcel €8.29. Online parcel rates can differ. The regulator expects final approval in spring 2027 after the ongoing procedure.",
+    "who": "Anyone sending letters, documents or domestic parcels in Germany, including newcomers corresponding with authorities.",
+    "action": "Check the current rate and size category before sending after New Year. Compare online and branch parcel prices. International postage has its own formats and price list.",
+    "url": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20261218_Porto.html",
+    "sourceName": "Federal Network Agency",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-18",
+    "route": "#everyday",
+    "moreSources": [
+      {
+        "url": "https://www.deutschepost.de/de/a/aenderungen2027.html",
+        "label": "Deutsche Post · 2027 formats and prices",
+        "lang": "de"
+      }
+    ],
+    "published": "2026-12-19",
+    "publishedAt": "2026-12-19T19:05:09.000Z",
+    "verified": "2026-12-19"
+  },
+  {
+    "id": "ecb-interest-rates-december-2026",
+    "category": "Banking",
+    "status": "Approved",
+    "effective": "23 December 2026",
+    "title": "ECB raises its key rates by 0.25 percentage points",
+    "summary": "The ECB decided on 17 December to raise all three policy rates by 25 basis points, effective 23 December.",
+    "detail": "The deposit facility rate becomes 2.75%, main refinancing 2.90% and marginal lending 3.15%. ECB staff project average inflation of 3.1% in 2027; projections and future policy decisions are uncertain. Banks set their own retail loan and deposit rates, so the change is not a guaranteed increase in any particular offer.",
+    "who": "Savers, borrowers, home buyers and businesses in Germany and the euro area.",
+    "action": "Compare current bank offers and check whether your borrowing rate is fixed or variable. A fixed contractual rate does not automatically change when the ECB raises its key rates.",
+    "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+    "sourceName": "European Central Bank",
+    "sourceLanguage": "en",
+    "sourcePublished": "2026-12-17",
+    "route": "#budget",
+    "published": "2026-12-19",
+    "publishedAt": "2026-12-19T19:05:09.000Z",
+    "verified": "2026-12-19"
+  },
+  {
+    "id": "eu-india-fta-december-2026",
+    "category": "Trade and customs",
+    "status": "Political agreement — formal adoption pending",
+    "effective": "Signed 16 December 2026; application date not yet confirmed",
+    "title": "EU and India sign free trade agreement",
+    "summary": "The EU and India signed their free trade agreement in Brussels on 16 December. It is designed to reduce tariffs and improve access to goods and services markets.",
+    "detail": "The EU Council estimates the existing trading relationship at around €180 billion per year. Tariff reductions differ by product and may be phased in. The EU treaty register records the signature but does not yet list an entry-into-force date. Provisional application requires both parties to complete and notify the necessary internal procedures. The agreement itself does not grant individuals an automatic visa or residence entitlement.",
+    "who": "People operating businesses or trading between Germany, the EU and India; workers in international supply chains.",
+    "action": "Continue using the currently applicable customs rules and check the eventual product-specific tariff schedule, origin requirements and application date before claiming a preference.",
+    "url": "https://www.consilium.europa.eu/en/documents/treaties-agreements/agreement/?docLanguage=en&id=2026023",
+    "sourceName": "Council of the EU · treaty register",
+    "sourceLanguage": "en",
+    "sourcePublished": "2026-12-16",
+    "route": "#residency",
+    "moreSources": [
+      {
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2350894&lang=1&reg=1",
+        "label": "Indian government · agreement FAQ, 17 December",
+        "lang": "en"
+      },
+      {
+        "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/09/eu-india-council-greenlights-signature-of-historic-free-trade-agreement/",
+        "label": "EU Council · agreement details, 9 December",
+        "lang": "en"
+      }
+    ],
+    "published": "2026-12-19",
+    "publishedAt": "2026-12-19T19:05:09.000Z",
+    "verified": "2026-12-19"
+  },
+  {
+    "id": "partial-sick-leave-2028",
+    "category": "Healthcare",
+    "status": "Announced",
+    "effective": "G-BA decision; expected July 2028, not yet in force",
+    "title": "Germany sets rules for voluntary partial sick leave from 2028",
+    "summary": "The Federal Joint Committee set out how eligible workers with longer-term illnesses may be certified as able to work part-time rather than being fully off sick.",
+    "detail": "The option is intended for illnesses expected to cause more than four weeks of incapacity. A doctor would assess whether 25%, 50% or 75% of normal working hours is medically appropriate. Participation requires the worker’s consent and employer agreement. Existing gradual reintegration arrangements remain available. The decision requires legal review and the new provision is expected to start in July 2028.",
+    "who": "Statutorily insured employees experiencing longer-term illness and their employers.",
+    "action": "Follow current sick-leave procedures until the change enters force. Do not return to work early because of this announcement; discuss any reintegration with your treating doctor and employer.",
+    "url": "https://www.g-ba.de/presse/pressemitteilungen-meldungen/1366/",
+    "sourceName": "Federal Joint Committee (G-BA)",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-17",
+    "route": "#everyday",
+    "published": "2026-12-19",
+    "publishedAt": "2026-12-19T19:05:09.000Z",
+    "verified": "2026-12-19"
+  },
+  {
+    "id": "eu-digital-social-security-pass-2026",
+    "category": "Employment",
+    "status": "Under discussion",
+    "effective": "Negotiations with European Parliament pending",
+    "title": "EU advances digital social security documents for cross-border workers",
+    "summary": "European labour ministers agreed on a negotiating position for the European Social Security Pass (ESSPASS) and EU labour authority reforms.",
+    "detail": "The planned system is intended to let people obtain, carry and verify social insurance documents such as the A1 certificate and European Health Insurance Card digitally, using the European Digital Identity Wallet. The German Labour Ministry reported the development on 16 December. Negotiations with the European Parliament are still ahead; an accessible digital certificate is not yet guaranteed.",
+    "who": "Employees temporarily working in another EU country and companies posting staff across borders.",
+    "action": "Continue obtaining an A1 certificate where applicable and carrying valid health coverage documentation. Follow official announcements for future digital access.",
+    "url": "https://www.bmas.de/DE/Service/Presse/Meldungen/2026/europaeischer-arbeitsmarkt-digitalisierung-und-modernisierung.html",
+    "sourceName": "Federal Ministry of Labour and Social Affairs",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-16",
+    "route": "#everyday",
+    "published": "2026-12-19",
+    "publishedAt": "2026-12-19T19:05:09.000Z",
+    "verified": "2026-12-19"
+  },
+  {
+    "id": "digital-euro-cash-safeguards-2026",
+    "category": "Banking",
+    "status": "Political agreement — formal adoption pending",
+    "effective": "Pilot expected in 2027; issuance date not confirmed",
+    "title": "EU negotiators agree on digital euro and stronger cash protection",
+    "summary": "On 10 December the Council and Parliament reached political agreement on a legal framework for the digital euro and safeguards for euro cash.",
+    "detail": "The proposed digital euro would support online and offline payments, with basic use free for consumers. Separate rules would protect access to and acceptance of cash, subject to exceptions. The legal texts need final endorsement, and the ECB will decide whether and when to issue the digital euro.",
+    "who": "People who pay, save or shop in Germany and the euro area.",
+    "action": "Continue using existing cash, card and bank services. Do not sign up for an unofficial digital-euro service; no immediate consumer migration is required.",
+    "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/10/single-currency-package-council-and-parliament-secure-agreement-on-digital-euro-and-cash-safeguards/",
+    "sourceName": "Council of the European Union",
+    "sourceLanguage": "en",
+    "sourcePublished": "2026-12-10",
+    "route": "#budget",
+    "published": "2026-12-19",
+    "publishedAt": "2026-12-19T19:05:09.000Z",
+    "verified": "2026-12-19"
+  },
+  {
+    "id": "occupational-pension-reform-2027",
+    "category": "Pensions",
+    "status": "Law in force — implementation scheduled",
+    "effective": "1 January 2027",
+    "title": "Germany expands occupational pension options from January",
+    "summary": "The government’s 17 December explanation confirms that the remaining provisions of the second occupational pension strengthening law take effect on 1 January 2027.",
+    "detail": "The reforms broaden access to collectively organised occupational pensions, including some employers not bound by collective agreements. They make it easier to retain or transfer pension entitlements when changing jobs and strengthen tax support for lower-paid workers. Individual pension arrangements, contributions and eligibility remain contract-specific.",
+    "who": "Employees in Germany, particularly those at smaller employers or considering a job change.",
+    "action": "Ask HR whether your employer offers a Betriebsrente, what employer contributions and fees apply, and what happens if you leave the company or Germany.",
+    "url": "https://www.bundesregierung.de/breg-de/aktuelles/betriebsrente-2381928",
+    "sourceName": "Federal Government",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-17",
+    "route": "#budget",
+    "published": "2026-12-19",
+    "publishedAt": "2026-12-19T19:05:09.000Z",
+    "verified": "2026-12-19"
+  },
+  {
+    "id": "pension-division-divorce-2026",
+    "category": "Pensions",
+    "status": "Bundestag approved — further steps pending",
+    "effective": "Vote on 17 December 2026",
+    "title": "Bundestag backs changes to pension entitlement division after divorce",
+    "summary": "Parliament approved changes to the division of pension rights acquired during marriage, aiming to make overlooked or concealed entitlements easier to address.",
+    "detail": "The government explains that the bill would allow a later payment claim for certain pension rights not accounted for in the original court decision. It would also extend the scope to certain business-related retirement entitlements. Further legislative steps and applicability to individual cases must be checked.",
+    "who": "Married or divorced people with German pension entitlements, particularly where pension rights may have been omitted.",
+    "action": "Keep pension statements and relevant court documents. Do not assume existing decisions are automatically reopened; consult qualified family-law advice if affected.",
+    "url": "https://www.bundesregierung.de/breg-de/aktuelles/versorgungsausgleichsgesetz-2422574",
+    "sourceName": "Federal Government",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-18",
+    "route": "#budget",
+    "moreSources": [
+      {
+        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-versorgungsausgleich-1245324",
+        "label": "Bundestag · 17 December vote",
+        "lang": "de"
+      }
+    ],
+    "published": "2026-12-19",
+    "publishedAt": "2026-12-19T19:05:09.000Z",
+    "verified": "2026-12-19"
+  },
+  {
+    "id": "social-benefit-standard-rates-2028-proposal",
+    "category": "Everyday life",
+    "status": "Cabinet-approved draft",
+    "effective": "Proposed unchanged rates through 30 June 2028",
+    "title": "Germany proposes keeping standard social benefit rates unchanged until mid-2028",
+    "summary": "The cabinet approved a draft recalculating standard social assistance and asylum-seeker benefit amounts using newer household expenditure data.",
+    "detail": "The government says existing standard amounts would remain stable until 30 June 2028, including €563 per month for a single eligible adult receiving the relevant basic assistance. The draft also proposes increasing the participation allowance for eligible children and young people from €15 to €20. These are proposed changes, not a new entitlement or a guarantee for every recipient.",
+    "who": "Eligible recipients of basic social assistance and asylum-seeker benefits, and families receiving education and participation support.",
+    "action": "Continue checking your individual benefit notice and eligibility. Wait for legislative adoption before relying on the proposed dates or amounts.",
+    "url": "https://www.bundesregierung.de/breg-de/service/newsletter-und-abos/newsletter-verbraucherschutz/regelbedarfsermittlungsgesetz-2466226",
+    "sourceName": "Federal Government",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-18",
+    "route": "#everyday",
+    "published": "2026-12-19",
+    "publishedAt": "2026-12-19T19:05:09.000Z",
+    "verified": "2026-12-19"
+  },
   {
     "id": "mother-child-fund-2027",
     "category": "Family",

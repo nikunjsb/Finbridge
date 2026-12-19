@@ -1,18 +1,19 @@
+import { examGuide, mountExamGuide, professionalExams } from './german-exams.js?v=8181f63140bd';
 import { detailTopics, detailHTML, selectedContext, mountContext, guideAddress } from './country-context.js?v=79ccb08acd45';
 import { countries, countrySections, tabsForCountry } from './country-data.js?v=d99b1afd0346';
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
 import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=0a066460679a';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
-import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=229fe8fb0768';
+import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=96d8539e7742';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=36c9fa163bf7';
 import { mountCampusFinder } from './student-city-apps.js?v=715de7a81c34';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
 import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=32c27cd249e4';
 import { yearLink, filingReminder, mountYearGuide, yearGuide } from './year-change.js?v=cb0af2f8ddae';
-import { registrationChecklist } from './topic-pages.js?v=67938c809db1';
+import { registrationChecklist } from './topic-pages.js?v=2f6fd60dd851';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
 import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=ace1538aaacc';
-import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=a70691fcdc7a';
+import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=a70c217e378f';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=43cc30afd9cf';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
 import { propertyPage, mountPropertyPlanner } from './property-planner.js?v=ec063120fe54';
@@ -24,7 +25,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=60c32369964c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=c3c4f03a1211';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=6f5ff271d65d';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=75bbbb9bbc71';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=b13392136a8e';
 import { calculateExpenseCore } from './expense-rules.js?v=5c52adf4659d';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=c72c1257fa80';
@@ -160,12 +161,13 @@ const found=glossaryResults(q,10);if(!found.length)return '<p class="muted">No c
 return '<div class="grid two">'+found.map(glossaryCard).join('')+'</div>';
 }
 function languagePage(part){
+if(part==='exams')return title('LIVING IN GERMANY / LANGUAGE','German exams and test centres','Find a language certificate, citizenship test or healthcare exam.')+examGuide;
 const intro=part==='courses'
  ? title('LIVING IN GERMANY / LANGUAGE','German courses','Choose a city for classroom courses or compare online options. You can also look up German terms and letters below.')
  : title('DEUTSCH ↔ ENGLISH','Understand German financial language','Search German or English terms, common misspellings, and similar expressions. Each entry explains the concept and what to do next.');
 return intro+privacyNote('temporary')+courseFinder()+
 '<div class="card" id="languageGlossary"><form id="languageSearchForm" class="language-search"><label class="field" style="flex:1">Search terms in German or English<input id="languageQuery" name="query" placeholder="Try: Unterhaltserklärung, Werbungskosten, tax assessment" maxlength="160" autocomplete="off"></label><button class="button" type="submit">Find explanation →</button></form><div id="languageResults" style="margin-top:19px">'+glossaryMatches('')+'</div></div>'+
-"<div class=\"card\"><h3 id=\"languageExams\">Take a German exam</h3><p>Enter your city or postcode in the <a href=\"https://www.telc.net/en/language-examinations/find-a-telc-examination-centre/\">telc exam-centre finder</a>, or choose your city and level from the <a href=\"https://www.goethe.de/ins/de/en/m/prf/ort.html\">Goethe exam locations</a>.</p><p>In Mannheim, check <a href=\"https://www.goethe.de/ins/de/en/prf/ort/man.html\">Goethe exam dates and booking</a>. Confirm the certificate you need before booking and check fees and available places with the centre.</p></div>"+
+'<div class="card"><h3>German exams and citizenship tests</h3><a href="#language/exams">Choose an exam and find a test centre →</a></div>'+
 '<div class="sectionhead"><h2 id="languageConcepts">Financial terms by country</h2></div><div class="grid two">'+conceptBridge.map(([india,germany,note])=>'<div class="card" style="padding:20px"><div class="tag">INDIA</div><h3 style="margin:8px 0">'+escapeHTML(india)+'</h3><div class="tag" style="margin:10px 0">GERMANY</div><b>'+escapeHTML(germany)+'</b><p style="margin:10px 0 0">'+escapeHTML(note)+'</p></div>').join('')+'</div>'+
 '<div class="sectionhead"><h2 id="languageLetters">Explain a German letter</h2></div><div class="card"><p>Paste a short sentence from an official letter. AtlasEveryday recognizes a few common administrative phrases and explains them in plain English. <b>This is not a general AI translator.</b></p><div class="note">Protect your privacy: remove your name, tax ID, address, reference numbers and any financial or health details before pasting. This tool processes the text in your browser only.</div><form id="letterExplainForm"><label class="field">German sentence<textarea name="letter" rows="4" maxlength="1600" required placeholder="Bitte reichen Sie die entsprechenden Nachweise innerhalb eines Monats ein."></textarea></label><button type="submit" class="button" style="margin-top:14px">Explain sentence</button></form><div class="result" id="letterExplanation" aria-live="polite">Enter a short German sentence to see whether a reviewed phrase matches.</div></div>'+
 '<div class="sectionhead"><h2>What comes next?</h2></div><div class="card"><p>Scan a longer letter, check possible deadlines and prepare a German reply. You can also send redacted text for an AI explanation.</p><button id="openAtlasLetters" type="button" class="button secondary">Open Ask Atlas letters →</button> <a href="#feedback" class="biglink">Request another German term →</a></div>';
@@ -2269,7 +2271,7 @@ const searchableTools=[
 {id:'moneycheck',title:'Money and paperwork self-check',summary:'Sixteen locally saved checks with your next three actions for pay, taxes, accounts abroad, insurance and future plans.',keywords:'money check financial health checklist self check paperwork documents next actions'},
 {id:'guide/salary',title:'German payslip explainer',summary:'Understand tax and insurance deductions, employee and employer shares, gross figures and bank payout.',keywords:'payslip payroll lohnabrechnung entgeltabrechnung lohnsteuer rv kv pv av steuerbrutto auszahlungsbetrag'},
 {id:'salary',title:'German gross-to-net salary calculator',summary:'Estimate regular monthly net pay after German wage tax and social insurance.',keywords:'salary brutto netto gross net take home payslip payroll wage lohnsteuer monthly pay'},
-{id:'healthcare',title:'Healthcare professional recognition in Germany',summary:'Choose a healthcare occupation, German federal state and qualification background for licensing, documents, exams and visa guidance.',keywords:'doctor surgeon nurse dentist pharmacist midwife physiotherapist radiographer laboratory psychologist foreign trained recognition approbation kenntnisprüfung fachsprachprüfung healthcare medical profession'},
+{id:'healthcare',title:'Healthcare professional recognition in Germany',summary:'Choose a healthcare occupation, German federal state and qualification background for licensing, documents, exams and visa guidance.',keywords:'dr nursing exams KP FSP Eignungsprüfung Anpassungslehrgang Pflegefachperson Arzt doctor surgeon nurse dentist pharmacist midwife physiotherapist radiographer laboratory psychologist foreign trained recognition approbation kenntnisprüfung fachsprachprüfung healthcare medical profession'},
 {id:'immigration',title:'German residence permits, Blue Card, permanent residence and citizenship',summary:'Compare residence titles, settlement-permit routes, naturalisation requirements and documents with official sources.',keywords:'blue card germany residency permanent residence settlement niederlassungserlaubnis citizenship naturalisation einburgerung immigration visa b1 a1'},
 {id:'location',title:'Location and country guides',summary:'Choose your country and German federal state or allow the browser to detect your state.',keywords:'location geolocation bundesland federal state place nearby current location germany india state steuer kirchensteuer tax geography'},
 {id:'healthcompare',title:'Health insurance comparison (GKV)',summary:'Compare statutory health insurers by contribution, salary, verified benefits, travel vaccines and 2027 scenarios.',keywords:'krankenkasse krankenversicherung gesundheitsversicherung wechsel zusatzbeitrag beitragssatz 2027 2026 insurance health benefits tk barmer dak hkk hek audi bkk osteopathie zahnreinigung reiseimpfung versicherung wechseln'},
@@ -2280,7 +2282,7 @@ const searchableTools=[
 {id:'journey/return',title:'Moving back abroad',summary:'Departure, banking, taxation, pension, insurance and contracts.',keywords:'return india abmeldung ausland pension bank'},
 {id:'residency',title:'German and Indian residency screening',summary:'Indian day-count tests, German tax residence and pension guidance.',keywords:'residency rnornr ror tax residence fema'},
 {id:'language/courses',title:'German language classes near you and online',summary:'Find classroom providers by city or browse online German courses.',keywords:'learn learning school lessons VHS Volkshochschule Berlin Munich München Heidelberg Mannheim Kalyan Languages Cube A1 A2 B1 '+courseCities.join(' ')},
-{id:'language/exams',title:'German language exams and test centres',summary:'Find Goethe and telc exam centres, dates and booking information.',keywords:'certificate certification tests examination A1 A2 B1 B2 C1'},
+{id:'language/exams',title:'German language exams and test centres',summary:'Find Goethe, telc, DTZ, university and citizenship tests by state.',keywords:'certificate certification tests examination A1 A2 B1 B2 C1 C2 DSH TestDaF Einbürgerung Einbuergerungstest Einbürgerungstest einburguring Leben in Deutschland LiD citizenship naturalisation naturalization BAMF Pflege Medizin FSP'},
 {id:'language/glossary',title:'German–English language glossary',summary:'Look up German financial terms and their English meanings.',keywords:'Language Bridge vocabulary dictionary translation taxes insurance steuerklasse lohnabrechnung'},
 {id:'language/letters',title:'Understand the language in a German letter',summary:'Look up common phrases from official letters in plain English.',keywords:'language bridge translation translate official paperwork correspondence'},
 {id:'language/concepts',title:'Financial terms across countries',summary:'Compare financial terms abroad with their German equivalents.',keywords:'language bridge concept comparison banking translation'},
@@ -3117,7 +3119,8 @@ steps.push('Confirm the German reference profession for '+role[0]+' and the exac
 if(origin==='third')steps.push('Check individual recognition of the non-EU/EEA/Swiss qualification. Substantial differences may lead to a knowledge or compensatory measure determined by the competent authority.');
 if(origin==='eu')steps.push('Check whether the specific EU/EEA/Swiss qualification meets automatic recognition criteria. Automatic recognition is occupation- and qualification-dependent and does not bypass other licence conditions.');
 if(origin==='germany')steps.push('Check whether your German qualification already grants the relevant professional status or whether the official licence still must be issued.');
-if(isDoctor)steps.push('Contact the state medical licensing authority for Approbation or, where appropriate, a limited temporary Berufserlaubnis. General B2 German plus medical professional language at around C1 is usually required; verify the state-approved examination.');
+if(origin==='germany'&&(isDoctor||isNurse))steps.push('Confirm whether your licence or professional title has been issued.');
+else if(isDoctor)steps.push('Contact the state medical licensing authority for Approbation or, where appropriate, a limited temporary Berufserlaubnis. General B2 German plus medical professional language at around C1 is usually required; verify the state-approved examination.');
 else if(isDental)steps.push('Contact the state dentistry licensing authority for dental Approbation. General German B2 and usually a C1-level dental Fachsprachprüfung are required, subject to state-approved exceptions; verify the approved examination and equivalence criteria.');
 else if(isNurse)steps.push('Registered nursing normally requires qualification recognition, B2 German and professional authorisation. Deficits may lead to adaptation or a knowledge test; an assistant role is not the same as registered nursing.');
 else if(type==='pharmacist')steps.push('Pharmacists require their own Approbation. General German B2 and usually a C1-level pharmacy Fachsprachprüfung are required; confirm the approved examination and exceptions with the state authority.');
@@ -3132,8 +3135,8 @@ if(situation==='temporary')steps.push('Review the scope, employer/state, work ac
 if(situation==='licensed')steps.push('Check that the licence and, where relevant, specialist title cover your intended activities; visa/residence and registration obligations may still apply.');
 if(situation==='rejected')steps.push('Read the written decision, deadline and appeal notice; seek qualified recognition counselling or professional legal advice before reapplying.');
 if(situation==='abroad')steps.push('Start from the competent authority and qualification recognition process before paying for examinations or travel.');
-if(!['b2','c1','professional'].includes(language)&&isDoctor)steps.push('Language priority: develop B2 general German and prepare for the relevant approved medical Fachsprachprüfung; this is separate from any medical knowledge exam.');
-if(!['b2','c1','professional'].includes(language)&&isNurse)steps.push('Language priority: work towards the normally required B2 level for full nursing recognition.');
+if(origin!=='germany'&&!['b2','c1','professional'].includes(language)&&isDoctor)steps.push('Language priority: develop B2 general German and prepare for the relevant approved medical Fachsprachprüfung; this is separate from any medical knowledge exam.');
+if(origin!=='germany'&&!['b2','c1','professional'].includes(language)&&isNurse)steps.push('Language priority: work towards the normally required B2 level for full nursing recognition.');
 steps.push('Check the correct national-visa/residence category. For regulated patient-facing work, having permission to enter Germany or an employer partnership is not equivalent to full professional authorisation.');
 if(isNurse)steps.push('Registered nurses should compare fully recognised skilled-worker employment with recognition measures under Section 16d. The EU Blue Card is not the nursing route.');
 if(origin==='third'&&regulated)steps.push('Recognition partnerships and recognition-measures residence permits can support entry in qualifying cases but do not independently authorise unrestricted clinical practice. Confirm permitted duties.');
@@ -3162,6 +3165,7 @@ const official=(key)=>'<a class="biglink" href="'+escapeHTML(fbHealthcareLinks[k
 out.innerHTML='<h3>'+escapeHTML(role[0])+' — '+escapeHTML(stateName)+'</h3>'+
 '<p><b>Professional authorisation:</b> '+escapeHTML(role[2])+'. '+escapeHTML(role[3])+'</p>'+
 (state?'<p><b>Selected state:</b> '+escapeHTML(stateName)+'. Use the official Recognition Finder and select this state and your exact German reference profession. AtlasEveryday does not assume a particular office is competent without the profession-specific official lookup.</p>':'<p><b>Choose a state</b> above for location-specific authority lookup instructions.</p>')+
+(isDoctor||isNurse?professionalExams(isDoctor,origin,state):'')+
 '<h4>Your next steps</h4><ol>'+steps.map(x=>'<li>'+escapeHTML(x)+'</li>').join('')+'</ol>'+
 '<h4>Documents to prepare or ask about</h4><p class="muted">This is a preparation list, not a declaration that every item is mandatory or that a substitute will be accepted. Ask the authority which versions and dates are required.</p><ul>'+docs.map(x=>'<li>'+escapeHTML(x)+'</li>').join('')+'</ul>'+
 (missing!=='none'&&missingHelp[missing]?'<h4>When evidence is missing</h4><p>'+escapeHTML(missingHelp[missing])+'</p>':'')+
@@ -3172,6 +3176,7 @@ out.innerHTML='<h3>'+escapeHTML(role[0])+' — '+escapeHTML(stateName)+'</h3>'+
 function immigrationGuide(){
 const out=(label,url)=>'<a class="biglink" href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(label)+' ↗</a>';
 return title('GERMANY / IMMIGRATION','Residence permits, permanent residence & citizenship','A practical overview of the different legal statuses, typical eligibility rules and documents. Official sources checked 11 November 2026.')+
+'<div class="note"><b>Preparing for citizenship?</b> <a class="biglink" href="#language/exams">Check B1 evidence, Leben in Deutschland and Einbürgerungstest centres →</a></div>'+
 '<div class="note"><b>Medical and healthcare professions?</b> Licensing and qualification recognition depend on your exact role and German state. <a class="biglink" href="#healthcare">Open the healthcare profession & state finder →</a></div>'+ 
 '<nav class="fb-guide-index" aria-label="Jump to immigration topics"><a href="#immigration/stages">Overview</a><a href="guides/opportunity-card/">Opportunity Card (Chancenkarte)</a><a href="#immigration/professions">Profession & salary</a><a href="#immigration/pr">Permanent residence</a><a href="#immigration/citizenship">Citizenship</a><a href="#immigration/alternatives">Missing documents</a><a href="#immigration/documents">Checklist</a></nav>'+fbImmigrationTool()+
 '<div class="note"><b>Rule status:</b> The ordinary naturalisation residence period remains <b>5 years</b>. The former 3-year special-integration naturalisation route was abolished effective 30 October 2025. A future return to 8 years must not be presented as enacted law without an official legal change.</div>'+
@@ -3507,6 +3512,7 @@ const fbStartPages=new Map([
  ...portalTopics.map(t=>['topic/'+t.id,t.label]),
  ['anmeldung','Address registration'],
  ['language/courses','German courses'],
+ ['language/exams','German exams and citizenship tests'],
  ['year2027','Germany 2027'],
  ['invest/compare','Investments and income tax'],
  ['journey/newcomer','Just arrived in Germany'],
@@ -3814,7 +3820,8 @@ if(page==='healthcare'){
  if(stateField&&fbGeoState.country==='Germany'&&fbGeoState.state&&[...stateField.options].some(option=>option.value===fbGeoState.state))stateField.value=fbGeoState.state;
 }
 if(page==='news')mountNewsFilters(expatNews);
-if(page==='language'){
+if(page==='language'&&id==='exams')mountExamGuide();
+if(page==='language'&&id!=='exams'){
  mountCourseFinder();
  const sections={exams:'languageExams',glossary:'languageGlossary',letters:'languageLetters',concepts:'languageConcepts'};
  const section=document.getElementById(sections[id]);
@@ -3831,7 +3838,11 @@ if(page==='invest'){
  if(id==='compare')mountComparison();else mountInvestmentPlanner({state,save});
 }
 if(page==='propertyplan')mountPropertyPlanner({state,save});
-if(page==='immigration')fbImmigrationToolResult();if(page==='healthcare')fbHealthcareResult();if(page==='salary'&&!transferred)salaryCalculate();
+if(page==='immigration')fbImmigrationToolResult();if(page==='healthcare'){
+ const select=document.getElementById('fbHealthRole');
+ if(id==='nurse'||id==='physician')select.value=id;
+ fbHealthcareResult();
+}if(page==='salary'&&!transferred)salaryCalculate();
 if(page==='tax'){updateExpensePreview();mountExpenseWorkspace({state,save,render,updateExpenseFields,updateExpensePreview});}if(page==='doublehousehold')mountRelocation({state,save});if(page==='taxclasses'){updateTaxHealthOption();renderTaxClassResults();}if(page==='healthcompare')renderHealthCompare();
 const locationTab=document.getElementById('fbLocationButton');if(locationTab)locationTab.hidden=(page==='overview');
 applyPageAccents($('#content'),page,id,portalTopics,articles);

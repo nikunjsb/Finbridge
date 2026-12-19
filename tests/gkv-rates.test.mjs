@@ -10,7 +10,7 @@ test('December directory contains each standard rate once, with separate agricul
     assert.ok(plan.name&&plan.scope&&plan.rate>0&&plan.rate<6);
     if(plan.next!=null)assert.match(plan.source,/^https:\/\//);
   }
-  assert.equal(funds.filter(x=>x.next!=null).length,17);
+  assert.equal(funds.filter(x=>x.next!=null).length,18);
 });
 
 test('salary selection updates both years, labels estimates and preserves manual edits',()=>{
@@ -29,6 +29,9 @@ test('salary selection updates both years, labels estimates and preserves manual
   elements.fund.value='barmer';
   updateFund(form,'fund');
   assert.equal(elements.rate.value,'3.29');
+  assert.match(note.innerHTML,/barmer.de.*1 Jan 2027 · 3.29%/);
+  elements.fund.value='bertelsmann-bkk';
+  updateFund(form,'fund');
   assert.match(note.innerHTML,/unverified/);
   elements.year.value='2025';
   updateFund(form,'year');

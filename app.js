@@ -4,7 +4,7 @@ import { countries, countrySections, tabsForCountry } from './country-data.js?v=
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
 import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=0a066460679a';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
-import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=96d8539e7742';
+import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=d2a47da94e66';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=36c9fa163bf7';
 import { mountCampusFinder } from './student-city-apps.js?v=715de7a81c34';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
@@ -12,7 +12,7 @@ import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=32c27cd249e4';
 import { yearLink, filingReminder, mountYearGuide, yearGuide } from './year-change.js?v=cb0af2f8ddae';
 import { registrationChecklist } from './topic-pages.js?v=2f6fd60dd851';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=ace1538aaacc';
+import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=c10dbdc09bb7';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=a70c217e378f';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=43cc30afd9cf';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -25,7 +25,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=60c32369964c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=c3c4f03a1211';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=75bbbb9bbc71';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=3b7d6ac9330b';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=b13392136a8e';
 import { calculateExpenseCore } from './expense-rules.js?v=5c52adf4659d';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=c72c1257fa80';
@@ -222,6 +222,42 @@ return title('DISCOVER OPPORTUNITIES','Did you know?','Practical tax, investment
 
 
 const expatNews=[
+  {
+    "id": "barmer-dak-aok-bw-2027",
+    "category": "Insurance",
+    "status": "Approved",
+    "effective": "1 January 2027",
+    "title": "BARMER, DAK and AOK Baden-Württemberg keep their 2027 additional rates unchanged",
+    "summary": "BARMER will keep its additional health insurance contribution at 3.29%, DAK-Gesundheit at 3.20% and AOK Baden-Württemberg at 2.99%. The insurers confirmed their decisions on 17 and 18 December.",
+    "detail": "For an employee who splits contributions equally with their employer, the monthly employee share of the additional contribution on €3,000 of contributory pay comes to €49.35 at BARMER, €48.00 at DAK and €44.85 at AOK Baden-Württemberg. These amounts exclude the standard health insurance contribution and long-term care insurance.",
+    "who": "Employees checking a January payslip or comparing statutory health insurers. Each regional AOK sets its own rate.",
+    "action": "Select your exact fund and 2027 in the salary calculator. Compare the additional rate with the Zusatzbeitrag on your notice. A change in contributory pay can still change your deduction.",
+    "url": "https://www.barmer.de/ueberuns/verwaltungsrat/sitzungen/berichte-und-termine-2026-1491120",
+    "sourceName": "BARMER administrative board",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-18",
+    "route": "#salary",
+    "moreSources": [
+      {
+        "url": "https://www.barmer.de/unsere-leistungen/beitraege-tarife",
+        "label": "BARMER contribution breakdown",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.dak.de/presse/bundesthemen/politik-unternehmensnachrichten/dak-gesundheit-haelt-beitragssatz-2027-stabil_241038",
+        "label": "DAK-Gesundheit board decision",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.aok.de/pp/bw/pm/beitragssatz-2027/",
+        "label": "AOK Baden-Württemberg board decision",
+        "lang": "de"
+      }
+    ],
+    "published": "2026-12-19",
+    "publishedAt": "2026-12-19T21:42:19.229Z",
+    "verified": "2026-12-19"
+  },
   {
     "id": "deutsche-post-postage-2027",
     "category": "Everyday life",
@@ -2449,7 +2485,7 @@ const taxClassStates=['Baden-Württemberg','Bavaria (Bayern)','Berlin','Brandenb
 // GKV rates checked 2026-11-16; linked benefit pages checked 2026-11-09.
 // A missing benefit is NEVER displayed as proof that the insurer does not offer it.
 // 2027 insurer-specific rates are unverified as of review date.
-import { funds, directory as gkvRateSource, checked as rateChecked, fundOptions, salaryFundField, updateFund } from './gkv-rates.js?v=baf4ae277bc0';
+import { funds, directory as gkvRateSource, checked as rateChecked, fundOptions, salaryFundField, updateFund } from './gkv-rates.js?v=f81ef7d9dd46';
 const benefitDetails=[
 {id:'tk',benefits:{
 dental:{text:'€40 once/year for insured adults aged 18+',url:'https://www.tk.de/techniker/versicherung/tk-leistungen/zaehne/zahnvorsorge-und-bonusheft/zahlt-tk-professionelle-zahnreinigung-2002368'},

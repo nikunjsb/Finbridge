@@ -1,4 +1,4 @@
-import { renderNewsReview, editorialNote, renderNews } from '../news-reader.js';
+import { isCurrentNews, renderNewsReview, editorialNote, renderNews } from '../news-reader.js';
 import { filingReminder } from '../year-change.js';
 import { topics } from '../topic-pages.js';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -71,8 +71,8 @@ for(const [path,route,title,description,body] of pages){
     content += '<p><a href="guides/germany-2027/">Germany 2027 changes</a></p>';
   }
   if(route==='news') {
-    const headlines = stories.filter(s=>!s.supersededBy).map(s=>'<li><a href="news/'+s.id+'/">'+escape(s.title)+'</a></li>').join('');
-    content = '<h1>Germany Expat Updates</h1>' + renderNewsReview(undefined, stories.filter(s=>!s.supersededBy)) + '<p>' + escape(description) + '</p><ul>' + headlines + '</ul>' + editorialNote();
+    const headlines = stories.filter(isCurrentNews).map(s=>'<li><a href="news/'+s.id+'/">'+escape(s.title)+'</a></li>').join('');
+    content = '<h1>Germany Expat Updates</h1>' + renderNewsReview(undefined, stories.filter(isCurrentNews)) + '<p>' + escape(description) + '</p><ul>' + headlines + '</ul>' + editorialNote();
   }
   pending.set(resolve(root,path,'index.html'),pageTemplate.replace('<head>','<head><base href="'+ '../'.repeat(path.split('/').length)+'"/><link rel="canonical" href="'+url+'"/>').replace(/<title>.*?<\/title>/,()=>'<title>'+escape(title)+' | AtlasEveryday</title>').replace(/(<meta name="description" content=")[^"]*/,(_,prefix)=>prefix+escape(description)).replace('<body>','<body data-page="'+route+'">').replace('id="content" tabindex="-1"></div>',()=>'id="content" tabindex="-1">'+content+'</div>'));
   urls.push(path+'/');

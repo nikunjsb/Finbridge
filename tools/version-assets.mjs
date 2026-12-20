@@ -34,12 +34,14 @@ const buildVersion = hash(appVersion + ':' + cssVersion + ':' + hash(contentSecu
 const indexPath = resolve(root, 'index.html');
 let index = stripSocialMetadata(applySecurityPolicy(readFileSync(indexPath, 'utf8')));
 if (!index.includes('<code id="fbBuildVersion">' + buildVersion + '</code>')) {
-  const date = new Intl.DateTimeFormat('en-GB', { day:'numeric', month:'short', year:'numeric', timeZone:'Europe/Berlin' }).format(new Date());
-  index = index.replace(/Website build: [^·]+ · version/, 'Website build: ' + date + ' · version');
+  const now = new Date();
+  const date = new Intl.DateTimeFormat('en-GB', { day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit', hourCycle:'h23', timeZone:'Europe/Berlin' }).format(now);
+  index = index.replace(/Website (?:build|last updated): [^·]+ · version/, 'Website last updated: <time datetime="' + now.toISOString() + '">' + date + ' (Berlin time)</time> · version');
 }
 index = index.replace(/(src="\.\/app\.js)\?v=[^"]+/, '$1?v=' + appVersion).replace(/(href="\.\/styles\.css)\?v=[^"]+/, '$1?v=' + cssVersion).replace(/(<code id="fbBuildVersion">)[^<]*(<\/code>)/, '$1' + buildVersion + '$2');
 pending.set(indexPath, withSocialMetadata(index, root));
 // Each generated page supplies its own canonical URL.
+const updated = index.match(/Website last updated: <time[^>]*>[^<]+<\/time>/)[0];
 const homeCanonical = '<link rel="canonical" href="https://atlas-everyday.com/"/>';
 if (!index.includes(homeCanonical)) throw new Error('Missing homepage canonical URL');
 const pageTemplate = index.replace(homeCanonical, '');
@@ -86,7 +88,7 @@ for(const [path,route,title,description,body] of pages){
   }
   if(route==='news') {
     const headlines = stories.filter(isCurrentNews).map(s=>'<li><a href="news/'+s.id+'/">'+escape(s.title)+'</a></li>').join('');
-    content = '<h1>Germany Expat Updates</h1>' + renderNewsReview(undefined, stories.filter(isCurrentNews)) + '<p>' + escape(description) + '</p><ul>' + headlines + '</ul>' + editorialNote();
+    content = '<h1>Germany Expat Updates</h1>' + renderNewsReview(undefined, stories.filter(isCurrentNews)) + '<p class="news-site-updated">' + updated + '</p>' + '<p>' + escape(description) + '</p><ul>' + headlines + '</ul>' + editorialNote();
   }
   const pageHTML = pageTemplate.replace(CSP_META,CSP_META+'<base href="'+ '../'.repeat(path.split('/').length)+'"/><link rel="canonical" href="'+url+'"/>').replace(/<title>.*?<\/title>/,()=>'<title>'+escape(title)+' | AtlasEveryday</title>').replace(/(<meta name="description" content=")[^"]*/,(_,prefix)=>prefix+escape(description)).replace('<body>','<body data-page="'+route+'">').replace('id="content" tabindex="-1"></div>',()=>'id="content" tabindex="-1">'+content+'</div>');
   pending.set(resolve(root,path,'index.html'),withSocialMetadata(pageHTML, root, stories.find(s => path === 'news/'+s.id)));

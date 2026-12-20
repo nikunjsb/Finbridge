@@ -56,6 +56,16 @@ export function renderNewsReview(review = newsReview, stories = []) {
     (latest ? '<p>Latest article published ' + timestamp(latest) + '</p>' : '') + '</div>';
 }
 
+// Keep announcements discoverable both when published and when they apply.
+export function newsYears(item) {
+  const years = new Set();
+  if (item.published) years.add(item.published.slice(0,4));
+  for (const text of [item.title,item.effective,item.summary]) {
+    for (const year of (text || '').match(/\b20\d{2}\b/g) || []) years.add(year);
+  }
+  return [...years];
+}
+
 const topicOf = item => item.topic || (item.category === 'Insurance' ? 'Healthcare & insurance' : item.category);
 export const isCurrentNews = item => !item.supersededBy && !item.archived;
 const statusGroups = new Map();
@@ -146,9 +156,10 @@ export function renderNews(items, _edition, id) {
     (archive ? 'Browse by publication date, including earlier editions of updated stories.' : 'Rule changes and announcements for people living in Germany, explained in English.') +
     '</p><a class="biglink" href="'+(archive?'#news':'#news/archive')+'">'+(archive?'← Latest updates':'Browse the archive →')+'</a></div>' + newsArt() + '</header>' + missing +
     '<form id="newsFilters" role="search" aria-label="Search news" data-view="'+(archive?'archive':'latest')+'"><label class="field">Search articles<input type="search" name="query" placeholder="Try pension or driving licence" maxlength="160"></label>' +
-    select('topic','Topic','All topics',list.map(topicOf)) + select('status','Status','All statuses',list.map(groupOf)) +
+    select('topic','Topic','All topics',list.map(topicOf)) +
+    select('year','Year','All years',list.flatMap(newsYears)) + select('status','Status','All statuses',list.map(groupOf)) +
     (archive ? select('month','Published in','All months',list.filter(i=>i.published).map(i=>i.published.slice(0,7))) : '') +
-    '<button type="reset" class="button secondary">Clear filters</button></form><p id="newsCount" role="status"></p><div id="newsResults" class="grid news-grid">' +
+    '<button type="reset" class="button secondary">Clear filters</button></form><p class="muted">Year includes when an article was published and the years mentioned in its headline, timing or summary.</p><p id="newsCount" role="status"></p><div id="newsResults" class="grid news-grid">' +
     list.map(card).join('') + '</div>' +
     '<section class="news-suggest"><h2>What we monitor</h2><p>Residence and citizenship, work and tax, housing, transport, family life and changes that affect people with ties to Germany and India.</p><a class="biglink" href="#feedback">Suggest a news topic →</a></section>' + editorialNote();
 }
@@ -158,6 +169,14 @@ const viewFilters = new Map();
 export function mountNewsFilters(items) {
   const form = document.getElementById('newsFilters');
   if (!form) return;
+  const buildTime = document.querySelector('#footerUpdated time');
+  const masthead = document.querySelector('.news-masthead > div');
+  if (buildTime && masthead && !masthead.querySelector('.news-site-updated')) {
+    const line = document.createElement('p');
+    line.className = 'news-site-updated muted';
+    line.append('Website last updated: ', buildTime.cloneNode(true));
+    masthead.querySelector('.lead').before(line);
+  }
   const view = form.dataset.view;
   const choices = viewFilters.get(view) || {};
   for (const [name,value] of Object.entries(choices)) if (form.elements[name]) form.elements[name].value=value;
@@ -174,6 +193,7 @@ export function mountNewsFilters(items) {
     entries.forEach((item,index) => {
       const context = [item.title,item.summary,item.detail,item.category,topicOf(item),item.action,item.who,item.sourceName,groupOf(item),item.status,item.effective].join(' ').toLowerCase();
       const match = (!fields.topic || topicOf(item)===fields.topic) && (!fields.status || groupOf(item)===fields.status) &&
+        (!fields.year || newsYears(item).includes(fields.year)) &&
         (!fields.month || item.published?.startsWith(fields.month)) && words.every(w=>context.includes(w));
       rows[index].hidden = !match;
       if(match) visible++;
@@ -183,7 +203,7 @@ export function mountNewsFilters(items) {
   form.oninput = update;
   form.onchange = update;
   form.onsubmit = event => {event.preventDefault();update();};
-  form.onreset = () => queueMicrotask(update);
+  form.onreset = () => setTimeout(update, 0);
   update();
 }
 

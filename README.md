@@ -82,3 +82,9 @@ AtlasEveryday provides general educational information and estimated calculation
 
 ## Contributing
 Open a GitHub issue to report a bug or missing content. Share relevant source links and reproduction steps, not personal details, salary records, passwords, account identifiers or private AI transcripts.
+
+## AI-readable site index and social sharing
+
+`llms.txt` is a public, curated guide generated from the same topic list as the sitemap. It is an optional agent-facing index, not a crawler permission file or a guarantee of higher search ranking. No private records or internal endpoints are included.
+
+`node tools/version-assets.mjs` regenerates Open Graph and Twitter Card metadata for every canonical public page, using each page's title, description and URL. Article previews use title-specific 1200×630 PNGs in `assets/social/news/` (the filename includes a title hash so updated headlines get a fresh URL). The generator attempts to create missing article cards automatically with Python 3, Pillow and DejaVu fonts; if unavailable, it uses the shared branded news image. To regenerate missing cards manually on a machine with these dependencies, run `python3 tools/generate-social-images.py` then `node tools/version-assets.mjs`. Existing images remain accessible for cached shares. The automated release checks validate metadata, canonical URLs, image dimensions, and llms.txt links with `node --test tests/*.test.mjs` and `node tools/version-assets.mjs --check`.

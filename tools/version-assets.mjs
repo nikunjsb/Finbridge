@@ -2,7 +2,9 @@ import { isCurrentNews, renderNewsReview, editorialNote, renderNews } from '../n
 import { filingReminder } from '../year-change.js';
 import { topics } from '../topic-pages.js';
 import { applySecurityPolicy, CSP_META, contentSecurityPolicy, reviewPolicy } from './security-policy.mjs';
+import { withSocialMetadata, stripSocialMetadata, makeLlmsTxt, articleImagePath } from './social-metadata.mjs';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,13 +31,13 @@ const appVersion = versionModule('app.js');
 const cssVersion = hash(readFileSync(resolve(root, 'styles.css'), 'utf8'));
 const buildVersion = hash(appVersion + ':' + cssVersion + ':' + hash(contentSecurityPolicy));
 const indexPath = resolve(root, 'index.html');
-let index = applySecurityPolicy(readFileSync(indexPath, 'utf8'));
+let index = stripSocialMetadata(applySecurityPolicy(readFileSync(indexPath, 'utf8')));
 if (!index.includes('<code id="fbBuildVersion">' + buildVersion + '</code>')) {
   const date = new Intl.DateTimeFormat('en-GB', { day:'numeric', month:'short', year:'numeric', timeZone:'Europe/Berlin' }).format(new Date());
   index = index.replace(/Website build: [^·]+ · version/, 'Website build: ' + date + ' · version');
 }
 index = index.replace(/(src="\.\/app\.js)\?v=[^"]+/, '$1?v=' + appVersion).replace(/(href="\.\/styles\.css)\?v=[^"]+/, '$1?v=' + cssVersion).replace(/(<code id="fbBuildVersion">)[^<]*(<\/code>)/, '$1' + buildVersion + '$2');
-pending.set(indexPath, index);
+pending.set(indexPath, withSocialMetadata(index, root));
 // Each generated page supplies its own canonical URL.
 const homeCanonical = '<link rel="canonical" href="https://atlas-everyday.com/"/>';
 if (!index.includes(homeCanonical)) throw new Error('Missing homepage canonical URL');
@@ -50,8 +52,15 @@ const salaryIndex = pageTemplate
   .replace(/(<meta name="description" content=")[^"]*/, '$1' + salaryDescription)
   .replace('<body>', '<body data-page="salary">')
   .replace('id="content" tabindex="-1"></div>', 'id="content" tabindex="-1"><h1>German net salary calculator</h1><p>' + salaryDescription + '</p><noscript>Enable JavaScript to calculate your estimate.</noscript></div>');
-pending.set(salaryPath, salaryIndex);
+pending.set(salaryPath, withSocialMetadata(salaryIndex, root));
 const stories = JSON.parse(readFileSync(resolve(root,'app.js'),'utf8').match(/const expatNews=(\[[\s\S]*?\n\]);/)[1]);
+// Produce headline-specific cards on normal builds when Python + Pillow are available.
+// CI --check is read-only; a shared branded news image is the safe fallback.
+if (!process.argv.includes('--check') && stories.some(s => !existsSync(resolve(root,'.'+articleImagePath(s.id,s.title))))) {
+  const cards = spawnSync('python3',[resolve(root,'tools/generate-social-images.py')],{cwd:root,encoding:'utf8'});
+  if (cards.status !== 0) process.stderr.write('Optional headline cards unavailable; using branded news image where needed.\n');
+  else process.stdout.write(cards.stdout);
+}
 const escape = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const pages = [...topics, ...stories.map(s => ['news/'+s.id,'news/'+s.id,s.title,s.summary,
   renderNews(stories, undefined, s.id)])];
@@ -75,9 +84,11 @@ for(const [path,route,title,description,body] of pages){
     const headlines = stories.filter(isCurrentNews).map(s=>'<li><a href="news/'+s.id+'/">'+escape(s.title)+'</a></li>').join('');
     content = '<h1>Germany Expat Updates</h1>' + renderNewsReview(undefined, stories.filter(isCurrentNews)) + '<p>' + escape(description) + '</p><ul>' + headlines + '</ul>' + editorialNote();
   }
-  pending.set(resolve(root,path,'index.html'),pageTemplate.replace(CSP_META,CSP_META+'<base href="'+ '../'.repeat(path.split('/').length)+'"/><link rel="canonical" href="'+url+'"/>').replace(/<title>.*?<\/title>/,()=>'<title>'+escape(title)+' | AtlasEveryday</title>').replace(/(<meta name="description" content=")[^"]*/,(_,prefix)=>prefix+escape(description)).replace('<body>','<body data-page="'+route+'">').replace('id="content" tabindex="-1"></div>',()=>'id="content" tabindex="-1">'+content+'</div>'));
+  const pageHTML = pageTemplate.replace(CSP_META,CSP_META+'<base href="'+ '../'.repeat(path.split('/').length)+'"/><link rel="canonical" href="'+url+'"/>').replace(/<title>.*?<\/title>/,()=>'<title>'+escape(title)+' | AtlasEveryday</title>').replace(/(<meta name="description" content=")[^"]*/,(_,prefix)=>prefix+escape(description)).replace('<body>','<body data-page="'+route+'">').replace('id="content" tabindex="-1"></div>',()=>'id="content" tabindex="-1">'+content+'</div>');
+  pending.set(resolve(root,path,'index.html'),withSocialMetadata(pageHTML, root, stories.find(s => path === 'news/'+s.id)));
   urls.push(path+'/');
 }
+pending.set(resolve(root,'llms.txt'),makeLlmsTxt(topics, salaryTitle, salaryDescription));
 pending.set(resolve(root,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(path=>'  <url><loc>https://atlas-everyday.com/'+path+'</loc></url>').join('\n')+'\n</urlset>\n');
 
 // Publish the same early policy on standalone pages without changing their content.

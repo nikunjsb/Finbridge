@@ -1,0 +1,35 @@
+# AtlasEveryday
+
+> Independent English-language guides, calculators and news for people moving to, living in and working in Germany, including cross-border guidance.
+
+AtlasEveryday offers educational information and estimated calculations, not individualized legal, tax, investment or medical advice. Rules and news may change; verify effective dates, proposal status and official sources before acting. News articles distinguish updates and proposals from enacted rules. Personal financial records are saved locally in the browser by the planning tools.
+
+## Start here
+
+- [Homepage](https://atlas-everyday.com/): Browse guides, calculators, checklists and practical information.
+- [German Net Salary Calculator | AtlasEveryday](https://atlas-everyday.com/tools/german-net-salary-calculator/): Estimate monthly take-home pay in Germany using gross salary, tax class, federal state and insurance contributions.
+
+## Guides and news
+
+- [Germany and India · Banking, transfers and moving back](https://atlas-everyday.com/guides/germany-india/): Review Indian bank accounts, family support, transfers, tax residence and the steps to take before moving back.
+- [Germany and Türkiye · Banking, transfers and moving back](https://atlas-everyday.com/guides/germany-turkiye/): Check a Turkish IBAN, compare the lira your family would receive and prepare your German and Turkish pension records.
+- [Germany and the UK · Banking, transfers and moving back](https://atlas-everyday.com/guides/germany-uk/): Compare payments in pounds, check what to do with a UK ISA and organise your records across the German and UK tax years.
+- [Germany and Pakistan · Banking, transfers and moving back](https://atlas-everyday.com/guides/germany-pakistan/): Compare rupee payouts, check Roshan Digital Account arrangements and organise your travel and income records before returning.
+- [Germany and Nepal · Banking, transfers and moving back](https://atlas-everyday.com/guides/germany-nepal/): Check a remittance provider with Nepal Rastra Bank, compare rupee payouts and organise the records you will need when moving back.
+- [Germany and Brazil · Banking, transfers and moving back](https://atlas-everyday.com/guides/germany-brazil/): Compare how many reais will arrive, check your Brazilian accounts from Germany and organise tax and pension records for a move in either direction.
+- [Germany 2027 · What changes in January?](https://atlas-everyday.com/guides/germany-2027/): Compare salary contribution ceilings, minimum wage, Minijobs, insurance, Blue Card thresholds and ticket costs.
+- [Germany’s Opportunity Card (Chancenkarte)](https://atlas-everyday.com/guides/opportunity-card/): Come to Germany to look for qualified work. Check which route fits you, how to fund your stay, what work you can do and what to do when you get an offer.
+- [Everyday apps for travel, food and shopping in Germany](https://atlas-everyday.com/guides/everyday-apps/): Find campus meals and transport for your university town, compare grocery offers, and shop for a shared flat.
+- [Investments and income tax](https://atlas-everyday.com/guides/investments-income-tax/): Compare a year of monthly saving in Germany with a guided split or your own allocations.
+- [German income tax return: deductions and documents](https://atlas-everyday.com/guides/german-income-tax/): Explore possible deductions and gather the records that apply to your German income tax return.
+- [ELSTER Help](https://atlas-everyday.com/elster-help/): Follow the German form labels alongside English guidance for the 2023, 2024 and 2025 tax years.
+- [German tax classes for couples and families](https://atlas-everyday.com/guides/german-tax-classes/): Compare tax class options and explore how payroll withholding affects monthly take-home pay.
+- [Anmeldung in Germany: address registration checklist](https://atlas-everyday.com/guides/anmeldung/): Prepare your documents and find the registration office for your new address.
+- [Healthcare in Germany: doctors and appointments](https://atlas-everyday.com/guides/healthcare-in-germany/): Find a family doctor, arrange a specialist appointment and explore out-of-hours care.
+- [German exams and test centres](https://atlas-everyday.com/guides/german-exams/): Find German language exams, citizenship testing centres by state and healthcare recognition guidance.
+- [Find German classes online and in person](https://atlas-everyday.com/guides/german-courses/): Browse German courses by city and compare online providers.
+- [German news in English for expats](https://atlas-everyday.com/news/): Read German policy changes, announcements and practical updates with links to official sources.
+
+## Optional
+
+- [Sitemap](https://atlas-everyday.com/sitemap.xml): Full index of published pages, including individual news articles.

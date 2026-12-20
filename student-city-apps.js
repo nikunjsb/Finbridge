@@ -1,21 +1,25 @@
 // Group places only when the linked planner covers them. Campus ticket notes are institution-specific.
-const regions = [
+export const regions = [
   ['Baden-Württemberg', 'BW Baden Wuerttemberg', [
     ['Mannheim, Heidelberg', 'myVRN', 'https://www.vrn.de/service/apps/companion/index.html'],
     ['Stuttgart, Esslingen, Ludwigsburg', 'VVS app', 'https://www.vvs.de/service/apps-dienste/vvs-mobil'],
-    ['Karlsruhe, Freiburg, Tübingen, Ulm, Konstanz, Reutlingen, Heilbronn', 'bwegt regional planner', 'https://www.bwegt.de/reiseinformationen/fahrplanauskunft']
+    ['Karlsruhe', 'KVV.regiomove', 'https://www.kvv.de/mobilitaet/regiomove.html'],
+    ['Freiburg im Breisgau', 'VAG mobil', 'https://www.vag-freiburg.de/tickets-kaufen/mobilticket'],
+    ['Tübingen, Ulm, Konstanz, Reutlingen, Heilbronn', 'bwegt', 'https://www.bwegt.de/service/app']
   ]],
   ['Bayern / Bavaria', '', [
     ['Erlangen, Nürnberg (Nuremberg), Fürth', 'VGN Fahrplan & Tickets', 'https://www.vgn.de/service/app/', 'FAU students can buy the discounted Bavarian Deutschlandticket separately. Check eligibility and ordering instructions before purchasing.', [['FAU student travel', 'https://www.fau.eu/studying/student-life/student-mobility/'], ['Erlangen Mensa menu', 'https://www.werkswelt.de/index.php?id=lmpl&setlang=de']]],
     ['München (Munich), Garching', 'MVV journey planner and app', 'https://www.mvv-muenchen.de/fahrt-planen/fahrtinformationen/uebersicht-fahrplanauskunft', '', [['Munich campus menus', 'https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/standorte-und-oeffnungszeiten/muenchen/']]],
-    ['Augsburg, Regensburg, Würzburg, Bayreuth, Bamberg, Ingolstadt, Passau', 'MoBY for Bavaria', 'https://www.bayernportal.de/dokumente/leistung/873313220433?locale=de']
+    ['Bamberg, Bayreuth', 'VGN Fahrplan & Tickets', 'https://www.vgn.de/service/app/'],
+    ['Augsburg', 'meinAVV', 'https://www.avv-augsburg.de/service/app-meinavv'],
+    ['Regensburg, Würzburg, Ingolstadt, Passau', 'MoBY for Bavaria', 'https://www.bayernportal.de/dokumente/leistung/873313220433?locale=de']
   ]],
   ['Berlin', '', [
-    ['Berlin', 'VBB Bus & Bahn and web planner', 'https://www.vbb.de/unterwegs-im-vbb/fahrplanauskunft-in-app-web/', 'At Freie Universität Berlin, eligible students access the mobile semester ticket through the S-Bahn Berlin app. The FU Campuscard alone is insufficient for travel.', [['FU Berlin ticket instructions', 'https://www.fu-berlin.de/en/studium/studieren/studienorganisation/semesterticket/Deutschlandsemesterticket/index.html'], ['Berlin Mensa menus and app', 'https://www.stw.berlin/en/student-canteens/']]]
+    ['Berlin', 'VBB Bus & Bahn', 'https://www.vbb.de/unterwegs-im-vbb/fahrplanauskunft-in-app-web/vbb-app-bus-bahn/', 'At Freie Universität Berlin, eligible students access the mobile semester ticket through the S-Bahn Berlin app. The FU Campuscard alone is insufficient for travel.', [['FU Berlin ticket instructions', 'https://www.fu-berlin.de/en/studium/studieren/studienorganisation/semesterticket/Deutschlandsemesterticket/index.html'], ['Berlin Mensa menus and app', 'https://www.stw.berlin/en/student-canteens/']]]
   ]],
   ['Brandenburg', '', [
-    ['Frankfurt (Oder)', 'VBB Bus & Bahn', 'https://www.vbb.de/unterwegs-im-vbb/fahrplanauskunft-in-app-web/', 'For the Viadrina campus on the Polish border, use the Berlin-Brandenburg network.', [['Frankfurt (Oder) campus menus', 'https://studierendenwerk-ostbrandenburg.de/essen-frankfurt-oder/']]],
-    ['Potsdam, Cottbus, Brandenburg an der Havel, Eberswalde', 'VBB journey planner', 'https://www.vbb.de/unterwegs-im-vbb/fahrplanauskunft-in-app-web/']
+    ['Frankfurt (Oder)', 'VBB Bus & Bahn', 'https://www.vbb.de/unterwegs-im-vbb/fahrplanauskunft-in-app-web/vbb-app-bus-bahn/', 'For the Viadrina campus on the Polish border, use the Berlin-Brandenburg network.', [['Frankfurt (Oder) campus menus', 'https://studierendenwerk-ostbrandenburg.de/essen-frankfurt-oder/']]],
+    ['Potsdam, Cottbus, Brandenburg an der Havel, Eberswalde', 'VBB Bus & Bahn', 'https://www.vbb.de/unterwegs-im-vbb/fahrplanauskunft-in-app-web/vbb-app-bus-bahn/']
   ]],
   ['Bremen', '', [
     ['Bremen, Bremerhaven', 'VBN ticket apps and FahrPlaner', 'https://www.vbn.de/tickets/ticket-apps-im-vergleich']
@@ -29,25 +33,31 @@ const regions = [
     ['Kassel', 'NVV transport apps', 'https://www.nvv.de/tickets/kaufmoeglichkeiten/app']
   ]],
   ['Mecklenburg-Vorpommern', 'Mecklenburg Western Pomerania', [
-    ['Rostock, Greifswald, Wismar, Stralsund, Neubrandenburg', 'MV journey planner', 'https://www.fahrplanauskunft-mv.de/']
+    ['Rostock', 'VVW App', 'https://www.verkehrsverbund-warnow.de/tarife-tickets/mobile-ticketing.html'],
+    ['Greifswald, Wismar, Stralsund, Neubrandenburg', 'MV FÄHRT GUT', 'https://www.vmv-mbh.de/en/fahrplanauskunft-mv-de-vmvsl3plus-triplngde/']
   ]],
   ['Niedersachsen / Lower Saxony', '', [
-    ['Hannover (Hanover)', 'EFA journey planner', 'https://de.efa.de/auskunft/', '', [['Hannover Mensa menu and Studi|Futter app', 'https://www.studentenwerk-hannover.de/essen/mensen-und-cafes/Hauptmensa']]],
-    ['Göttingen, Braunschweig, Osnabrück, Hildesheim, Lüneburg, Clausthal-Zellerfeld', 'EFA journey planner', 'https://de.efa.de/auskunft/'],
+    ['Hannover (Hanover)', 'FahrPlaner', 'https://www.fahrplaner.de/die-app', '', [['Hannover Mensa menu and Studi|Futter app', 'https://www.studentenwerk-hannover.de/essen/mensen-und-cafes/Hauptmensa']]],
+    ['Göttingen, Braunschweig, Osnabrück, Hildesheim, Lüneburg, Clausthal-Zellerfeld', 'FahrPlaner', 'https://www.fahrplaner.de/die-app'],
     ['Oldenburg', 'VBN ticket apps and FahrPlaner', 'https://www.vbn.de/tickets/ticket-apps-im-vergleich']
   ]],
   ['Nordrhein-Westfalen / North Rhine-Westphalia', 'NRW', [
-    ['Köln (Cologne), Bonn', 'mobil.nrw', 'https://www.mobil.nrw/fahren/app.html', '', [['Cologne campus menus', 'https://www.kstw.de/gastronomie']]],
-    ['Aachen, Münster, Bielefeld, Paderborn, Siegen, Düsseldorf, Dortmund, Bochum, Essen, Duisburg, Wuppertal, Hagen', 'mobil.nrw journey planning and tickets', 'https://www.mobil.nrw/fahren/app.html']
+    ['Köln (Cologne), Bonn', 'VRS App', 'https://www.vrs.de/verbindungen/die-vrs-app', '', [['Cologne campus menus', 'https://www.kstw.de/gastronomie']]],
+    ['Aachen, Münster, Bielefeld, Paderborn, Siegen', 'mobil.nrw', 'https://www.mobil.nrw/fahren/app.html'],
+    ['Düsseldorf, Dortmund, Bochum, Essen, Duisburg, Wuppertal, Hagen', 'VRR App', 'https://www.vrr.de/fahrplan-mobilitaet/vrr-app/']
   ]],
   ['Rheinland-Pfalz / Rhineland-Palatinate', 'RLP', [
-    ['Mainz, Trier, Koblenz, Kaiserslautern, Landau, Ludwigshafen', 'Move RLP regional planner', 'https://www.move-rlp.de/fahrplanauskunft']
+    ['Mainz', 'Mainzer Mobilität', 'https://www.mainzer-mobilitaet.de/de-de/fahrplaene/app'],
+    ['Trier', 'VRT App', 'https://www.vrt-info.de/fahrt-planen/vrt-app'],
+    ['Koblenz', 'VRM Fahrplan & Ticket', 'https://www.vrminfo.de/fahrplan/fahrplaene/vrm-fahrplan-ticket-app/'],
+    ['Kaiserslautern, Landau, Ludwigshafen', 'myVRN', 'https://www.vrn.de/service/apps/companion/index.html']
   ]],
   ['Saarland', '', [
     ['Saarbrücken, Homburg', 'Saarfahrplan app', 'https://www.saarbahn.de/start/saarvv_app', '', [['Saarbrücken Mensa menu', 'https://www.stw-saarland.de/gastro/mensa-saarbruecken/']]]
   ]],
   ['Sachsen / Saxony', '', [
-    ['Dresden, Leipzig, Chemnitz, Freiberg, Zwickau', 'MOOVME regional transport', 'https://sachsen.vvo-online.de/de/tarif-tickets/ticketkauf/Moovme-8815.cshtml']
+    ['Leipzig', 'LeipzigMOVE', 'https://www.l.de/verkehrsbetriebe/fahren/leipzigmove/'],
+    ['Dresden, Chemnitz, Freiberg, Zwickau', 'MOOVME regional transport', 'https://sachsen.vvo-online.de/de/tarif-tickets/ticketkauf/Moovme-8815.cshtml']
   ]],
   ['Sachsen-Anhalt / Saxony-Anhalt', '', [
     ['Magdeburg, Halle (Saale), Merseburg, Dessau, Köthen', 'INSA journey planner', 'https://www.insa.de/']
@@ -78,7 +88,7 @@ export const campusGuide = `<section class="card guidebody" id="appsCampusFinder
   <p><b>Any other campus town?</b> Enter your town in the <a href="https://www.studierendenwerke.de/deutsches-studierendenwerk/studentenwerke/studierendenwerke-a-z">national student services finder</a> and follow its dining links. For transport, choose your state in the <a href="https://www.delfi.de/de/leistungen-produkte/ihre-fahrplanauskunft/">official public transport directory</a> or enter your actual stops in the <a href="https://de.efa.de/auskunft/">nationwide journey planner</a>.</p>
 </section>`;
 
-function normaliseCity(value) {
+export function normaliseCity(value) {
   return value.toLowerCase().replaceAll('ß','ss').normalize('NFD').replace(/\p{M}/gu,'').replace(/([aou])e/g,'$1').replace(/[^a-z0-9]+/g,' ').trim();
 }
 

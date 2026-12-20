@@ -1,3 +1,4 @@
+import { validateNews, checkRelease } from './news-validation.mjs';
 import { isCurrentNews, renderNewsReview, editorialNote, renderNews } from '../news-reader.js';
 import { filingReminder } from '../year-change.js';
 import { topics } from '../topic-pages.js';
@@ -55,6 +56,9 @@ const salaryIndex = pageTemplate
 pending.set(salaryPath, withSocialMetadata(salaryIndex, root));
 const stories = JSON.parse(readFileSync(resolve(root,'app.js'),'utf8').match(/const expatNews=(\[[\s\S]*?\n\]);/)[1]);
 // Produce headline-specific cards on normal builds when Python + Pillow are available.
+validateNews(stories);
+const release = JSON.parse(readFileSync(resolve(root,'tools/news-release.json'),'utf8'));
+checkRelease(stories, release.published, release.approvals);
 // CI --check is read-only; a shared branded news image is the safe fallback.
 if (!process.argv.includes('--check') && stories.some(s => !existsSync(resolve(root,'.'+articleImagePath(s.id,s.title))))) {
   const cards = spawnSync('python3',[resolve(root,'tools/generate-social-images.py')],{cwd:root,encoding:'utf8'});

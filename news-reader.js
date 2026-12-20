@@ -12,7 +12,7 @@ function meta(item) {
 }
 
 export function editorialNote() {
-  return '<footer class="news-editorial"><strong>Editorial status</strong><p>These are curated updates. This page does not pull live headlines or automatically detect new laws. Check the effective date and original official source before acting. “Announced” does not mean a rule is already in effect.</p>' +
+  return '<footer class="news-editorial"><strong>Editorial status</strong><p>AtlasEveryday uses AI to help research and draft updates. The scheduled workflow produces drafts only. Sensitive stories require specific human approval before publication. This page is not a live legal alert service. Check the effective date and original official source before acting. “Announced” does not mean a rule is already in effect.</p>' +
     '<p>AtlasEveryday writes independent English explanations. Where we translate German material, the original German legal text is authoritative. For a decision about your own situation, check the linked publication and its conditions.</p>' +
     '<p><a class="biglink" href="impressum.html">Responsible editor</a> · <a class="biglink" href="#feedback">Report a correction</a></p></footer>';
 }

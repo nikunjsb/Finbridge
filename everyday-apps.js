@@ -1,18 +1,21 @@
-import { campusGuide } from './student-city-apps.js?v=715de7a81c34';
+import { transportGuide, transportKeywords } from './transport-map.js?v=02c82aca3792';
+import { campusGuide } from './student-city-apps.js?v=cfecb1f624d2';
 
 // The same editorial copy serves the interactive guide and its shareable HTML page.
 export const appsGuide = {
   id: 'everyday-apps',
   cat: 'Living in Germany',
   name: 'Everyday apps for travel, food and shopping in Germany',
-  summary: 'Find campus meals and transport for your university town, compare grocery offers, and shop for a shared flat.',
-  overview: 'DB Navigator, Deutschlandticket, campus city student university semester ticket Mensa Speiseplan Erlangen Frankfurt Berlin Munich Hamburg Cologne VGN RMVgo VBB myVRN, kaufDA, weekly flyers, Too Good To Go surprise bags, idealo price comparisons and Kleinanzeigen local pickup.'
+  summary: 'Find local bus and train apps by state or city, explore campus services and compare shopping offers.',
+  overview: transportKeywords+' Public transport map ÖPNV buses trains DB Navigator, Deutschlandticket, campus city student university semester ticket Mensa Speiseplan Erlangen Frankfurt Berlin Munich Hamburg Cologne VGN RMVgo VBB myVRN, kaufDA, weekly flyers, Too Good To Go surprise bags, idealo price comparisons and Kleinanzeigen local pickup.'
 };
 
 export const appsGuideHTML = `<article aria-labelledby="everydayAppsTitle">
   <h1 class="h1" id="everydayAppsTitle">${appsGuide.name}</h1>
   <p class="lead">${appsGuide.summary}</p>
-  <p class="muted">Sources checked <time datetime="2026-11-29">29 November 2026</time>. Prices in the shopping examples are illustrative. Check the seller’s current offer or the operator’s fare for your trip.</p>
+  <p class="muted">Shopping sources checked <time datetime="2026-11-29">29 November 2026</time>. Prices in the shopping examples are illustrative. Check the seller’s current offer or the operator’s fare for your trip.</p>
+
+  ${transportGuide}
 
   ${campusGuide}
 

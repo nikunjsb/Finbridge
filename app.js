@@ -1,16 +1,17 @@
+import { mountTransport } from './transport-map.js?v=02c82aca3792';
 import { examGuide, mountExamGuide, professionalExams } from './german-exams.js?v=8181f63140bd';
 import { detailTopics, detailHTML, selectedContext, mountContext, guideAddress } from './country-context.js?v=79ccb08acd45';
 import { countries, countrySections, tabsForCountry } from './country-data.js?v=d99b1afd0346';
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
 import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=0a066460679a';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
-import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=d2a47da94e66';
+import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=7864c9eb2720';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=36c9fa163bf7';
-import { mountCampusFinder } from './student-city-apps.js?v=715de7a81c34';
+import { mountCampusFinder } from './student-city-apps.js?v=cfecb1f624d2';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
-import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=32c27cd249e4';
+import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=ef0e91816472';
 import { yearLink, filingReminder, mountYearGuide, yearGuide } from './year-change.js?v=cb0af2f8ddae';
-import { registrationChecklist } from './topic-pages.js?v=2f6fd60dd851';
+import { registrationChecklist } from './topic-pages.js?v=dffaed19d80f';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
 import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=c10dbdc09bb7';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=a70c217e378f';
@@ -2510,7 +2511,7 @@ const ext=(url,label)=>'<a class="biglink" target="_blank" rel="noopener norefer
 return title('LIVING IN GERMANY','Everyday life in Germany','Practical tasks, local services and routines for people who already live in Germany — from your apartment to transport, paperwork and community.')+
 '<div class="note"><b>Start with your situation:</b> If you have just arrived, use the <a href="#journey/newcomer">arrival checklist</a>. If you are moving between German cities, update the address and contracts that apply to you. Rules and local services can vary by municipality.</div>'+
 '<div class="grid two">'+
-'<div class="card"><h3>Apps for everyday errands</h3><p>Find campus meals and student transport by city, then compare groceries and household purchases.</p><a class="biglink" href="guides/everyday-apps/">Choose an app for travel, food or shopping</a></div>'+
+'<div class="card"><h3>Apps for everyday errands</h3><p>Find local transport apps on the Germany map, look up campus meals and compare grocery offers.</p><a class="biglink" href="guides/everyday-apps/">Choose an app for travel, food or shopping</a></div>'+
 '<div class="card"><h3>Housing, address and Bürgeramt</h3><p>After moving into a home, register the new address with the local registration authority (Anmeldung or Ummeldung), normally within <b>two weeks</b>. Ask the landlord for a <b>Wohnungsgeberbestätigung</b>; a rental contract alone is not the same document. Keep your registration confirmation.</p><p>'+ext('https://www.make-it-in-germany.com/en/arriving-living/getting-started/housing-registration','Official housing and registration guidance')+'</p><a href="#journey/newcomer" class="biglink">Moving-in checklist →</a> · <a class="biglink" href="#guide/housing">Rent your first flat →</a></div>'+
 '<div class="card"><h3>Electricity, heating and internet</h3><p>Check which utilities are covered by rent and which need separate contracts. Record meter readings when taking or handing over keys, compare contract terms and keep confirmations. Internet installation may require an appointment; notify providers when you move.</p>'+ext('https://www.make-it-in-germany.com/en/arriving-living/getting-started/housing-registration','Official guidance on utilities and contracts')+'</div>'+
 '<div class="card"><h3>Public transport and getting around</h3><p>Check your local transport association for tickets, service areas and current fares. The Deutschlandticket has its own validity and cancellation conditions, so confirm the current terms before subscribing. Keep rail, bus and work-travel costs separate when tracking expenses.</p><a href="#budget" class="biglink">Plan transport expenses →</a><p>'+ext('https://www.bahn.de/angebot/regio/deutschland-ticket','Official Deutsche Bahn Deutschlandticket information')+'</p></div>'+
@@ -3885,7 +3886,11 @@ applyPageAccents($('#content'),page,id,portalTopics,articles);
 renderTopicNavigation(hash,{section:topicId,sections,articles,startPages:fbStartPages,previous,selectedCountry});
 mountContext($('#content'),hash,selectedCountry);
 fbUpdateStartPage();
-if(page==='guide' && id===appsGuide.id)mountCampusFinder($('#content'));
+if(page==='guide' && id===appsGuide.id){
+ mountCampusFinder($('#content'));
+ const code=Object.keys(fbStateCode).find(key=>fbStateCode[key]===fbGeoState.state);
+ mountTransport($('#content'),fbGeoState.country==='Germany'?code?.slice(3):'');
+}
 mountIllustrations($('#content'));
 }
 document.addEventListener('change',e=>{

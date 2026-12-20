@@ -1249,3 +1249,32 @@ body:has(#atlas-chat[open]) #atlas-launch, body.fb-mobile-nav-open #atlas-launch
 #languageExams .card{margin-bottom:18px}
 #languageExams .world-links,.exam-path .world-links{flex-wrap:wrap}
 #languageExams select{font-size:16px;max-width:100%}
+
+/* The map and text directory use the same local operator records. */
+.transit{container-type:inline-size;margin-bottom:22px}
+.transit [hidden]{display:none!important}
+.transit-grid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+.transit-map{background:#f1f5f0;border-radius:16px;padding:8px}
+.transit-map svg{display:block;width:100%;max-width:385px;height:auto;margin:auto}
+.transit-map [data-region]{cursor:pointer;touch-action:manipulation}
+.transit-map path{fill:#bfd3bf;stroke:#fff;stroke-width:1.6;stroke-linejoin:round}
+.transit-map path:nth-child(3n){fill:#acc7bc}
+.transit-map path:nth-child(3n+1){fill:#d1ddc2}
+.transit-map path:hover,.transit-map path.chosen{fill:#275744}
+.transit-map line,.transit-map circle{stroke:#385c4c;stroke-width:2;fill:#fff;pointer-events:none}
+.transit-map rect{fill:#fff;fill-opacity:.88}
+.transit-map text{font:700 20px system-ui;fill:#233c32;pointer-events:none}
+.transit-map g:hover rect,.transit-map g.chosen rect{fill:#183c30;fill-opacity:1;stroke:white}
+.transit-map g:hover text,.transit-map g.chosen text{fill:white}
+.transit-panel{min-width:0;scroll-margin-top:155px}
+.transit-panel .field{display:grid;grid-template-columns:minmax(0,1fr);margin:0 0 12px;gap:6px}
+.transit-panel .field :is(select,input){width:100%;min-width:0;font-size:16px;min-height:44px}
+.transit-panel button{padding:10px;background:#edf3ee;color:#224e3a;border:0;border-radius:8px;font:inherit;cursor:pointer}
+.transit a.transit-link{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 4px;color:#24513f;text-decoration:none;border-top:1px solid #dfe6de}
+.transit-link:hover strong{text-decoration:underline}
+.transit-link small{display:block;color:#506057;font-size:14px;line-height:1.45;margin-top:3px}
+.transit-directory{margin-top:16px}
+.transit-directory summary{padding:11px 0;font-weight:650;cursor:pointer}
+.transit-directory details{margin-left:10px}
+.transit small,.transit h3{overflow-wrap:anywhere}
+@container (min-width:630px){.transit-grid:has(.transit-map:not([hidden])){grid-template-columns: minmax(0,1fr) minmax(0,1.05fr);gap:26px}}

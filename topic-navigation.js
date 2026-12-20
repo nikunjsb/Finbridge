@@ -1,7 +1,7 @@
 import { countrySections, countries, countryPage, countryHref, india, tabsForCountry } from './country-data.js?v=d99b1afd0346';
 import { detailTopics } from './country-context.js?v=79ccb08acd45';
 import { portalTopics } from './portal.js?v=3b7d6ac9330b';
-import { topics as publicPages } from './topic-pages.js?v=2f6fd60dd851';
+import { topics as publicPages } from './topic-pages.js?v=dffaed19d80f';
 
 const escapeHTML = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const home = topic => 'topic/' + topic.id;

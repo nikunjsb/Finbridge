@@ -1,0 +1,57 @@
+env:
+  contexts:
+    - name: AtlasEveryday
+      urls:
+        - https://atlas-everyday.com/
+      includePaths:
+        - 'https://atlas-everyday\.com/.*'
+      excludePaths:
+        - 'https://atlas-everyday\.com/(api|admin|logout)(/.*)?'
+  parameters:
+    failOnError: true
+    failOnWarning: false
+    progressToStdout: true
+jobs:
+  - type: passiveScan-config
+    parameters:
+      scanOnlyInScope: true
+  - type: requestor
+    requests:
+      - url: https://atlas-everyday.com/
+        method: GET
+        responseCode: 200
+      - url: https://atlas-everyday.com/news/
+        method: GET
+        responseCode: 200
+  - type: spider
+    parameters:
+      context: AtlasEveryday
+      maxDuration: 2
+      maxDepth: 5
+      threadCount: 2
+      processForm: false
+      postForm: false
+      parseGit: false
+      parseDsStore: false
+      parseSVNEntries: false
+      parseRobotsTxt: true
+      parseSitemapXml: true
+      handleParameters: ignore_value
+      logoutAvoidance: true
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 3
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: results
+      reportFile: AtlasEveryday-ZAP-Baseline.json
+      reportTitle: AtlasEveryday ZAP Baseline
+      displayReport: false
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: results
+      reportFile: AtlasEveryday-ZAP-Baseline.html
+      reportTitle: AtlasEveryday ZAP Baseline
+      displayReport: false

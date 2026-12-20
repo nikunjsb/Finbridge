@@ -104,3 +104,19 @@ test('retired local notices remain reachable only in the archive and on direct l
  assert.ok(renderNews(data,edition,'archive').includes('news/'+id+'/'));
  assert.ok(renderNews(data,edition,id).includes('Archived notice'));
 });
+
+test('news year includes publication and policy years, including future editions',async()=>{
+  const {newsYears}=await import('../news-reader.js');
+  assert.deepEqual(newsYears({published:'2026-12-31',effective:'1 January 2027',title:'2027 fares'}),['2026','2027']);
+  assert.deepEqual(newsYears({published:'2027-01-01',summary:'Changes in 2028'}),['2027','2028']);
+  for(const view of [undefined,'archive']){
+    const html=renderNews(data,undefined,view);
+    assert.match(html,/name="year".*<option>2027<\/option>/);
+  }
+});
+test('news and footer use the same timed release stamp',()=>{
+  const page=readFileSync(new URL('../news/index.html',import.meta.url),'utf8');
+  const stamps=page.match(/Website last updated: <time datetime="[^"]+">[^<]+\(Berlin time\)<\/time>/g);
+  assert.equal(stamps.length,2);
+  assert.equal(stamps[0],stamps[1]);
+});

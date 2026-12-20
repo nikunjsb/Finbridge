@@ -5,7 +5,7 @@ import { countries, countrySections, tabsForCountry } from './country-data.js?v=
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
 import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=0a066460679a';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
-import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=7864c9eb2720';
+import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=bba5affaa279';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=36c9fa163bf7';
 import { mountCampusFinder } from './student-city-apps.js?v=cfecb1f624d2';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
@@ -13,7 +13,7 @@ import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=ef0e91816472';
 import { yearLink, filingReminder, mountYearGuide, yearGuide } from './year-change.js?v=cb0af2f8ddae';
 import { registrationChecklist } from './topic-pages.js?v=dffaed19d80f';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=c10dbdc09bb7';
+import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=c06bd46fb425';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=a70c217e378f';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=43cc30afd9cf';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -26,7 +26,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=60c32369964c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=c3c4f03a1211';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=3b7d6ac9330b';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=10bd155005cc';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=b13392136a8e';
 import { calculateExpenseCore } from './expense-rules.js?v=5c52adf4659d';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=c72c1257fa80';
@@ -1596,7 +1596,7 @@ const expatNews=[
     "route": "#healthaccess",
     "published": "2026-12-04",
     "publishedAt": "2026-12-04T18:02:43Z",
-    "verified": "2026-12-04",
+    "verified": "2026-12-20",
     "updatedAt": "2026-12-07T14:38:36.079Z"
   },
   {
@@ -1905,8 +1905,8 @@ const expatNews=[
     "sourceLanguage": "de",
     "detail": "These thresholds serve different purposes. The €84,150 eligibility threshold (Jahresarbeitsentgeltgrenze) rises from €77,400 in 2026. The €76,500 contribution ceiling (Beitragsbemessungsgrenze) limits the earnings on which statutory health contributions are calculated; each insurer sets its own additional contribution rate. Someone earning €80,000 regularly lies between the two 2027 thresholds. Their actual insurance status also depends on individual circumstances.",
     "published": "2026-11-20",
-    "verified": "2026-12-02",
-    "sourcePublished": "2026-11-20",
+    "verified": "2026-12-20",
+    "sourcePublished": "2026-12-17",
     "updatedAt": "2026-12-07T14:38:36.079Z"
   },
   {
@@ -1981,8 +1981,8 @@ const expatNews=[
     "sourceLanguage": "de",
     "detail": "For 100 qualifying office days and a 20 km one-way commute, the potential deduction is €760 (100 × 20 × €0.38). This reduces taxable income where applicable; it is not a €760 refund. The actual tax saving depends on your income and other deductible expenses.",
     "published": "2026-11-06",
-    "verified": "2026-12-02",
-    "sourcePublished": "2026-12-03",
+    "verified": "2026-12-20",
+    "sourcePublished": "2026-12-18",
     "moreSources": [
       {
         "url": "https://www.gesetze-im-internet.de/estg/__9.html",
@@ -3538,7 +3538,7 @@ return title('YOUR PRIVACY','How AtlasEveryday handles information','What stays 
 '<div class="card"><h2>Search, AI and salary calculations</h2><p>Guide searches, letter scanning and German reply templates run in your browser. If you choose an AI explanation, the full text you provide is sent in sections to Cloudflare Workers AI. Remove private details first. Submitting a question to the AI assistant sends the question, selected language and situation, guide topic and up to four previous messages to Cloudflare Workers AI to generate a reply. Reloading clears the on-screen chat. The Worker does not write conversations to D1. Cloudflare may process inference requests and technical logs. Please leave personal details out of questions.</p><p>The tax-class comparison may download payroll code from jsDelivr. The provider receives connection information such as your IP address. Your salary inputs stay in the browser.</p></div>'+
 '<div class="card"><h2>Optional topic-level insights</h2><p>AtlasEveryday offers an off-by-default, optional feature for aggregate topic statistics. If you explicitly enable it in Privacy &amp; backup, the browser sends only a predefined source (homepage search, library search or AI question), broad category (for example immigration or salary), and result (matched/unmatched or success/error) to the separate Cloudflare Insights Worker. It does not send the search wording, AI questions, AI responses, histories, financial amounts, location, or a visitor identifier. Technical connection metadata, including an IP address, is necessarily processed by Cloudflare for delivery and abuse protection, but is not saved in the Insights D1 table. The service is configured to retain the most recent 30 UTC dates and run cleanup daily. You can turn the option off to stop future reports. Individual deletion of previously aggregated counts is impossible without visitor identifiers. Counts represent only visitors who opt in and may include automated or repeated events.</p><a class="biglink" href="#settings">Manage optional topic statistics →</a></div>'+'<div class="card"><h2>Website traffic and performance</h2><p>AtlasEveryday loads the Cloudflare Web Analytics beacon from static.cloudflareinsights.com. Cloudflare provides aggregated statistics about visits, page views, approximate countries, device types, referrers and performance. No advertising analytics or cross-site identifiers are intentionally added by AtlasEveryday. Cloudflare says this service does not require cookies or track individual visitors across different websites.</p><p>Technical request data (including connection information such as IP address) is processed by Cloudflare to deliver and protect the service, even though it does not provide AtlasEveryday with your exact address or an individual visitor profile. AtlasEveryday’s financial inputs and local saved records are not sent to Cloudflare Web Analytics. We do not attempt to identify individual visitors. Due to AtlasEveryday’s hash-based navigation, analytics for individual internal sections may be incomplete; visit counts are not a precise census of people.</p><p>Source: <a class="biglink" href="https://developers.cloudflare.com/web-analytics/about/" target="_blank" rel="noopener noreferrer">Cloudflare Web Analytics information ↗</a>.</p></div>'+'<div class="card"><h2>Private feedback: how submissions work</h2><p>The Was this helpful? buttons send the page name, thumbs-up or thumbs-down choice and an optional predefined reason through the same protected service. No account is needed. After successful submission, a local browser record limits repeat votes for that page; clearing browser data or switching browsers can bypass that limit. Public vote counts are not shown. Spam protection loads only when you choose to send a rating.</p><p>After you click Send feedback and complete the Turnstile check, the message and chosen categories are sent to a Cloudflare Worker. Cloudflare verifies the anti-spam token, and the Worker requests creation of an Issue in AtlasEveryday’s private GitHub feedback repository. Only authorized repository collaborators should be able to read it. This submission is not stored in your local browser history or posted to public GitHub Issues.</p><p>The form does not ask for your email address. Cloudflare processes technical request data for security, and GitHub stores the submitted issue text until it is deleted. Do not send names, bank details, tax identifiers, addresses or confidential documents. We cannot promise automatic deletion after a fixed number of days.</p><a class="biglink" href="#feedback">Open feedback form →</a></div>'+
 '<div class="card"><h2>Hosting and links to outside sites</h2><p>GitHub Pages serves AtlasEveryday. As with other hosted sites, GitHub may process access data such as IP address, request information and technical logs according to its policies. GitHub, Cloudflare and Google may process information outside the European Economic Area. You can ask the operator about the safeguards applicable to a particular service. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a> and <a href="https://policies.google.com/privacy/frameworks">Google transfer information</a>. Opening third-party sites transfers you to their respective privacy practices.</p><a class="biglink" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub privacy statement ↗</a></div>'+
-'<div class="card"><h2>Your local controls</h2><p>Tax receipts can be stored separately in this browser as PDF, JPEG or PNG originals. They are not uploaded or processed by AI. Use the tax workspace ZIP backup to include receipt bytes; the general JSON backup contains record metadata only.</p><p>You can export a backup as JSON, restore it or clear all AtlasEveryday local records using the Privacy & backup page. Clearing your browser’s site data may also remove them, and the records do not automatically reappear on another device.</p><a class="button secondary" href="#settings">Open local data controls →</a></div>'+
+'<div class="card"><h2>Your local controls</h2><p>Tax receipts can be stored separately in this browser as PDF, JPEG or PNG originals. They are not uploaded or processed by AI. Use the tax workspace ZIP backup to include receipt bytes; the general JSON backup contains record metadata only.</p><p>You can export a backup as JSON, restore it or clear all AtlasEveryday local records using the Privacy & backup page. If a linked location deletion request fails, local clearing stops. Retry before removing browser data so that the identifier remains available. Downloaded copies and aggregate counts are separate. Clearing your browser’s site data may also remove local entries, and the records do not automatically reappear on another device.</p><a class="button secondary" href="#settings">Open local data controls →</a></div>'+
 '<div class="card"><h2>Your privacy rights</h2><p>Depending on the processing, you may request access, correction, deletion, restriction or portability of personal data, object to its use or withdraw consent. For privacy requests, email <a href="mailto:atlas.everyday2026@gmail.com">atlas.everyday2026@gmail.com</a>. You can also complain to a data protection authority. <a href="impressum.html">Operator and privacy contact</a> · <a href="https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/dealing-requests-individuals_en">European Commission guidance</a></p></div></div>'
 }
 

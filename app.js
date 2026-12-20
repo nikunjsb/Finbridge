@@ -2688,7 +2688,7 @@ if(wrap)wrap.hidden=option!=='custom';
 }
 let taxClassPayrollPromise;
 async function loadTaxClassPayroll(){
-if(!taxClassPayrollPromise)taxClassPayrollPromise=import('https://cdn.jsdelivr.net/npm/lohnsteuerrechner@1.0.7/+esm').then(mod=>{
+if(!taxClassPayrollPromise)taxClassPayrollPromise=import('./vendor/payroll-1.0.7/core.js?v=6908896cd6da').then(mod=>{
 if(typeof mod.calculate!=='function')throw Error('Payroll module missing calculator');
 const sample=mod.calculate(2026,{LZZ:2,RE4:500000,STKL:1,KVZ:2.5,PVZ:1});
 if(Number(sample.LSTLZZ)!==78583||Number(sample.SOLZLZZ)!==0)throw Error('Payroll module failed published 2026 validation sample');
@@ -2756,7 +2756,7 @@ html+='<div class="tax-payroll-scroll"><table class="tax-payroll-table"><thead><
 cols.map(x=>'<tr><td>'+x.name+'</td><td>'+euro(x.withheld)+'</td><td>'+(x.difference>=0?'Potential over-withholding: ':'Potential shortfall: ')+euro(Math.abs(x.difference))+'*</td></tr>').join('')+'</tbody></table></div>';
 html+='<p class="muted">*Comparison uses an approximate annual income-tax benchmark of '+euro(joint)+', not an actual joint assessment; the simplified benchmark does not include several individual deductions, other income or tax adjustments. Consequently the difference must <b>not</b> be treated as a tax refund or amount payable. It is shown only to illustrate how withholding choices can diverge.</p>';
 html+='<div class="note"><b>Decision guidance:</b> '+(split<=55?'Your salaries are relatively similar. IV/IV is a sensible baseline; IV/IV with factor can improve payroll accuracy.':split<=65?'For your approximately '+split+'/'+(100-split)+' split, compare IV/IV with factor and III/V. The latter shifts take-home pay toward the higher earner, not necessarily a lower total annual tax.':'With a larger income difference, III/V may change monthly cash flow substantially. Compare it with IV/IV with factor and keep money available for a possible assessment payment.')+' The factor displayed is not an official ELStAM factor. This example assumes you qualify for joint assessment, with no additional income or special reliefs.</div>';
-html+=breakdown+'<p class="muted"><b>Calculation source:</b> BMF 2026 PAP implementation via lohnsteuerrechner v1.0.7, loaded on request from jsDelivr. The library is independently published and not endorsed by the BMF; one published sample result is checked before results are shown. Verify individual figures with the <a href="https://www.bmf-steuerrechner.de/" class="biglink" target="_blank" rel="noopener noreferrer">official BMF wage-tax calculator ↗</a>. Salaries are not transmitted to a salary-calculation server.</p>';
+html+=breakdown+'<p class="muted"><b>Calculation source:</b> BMF 2026 PAP implementation via lohnsteuerrechner v1.0.7, loaded on request from the version-pinned local website module. The library is independently published and not endorsed by the BMF; one published sample result is checked before results are shown. Verify individual figures with the <a href="https://www.bmf-steuerrechner.de/" class="biglink" target="_blank" rel="noopener noreferrer">official BMF wage-tax calculator ↗</a>. Salaries are not transmitted to a salary-calculation server.</p>';
 out.innerHTML=html;
 }catch(error){
 if(seq!==taxClassRenderSeq)return;

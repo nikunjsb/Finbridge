@@ -1301,3 +1301,9 @@ body:has(#atlas-chat[open]) #atlas-launch, body.fb-mobile-nav-open #atlas-launch
 .news-flag{color:#713907;background:#fff2d6;border:1px solid #e8c996}
 span.news-flag{display:inline-block;align-self:start;padding:4px 9px;border-radius:6px;font-size:.81rem}
 aside.news-flag p{margin:.35rem 0 0;color:inherit}
+
+/* Public page directory */
+.atlas-directory{margin-top:1rem}
+.atlas-directory ul{columns:2 22rem;padding-left:1.2rem;column-gap:2.5rem}
+.atlas-directory li{break-inside:avoid;padding:0.35rem 0;overflow-wrap:anywhere;line-height:1.5}
+.atlas-directory a{text-decoration:underline;text-underline-offset:.2em}

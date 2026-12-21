@@ -1,17 +1,17 @@
 import { mountTransport } from './transport-map.js?v=02c82aca3792';
 import { examGuide, mountExamGuide, professionalExams } from './german-exams.js?v=8181f63140bd';
-import { detailTopics, detailHTML, selectedContext, mountContext, guideAddress } from './country-context.js?v=79ccb08acd45';
+import { detailTopics, detailHTML, selectedContext, mountContext, guideAddress } from './country-context.js?v=ab9847c98c4e';
 import { countries, countrySections, tabsForCountry } from './country-data.js?v=d99b1afd0346';
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
-import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=0a066460679a';
+import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=4032d6c2d86a';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
-import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=1f61c10ceb61';
+import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=e1fe04489c5a';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=36c9fa163bf7';
 import { mountCampusFinder } from './student-city-apps.js?v=cfecb1f624d2';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
 import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=ef0e91816472';
 import { yearLink, filingReminder, mountYearGuide, yearGuide, blueCardThresholds } from './year-change.js?v=c6a792161e44';
-import { registrationChecklist } from './topic-pages.js?v=9656146acca9';
+import { registrationChecklist } from './topic-pages.js?v=df463fae3cb6';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
 import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=2b844d6fc4fa';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=a70c217e378f';
@@ -26,7 +26,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=60c32369964c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=c3c4f03a1211';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=702c98a64fb8';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=2d9a75d3018a';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=b13392136a8e';
 import { calculateExpenseCore } from './expense-rules.js?v=5c52adf4659d';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=c72c1257fa80';
@@ -36,16 +36,18 @@ import { moneyCheckItems, moneyCheckPage, moneyCheckProgress, moneyNextSteps, ho
 import { glossary, conceptBridge } from './language-data.js?v=b97967f223d6';
 import { feedbackEndpoint, turnstileSiteKey } from './feedback-config.js?v=e95f1804c02e';
 import { locationTrialEndpoint } from './location-config.js?v=a4d8404b441d';
-import { mountAtlas } from './ask-atlas.js?v=e191693270d9';
+import { mountAtlas } from './ask-atlas.js?v=c6cf11405a49';
 import { finbridgeInsightsEndpoint } from './insights-config.js?v=24f7c5d71d75';
 
-const defaultPageTitle=document.title;
+import { installNavigation } from './page-navigation.js?v=022547095ff0';
+import { makeCatalogue } from './page-catalogue.js?v=788c96944154';
+const browser=typeof document!=='undefined';
 const $=(s)=>document.querySelector(s);
 const money=(v)=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(v)||0);
 const escapeHTML=(s)=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const storageKey='finbridge-pilot-v1';
 let state;
-try{state={budget:{income:3500,housing:950,food:350,transport:180,other:400,india:250},expenses:[],questions:[],consent:false,...JSON.parse(localStorage.getItem(storageKey)||'{}')}}catch{state={budget:{income:3500,housing:950,food:350,transport:180,other:400,india:250},expenses:[],questions:[],consent:false}}
+try{state={budget:{income:3500,housing:950,food:350,transport:180,other:400,india:250},expenses:[],questions:[],consent:false,...(browser ? JSON.parse(localStorage.getItem(storageKey)||'{}') : {})}}catch{state={budget:{income:3500,housing:950,food:350,transport:180,other:400,india:250},expenses:[],questions:[],consent:false}}
 const save=()=>localStorage.setItem(storageKey,JSON.stringify(state));
 const sections=[
 ['overview','Overview','◧','START HERE'],
@@ -2065,7 +2067,7 @@ const fbGeoChoiceKey='atlas-location-permission-choice';
 const fbGeoDayKey='atlas-location-check-day';
 const fbGeoSessionKey='finbridge-geolocation-prompted';
 let fbGeoState={country:'',state:'',source:''};
-try{const stored=JSON.parse(localStorage.getItem(fbGeoKey)||'{}');if(['Germany','Other',...countries.map(c=>c.name)].includes(stored.country)){fbGeoState={country:stored.country,state:String(stored.state||''),source:String(stored.source||'manual')}}}catch{}
+if(browser)try{const stored=JSON.parse(localStorage.getItem(fbGeoKey)||'{}');if(['Germany','Other',...countries.map(c=>c.name)].includes(stored.country)){fbGeoState={country:stored.country,state:String(stored.state||''),source:String(stored.source||'manual')}}}catch{}
 const fbStates=[
 ['Baden-Württemberg','Baden-Württemberg'],['Bavaria (Bayern)','Bayern'],['Berlin','Berlin'],['Brandenburg','Brandenburg'],['Bremen','Bremen'],['Hamburg','Hamburg'],['Hesse (Hessen)','Hessen'],['Lower Saxony (Niedersachsen)','Niedersachsen'],['Mecklenburg-Vorpommern','Mecklenburg-Vorpommern'],['North Rhine-Westphalia','Nordrhein-Westfalen'],['Rhineland-Palatinate','Rheinland-Pfalz'],['Saarland','Saarland'],['Saxony (Sachsen)','Sachsen'],['Saxony-Anhalt','Sachsen-Anhalt'],['Schleswig-Holstein','Schleswig-Holstein'],['Thuringia (Thüringen)','Thüringen']];
 const fbStateCode={'DE-BW':'Baden-Württemberg','DE-BY':'Bavaria (Bayern)','DE-BE':'Berlin','DE-BB':'Brandenburg','DE-HB':'Bremen','DE-HH':'Hamburg','DE-HE':'Hesse (Hessen)','DE-NI':'Lower Saxony (Niedersachsen)','DE-MV':'Mecklenburg-Vorpommern','DE-NW':'North Rhine-Westphalia','DE-RP':'Rhineland-Palatinate','DE-SL':'Saarland','DE-SN':'Saxony (Sachsen)','DE-ST':'Saxony-Anhalt','DE-SH':'Schleswig-Holstein','DE-TH':'Thuringia (Thüringen)'};
@@ -2120,9 +2122,9 @@ function fbLocationCategory(country){return ['Germany','India','Other',''].inclu
 function fbGoToLocationGuide(){
 const selected=countries.find(c=>c.name===fbGeoState.country);
 if(fbGeoState.country==='Germany'&&fbGeoState.state){
-location.assign(inSection('taxclasses'));
-}else if(selected){location.assign(new URL(countryHref(selected),document.baseURI))}
-else location.hash='#location';
+navigate(inSection('taxclasses'));
+}else if(selected){navigate(countryHref(selected).slice(1))}
+else navigate('location');
 }
 function fbUpdateLocationHeader(){
 const target=document.getElementById('fbLocationButton');
@@ -2264,7 +2266,7 @@ function fbRequestLocationOnLoad(){
  if(navigator.locks){navigator.locks.request(fbGeoDayKey,fbCheckDailyLocation);return}
  fbCheckDailyLocation();
 }
-document.addEventListener('visibilitychange',fbRequestLocationOnLoad);
+if(browser)document.addEventListener('visibilitychange',fbRequestLocationOnLoad);
 
 const searchShortcuts=[
  {pattern:/opportunity card|chancenkarte/,route:'guide/'+opportunityGuide.id,label:opportunityGuide.name},
@@ -2787,7 +2789,7 @@ function salaryPage(){
 const p=state.salaryInputs||{};
 const num=(v,d)=>Number.isFinite(Number(v))?Number(v):d;
 const options=(items,value)=>items.map(([k,l])=>'<option value="'+escapeHTML(k)+'" '+(String(value)===String(k)?'selected':'')+'>'+escapeHTML(l)+'</option>').join('');
-return title('SALARY / GERMANY','Monthly take-home salary','Compare regular German payslips and plan your annual pay.')+privacyNote('saved')+guideFlow('salary')+
+return title('SALARY / GERMANY','German net salary calculator','Convert gross pay (Brutto) to take-home pay (Netto). Compare monthly deductions and annual pay for 2026 and provisional 2027 payroll.')+privacyNote('saved')+guideFlow('salary')+
 '<div class="note">2027 is provisional. The Finance Ministry instructs employers to use the 2026 wage-tax procedure temporarily. We apply 2027 insurance ceilings and the 0.9 percentage point childless care surcharge where applicable. Payroll corrections may follow. <a href="https://www.bundesfinanzministerium.de/Content/DE/Downloads/Steuern/Steuerarten/Lohnsteuer/Programmablaufplan/2026-12-04-berechnung-ermittlung-LSt-ab-Januar-2027.pdf?__blob=publicationFile&amp;v=3">Ministry guidance</a></div>'+
 '<div class="card" style="margin-bottom:18px"><h3>Reading an actual payslip?</h3><p>Understand the seven common tax and insurance lines, gross figures, employer contributions and the amount transferred to your bank.</p><a class="biglink" href="#guide/salary">Read the payslip explainer →</a></div>'+
 '<div class="grid two"><div class="card"><h3>Salary inputs</h3><form id="salaryForm" class="formgrid">'+
@@ -2806,7 +2808,7 @@ salaryExtras(p,options,num)+
 }
 import { salaryControls, salaryExtras, salaryReport, updateSalaryOptions, needsWageTax } from './salary-options.js?v=9bb9fa8d63ed';
 let salaryRequestSeq=0;
-document.addEventListener('input',event=>{
+if(browser)document.addEventListener('input',event=>{
   if(event.target.form?.id !== 'salaryForm')return;
   updateFund(event.target.form,event.target.name);
   updateSalaryOptions(event.target.form);
@@ -2847,7 +2849,7 @@ try{
 
 const financeEur=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(n)||0);
 const financeCategories=[['housing','Housing & utilities'],['food','Groceries & dining'],['transport','Transport'],['insurance','Insurance'],['shopping','Shopping'],['health','Health'],['subscriptions','Subscriptions'],['india','Family transfers abroad'],['leisure','Travel & leisure'],['other','Other']];
-const fbFinanceMonth=()=>new Date().toISOString().slice(0,7);
+const fbFinanceMonth=()=>browser?new Date().toISOString().slice(0,7):'';
 const fbFinanceMonthValue=()=>state.financeViewMonth&&/^\d{4}-\d{2}$/.test(state.financeViewMonth)?state.financeViewMonth:fbFinanceMonth();
 const fbFinanceRecords=()=>Array.isArray(state.financeTransactions)?state.financeTransactions.filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(String(x.date))&&['expense','income'].includes(x.type)&&Number.isFinite(Number(x.amount))&&Number(x.amount)>=0):[];
 function fbFinanceCsv(){
@@ -2868,7 +2870,7 @@ return title('PERSONAL FINANCES','Budget and expense manager','Set a monthly pla
 '<div class="grid two" style="margin-top:16px"><div class="card"><h3>Where your money went</h3>'+(groups.length?groups.map(g=>'<div class="fb-spend-category"><div class="row"><span>'+escapeHTML(g.label)+'</span><b>'+financeEur(g.value)+'</b></div><div class="fb-spend-bar"><span style="width:'+Math.max(1,Math.round(g.value/spent*100))+'%"></span></div></div>').join(''):'<p class="muted">No expenses recorded for this month yet. Add your first transaction below.</p>')+'</div>'+
 '<div class="card"><h3>Monthly savings goal</h3><form id="financeGoalForm" class="fb-finance-goal"><label class="field">Target leftover amount (€)<input type="number" name="goal" min="0" step=".01" value="'+(goal||0)+'" required></label><button class="button secondary">Save goal</button></form>'+(goal?'<p>Remaining amount compared with goal: '+financeEur(remaining)+' / '+financeEur(goal)+'</p><div class="fb-spend-bar"><span style="width:'+progress+'%"></span></div>':'<p class="muted">Set a monthly goal to compare with your remaining income.</p>')+'<p class="muted">This measures this month’s cash flow, not invested savings or savings accumulated in previous months.</p></div></div>'+
 '<div class="sectionhead"><h2>Add a transaction</h2></div><form class="card formgrid" id="financeAddForm">'+
-'<label class="field">Date<input type="date" name="date" required value="'+escapeHTML(new Date().toISOString().slice(0,10))+'"></label>'+
+'<label class="field">Date<input type="date" name="date" required value="'+escapeHTML(browser?new Date().toISOString().slice(0,10):'')+'"></label>'+
 '<label class="field">Type<select name="type"><option value="expense">Expense</option><option value="income">Extra income (not base salary)</option></select></label>'+
 '<label class="field">Category<select name="category">'+financeCategories.map(([v,label])=>'<option value="'+v+'">'+escapeHTML(label)+'</option>').join('')+'</select></label>'+
 '<label class="field">Amount (€)<input type="number" name="amount" min=".01" max="1000000" step=".01" required></label>'+
@@ -3590,7 +3592,8 @@ function fbUpdateStartPage(){
  const page=fbStartPages.has(raw)?raw:(fbStartPages.has(raw.split('/')[0])?raw.split('/')[0]:'overview');
  const scoped=topicHref(currentTopic(),page).slice(1);
  const international=countryPage(raw);
- const route=fbStartPages.has(location.hash.slice(1)) && location.hash.includes('?country=') ? location.hash.slice(1) : international?countryHref(international.country,international.index).slice(1):section && fbStartPages.has(scoped)?scoped:page;
+ const active=document.body.dataset.page;
+ const route=fbStartPages.has(active) && active.includes('?country=') ? active : international?countryHref(international.country,international.index).slice(1):section && fbStartPages.has(scoped)?scoped:page;
  const preferred=readStartPage(fbStartPages),selected=route===preferred;
  tools.innerHTML='<button class="fb-start-button" type="button" id="fbStartMark"'+(selected?' disabled':'')+'><span aria-hidden="true">'+(selected?'★':'☆')+'</span> '+(selected?'Your start page':'Make this my start page')+'</button><a class="biglink" href="#settings">Change start page</a><span class="sr" id="fbStartPageStatus" role="status"></span>';
  document.getElementById('fbStartMark').addEventListener('click',()=>fbSaveStartPage(route));
@@ -3605,7 +3608,7 @@ function fbSaveStartPage(route){
  const choice=document.querySelector('#fbStartPageForm select');
  if(ok&&choice){if(![...choice.options].some(o=>o.value===route))choice.add(new Option(fbStartPages.get(route),route));choice.value=route;}
 }
-function settings(){return title('PRIVACY FIRST','Your data and backups','All workspace entries currently live only in your browser. Keep a backup if you rely on them.')+privacyNote('saved')+fbStartPageSettings()+'<div class="card" style="margin-bottom:18px"><h3>Optional anonymous topic insights</h3><p>Help us improve guides by sharing only the broad category of a search or AI question, where it was asked, and whether it matched or succeeded. <b>No question text, AI conversation, financial amounts, names, coordinates, IP address or browser ID is stored in the insights database.</b> Off by default. The separate service is connected, but no tracking occurs unless you actively enable this option. You can withdraw here at any time, which stops future optional events. Aggregate counts already collected cannot be linked back to a visitor for individual deletion.</p><label class="field"><input type="checkbox" id="fbInsightsOptIn" '+(localStorage.getItem(fbInsightsConsentKey)==='yes'?'checked ':'')+(finbridgeInsightsEndpoint?'':'disabled ')+'/> Share anonymous topic statistics (optional)</label><p class="muted">'+(finbridgeInsightsEndpoint?'Enabled only when you check the box.':'Not available yet — awaiting privacy review and deployment.')+'</p></div>'+'<div class="grid two"><div class="card"><h3>Export local data</h3><p><b>Receipt attachment bytes are separate.</b> Use the <a class="biglink" href="#tax">tax workspace ZIP backup</a> to keep original files. This JSON contains metadata, planning settings and records only.</p><p>Download your local budget, candidate expenses, tax preparation plans/checks/illustrations, saved work-expense/parent-support/household-service/relocation worksheets by year, investment inputs/comparisons, voluntary question history and checklist status as JSON.</p><button class="button" id="exportData">Export backup</button></div><div class="card"><h3>Import a backup</h3><p>Restore a previously exported JSON file. Existing local entries will be replaced.</p>'+privacyNote('localupload')+'<label class="field">Choose JSON file<input type="file" id="importData" accept=".json,application/json"/></label></div><div class="card"><h3>Clear personal information</h3><p>Delete AtlasEveryday local entries from this browser only.</p><button class="button secondary" id="clearData">Clear local data</button></div><div class="card"><h3>Your location preference</h3><p>Only the country and German state are kept locally. Correct them whenever needed. Clear local data to remove the selection.</p><a class="button secondary" href="#location">Change location →</a></div><div class="card"><h3>What stays online?</h3><p>The website files can be served from GitHub-backed hosting. AtlasEveryday does not upload financial form entries to a AtlasEveryday backend. GitHub Pages may process standard technical access logs. Feedback submitted through the separate form is processed by Cloudflare and stored as private GitHub Issues, not in the browser-only tax workspace.</p></div></div>'}
+function settings(){return title('PRIVACY FIRST','Your data and backups','All workspace entries currently live only in your browser. Keep a backup if you rely on them.')+privacyNote('saved')+fbStartPageSettings()+'<div class="card" style="margin-bottom:18px"><h3>Optional anonymous topic insights</h3><p>Help us improve guides by sharing only the broad category of a search or AI question, where it was asked, and whether it matched or succeeded. <b>No question text, AI conversation, financial amounts, names, coordinates, IP address or browser ID is stored in the insights database.</b> Off by default. The separate service is connected, but no tracking occurs unless you actively enable this option. You can withdraw here at any time, which stops future optional events. Aggregate counts already collected cannot be linked back to a visitor for individual deletion.</p><label class="field"><input type="checkbox" id="fbInsightsOptIn" '+(browser&&localStorage.getItem(fbInsightsConsentKey)==='yes'?'checked ':'')+(finbridgeInsightsEndpoint?'':'disabled ')+'/> Share anonymous topic statistics (optional)</label><p class="muted">'+(finbridgeInsightsEndpoint?'Enabled only when you check the box.':'Not available yet — awaiting privacy review and deployment.')+'</p></div>'+'<div class="grid two"><div class="card"><h3>Export local data</h3><p><b>Receipt attachment bytes are separate.</b> Use the <a class="biglink" href="#tax">tax workspace ZIP backup</a> to keep original files. This JSON contains metadata, planning settings and records only.</p><p>Download your local budget, candidate expenses, tax preparation plans/checks/illustrations, saved work-expense/parent-support/household-service/relocation worksheets by year, investment inputs/comparisons, voluntary question history and checklist status as JSON.</p><button class="button" id="exportData">Export backup</button></div><div class="card"><h3>Import a backup</h3><p>Restore a previously exported JSON file. Existing local entries will be replaced.</p>'+privacyNote('localupload')+'<label class="field">Choose JSON file<input type="file" id="importData" accept=".json,application/json"/></label></div><div class="card"><h3>Clear personal information</h3><p>Delete AtlasEveryday local entries from this browser only.</p><button class="button secondary" id="clearData">Clear local data</button></div><div class="card"><h3>Your location preference</h3><p>Only the country and German state are kept locally. Correct them whenever needed. Clear local data to remove the selection.</p><a class="button secondary" href="#location">Change location →</a></div><div class="card"><h3>What stays online?</h3><p>The website files can be served from GitHub-backed hosting. AtlasEveryday does not upload financial form entries to a AtlasEveryday backend. GitHub Pages may process standard technical access logs. Feedback submitted through the separate form is processed by Cloudflare and stored as private GitHub Issues, not in the browser-only tax workspace.</p></div></div>'}
 
 
 // Optional AtlasEveryday Insights: opt-in, enum-only, with endpoint empty until deployment review.
@@ -3638,13 +3641,13 @@ function fbInsightsSend(source,topic,outcome){
 
 const fbAiTopics={healthcare:'Healthcare qualifications and recognition',immigration:'Immigration, PR and citizenship',salary:'Salary and payroll',budget:'Money and expenses',taxclasses:'Tax classes and salary',tax:'Tax expenses'};
 let atlasTransfer;
-const atlas = mountAtlas({
+const atlas = browser && mountAtlas({
   states:fbStates, explainLetter,
   report:(topic,outcome)=>fbInsightsSend('ai_question',fbInsightsTopicForRoute(topic),outcome),
   openCalculator(page,values) {
     atlasTransfer={page,values};
     if(currentPage().route===page) render();
-    else location.assign(inSection(page));
+    else navigate(inSection(page));
   }
 });
 function applyAtlasTransfer(page){
@@ -3669,7 +3672,7 @@ function applyAtlasTransfer(page){
   return true;
 }
 // Navigation uses one sidebar on all devices: collapsible desktop and modal mobile drawer.
-const fbMobileNavQuery=window.matchMedia('(max-width:700px)');
+const fbMobileNavQuery=browser && window.matchMedia('(max-width:700px)');
 const fbSidebarStorageKey='finbridge-sidebar-collapsed';
 function fbFocusContent(scroll=false){
  const target=document.querySelector('#content h1')||document.getElementById('content');
@@ -3707,13 +3710,13 @@ function fbInitNavigation(){
    results.append(result);
   }
   for(const link of navigation.querySelectorAll('a')){
-   const route=link.hash.slice(1);
+   const route=link.dataset.route||link.hash.slice(1);
    const group=link.closest('.fb-page-branch')?.querySelector('[data-nav]')?.textContent||sections.find(section=>section[0]===route)?.[3]||'';
    const label=normalizeTerm([link.textContent,group,aliases[route]].join(' '));
    if(found.has(route)||!terms.every(term=>label.includes(term)))continue;
    found.add(route);
    const result=document.createElement('a');
-   result.className='navitem';result.href=link.hash;result.textContent=link.textContent;
+   result.className='navitem';result.href='#'+route;result.textContent=link.textContent;
    results.append(result);
   }
   status.textContent=found.size?found.size+' '+(found.size===1?'page':'pages')+' found':'No matching pages. Try another word.';
@@ -3774,7 +3777,7 @@ function fbInitNavigation(){
   const link=e.target.closest('a[href]');
   if(!link||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
   closeMobile(false);
-  if(link.hash===location.hash){e.preventDefault();window.scrollTo(0,0);fbFocusContent()}
+  if(link.href===location.href && !link.dataset.route){e.preventDefault();window.scrollTo(0,0);fbFocusContent()}
  });
  skip.addEventListener('click',e=>{e.preventDefault();fbFocusContent(true)});
  fbMobileNavQuery.addEventListener('change',()=>{
@@ -3783,18 +3786,19 @@ function fbInitNavigation(){
   sync();
   if(wasOpen||(wasInSidebar&&sidebar.inert))toggle.focus({preventScroll:true});
  });
- window.addEventListener('hashchange',()=>{
+ sync();
+ return ()=>{
+  atlas.close();
   closeMobile(false);
   render();
   if(!currentPage().route.startsWith('immigration/'))window.scrollTo({top:0,left:0,behavior:'instant'});
   fbFocusContent();
- });
- sync();
+ };
 }
 
 function currentPage(){
- const raw=location.hash.replace(/^#\/?/,'')||document.body.dataset.page||'overview';
- const {base,country}=selectedContext(decodeURIComponent(raw));
+ const raw=document.body.dataset.page||'overview';
+ const {base,country}=selectedContext(raw);
  return {...readTopicRoute(base),country};
 }
 function currentTopic(){
@@ -3802,12 +3806,34 @@ function currentTopic(){
  return portalTopics.find(t=>t.id===id);
 }
 function inSection(route){
- return new URL(topicHref(currentTopic(),route),document.baseURI);
+ return topicHref(currentTopic(),route).slice(1);
 }
-function render(){
-clearPageFeedback();
-const {route:hash,section:topicId,country:selectedCountry}=currentPage();
-const previous=document.getElementById('atlasTopicNav')?.dataset;
+export const catalogue=makeCatalogue(articles,searchableTools,expatNews);
+
+function pageDirectory(){
+ const groups=new Map();
+ for(const entry of catalogue.pages){
+  if(entry.route==='directory')continue;
+  const group=!entry.indexable?'Site settings and help':entry.href.startsWith('/news/')||entry.route==='news/archive'?'News and archive':
+    entry.href.startsWith('/glossary/')?'German terms in English':(entry.href.startsWith('/tools/')||entry.route.startsWith('journey'))?'Calculators and checklists':
+    /^\/guides\/germany-(india|uk|turkiye|pakistan|nepal|brazil)\//.test(entry.href)?'Country guides':'Life in Germany';
+  if(!groups.has(group))groups.set(group,[]);
+  groups.get(group).push(entry);
+ }
+ const ordered=['Calculators and checklists','Life in Germany','Country guides','German terms in English','News and archive','Site settings and help'];
+ return title('PAGE DIRECTORY','All AtlasEveryday pages','Browse by subject or use your browser’s Find command to look for a word.')+
+ ordered.map(group=>{
+   const items=groups.get(group);
+   if(group!=='News and archive')items.sort((a,b)=>a.title.localeCompare(b.title,'en'));
+   return '<section class="card atlas-directory"><h2>'+group+'</h2><ul>'+items.map(x=>'<li><a href="'+escapeHTML(x.href)+'">'+escapeHTML(x.title)+'</a></li>').join('')+
+    (group==='Site settings and help'?'<li><a href="impressum.html">Impressum</a></li>':'')+'</ul></section>';
+ }).join('');
+}
+
+// Share the guide and calculator markup between the static build and the browser.
+export function pageContent(raw){
+ const {base,country:selectedCountry}=selectedContext(raw);
+ const {route:hash}=readTopicRoute(base);
 const [page,id]=hash.split('/');
 const country=selectedCountry && selectedCountry.slug!=='india'?selectedCountry:null;
 const index=detailTopics[hash]??countrySections.findIndex(([, ,route])=>route===hash);
@@ -3821,7 +3847,7 @@ else if(international && hash==='taxplan/cross'){
 }
 else if(international)content=renderCountryPage(international);
 else switch(page){
-case 'year2027':content=yearGuide;break;case 'anmeldung':content=registrationChecklist;break;case 'overview':content=overview();break;case 'location':content=fbLocationPage();break;case 'news':content=renderNews(expatNews,undefined,id);break;case 'discover':content=discover(fbDiscoverQuery);break;case 'language':content=languagePage(id);break;case 'insights':content=insightsPage();break;
+case 'directory':content=pageDirectory();break;case 'year2027':content=yearGuide;break;case 'anmeldung':content=registrationChecklist;break;case 'overview':content=overview();break;case 'location':content=fbLocationPage();break;case 'news':content=renderNews(expatNews,undefined,id);break;case 'discover':content=discover(fbDiscoverQuery);break;case 'language':content=languagePage(id);break;case 'insights':content=insightsPage();break;
 case 'topic':content=portalTopicPage(id,articles,fbIcon);break;
 case 'taxplan':content=taxPlanningPage(id,state,{title});break;
 case 'moneycheck':content=moneyCheckPage(state.moneyCheck,{title});break;
@@ -3830,8 +3856,20 @@ case 'propertyplan':content=propertyPage();break;case 'invest':content=id==='com
 case 'journeys':content=journeys();break;case 'journey':content=journey(id);break;case 'ask':content=ask();break;case 'feedback':content=feedback();break;
 case 'sources':content=sources();break;case 'privacy':content=privacyPage();break;case 'settings':content=settings();break;default:content=overview();
 }
-document.title=article?(article.match(/<h1[^>]*>([^<]*)<\/h1>/)?.[1]||country.name)+' | AtlasEveryday':international?international.label+' · Germany ↔ '+international.country.name+' | AtlasEveryday':page==='news'?(expatNews.find(item=>item.id===id)?.title||(id==='archive'?'News archive':'Germany Expat Updates'))+' | AtlasEveryday':defaultPageTitle;
 if(!country&&['guide','healthcompare','everyday','salary','topic'].includes(page))content+=relatedNews(expatNews,'#'+hash);
+if(!country && (page==='taxplan'||['invest','budget','propertyplan','doublehousehold','tax','insights'].includes(hash))){
+ const heading=catalogue.resolveRoute(hash)?.page.title.split(' | ')[0];
+ if(heading)content=content.replace(/(<h1[^>]*>)[^<]*(<\/h1>)/,(_,start,end)=>start+escapeHTML(heading)+end);
+}
+return {content,international,country};
+}
+
+function render(){
+clearPageFeedback();
+const {route:hash,section:topicId,country:selectedCountry}=currentPage();
+const previous=document.getElementById('atlasTopicNav')?.dataset;
+const [page,id]=hash.split('/');
+const {content,international,country}=pageContent(document.body.dataset.page || 'overview');
 $('#content').innerHTML=content;
 if(international||page==='cross')mountCountryTools($('#content'),international);
 if(['tax','salary','taxclasses','doublehousehold','healthcompare'].includes(page)){
@@ -3888,8 +3926,8 @@ if(page==='immigration')fbImmigrationToolResult();if(page==='healthcare'){
 if(page==='tax'){updateExpensePreview();mountExpenseWorkspace({state,save,render,updateExpenseFields,updateExpensePreview});}if(page==='doublehousehold')mountRelocation({state,save});if(page==='taxclasses'){updateTaxHealthOption();renderTaxClassResults();}if(page==='healthcompare')renderHealthCompare();
 const locationTab=document.getElementById('fbLocationButton');if(locationTab)locationTab.hidden=(page==='overview');
 applyPageAccents($('#content'),page,id,portalTopics,articles);
-renderTopicNavigation(hash,{section:topicId,sections,articles,startPages:fbStartPages,previous,selectedCountry});
-mountContext($('#content'),hash,selectedCountry);
+renderTopicNavigation(hash,{section:topicId,sections,articles,startPages:fbStartPages,previous,selectedCountry,navigate});
+mountContext($('#content'),hash,selectedCountry,navigate);
 fbUpdateStartPage();
 if(page==='guide' && id===appsGuide.id){
  mountCampusFinder($('#content'));
@@ -3898,6 +3936,8 @@ if(page==='guide' && id===appsGuide.id){
 }
 mountIllustrations($('#content'));
 }
+let navigate;
+if(browser){
 document.addEventListener('change',e=>{
  if(e.target.form?.id!=='fbLocationForm')return;
  const form=e.target.form;
@@ -3917,8 +3957,8 @@ if(['fbDiscoverSearchForm','fbOverviewQuestionForm'].includes(e.target.id)){
  if(!fbDiscoverQuery)return;
  const found=searchToolMatches(fbDiscoverQuery).length>0||articles.some(x=>normalizeTerm(x.name+' '+x.cat+' '+x.summary+' '+x.overview).includes(normalizeTerm(fbDiscoverQuery)))||glossaryResults(fbDiscoverQuery,1).length>0;
  fbInsightsSend(home?'overview_search':'library_search',fbInsightsTopicForSearch(fbDiscoverQuery),found?'matched':'unmatched');
- if(location.hash==='#discover'){render();fbFocusContent(true);}
- else location.hash='#discover';
+ if(currentPage().route==='discover'){render();fbFocusContent(true);}
+ else navigate('discover');
  return;
 }
 if(e.target.id==='fbLocationForm'){e.preventDefault();const values=new FormData(e.target),country=String(values.get('country')),state=String(values.get('state'));if(country==='Germany'&&!state){const field=e.target.elements.state;document.getElementById('fbManualStateError').textContent='Choose a federal state before saving.';field.setAttribute('aria-invalid','true');field.focus();return}fbSaveLocation(country,state,'manual');fbGeoCheckStatus='resolved';fbUpdateLocationHeader();const recorded=await fbRecordManualLocation(country,state);if(!recorded)console.warn('Manual place selected locally; server analytics did not confirm save.');fbGoToLocationGuide();return}
@@ -3971,7 +4011,7 @@ if(e.target.id==='fbDiscoverClear'){fbDiscoverQuery='';render();document.getElem
 if(e.target.id==='financeCsv'){fbFinanceCsv();return}
 if(e.target.id==='financeUseSalary'){if(!Number.isFinite(state.salaryEstimatedNet))return;state.budget.income=state.salaryEstimatedNet;save();render();return}
 if(e.target.dataset.financeDelete!==undefined){const id=e.target.dataset.financeDelete;state.financeTransactions=fbFinanceRecords().filter(x=>x.id!==id);save();render();return}
-if(e.target.id==='salaryToBudget'){if(!Number.isFinite(state.salaryEstimatedNet))return;state.budget.income=state.salaryEstimatedNet;save();location.assign(inSection('budget'));return}
+if(e.target.id==='salaryToBudget'){if(!Number.isFinite(state.salaryEstimatedNet))return;state.budget.income=state.salaryEstimatedNet;save();navigate(inSection('budget'));return}
 if(e.target.id==='recalculateExpense'){updateExpensePreview()}
 if(e.target.id==='resetInsights'){state.dismissedInsights=[];save();render()}
 if(e.target.id==='pensionCheck'){const m=Number($('#pensionMonths').value);$('#pensionResult').textContent=m>=60?'60 or more German contribution months: pension rights and voluntary insurance eligibility may affect refund possibilities. Obtain an individual DRV assessment.':'Fewer than 60 months: a refund may be possible in some circumstances after waiting periods, but nationality, residence, insurance rights and agreements must be assessed by DRV.'}
@@ -4024,9 +4064,10 @@ if(evidence){
  if(progress&&!progress.textContent.startsWith('These choices could not'))progress.textContent=items.filter(([key])=>state.moneyEvidence[kind+':'+key]===true).length+' of '+items.length+' evidence groups reviewed. Saved in this browser.';
 }
 });
-const fbInitialHash=startPageHash(location.hash,fbStartPages);
-if(!document.body.dataset.page && location.hash!==fbInitialHash)history.replaceState(null,'',location.pathname+location.search+fbInitialHash);
+const preferred=startPageHash('',fbStartPages).slice(1);
 window.addEventListener('storage',e=>{if(e.key===START_PAGE_KEY||e.key===null)fbUpdateStartPage()});
-nav();render();setupNoticeRotation();fbUpdateLocationHeader();fbInitNavigation();fbRequestLocationOnLoad();
-
-if(location.hash==='#ask') atlas.open();
+nav();
+navigate=installNavigation(catalogue,preferred,fbInitNavigation());
+render();setupNoticeRotation();fbUpdateLocationHeader();fbRequestLocationOnLoad();
+if(currentPage().route==='ask') atlas.open();
+}

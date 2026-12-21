@@ -1,0 +1,80 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { resolve, extname, join } from 'node:path';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+
+const chrome=['/usr/bin/google-chrome','/opt/google/chrome/chrome','/usr/lib/chromium/chromium'].find(existsSync);
+const root=new URL('../',import.meta.url).pathname;
+const harness=`<!doctype html><meta charset="utf-8"><pre id="result">Starting</pre><iframe height="800"></iframe>
+<script>
+const frame=document.querySelector('iframe');
+const result=document.querySelector('#result');
+const wait=()=>new Promise(resolve=>setTimeout(resolve,50));
+const check=(condition,label)=>{if(!condition)throw Error(label)};
+async function openPage(path,width){
+ frame.width=width;
+ await new Promise(done=>{frame.onload=done;frame.src=path});
+ await wait();
+ const w=frame.contentWindow,d=w.document;
+ check(d.querySelector('#atlasTopicNav'),'missing app navigation on '+path);
+ check(d.querySelector('link[rel=canonical]').href==='https://atlas-everyday.com'+w.location.pathname,'wrong canonical on '+path);
+ check(!w.location.hash,'old fragment on '+path);
+ return [w,d];
+}
+(async()=>{
+ for(const width of [390,1280]){
+  result.textContent='Salary '+width;
+  const [w,d]=await openPage('/#topic/money/salary',width);
+  check(w.location.pathname==='/tools/german-net-salary-calculator/','salary destination');
+  const gross=d.querySelector('#salaryForm [name=gross]');
+  check(gross&&!gross.disabled,'inactive salary form');
+  gross.value='5000';
+  gross.dispatchEvent(new w.Event('input',{bubbles:true}));
+  d.querySelector('#salaryForm').requestSubmit();
+  for(let i=0;i<60&&!d.querySelector('#salaryToBudget');i++)await wait();
+  check(d.querySelector('#salaryToBudget'),'no calculation '+d.querySelector('#salaryResult').textContent.slice(0,100));
+  d.querySelector('#salaryToBudget').click();
+  await wait();
+  check(w.location.pathname==='/tools/monthly-budget-calculator-germany/','salary transfer');
+  const link=d.querySelector('#atlasTopicNav a[href="/tools/german-net-salary-calculator/"]');
+  check(link,'missing direct salary link');
+  link.click();
+  await wait();
+  check(w.location.pathname==='/tools/german-net-salary-calculator/','tab link');
+  w.history.back();
+  await wait();
+  check(w.location.pathname==='/tools/monthly-budget-calculator-germany/'&&d.querySelector('#financeAddForm'),'browser history');
+  const [g,doc]=await openPage('/#gold',width);
+  check(g.location.pathname==='/guides/buying-gold-in-germany/'&&doc.querySelector('#goldScenario'),'gold bookmark');
+  const [u,c]=await openPage('/guides/germany-uk/gold-and-customs/',width);
+  check(c.querySelector('#content h1').textContent.includes('UK'),'country context');
+ }
+ result.textContent='OK';
+})().catch(error=>{result.textContent+=' - '+error.message});
+</script>`;
+
+test('desktop and mobile salary, budget, history, gold and country pages in Chrome',{skip:!chrome&&'Chrome is unavailable on this machine'},async t=>{
+ const profile=mkdtempSync(join(tmpdir(),'atlas-browser-'));
+ const server=createServer((req,res)=>{
+   if(req.url==='/test'){
+     res.setHeader('content-type','text/html');
+     return res.end(harness);
+   }
+   const pathname=new URL(req.url,'http://localhost').pathname;
+   const file=resolve(root,'.'+pathname+(pathname.endsWith('/')?'index.html':''));
+   if(!file.startsWith(root)||!['.js','.css','.html','.geojson'].includes(extname(file))||!existsSync(file)){
+     res.writeHead(404);return res.end();
+   }
+   res.setHeader('Content-Security-Policy',"default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'");
+   res.setHeader('content-type',({'.html':'text/html','.js':'text/javascript','.css':'text/css'}[extname(file)]||'application/json')+'; charset=utf-8');
+   res.end(readFileSync(file));
+ });
+ t.after(()=>{server.close();rmSync(profile,{recursive:true,force:true})});
+ await new Promise(done=>server.listen(0,'127.0.0.1',done));
+ const {stdout}=await promisify(execFile)(chrome,['--headless','--disable-background-networking','--no-first-run','--user-data-dir='+profile,'--virtual-time-budget=20000','--dump-dom','http://127.0.0.1:'+server.address().port+'/test'],{timeout:45000});
+ assert.equal(stdout.match(/<pre id="result">([^<]+)<\/pre>/)?.[1],'OK');
+});

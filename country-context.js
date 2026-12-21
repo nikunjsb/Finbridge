@@ -114,7 +114,7 @@ function bridge(root){
     grid.innerHTML=card(a,'<p>'+b+'</p>'+link(c,2))+card(d,'<p>'+e+'</p>'+link(c,['uk','pakistan','brazil'].includes(c.slug)?4:5));
   };
 }
-export function mountContext(root,route,country){
+export function mountContext(root,route,country,navigate){
   if(route.startsWith('language'))return bridge(root);
   if(route==='taxplan/parents'){
     const field=root.querySelector('#twForm [name=country]');
@@ -128,7 +128,7 @@ export function mountContext(root,route,country){
   const detail=Object.hasOwn(detailTopics,route);
   const native=countrySections.findIndex(([, ,key])=>key===route && !key.startsWith('topic/'));
   const cross=header?.dataset.section==='crossborder';
-  const base=(location.hash.slice(1)||document.body.dataset.page||route).split('?country=')[0];
+  const base=(document.body.dataset.page||route).split('?country=')[0];
   if(cross && (detail||native>=0)){
     if(detail)for(const select of document.querySelectorAll('.abroad-picker')){
       for(const [i,c] of countries.entries())select.options[i].value=guideAddress(base,c);
@@ -148,7 +148,7 @@ export function mountContext(root,route,country){
   const destinations=[...root.querySelectorAll('a[href^="#"]')].map(a=>[a,a.getAttribute('href')]);
   select.onchange=()=>{
     const c=countries.find(item=>item.slug===select.value);
-    if(single){location.assign(new URL(guideAddress(base,c),document.baseURI));return;}
+    if(single){navigate(guideAddress(base,c).slice(1));return;}
     history.replaceState({...history.state,atlasGuideChoice:select.value},'');
     const index=mixed[route];
     const indices=[...new Set([index,0,...(route==='journeys'?[3]:route==='moneycheck'?[3,4,5]:route==='invest'?[4]:[])])];

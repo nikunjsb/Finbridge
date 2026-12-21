@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { renderNews, renderNewsReview, relatedNews } from '../news-reader.js';
+import { renderNews, renderNewsReview, relatedNews, editorialPolicy } from '../news-reader.js';
 
 const app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
 const data = JSON.parse(app.match(/const expatNews=(\[[\s\S]*?\n\]);/)[1]);
@@ -20,15 +20,16 @@ test('archived editions remain reachable and point to their current story', () =
   }
 });
 
-test('stories retain unique routes, dated provenance and the bottom editorial notice', () => {
+test('stories retain unique routes and dated sources without a repeated policy', () => {
   assert.equal(new Set(data.map(item => item.id)).size,data.length);
   for (const item of data.filter(item => !item.supersededBy)) {
     assert.ok(item.published && item.published <= item.verified);
     const html = renderNews(data, edition, item.id);
     assert.ok(html.includes('Last verified'));
     assert.ok(html.includes(item.title));
-    assert.ok(html.indexOf('Sources and translation') < html.indexOf('Editorial status'));
-    assert.ok(html.endsWith('</footer>'));
+    assert.ok(html.includes('class="news-sources"'));
+    assert.ok(!html.includes('Editorial status'));
+    assert.ok(html.endsWith('</article>'));
   }
 });
 
@@ -45,16 +46,16 @@ test('public update date uses Berlin time without displaying internal review det
   assert.ok(winter.includes('30 November 2026') && winter.includes('10:34 (Berlin time)'));
 });
 
-test('live and static news pages put the review below the title and the editorial note last', () => {
+test('live and static news pages keep the review below the title without duplicating the policy', () => {
   const live = renderNews(data);
   const page = readFileSync(new URL('../news/index.html', import.meta.url), 'utf8');
-  const staticBody = page.split('id="content" tabindex="-1">')[1].split('</footer>')[0] + '</footer>';
+  const staticBody = page.split('id="content" tabindex="-1">')[1].split('</div><footer><nav')[0];
   for (const html of [live, staticBody]) {
     assert.match(html, /Germany Expat Updates<\/h1><div class="news-review"><p><strong>Last reviewed/);
     assert.ok(html.includes(renderNewsReview(undefined,data.filter(item=>!item.supersededBy))));
     for(const label of ['Review outcome','Monitoring schedule','Earlier review']) assert.ok(!html.includes(label));
     assert.ok(html.includes('Latest article published'));
-    assert.ok(html.endsWith('</footer>'));
+    assert.ok(!html.includes('AtlasEveryday uses AI'));
   }
   assert.ok(!renderNews(data, undefined, 'archive').includes('class="news-review"'));
   assert.ok(!renderNews(data, undefined, data[0].id).includes('class="news-review"'));
@@ -114,9 +115,39 @@ test('news year includes publication and policy years, including future editions
     assert.match(html,/name="year".*<option>2027<\/option>/);
   }
 });
-test('news and footer use the same timed release stamp',()=>{
-  const page=readFileSync(new URL('../news/index.html',import.meta.url),'utf8');
-  const stamps=page.match(/Website last updated: <time datetime="[^"]+">[^<]+\(Berlin time\)<\/time>/g);
-  assert.equal(stamps.length,2);
-  assert.equal(stamps[0],stamps[1]);
+
+test('the policy uses the last completed editorial check in Berlin time',()=>{
+  const review={checkedAt:'2026-06-15T22:45:00Z',lastCompletedDate:'2026-06-14',outcome:'incomplete'};
+  assert.match(editorialPolicy(review),/datetime="2026-06-14"/);
+  for(const outcome of ['noChange','published']){
+    assert.match(editorialPolicy({...review,outcome}),/datetime="2026-06-16"/);
+  }
+  assert.match(editorialPolicy({outcome:'incomplete'}),/No completed check recorded/);
+});
+
+test('the Sources page has one dated editorial policy, with editor and corrections links',()=>{
+  const html=readFileSync(new URL('../sources-and-updates/index.html',import.meta.url),'utf8');
+  const policy=editorialPolicy();
+  assert.equal(html.split(policy).length,2);
+  assert.ok(policy.includes('href="/impressum.html">an editor</a>'));
+  assert.ok(policy.includes('politics, health, legal matters and crime'));
+  assert.ok(policy.includes('original German legal text'));
+  assert.ok(policy.includes('ask a qualified adviser'));
+  assert.ok(policy.includes('href="/feedback/?view=correction">Report a correction</a>'));
+  assert.ok(policy.includes('Last editorial check'));
+});
+
+test('news pages keep one website timestamp and retain the source links without the policy text',()=>{
+  for(const [path,id,item] of [['news',undefined],['news-archive','archive'],...data.map(s=>['news/'+s.id,s.id,s])]){
+    const html=readFileSync(new URL('../'+path+'/index.html',import.meta.url),'utf8');
+    assert.equal((html.match(/Website last updated: <time datetime="[^"]+">[^<]+\(Berlin time\)<\/time>/g)||[]).length,1,path);
+    for(const view of [html,renderNews(data,undefined,id)]){
+      assert.ok(!view.includes('news-site-updated'),path);
+      assert.ok(!view.includes('AtlasEveryday uses AI'),path);
+      if(!item)continue;
+      for(const url of [item.url,...(item.moreSources||[]).map(s=>s.url),item.report].filter(Boolean)){
+        assert.ok(view.includes('href="'+url.replaceAll('&','&amp;')+'"'),path+' '+url);
+      }
+    }
+  }
 });

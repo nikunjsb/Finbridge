@@ -11,10 +11,16 @@ function meta(item) {
     escape(item.status) + '</span><span class="muted">' + escape(item.effective) + '</span></div>';
 }
 
-export function editorialNote() {
-  return '<footer class="news-editorial"><strong>Editorial status</strong><p>AtlasEveryday uses AI to help research and draft updates. The scheduled workflow produces drafts only. Sensitive stories require specific human approval before publication. This page is not a live legal alert service. Check the effective date and original official source before acting. “Announced” does not mean a rule is already in effect.</p>' +
-    '<p>AtlasEveryday writes independent English explanations. Where we translate German material, the original German legal text is authoritative. For a decision about your own situation, check the linked publication and its conditions.</p>' +
-    '<p><a class="biglink" href="impressum.html">Responsible editor</a> · <a class="biglink" href="#feedback">Report a correction</a></p></footer>';
+// A partial review must never advance the completed editorial check.
+export function editorialPolicy(review = newsReview) {
+  const checked = review.outcome === 'incomplete' ? review.lastCompletedDate
+    : new Intl.DateTimeFormat('sv-SE', { timeZone:'Europe/Berlin' }).format(new Date(review.checkedAt));
+  return '<section class="card guidebody editorial-policy"><h2>Editorial policy</h2>' +
+    '<p>AtlasEveryday uses AI to help research and draft updates. Every update is reviewed by <a class="biglink" href="/impressum.html">an editor</a> before publication. Stories on sensitive topics (politics, health, legal matters and crime) need specific human approval. The workflow does not publish those stories without it.</p>' +
+    '<p>This page is not a live legal alert service. “Announced” does not mean a rule is already in effect. Always check the effective date and the original official source before acting.</p>' +
+    '<p>Where we translate German material, the original German legal text is authoritative. For decisions about your own situation, check the linked publication and its conditions, or ask a qualified adviser.</p>' +
+    '<p>Found a mistake? <a class="biglink" href="/feedback/?view=correction">Report a correction</a>.</p>' +
+    '<p><strong>Last editorial check</strong> · ' + (checked ? date(checked) : 'No completed check recorded') + '</p></section>';
 }
 
 const dateFormatter = new Intl.DateTimeFormat('en-GB', {dateStyle:'long', timeZone:'UTC'});
@@ -154,9 +160,7 @@ function relatedGuide(item) {
 function article(item, items) {
   const lang = item.sourceLanguage;
   const languageLabel = lang === 'de' ? ' (German)' : lang === 'en' ? ' (English)' : '';
-  const translation = lang === 'de' ? 'AtlasEveryday translated and summarised the German material in English. Check the original wording for conditions and exceptions.' :
-    lang === 'en' ? 'AtlasEveryday summarised the official English-language guidance. You can read it directly below.' :
-    'AtlasEveryday prepared this English summary from the linked material. Check the original wording for details.';
+  const heading = lang === 'de' ? 'Sources · Translated from German' : 'Sources';
   let sources = sourceLink(item.url, (item.sourceName || 'Official source') + languageLabel, lang);
   for (const link of item.moreSources || []) sources += sourceLink(link.url, link.label, link.lang);
   if (item.report) sources += sourceLink(item.report, item.reportLabel || 'Additional reporting', item.reportLanguage);
@@ -172,8 +176,8 @@ function article(item, items) {
     '<div class="news-prose"><p class="news-intro">' + escape(item.summary) + '</p>' +
     comparison(item) + (item.detail ? '<p>' + escape(item.detail) + '</p>' : '') + '<section><h2>Who this affects</h2><p>' + escape(item.who) +
     '</p></section><section><h2>What to do</h2><p>' + escape(item.action) + '</p>' + relatedGuide(item) + (related ? '<p><a class="biglink" href="' + articleLink(related) + '">' + escape(related.title) + ' →</a></p>' : '') + '<a class="biglink" href="' + escape(item.route) +
-    '">Open the related guide →</a></section><section class="news-sources"><h2>Sources and translation</h2><p>' + translation +
-    '</p><ul>' + sources + '</ul></section>' + editions + '</div></article>' + editorialNote();
+    '">Open the related guide →</a></section><section class="news-sources"><h2>' + heading +
+    '</h2><ul>' + sources + '</ul></section>' + editions + '</div></article>';
 }
 
 export function renderNews(items, _edition, id) {
@@ -194,7 +198,7 @@ export function renderNews(items, _edition, id) {
     (archive ? select('month','Published in','All months',list.filter(i=>i.published).map(i=>i.published.slice(0,7))) : '') +
     '<button type="reset" class="button secondary">Clear filters</button></form><p class="muted">Year includes when an article was published and the years mentioned in its headline, timing or summary.</p><p id="newsCount" role="status"></p><div id="newsResults" class="grid news-grid">' +
     list.map(card).join('') + '</div>' +
-    '<section class="news-suggest"><h2>What we monitor</h2><p>Residence and citizenship, work and tax, housing, transport, family life and changes that affect people with ties to Germany and India.</p><a class="biglink" href="#feedback">Suggest a news topic →</a></section>' + editorialNote();
+    '<p><a class="biglink" href="/feedback/">Suggest a news topic →</a></p>';
 }
 
 // Keep each list's filters when a reader opens an article and returns.
@@ -202,14 +206,6 @@ const viewFilters = new Map();
 export function mountNewsFilters(items) {
   const form = document.getElementById('newsFilters');
   if (!form) return;
-  const buildTime = document.querySelector('#footerUpdated time');
-  const masthead = document.querySelector('.news-masthead > div');
-  if (buildTime && masthead && !masthead.querySelector('.news-site-updated')) {
-    const line = document.createElement('p');
-    line.className = 'news-site-updated muted';
-    line.append('Website last updated: ', buildTime.cloneNode(true));
-    masthead.querySelector('.lead').before(line);
-  }
   const view = form.dataset.view;
   const choices = viewFilters.get(view) || {};
   for (const [name,value] of Object.entries(choices)) if (form.elements[name]) form.elements[name].value=value;

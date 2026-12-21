@@ -1,6 +1,6 @@
 import { validateNews, checkRelease } from './news-validation.mjs';
 import { withNewsSchema } from './news-schema.mjs';
-import { isCurrentNews, reviewNotice, renderNewsReview, editorialNote } from '../news-reader.js';
+import { isCurrentNews, reviewNotice, renderNewsReview } from '../news-reader.js';
 import { filingReminder } from '../year-change.js';
 import { catalogue, pageContent } from '../app.js';
 import { staticLinks } from '../page-navigation.js';
@@ -45,7 +45,6 @@ index = index.replace(/(src="\.\/app\.js)\?v=[^"]+/, '$1?v=' + appVersion).repla
 const contentSlot = '<div class="content" id="content" tabindex="-1">';
 const shell = index.replace(/(<div class="content" id="content" tabindex="-1">)[\s\S]*?<\/div><footer><nav aria-label="Guides and news">/, '$1</div><footer><nav aria-label="Guides and news">');
 if(!shell.includes(contentSlot+'</div><footer>'))throw Error('Missing page content slot');
-const updated = shell.match(/Website last updated: <time[^>]*>[^<]+<\/time>/)[0];
 const stories = JSON.parse(readFileSync(resolve(root,'app.js'),'utf8').match(/const expatNews=(\[[\s\S]*?\n\]);/)[1]);
 // Produce headline-specific cards on normal builds when Python + Pillow are available.
 validateNews(stories);
@@ -79,7 +78,7 @@ for(const page of catalogue.pages){
   }
   if(route==='news') {
     const headlines = stories.filter(isCurrentNews).map(s=>'<li><a href="news/'+s.id+'/">'+escape(s.title)+'</a>'+reviewNotice(s,true)+'</li>').join('');
-    content = '<h1>Germany Expat Updates</h1>' + renderNewsReview(undefined, stories.filter(isCurrentNews)) + '<p class="news-site-updated">' + updated + '</p>' + '<p>' + escape(description) + '</p><p><a href="/news-archive/">Browse the archive</a></p><ul>' + headlines + '</ul>' + editorialNote();
+    content = '<h1>Germany Expat Updates</h1>' + renderNewsReview(undefined, stories.filter(isCurrentNews)) + '<p>' + escape(description) + '</p><p><a href="/news-archive/">Browse the archive</a></p><ul>' + headlines + '</ul>';
   }
   // The static snapshot must neither submit personal data nor depend on a
   // visitor's storage. The interactive render replaces it with live controls.

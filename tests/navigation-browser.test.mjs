@@ -52,12 +52,27 @@ async function openPage(path,width){
   check(g.location.pathname==='/guides/buying-gold-in-germany/'&&doc.querySelector('#goldScenario'),'gold bookmark');
   const [u,c]=await openPage('/guides/germany-uk/gold-and-customs/',width);
   check(c.querySelector('#content h1').textContent.includes('UK'),'country context');
+  const policyLink=c.querySelector('footer a[href="/sources-and-updates/"]');
+  check(policyLink,'missing footer policy link');
+  policyLink.click();
+  await wait();
+  check(u.location.pathname==='/sources-and-updates/'&&c.querySelectorAll('.editorial-policy').length===1,'editorial policy');
+  c.querySelector('.editorial-policy a[href="/feedback/?view=correction"]').click();
+  await wait();
+  check(c.querySelector('#feedbackForm [name=kind]')?.value==='Incorrect or unclear information','correction type');
+  c.querySelector('footer summary').click();
+  c.querySelector('footer a[href="/guides/german-courses/"]').click();
+  await wait();
+  check(c.querySelector('#courseMatches article')&&!c.querySelector('#languageGlossary'),'class finder');
+  c.querySelector('#content a[href="/guides/german-english-financial-glossary/"]').click();
+  await wait();
+  check(c.querySelector('#languageQuery')&&!c.querySelector('#courseCity'),'glossary');
  }
  result.textContent='OK';
 })().catch(error=>{result.textContent+=' - '+error.message});
 </script>`;
 
-test('desktop and mobile salary, budget, history, gold and country pages in Chrome',{skip:!chrome&&'Chrome is unavailable on this machine'},async t=>{
+test('desktop and mobile salary, budget, history, gold, country pages, correction links and language tools in Chrome',{skip:!chrome&&'Chrome is unavailable on this machine'},async t=>{
  const profile=mkdtempSync(join(tmpdir(),'atlas-browser-'));
  const server=createServer((req,res)=>{
    if(req.url==='/test'){

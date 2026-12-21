@@ -24,7 +24,7 @@ function date(value) {
 }
 // Record the actual end of the editorial check, including a check that could not finish verification.
 const newsReview = {
-  "checkedAt": "2026-12-20T21:37:44.516Z",
+  "checkedAt": "2026-12-21T07:35:35.190Z",
   "outcome": "incomplete",
   "lastCompletedDate": "2026-12-19",
   "previousAttempt": {
@@ -102,7 +102,6 @@ const corrections = new Map([
 const followUps = new Map([
   ['drivingreform2026','Check the amendments required for the implementing regulation before relying on its terms.'],
   ['tk-2027-contribution-decision','We could not reconfirm the January rate directly with TK. Check your contribution notice before using this figure.'],
-  ['fuel-price-ceilings','The dates below are planned dates. Check the final implementing rules before relying on them.'],
   ['india-messaging-app-sim-binding-december-2026','The reported December deadline could not be verified against a current government notice.'],
   ['eu-asylum-solidarity-pool-2027','The status below reflects the December agreement. Formal adoption still needs a follow-up check.'],
   ['bafoeg-reform-2027-proposal','The linked government overview has been revised. Check the latest legislative status before budgeting.'],

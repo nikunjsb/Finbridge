@@ -90,7 +90,7 @@ export function salaryReport(p,calculate,money) {
   const cases=scenarios(p);
   const results=cases.map(scenario=>{
     const {year,monthly,kind,limit}=scenario;
-    const rate=Number(year===2027 && p.nextRate!==''?p.nextRate:p.rate);
+    const rate=Number(year===2027 && p.nextRate!=null && p.nextRate!==''?p.nextRate:p.rate);
     if(!Number.isFinite(monthly)||monthly<=0||monthly>80000)
       throw Error('Enter positive monthly gross pay up to €80,000');
     const average=cents((monthly*payments+bonuses)/12);
@@ -131,6 +131,7 @@ export function salaryReport(p,calculate,money) {
     <div style="overflow:auto;max-width:100%" tabindex="0" role="region" aria-label="Salary breakdown">
     <table style="font-size:14px;text-align:right;width:100%"><thead><tr><th>Pay and deductions</th>${years.map(y=>'<th>'+y+'</th>').join('')}${compare?'<th>Change</th>':''}</tr></thead><tbody>${rows}</tbody></table></div>
     ${cases.some(c=>c.kind==='Minijob')?'<p>Minijob pension and tax follow the settings above. <a href="https://www.minijob-zentrale.de/">Minijob-Zentrale ↗</a></p>':''}
+    ${cases.some(c=>c.kind==='Minijob'&&c.year===2027)&&p.miniTax==='employee'?'<p>This estimate uses a 2% flat tax. The proposed increase to 5% still needs approval. Check your employer’s actual deduction. <a href="https://magazin.minijob-zentrale.de/minijob-2027-alle-aenderungen/">Minijob changes for 2027</a></p>':''}
     <p>Regular net excludes extra months and bonuses. Annual gross includes them. Insurance rates and contribution ceilings affect your deductions. Child settings adjust care contributions only.</p>
     ${compare?'<p>Monthly net change: '+money(primary.net-results[0].net)+'. Includes any simulated raise and insurer rate change.</p>':''}
     <button type="button" class="button secondary" id="salaryToBudget">Use ${years.at(-1)} monthly net in budget →</button>`};

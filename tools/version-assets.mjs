@@ -1,5 +1,6 @@
 import { validateNews, checkRelease } from './news-validation.mjs';
-import { isCurrentNews, renderNewsReview, editorialNote, renderNews } from '../news-reader.js';
+import { withNewsSchema } from './news-schema.mjs';
+import { isCurrentNews, reviewNotice, renderNewsReview, editorialNote, renderNews } from '../news-reader.js';
 import { filingReminder } from '../year-change.js';
 import { topics } from '../topic-pages.js';
 import { applySecurityPolicy, CSP_META, contentSecurityPolicy, reviewPolicy } from './security-policy.mjs';
@@ -87,11 +88,13 @@ for(const [path,route,title,description,body] of pages){
     content += '<p><a href="guides/germany-2027/">Germany 2027 changes</a></p>';
   }
   if(route==='news') {
-    const headlines = stories.filter(isCurrentNews).map(s=>'<li><a href="news/'+s.id+'/">'+escape(s.title)+'</a></li>').join('');
+    const headlines = stories.filter(isCurrentNews).map(s=>'<li><a href="news/'+s.id+'/">'+escape(s.title)+'</a>'+reviewNotice(s,true)+'</li>').join('');
     content = '<h1>Germany Expat Updates</h1>' + renderNewsReview(undefined, stories.filter(isCurrentNews)) + '<p class="news-site-updated">' + updated + '</p>' + '<p>' + escape(description) + '</p><ul>' + headlines + '</ul>' + editorialNote();
   }
   const pageHTML = pageTemplate.replace(CSP_META,CSP_META+'<base href="'+ '../'.repeat(path.split('/').length)+'"/><link rel="canonical" href="'+url+'"/>').replace(/<title>.*?<\/title>/,()=>'<title>'+escape(title)+' | AtlasEveryday</title>').replace(/(<meta name="description" content=")[^"]*/,(_,prefix)=>prefix+escape(description)).replace('<body>','<body data-page="'+route+'">').replace('id="content" tabindex="-1"></div>',()=>'id="content" tabindex="-1">'+content+'</div>');
-  pending.set(resolve(root,path,'index.html'),withSocialMetadata(pageHTML, root, stories.find(s => path === 'news/'+s.id)));
+  const story = stories.find(s => path === 'news/'+s.id);
+  const shared = withSocialMetadata(pageHTML, root, story);
+  pending.set(resolve(root,path,'index.html'),story ? withNewsSchema(shared, story) : shared);
   urls.push(path+'/');
 }
 pending.set(resolve(root,'llms.txt'),makeLlmsTxt(topics, salaryTitle, salaryDescription));

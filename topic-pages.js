@@ -1,7 +1,8 @@
+import { rateDirectory } from './gkv-rates.js?v=8d039ebcad6d';
 import { examGuide } from './german-exams.js?v=8181f63140bd';
 import { publicCountryPages } from './country-guides.js?v=0a066460679a';
 import { comparisonHTML } from './investment-comparison.js?v=1bde7c75ac41';
-import { yearGuide } from './year-change.js?v=cb0af2f8ddae';
+import { yearGuide } from './year-change.js?v=c6a792161e44';
 export const registrationChecklist = '<h1>Anmeldung in Germany: address registration checklist</h1><p>Normally, register within <strong>two weeks of moving in</strong> under <a href="https://www.gesetze-im-internet.de/bmg/__17.html">§17 BMG</a>. Start with the registration instructions for the city where you moved. Search its official website for “Wohnsitz anmelden” to find the Bürgeramt, booking options and local document list.</p><h2>Prepare for your appointment</h2><ul><li>Check which passport or identity document to bring for each person registering.</li><li>Ask your housing provider for the Wohnungsgeberbestätigung confirming your move-in.</li><li>Check whether your city asks for a registration form or additional family documents.</li></ul><p><a href="https://verwaltung.bund.de/">Find registration services on the federal portal</a> · <a href="#journey/newcomer">Open the newcomer checklist</a></p>';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
 import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=ef0e91816472';
@@ -16,6 +17,9 @@ export const topics = [
   ['elster-help','taxplan/prepare','ELSTER Help','Follow the German form labels alongside English guidance for the 2023, 2024 and 2025 tax years.'],
   ['guides/german-tax-classes','taxclasses','German tax classes for couples and families','Compare tax class options and explore how payroll withholding affects monthly take-home pay.'],
   ['guides/anmeldung','anmeldung','Anmeldung in Germany: address registration checklist','Prepare your documents and find the registration office for your new address.', registrationChecklist],
+  ['guides/health-insurance-rates','healthcompare','German health insurance rates for 2027',
+    'Compare statutory insurer rates for December 2026 and January 2027. Check the source and your region before switching.',
+    '<h1>German health insurance rates for 2027</h1>'+rateDirectory()+'<p><a href="guides/germany-2027/">See how contribution ceilings change in 2027</a></p>'],
   ['guides/healthcare-in-germany','healthaccess','Healthcare in Germany: doctors and appointments','Find a family doctor, arrange a specialist appointment and explore out-of-hours care.'],
   ['guides/german-exams','language/exams','German exams and test centres','Find German language exams, citizenship testing centres by state and healthcare recognition guidance.','<h1>German exams and test centres</h1>'+examGuide],
   ['guides/german-courses','language/courses','Find German classes online and in person','Browse German courses by city and compare online providers.'],

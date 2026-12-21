@@ -24,11 +24,11 @@ function date(value) {
 }
 // Record the actual end of the editorial check, including a check that could not finish verification.
 const newsReview = {
-  "checkedAt": "2026-12-19T21:42:19.229Z",
-  "outcome": "published",
+  "checkedAt": "2026-12-20T21:37:44.516Z",
+  "outcome": "incomplete",
   "lastCompletedDate": "2026-12-19",
   "previousAttempt": {
-    "checkedAt": "2026-12-19T19:05:09.000Z",
+    "checkedAt": "2026-12-19T21:42:19.229Z",
     "outcome": "published"
   }
 };
@@ -40,7 +40,7 @@ const reviewClock = new Intl.DateTimeFormat('en-GB', {
 const reviewOutcomes = {
   published: 'New verified developments were published.',
   noChange: 'The source check found no material new developments.',
-  incomplete: 'Source verification was incomplete.'
+  incomplete: 'Some claims still need verification. Check the notices on affected articles.'
 };
 
 function timestamp(value) {
@@ -94,9 +94,35 @@ function comparison(item) {
       '<span class="news-bar" aria-hidden="true" style="width:'+ (100*value/maximum) +'%"></span></dd></div>').join('')+'</dl></figure>';
 }
 
+// Review flags do not change the underlying edition or its verification date.
+const corrections = new Map([
+  ['eu-digital-social-security-pass-2026','The two negotiating decisions are attributed to the same body below. Check the ministry notice for the separate decisions.'],
+  ['electricity-network-subsidy-2027-2029','The reference to a proposed electricity tax cut is outdated. The network subsidy and the electricity tax are separate measures.']
+]);
+const followUps = new Map([
+  ['drivingreform2026','Check the amendments required for the implementing regulation before relying on its terms.'],
+  ['tk-2027-contribution-decision','We could not reconfirm the January rate directly with TK. Check your contribution notice before using this figure.'],
+  ['fuel-price-ceilings','The dates below are planned dates. Check the final implementing rules before relying on them.'],
+  ['india-messaging-app-sim-binding-december-2026','The reported December deadline could not be verified against a current government notice.'],
+  ['eu-asylum-solidarity-pool-2027','The status below reflects the December agreement. Formal adoption still needs a follow-up check.'],
+  ['bafoeg-reform-2027-proposal','The linked government overview has been revised. Check the latest legislative status before budgeting.'],
+  ['metalelectropay2026','The union has updated its regional list. The date of the earlier update still needs checking.'],
+  ['pensionceiling2027','The linked government page has been revised since the source date shown here.'],
+  ['childcare2026vote','Check for a later mediation outcome before relying on the status shown below.'],
+  ['wallet2027','The launch timetable has been updated. Check the current government guidance before making plans.']
+]);
+export function reviewNotice(item, short=false) {
+  const message = corrections.get(item.id) || followUps.get(item.id);
+  if (!message) return '';
+  const label = corrections.has(item.id) ? 'Correction pending' : 'Source check pending';
+  const warning = '<strong>'+label+'</strong>';
+  if (short) return ' <span class="news-flag">'+warning+'</span>';
+  return '<aside class="news-edition news-flag">'+warning+'<p>'+escape(message)+'</p></aside>';
+}
+
 function card(item) {
   return '<article class="card expat-news-card">' + (item.supersededBy ? '<strong>Superseded edition</strong>' : '') + '<div class="news-card-top">' + meta(item) + newsArt(newsArtKind(item)) + '</div>' +
-    '<h2><a href="' + articleLink(item) + '">' + escape(item.title) + '</a></h2><p>' + escape(item.summary) + '</p>' +
+    '<h2><a href="' + articleLink(item) + '">' + escape(item.title) + '</a></h2>' + reviewNotice(item,true) + '<p>' + escape(item.summary) + '</p>' +
     '<small>' + (item.published ? 'Published ' + date(item.published) + ' · ' : '') + escape(item.sourceName || 'Official source') + '</small></article>';
 }
 
@@ -118,6 +144,14 @@ export function articleDates(item, history) {
     '<div><dt>' + label + '</dt><dd>' + timestamp(value) + '</dd></div>').join('') + '</dl>';
 }
 
+function relatedGuide(item) {
+  if (['commute2026','bluecard2026'].includes(item.id))
+    return '<p><a class="biglink" href="guides/germany-2027/">Compare the 2026 and 2027 rules →</a></p>';
+  if (['tk-2027-contribution-decision','barmer-dak-aok-bw-2027','aok-bayern-contribution-2027','aok-rps-contribution-2027','healthlimits2027'].includes(item.id))
+    return '<p><a class="biglink" href="guides/health-insurance-rates/">Compare January 2027 health insurance rates →</a></p>';
+  return '';
+}
+
 function article(item, items) {
   const lang = item.sourceLanguage;
   const languageLabel = lang === 'de' ? ' (German)' : lang === 'en' ? ' (English)' : '';
@@ -134,11 +168,11 @@ function article(item, items) {
     '. <a class="biglink" href="' + articleLink(newer) + '">Read the current article →</a></p></aside>' : '';
   const editions = history.length ? '<section><h2>Update history</h2><ul>' + history.map(old => '<li>' + date(old.supersededOn) +
     ' · Replaced the earlier report. <a class="biglink" href="' + articleLink(old) + '">' + escape(old.title) + '</a></li>').join('') + '</ul></section>' : '';
-  return (newer || item.archived ? '<a class="biglink news-back" href="#news/archive">← News archive</a>' : '<a class="biglink news-back" href="#news">← All updates</a>') + '<article class="news-story">' + changeNote +
+  return (newer || item.archived ? '<a class="biglink news-back" href="#news/archive">← News archive</a>' : '<a class="biglink news-back" href="#news">← All updates</a>') + '<article class="news-story">' + changeNote + reviewNotice(item) +
     '<header class="news-masthead"><div>' + meta(item) + '<h1 class="h1">' + escape(item.title) + '</h1></div>' + illustratedPanel(newsArtKind(item)) + '</header>' + articleDates(item, history) +
     '<div class="news-prose"><p class="news-intro">' + escape(item.summary) + '</p>' +
     comparison(item) + (item.detail ? '<p>' + escape(item.detail) + '</p>' : '') + '<section><h2>Who this affects</h2><p>' + escape(item.who) +
-    '</p></section><section><h2>What to do</h2><p>' + escape(item.action) + '</p>' + (related ? '<p><a class="biglink" href="' + articleLink(related) + '">' + escape(related.title) + ' →</a></p>' : '') + '<a class="biglink" href="' + escape(item.route) +
+    '</p></section><section><h2>What to do</h2><p>' + escape(item.action) + '</p>' + relatedGuide(item) + (related ? '<p><a class="biglink" href="' + articleLink(related) + '">' + escape(related.title) + ' →</a></p>' : '') + '<a class="biglink" href="' + escape(item.route) +
     '">Open the related guide →</a></section><section class="news-sources"><h2>Sources and translation</h2><p>' + translation +
     '</p><ul>' + sources + '</ul></section>' + editions + '</div></article>' + editorialNote();
 }

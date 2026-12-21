@@ -5,15 +5,15 @@ import { countries, countrySections, tabsForCountry } from './country-data.js?v=
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
 import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=0a066460679a';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
-import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=5a1b951f74d8';
+import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=bf6eada1792d';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=36c9fa163bf7';
 import { mountCampusFinder } from './student-city-apps.js?v=cfecb1f624d2';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
 import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=ef0e91816472';
-import { yearLink, filingReminder, mountYearGuide, yearGuide } from './year-change.js?v=cb0af2f8ddae';
-import { registrationChecklist } from './topic-pages.js?v=dffaed19d80f';
+import { yearLink, filingReminder, mountYearGuide, yearGuide, blueCardThresholds } from './year-change.js?v=c6a792161e44';
+import { registrationChecklist } from './topic-pages.js?v=9656146acca9';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=665a95c4eb93';
+import { renderNews, mountNewsFilters, relatedNews } from './news-reader.js?v=3e90b7aef255';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=a70c217e378f';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=43cc30afd9cf';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -26,7 +26,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=60c32369964c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=c3c4f03a1211';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=b42d4d47a3b7';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=39005aef13ad';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=b13392136a8e';
 import { calculateExpenseCore } from './expense-rules.js?v=5c52adf4659d';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=c72c1257fa80';
@@ -2483,10 +2483,9 @@ const taxItems=[
 
 const taxClassStates=['Baden-Württemberg','Bavaria (Bayern)','Berlin','Brandenburg','Bremen','Hamburg','Hesse (Hessen)','Lower Saxony (Niedersachsen)','Mecklenburg-Vorpommern','North Rhine-Westphalia','Rhineland-Palatinate','Saarland','Saxony (Sachsen)','Saxony-Anhalt','Schleswig-Holstein','Thuringia (Thüringen)'];
 
-// GKV rates checked 2026-11-16; linked benefit pages checked 2026-11-09.
+// The rate directory records the check date. Benefit pages checked 2026-11-09.
 // A missing benefit is NEVER displayed as proof that the insurer does not offer it.
-// 2027 insurer-specific rates are unverified as of review date.
-import { funds, directory as gkvRateSource, checked as rateChecked, fundOptions, salaryFundField, updateFund } from './gkv-rates.js?v=f81ef7d9dd46';
+import { funds, directory as gkvRateSource, checked as rateChecked, fundOptions, salaryFundField, updateFund, rateDirectory, mountRateDirectory, rateReference } from './gkv-rates.js?v=8d039ebcad6d';
 const benefitDetails=[
 {id:'tk',benefits:{
 dental:{text:'€40 once/year for insured adults aged 18+',url:'https://www.tk.de/techniker/versicherung/tk-leistungen/zaehne/zahnvorsorge-und-bonusheft/zahlt-tk-professionelle-zahnreinigung-2002368'},
@@ -2557,9 +2556,9 @@ function healthPlanFields(side, heading, selected){
     '<label class="field">Source of your 2027 entry<select name="'+side+'Basis"><option>What-if estimate</option><option>Insurer notice or offer</option></select></label></fieldset>';
 }
 function healthCompare(){
-return title('INSURANCE / GERMANY','Public or private health insurance?','Understand GKV and PKV, compare the long-term trade-offs, then compare public contributions or your own private plan amounts.')+
-healthInsuranceGuide()+
-'<div class="note"><b>Important for January 2027:</b> The German Ministry of Health has set the <b>average additional rate at 2.9% for 2027</b>, unchanged from 2026. This is <b>not</b> the rate each insurer will charge: each fund decides separately. The list shows 2026 rates checked on '+rateChecked+'. Where a January 2027 announcement is linked, we use that rate. Other estimates assume no change. SVLFG uses separate rules. Check a dated notice from your insurer before switching. The Bundesrat approved the 2027 contribution ceiling of €76,500 on 20 November 2026.</div>'+
+return title('INSURANCE / GERMANY','2027 health insurance comparison','Compare statutory health insurers, estimate your monthly employee share and check how a private offer compares.')+
+rateDirectory(true)+
+'<div class="note">The official 2027 average additional rate is <b>2.9%</b>. Each insurer sets its own rate. Estimates use the January rate shown above or the December rate where a January figure is pending. Enter your own notice rate for a more specific comparison. The 2027 annual contribution ceiling is €76,500. SVLFG uses separate rules.</div>'+
 '<div class="card"><h3>Compare your current provider and a possible switch</h3><form id="healthCompareForm" class="formgrid">'+
 '<label class="field">Annual gross employee salary (€)<input name="salary" type="number" min="0" max="1000000" step="any" value="90000" required></label>'+
  '<p>For one employee, compare health cover after the employer share. Exclude long-term care premiums, family members and optional extras on both sides. Use the breakdown from payroll or your insurer.</p>'+
@@ -2568,6 +2567,7 @@ healthInsuranceGuide()+
  '<section class="card"><h3>Published private plan examples</h3><p>Employee shares per month, checked 20 November 2026.</p><p>For a 32-year-old employee, ottonova illustrates monthly employee shares of about €284 for Premium Economy and €321 for Business Class. Its example assumes no risk surcharge, daily sickness cover of €150 from day 43 and a €200 premium relief option from age 67. Deductibles vary. </p><p>Allianz lists €390.62 per month for MeinGesundheitsschutz Plus 90 with Zahn 90 for a 30-year-old childless employee earning €80,000. The total premium is €781.24 including care cover. <a href="https://www.allianz.de/gesundheit/private-krankenversicherung/arbeitnehmer/">View the Allianz example and deductible</a>.</p><p>These bundled examples use a different scope from the health-only calculator.</p><p><a href="https://www.ottonova.de/v/private-krankenversicherung/angestellte">See the tariff examples and calculate a personal price</a> · <a href="https://www.pkv.de/verband/ueber-uns/mitglieder-pkv-verband/">Browse the PKV association insurer directory</a></p></section>'+
 '<div class="sectionhead"><h2>Side-by-side benefits from insurer websites</h2></div>'+
 '<div id="healthBenefitsOutput"></div>'+
+healthInsuranceGuide()+
 healthHouseholdReview()+
 '<div class="sectionhead"><h2>How should I choose?</h2></div>'+
 '<div class="grid two"><div class="card"><h3>Price and savings</h3><p>The mandatory statutory core benefits are broadly standardized. A lower Zusatzbeitrag saves employee premiums, but extra benefits may have value to you. Estimate your usage instead of automatically choosing the cheapest insurer.</p></div>'+
@@ -2586,6 +2586,7 @@ function healthCompareCost(salary,rate,year){return employeeHealthAnnual(salary,
 function renderHealthCompare(){
   const form=document.getElementById('healthCompareForm'), output=document.getElementById('healthCompareOutput'), benefits=document.getElementById('healthBenefitsOutput');
   if(!form||!output||!benefits)return;
+  mountRateDirectory(document.getElementById('gkvDirectory'),form);
   const value=name=>form.elements.namedItem(name).value;
   const salaryField=form.elements.namedItem('salary');
   const bothPrivate=['current','next'].every(side=>value(side)==='private');
@@ -2606,9 +2607,7 @@ function renderHealthCompare(){
     }
     if(plan){
       form.elements.namedItem(side+'Rate').placeholder=(plan.next??plan.rate).toFixed(2);
-      form.querySelector('[data-fund-note="'+side+'"]').innerHTML=plan.next!==undefined?
-        '<a href="'+plan.source+'" target="_blank" rel="noopener">1 Jan 2027 · '+plan.next.toFixed(2)+'% ↗</a>':
-        '2027 unverified here. Enter your notice rate or leave blank for a 2026-based estimate.';
+      form.querySelector('[data-fund-note="'+side+'"]').innerHTML=rateReference(plan);
     }
     const basis=value(side+'Basis');
     if(plan && (!salaryField.validity.valid || !form.elements.namedItem(side+'Rate').validity.valid))return {provider:plan};
@@ -2616,7 +2615,7 @@ function renderHealthCompare(){
       const rate=value(side+'Rate');
       return {name:plan.name, now:healthCompareCost(Number(salaryField.value),plan.rate,2026)/12,
         future:healthCompareCost(Number(salaryField.value),rate===''?(plan.next??plan.rate):Number(rate),2027)/12,
-        basis:rate===''?(plan.next!==undefined?'Announced · '+plan.next.toFixed(2)+'%':'Assumes unchanged 2026 additional rate'):basis, provider:plan};
+        basis:rate===''?(plan.next!==undefined?(plan.evidence==='reported'?'Reported · ':'Announced · ')+plan.next.toFixed(2)+'%':'Assumes unchanged 2026 additional rate'):basis, provider:plan};
     }
     const premium=year=>value(side+year)===''?null:Number(value(side+year));
     return {name:value(side+'Name').trim()||'Private plan',now:premium(2026),future:premium(2027),basis:premium(2027)===null?'Awaiting an estimate or offer':basis};
@@ -2805,7 +2804,7 @@ salaryExtras(p,options,num)+
 '<div class="card" style="margin-top:16px"><h3>Annual bonuses and collective agreements</h3><p>IG Metall performance allowances, holiday pay, Christmas bonuses, T-ZUG and other special payments need their own payroll treatment. Include recurring monthly allowances in gross salary; do not add one-time bonuses to the regular monthly net estimate. This calculator displays bonus gross separately, rather than inventing a net bonus amount.</p><p>For couples, <a href="#taxclasses">compare tax classes and partner pay →</a></p></div>'+
 '<div class="note">Estimates assume one job for a full month, statutory cover and no tax allowances or class IV factor. Multiple jobs, short-term work and fluctuating earnings need a separate payroll check. Enter your own insurer rate. Confirm with your payslip and the <a target="_blank" rel="noopener noreferrer" href="https://www.bmf-steuerrechner.de/">official BMF payroll tax calculator ↗</a>. Income tax assessment and salary withholding are not the same.</div>';
 }
-import { salaryControls, salaryExtras, salaryReport, updateSalaryOptions, needsWageTax } from './salary-options.js?v=d2533f5db237';
+import { salaryControls, salaryExtras, salaryReport, updateSalaryOptions, needsWageTax } from './salary-options.js?v=9bb9fa8d63ed';
 let salaryRequestSeq=0;
 document.addEventListener('input',event=>{
   if(event.target.form?.id !== 'salaryForm')return;
@@ -2816,9 +2815,9 @@ document.addEventListener('input',event=>{
 });
 async function salaryCalculate(){
 const f=document.getElementById('salaryForm'),out=document.getElementById('salaryResult');if(!f||!out)return;
-const p=Object.fromEntries(new FormData(f));
 if(!f.dataset.fundReady){updateFund(f);f.dataset.fundReady='1'}
 updateSalaryOptions(f);
+const p=Object.fromEntries(new FormData(f));
 const seq=++salaryRequestSeq;
 try{
   if(!f.checkValidity())throw Error('Check the highlighted inputs');
@@ -3042,6 +3041,13 @@ const fbImmigrationMissing={
  degree:{name:'Foreign degree recognition',cit:'For an academic qualification, check anabin university/degree evidence; a ZAB Statement of Comparability may be required if the information is missing or inconclusive. Regulated professions require their own recognition/licensing.',url:'https://www.make-it-in-germany.com/en/visa-recognition/recognition'},
  housing:{name:'Housing documents',cit:'For naturalisation, an accommodation lease is a common example. If missing, request appropriate proof from your landlord or ask the responsible authority whether other housing evidence is accepted.',url:'https://www.einbuergerung.de/ablauf.php?l=en'}
 };
+function nextBlueCardGuide(){
+  const {standard,reduced}=blueCardThresholds(2027);
+  const gross=new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'});
+  return '<p><b>Applying in 2027?</b> The annual gross Blue Card threshold rises to '+gross.format(standard)+
+    ' or '+gross.format(reduced)+' for eligible applicants at the lower threshold. Check your category and approval requirements. '+
+    '<a class="biglink" href="guides/germany-2027/">See the calculation and eligibility rules →</a></p>';
+}
 function fbImmigrationToolResult(){
 const profession=document.getElementById('fbImmigrationProfession')?.value||'engineering';
 const goal=document.getElementById('fbImmigrationGoal')?.value||'blue';
@@ -3053,7 +3059,7 @@ if(goal==='citizenship'){description='Standard naturalisation generally requires
 else if(goal==='pr'){description='Permanent residence depends on your existing residence title. For eligible Blue Card holders, the route can be 27 qualifying months with A1 or 21 with B1; other skilled-worker or general routes differ. Profession alone does not establish eligibility.';url='https://www.make-it-in-germany.com/en/visa-residence/living-permanently/settlement-permit'}
 else{description='2026 EU Blue Card: standard annual gross threshold €50,700; eligible shortage occupations, recent graduates and qualifying experience-based IT routes may use €45,934.20 with the applicable conditions/approval. Another visa for experienced non-regulated workers uses €45,630, or a relevant collectively agreed salary. For certain first-time workers aged over 45, €55,770 or adequate pension provision may apply. These are different routes, not interchangeable salary choices.';url='https://www.make-it-in-germany.com/en/visa-recognition/visa-types/eu-blue-card'}
 const link=(href,label)=>'<a class="biglink fb-immigration-source" href="'+escapeHTML(href)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(label)+' ↗</a>';
-target.innerHTML='<h3>Guidance for '+escapeHTML(profile.name)+'</h3><p>'+escapeHTML(description)+'</p><p>'+escapeHTML(profile.details)+'</p>'+link(url,'Official pathway requirements')+' '+link(profile.source,'Profession details')+(documentInfo?'<div class="divider"></div><h3>Missing: '+escapeHTML(documentInfo.name)+'</h3><p>'+escapeHTML(documentInfo.cit)+'</p>'+link(documentInfo.url,'Official alternative evidence'):'')+'<p class="muted" style="margin-top:13px">Indicative educational guidance only. Exact occupation classification, the residence title and local authority determine eligibility and accepted documents. Values shown are for 2026.</p>';
+target.innerHTML='<h3>Guidance for '+escapeHTML(profile.name)+'</h3><p>'+escapeHTML(description)+'</p><p>'+escapeHTML(profile.details)+'</p>'+link(url,'Official pathway requirements')+' '+link(profile.source,'Profession details')+(documentInfo?'<div class="divider"></div><h3>Missing: '+escapeHTML(documentInfo.name)+'</h3><p>'+escapeHTML(documentInfo.cit)+'</p>'+link(documentInfo.url,'Official alternative evidence'):'')+'<p class="muted" style="margin-top:13px">Indicative educational guidance only. Exact occupation classification, the residence title and local authority determine eligibility and accepted documents. The amounts above are for 2026.</p>'+(goal==='blue'?nextBlueCardGuide():'');
 }
 function fbImmigrationTool(){
 const opts=(items)=>items.map(([v,l])=>'<option value="'+escapeHTML(v)+'">'+escapeHTML(l)+'</option>').join('');
@@ -3243,7 +3249,7 @@ out('Naturalisation requirements — Federal Government','https://www.einbuerger
 out('Official naturalisation documents and alternatives','https://www.einbuergerung.de/ablauf.php?l=en')+' '+out('Degree comparability and recognition','https://www.make-it-in-germany.com/en/visa-recognition/recognition')+'</div>'+
 '<div class="sectionhead"><h2>2026 work-permit salary comparison</h2></div>'+
 '<div class="card"><p><b>Standard EU Blue Card:</b> €50,700 annual gross; eligible shortage occupations, recent graduates and some qualifying IT routes: €45,934.20. <b>Experienced-worker visa:</b> €45,630 or qualifying collectively agreed conditions. A €55,770 threshold or adequate pension provision can apply to certain applicants aged over 45. The applicable route and requirements must be checked individually.</p><p><b>Citizenship:</b> no fixed profession-wide annual gross salary threshold; the relevant test is securing livelihood under applicable rules and exceptions.</p>'+
-out('Official Blue Card requirements','https://www.make-it-in-germany.com/en/visa-recognition/visa-types/eu-blue-card')+' '+out('Experienced-worker visa conditions','https://www.make-it-in-germany.com/en/visa-recognition/visa-types/professionally-experienced-workers')+'</div>'+
+nextBlueCardGuide()+out('Official Blue Card requirements','https://www.make-it-in-germany.com/en/visa-recognition/visa-types/eu-blue-card')+' '+out('Experienced-worker visa conditions','https://www.make-it-in-germany.com/en/visa-recognition/visa-types/professionally-experienced-workers')+'</div>'+
 '<div class="sectionhead" id="fbImmigration-documents"><h2>Documents to prepare</h2></div>'+
 '<div class="card"><ul><li>Passport, identity evidence and current residence title</li><li>Residence history, Anmeldung and accommodation evidence if requested</li><li>Employment contract, recent payslips and livelihood evidence</li><li>Health-insurance coverage and pension contribution history (especially for PR)</li><li>German-language certificate and civic-knowledge or naturalisation test evidence as applicable</li><li>Marital-status and family documents where relevant</li><li>Local authority application form, biometric photo and any additional requested originals</li></ul><p><b>Application:</b> Contact your local Ausländerbehörde for PR and Staatsangehörigkeitsbehörde for citizenship. Requirements and document formats vary by office; this list is a preparation checklist, not a guaranteed exhaustive list.</p></div>'+
 '<div class="sectionhead" id="fbImmigration-travel"><h2>Travel, family and legal changes</h2></div>'+
@@ -3503,11 +3509,10 @@ function setupFeedbackWidget(){
 function ask(){return title('QUESTIONS & INSIGHTS','Ask better questions','Search published guides, or save a question locally for later research. This page searches guides locally. Use Ask Atlas on any page for an AI conversation.')+privacyNote('optional')+'<div class="split"><div class="card"><h3>Find guidance</h3><form id="questionForm"><label class="field">Your question<textarea name="question" maxlength="1000" required placeholder="Can I deduct the money I send to my parents abroad?"></textarea></label><label class="field" style="margin:12px 0"><input type="checkbox" name="store" '+(state.consent?'checked':'')+'/> Also save this question to my local history</label><button class="button">Find matching guides</button></form><div id="questionResult" class="result">Enter a question to match related educational guides.</div></div><div class="card"><h3>Local question history</h3><p>Opt-in only. Questions remain on this device unless you explicitly export them.</p><div id="questionHistory">'+questionHistoryHTML(state.questions)+'</div></div></div>'}
 function sources(){
   return title('TRANSPARENCY','Official sources and update status','Find the primary sources for AtlasEveryday guides and see what changed in the latest release.')+
-  '<div class="card guidebody"><h2>Latest updates · 28 November 2026</h2><ul>'+
-  '<li><a class="biglink" href="#news/electricitytax2027vote">Housing and utilities</a> · Bundestag vote on the proposed 2027 electricity tax cut.</li>'+
-  '<li><a class="biglink" href="#news/sugarydrinktax2028vote">Household costs</a> · Bundestag vote on a proposed sugary drinks levy from 2028.</li>'+
-  '<li><a class="biglink" href="#news/metalelectropay2026">Work and pay</a> · IG Metall pilot agreement and regional adoption checks.</li>'+
-  '<li><a class="biglink" href="elster-help/">ELSTER Help</a> · Walkthrough and official help for 2023, 2024 and 2025.</li></ul>'+
+  '<div class="card guidebody"><h2>Latest updates · 21 December 2026</h2><ul>'+
+  '<li><a class="biglink" href="guides/germany-2027/">Germany in 2027</a> · New salary thresholds, deadlines and proposed changes to family benefits.</li>'+
+  '<li><a class="biglink" href="guides/health-insurance-rates/">Compare health insurers</a> · Check January rates against your own notice.</li>'+
+  '<li><a class="biglink" href="news/">News and archive</a> · Filter updates by year, topic and status.</li></ul>'+
   '<p>Article source dates and verification dates appear on each story. Individual guides show their own review dates where available.</p></div>'+
   '<div class="sectionhead"><h2>Primary source directory</h2></div>'+
   '<div class="card source-links">'+sourceLinks.map(([name,url])=>'<div class="listrow"><div><b>'+escapeHTML(name)+'</b><div class="muted">'+escapeHTML(new URL(url).host)+'</div></div><a class="button secondary" href="'+url+'" target="_blank" rel="noopener noreferrer">Open source ↗</a></div>').join('')+'</div>'+

@@ -1278,3 +1278,26 @@ body:has(#atlas-chat[open]) #atlas-launch, body.fb-mobile-nav-open #atlas-launch
 .transit-directory details{margin-left:10px}
 .transit small,.transit h3{overflow-wrap:anywhere}
 @container (min-width:630px){.transit-grid:has(.transit-map:not([hidden])){grid-template-columns: minmax(0,1fr) minmax(0,1.05fr);gap:26px}}
+
+#gkvDirectory{container-type:inline-size}
+#gkvDirectory [data-compare]{padding:8px 10px;border-radius:8px;background:#edf3ee;color:#224e3a;cursor:pointer}
+#gkvDirectory [data-compare]:hover{background:#dcebe1}
+#gkvDirectory a{text-decoration:underline;text-underline-offset:2px;color:#24513f}
+#gkvDirectory #gkvCount{margin-top:10px}
+#gkvDirectory tbody small{color:#565e59}
+@container (max-width:620px){
+  #gkvDirectory .formgrid{grid-template-columns:1fr}
+  #gkvDirectory table,#gkvDirectory tbody{display:block}
+  #gkvDirectory thead{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #gkvDirectory tbody tr:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px;padding:14px 10px;border-bottom:1px solid #e3e7e5}
+  #gkvDirectory tbody :is(th,td){padding:0;border:0;max-width:none;overflow-wrap:anywhere}
+  #gkvDirectory tbody th,#gkvDirectory tbody td:nth-child(5){grid-column:1/-1}
+  #gkvDirectory tbody td::before{display:block;font-size:11px;color:#565e59;margin-bottom:3px}
+  #gkvDirectory tbody td:nth-child(2)::before{content:'Dec 2026'}
+  #gkvDirectory tbody td:nth-child(3)::before{content:'Jan 2027'}
+  #gkvDirectory tbody td:nth-child(4)::before{content:'Change'}
+  #gkvDirectory [data-compare]{width:100%;min-height:40px}
+}
+.news-flag{color:#713907;background:#fff2d6;border:1px solid #e8c996}
+span.news-flag{display:inline-block;align-self:start;padding:4px 9px;border-radius:6px;font-size:.81rem}
+aside.news-flag p{margin:.35rem 0 0;color:inherit}

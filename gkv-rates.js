@@ -1,5 +1,5 @@
 // GKV-Spitzenverband Krankenkassenliste. The date describes the snapshot, not each fund's start date.
-export const checked = '19 December 2026';
+export const checked = '20 December 2026';
 export const directory = 'https://www.gkv-spitzenverband.de/krankenkassenliste.pdf';
 const rows = [
   ["aok-niedersachsen", "AOK Niedersachsen", 2.98, "Niedersachsen"],
@@ -94,7 +94,8 @@ const rows = [
   ["wmf-bkk", "WMF BKK", 2.85, "Germany-wide"],
   ["zf-bkk", "ZF BKK", 3.4, "Baden-Württemberg, Bayern, Berlin, Brandenburg, Bremen, Hamburg, Hessen, Niedersachsen, Nordrhein-Westfalen, Rheinland-Pfalz, Saarland, Sachsen, Sachsen-Anhalt, Thüringen"],
 ];
-// Additional percentage and insurer announcement for 1 January 2027.
+// January 2027 additional rates. A secondary listing is labelled separately
+// in the directory, the comparison tool and the salary calculator.
 const january = {
   "barmer": [3.29, "https://www.barmer.de/ueberuns/verwaltungsrat/sitzungen/berichte-und-termine-2026-1491120"],
   "aokbw": [2.99, "https://www.aok.de/pp/bw/pm/beitragssatz-2027/"],
@@ -113,17 +114,88 @@ const january = {
   "hkk": [2.59, "https://www.hkk.de/presse/pressemitteilungen/2026-12-17-preisfuehrerschaft-2027"],
   "ikk-classic": [3.85, "https://www.ikk-classic.de/presse/pressemitteilungen/zusatzbeitrag-2027-bleibt-stabil"],
   "sbk-siemens-betriebskrankenkasse": [3.29, "https://www.sbk.org/presse/sbk-senkt-zusatzbeitrag-versicherte-profitieren-ab-2027-direkt/"],
-  "tk": [2.69, "https://www.tk.de/presse/themen/gesundheitssystem/selbstverwaltung/zusatzbeitrag-2027-stabil-2231500"],
+  "tk": [2.69, "https://www.krankenkassen.de/gesetzliche-krankenkassen/krankenkasse-beitrag/zusatzbeitrag/", "reported"],
 };
 
 export const funds = rows.map(([id,name,rate,scope])=>{
-  const [next,source] = january[id] || [];
-  return {id,name,rate,scope,next,source};
+  const [next,source,evidence = next === undefined ? 'pending' : 'confirmed'] = january[id] || [];
+  return {id,name,rate,scope,next,source,evidence};
 });
 const escape = s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;');
+const percentage = n=>n.toFixed(2)+'%';
+export function rateReference(plan) {
+  if(plan.next===undefined) return '2027 unverified here. The estimate uses the 2026 rate unless you enter a rate from your notice.';
+  const link='<a target="_blank" rel="noopener noreferrer" href="'+plan.source+'">1 Jan 2027 · '+percentage(plan.next)+' ↗</a>';
+  return plan.evidence==='reported' ? link+' · Reported by a comparison service. Check your notice before relying on this figure.' : link;
+}
+
+function rateRow(plan, interactive) {
+  const change = Math.round(((plan.next ?? plan.rate)-plan.rate)*100);
+  const difference = change===0 ? 'Unchanged' : (change>0?'+':'−')+(Math.abs(change)/100).toFixed(2)+' pp';
+  const status = plan.evidence==='reported' ? 'Reported' : 'Insurer';
+  const next = plan.next===undefined ? 'Pending' :
+    '<b>'+percentage(plan.next)+'</b><small><a target="_blank" rel="noopener noreferrer" href="'+plan.source+'">'+status+' ↗</a></small>';
+  return '<tr data-rate-id="'+plan.id+'"><th scope="row">'+escape(plan.name)+'<small>'+escape(plan.scope)+'</small></th>'+
+    '<td>'+percentage(plan.rate)+'</td><td>'+next+'</td><td>'+(plan.next===undefined?'—':difference)+'</td>'+
+    (interactive?'<td><button class="quiet" type="button" data-compare="'+plan.id+'" aria-label="Compare '+escape(plan.name)+'">Compare</button></td>':'')+'</tr>';
+}
+
+export function rateDirectory(interactive=false) {
+  const listed=funds.filter(f=>f.next!==undefined).sort((a,b)=>a.next-b.next || a.name.localeCompare(b.name,'de'));
+  const confirmed=listed.filter(f=>f.evidence==='confirmed').length;
+  const unlisted=funds.filter(f=>f.next===undefined);
+  const rows=interactive ? [...listed,...unlisted] : listed;
+  return '<section class="card" id="gkvDirectory" aria-labelledby="gkvHeading"><h2 id="gkvHeading">2027 additional contribution rates</h2>'+
+    '<p>The <b>Zusatzbeitrag</b> is added to the standard 14.6% health insurance rate. Employees and employers generally split both equally. Care insurance is separate.</p>'+
+    '<p><b>'+confirmed+' insurer announcements</b> · '+(listed.length-confirmed)+' reported by comparison services · '+unlisted.length+' awaiting verification here. Checked '+checked+'.</p>'+
+    (interactive?'<div class="formgrid"><label class="field">Search insurer or region<input type="search" placeholder="e.g. TK, Bayern" id="gkvSearch" maxlength="100"></label>'+
+      '<label class="field">January 2027 evidence<select id="gkvEvidence"><option value="">All insurers</option><option value="confirmed">Insurer announcement</option><option value="reported">Reported by comparison services</option><option value="pending">Awaiting verification</option></select></label></div>'+
+      '<p id="gkvCount" class="muted" role="status"></p>':'')+
+    '<div class="tax-payroll-scroll" style="max-height:24rem" tabindex="0" role="region" aria-label="Scrollable list of insurer rates">'+
+    '<table class="tax-payroll-table" style="min-width:0"><thead style="position:sticky;top:0"><tr><th scope="col">Insurer</th><th scope="col">Dec 2026</th><th scope="col">Jan 2027</th><th scope="col">Change</th>'+(interactive?'<th scope="col">Alternative</th>':'')+
+    '</tr></thead><tbody>'+rows.map(f=>rateRow(f,interactive)).join('')+'</tbody></table></div>'+
+    '<p class="muted">Changes are in percentage points (pp). Check whether you can join in your region. '+
+    '<a href="'+directory+'" target="_blank" rel="noopener noreferrer">GKV directory ↗</a> · <a href="https://www.bundesgesundheitsministerium.de/beitraege" target="_blank" rel="noopener noreferrer">How contributions work ↗</a></p>'+
+    (confirmed<listed.length?'<p class="muted">For TK, <a href="https://www.gesetzlichekrankenkassen.de/zusatzbeitrag/zusatzbeitrag.html" target="_blank" rel="noopener noreferrer">a second comparison service ↗</a> also reports 2.69%. Confirm this with your insurer.</p>':'')+
+    '</section>';
+}
+
+const normalise = text=>text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+export function mountRateDirectory(root, form) {
+  if(!root || root.dataset.mounted) return;
+  root.dataset.mounted='true';
+  const search=root.querySelector('#gkvSearch'), evidence=root.querySelector('#gkvEvidence');
+  const rows=[...root.querySelectorAll('[data-rate-id]')].map(row=>{
+    const plan=funds.find(f=>f.id===row.dataset.rateId);
+    return {row,plan,terms:normalise(plan.name+' '+plan.scope)};
+  });
+  const update=()=>{
+    const query=normalise(search.value.trim());
+    let count=0;
+    for (const {row,plan,terms} of rows){
+      row.hidden=!terms.includes(query)||Boolean(evidence.value&&plan.evidence!==evidence.value);
+      if(!row.hidden) count++;
+    }
+    root.querySelector('.tax-payroll-scroll').scrollTop=0;
+    root.querySelector('#gkvCount').textContent=count?count+' of '+rows.length+' insurers. Choose Compare to set the alternative plan below.':'No matches. Try another name or evidence filter.';
+  };
+  search.oninput=update;
+  evidence.onchange=update;
+  root.onclick=event=>{
+    const button=event.target.closest('button[data-compare]');
+    if(!button) return;
+    const target=form.elements.namedItem('next');
+    target.value=button.dataset.compare;
+    target.dispatchEvent(new Event('change',{bubbles:true}));
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'center'});
+  };
+  update();
+}
+
 export function fundOptions(selected='',showRate=false){
   return funds.map(f=>'<option value="'+f.id+'"'+(selected===f.id?' selected':'')+'>'+escape(f.name)+
-    (showRate?' · '+f.rate.toFixed(2)+'%':'')+'</option>').join('')+
+    (showRate?' · 2026 '+percentage(f.rate):'')+'</option>').join('')+
     '<option disabled>SVLFG · separate agricultural scheme</option>';
 }
 
@@ -160,9 +232,7 @@ export function updateFund(form,changed=''){
   const custom=rate.value===''||Number(rate.value)!==main||(compare&&Number(nextRate.value||rate.value)!==future);
   fund.dataset.manual=custom?'yes':'no';
   const message=custom?'Using your edited rate. Choose another fund and switch back to reset. ': '';
-  const published=later?(plan.next!==undefined?
-    ' · <a target="_blank" rel="noopener" href="'+plan.source+'">1 Jan 2027 · '+plan.next.toFixed(2)+'% ↗</a>':
-    ' · 2027 unverified here. Check your notice. The default uses the 2026 rate.'):'';
+  const published=later?' · '+rateReference(plan):'';
   note.innerHTML=message+escape(plan.scope)+'. '+reference+' · '+plan.rate.toFixed(2)+'%'+published+
     (compare?' Edit 2027 under Advanced.':' Edit the rate below if your notice differs.');
 }

@@ -1,7 +1,7 @@
-import { topics } from './topic-pages.js?v=df463fae3cb6';
+import { topics } from './topic-pages.js?v=46ccfe48d957';
 import { countryPages, countrySections, countries, tabsForCountry } from './country-data.js?v=d99b1afd0346';
 import { detailTopics, selectedContext, detailHTML } from './country-context.js?v=ab9847c98c4e';
-import { readTopicRoute } from './topic-navigation.js?v=e1fe04489c5a';
+import { readTopicRoute } from './topic-navigation.js?v=c9487a80e8b7';
 import { glossary } from './language-data.js?v=b97967f223d6';
 
 // Permanent, human-readable addresses, independent of display copy and the menu
@@ -46,7 +46,7 @@ const entries = [
   ['tools/german-tax-adviser-checklist','taxplan/export','German Tax Adviser Checklist and Document Export','Review saved tax preparation notes and export a summary of your expenses, evidence and questions for a tax adviser.'],
   ['tools/german-income-tax-deduction-calculator','taxplan/effect','German Income Tax Calculator for Deductions','Compare an illustrative German income tax estimate before and after a deduction, with options for individual and joint assessment.'],
   ['guides/germany-money-tips','insights','Money and Tax Tips for Life in Germany','Explore practical questions about tax deductions, investing, employment and money transfers between Germany and India.'],
-  ['sources-and-updates','sources','AtlasEveryday Sources and Updates','Find official German and international sources behind the guides and review recent changes to AtlasEveryday.'],
+  ['sources-and-updates','sources','Sources and Editorial Policy','Read how AtlasEveryday reviews news, uses AI and handles corrections. Find official sources for German and cross-border guides.'],
   ['privacy','privacy','AtlasEveryday Privacy and Data Use','Read how AtlasEveryday handles browser storage, location choices, feedback, analytics and the information you enter into its calculators.'],
   ['location-settings','location','Location and Country Settings'],
   ['ask-atlas','ask','Ask Atlas About Life in Germany','Search AtlasEveryday guides, ask a question or keep notes for later research on this device.'],
@@ -85,6 +85,7 @@ const detailSlugs = {
 };
 const aliases = new Map([['guide/support','parentsguide'], ['taxplan','taxplan/finder'], ['language/glossary','language']]);
 const variants = {
+  feedback:['correction'],
   immigration:['stages','documents','pr','citizenship','professions','alternatives'],
   healthcare:['physician','nurse'], language:['concepts','letters'],
   'taxplan/checks':['donations','childcare','insurance'], 'taxplan/cases':['student','singleparent','partyear']

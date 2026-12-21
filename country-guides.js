@@ -16,7 +16,7 @@ export function countryLinks(active) {
 
 function sources(ids) {
   return '<section class="atlas-official-sources abroad-sources"><div><span class="eyebrow">Official sources</span>' +
-    '<p>Reviewed 15 December 2026. Check the rules for the year and circumstances that apply to you.</p></div><ul>' +
+    '<p>Reviewed 15 December 2026.</p></div><ul>' +
     [...new Set(ids)].map(id => {
       const [label, url] = references[id];
       return '<li><a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + ' ↗</a></li>';

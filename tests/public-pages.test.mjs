@@ -66,3 +66,38 @@ test('every page can render without browser state and its navigation points to r
  assert.match(salary,/Brutto Netto/);
  assert.match(read('/guides/buying-gold-in-germany/index.html'),/Indian customs/i);
 });
+
+test('news correction links open the existing feedback form with the correct category',()=>{
+ const url=new URL('/feedback/?view=correction',siteOrigin);
+ const route=catalogue.fromURL(url);
+ assert.equal(route,'feedback/correction');
+ assert.equal(catalogue.resolveRoute(route).href,url.pathname+url.search);
+ const form=pageContent(route).content;
+ assert.ok(form.includes('<option selected>Incorrect or unclear information</option>'));
+ assert.ok(form.includes('<option selected>Other</option>'));
+ assert.ok(!pageContent('feedback').content.includes('<option selected>Incorrect or unclear information</option>'));
+});
+
+test('the full editorial policy appears only on Sources, linked from every compact footer',()=>{
+ for(const page of catalogue.pages){
+   const html=read(page.href+'index.html');
+   const footer=html.split('</div><footer><nav').at(-1);
+   assert.ok(footer.includes('href="/sources-and-updates/"'),page.href);
+   assert.ok(footer.includes('<summary>More guides</summary>'),page.href);
+   for(const view of [html,pageContent(page.route).content]){
+     assert.equal(view.split('AtlasEveryday uses AI to help').length-1,page.href==='/sources-and-updates/'?1:0,page.href);
+   }
+ }
+});
+
+test('the course finder and glossary have separate tools and links to each other',()=>{
+ const courses='/guides/german-courses/',terms='/guides/german-english-financial-glossary/';
+ for(const [path,id,otherId,other] of [[courses,'courseCity','languageSearchForm',terms],[terms,'languageSearchForm','courseCity',courses]]){
+   const staticPage=read(path+'index.html').split('</div><footer><nav')[0];
+   for(const html of [staticPage,pageContent(catalogue.paths.get(path).route).content]){
+     assert.ok(html.includes('id="'+id+'"'));
+     assert.ok(!html.includes('id="'+otherId+'"'));
+     assert.ok(html.includes('href="'+other+'"'));
+   }
+ }
+});

@@ -89,12 +89,12 @@ export function mountPageFeedback({root,route,endpoint,siteKey}) {
   if (!client) {let storage;try{storage=window.localStorage;}catch{}client=createRatingClient({storage,endpoint});}
   const section = document.createElement('section');section.className='page-feedback';
   section.setAttribute('aria-labelledby','pageFeedbackHeading');
-  section.innerHTML='<div class="page-feedback-heading"><h2 id="pageFeedbackHeading">Was this helpful?</h2><p>Help us improve this page.</p></div>'+
+  section.innerHTML='<div class="page-feedback-heading"><h2 id="pageFeedbackHeading">Was this helpful?</h2></div>'+
     '<div class="page-feedback-votes"><button type="button" class="button secondary" data-page-vote="up" aria-pressed="false"><span aria-hidden="true">👍</span> Yes</button>'+
     '<button type="button" class="button secondary" data-page-vote="down" aria-pressed="false"><span aria-hidden="true">👎</span> Not really</button></div>'+
     '<div class="page-feedback-followup" hidden><label class="field">What could be better? (optional)<select id="pageFeedbackReason"><option value="">Prefer not to say</option>'+Object.entries(FEEDBACK_REASONS).map(([key,label])=>'<option value="'+key+'">'+label+'</option>').join('')+'</select></label><button type="button" class="button" data-page-send>Send feedback</button></div>'+
     '<p class="page-feedback-status" role="status" aria-live="polite"></p><div class="page-feedback-spam"></div>'+
-    '<p class="page-feedback-privacy">Choosing Yes, or Send feedback, sends your choice and this page’s name privately through Cloudflare and GitHub after a spam check. No login or personal details. A browser record helps prevent repeat votes. <a href="#privacy">Privacy</a></p>';
+    '<p class="page-feedback-privacy">Your vote and this page’s name are shared privately via Cloudflare and GitHub. <a href="/privacy/">Privacy details</a></p>';
   root.appendChild(section);
   const status=section.querySelector('[role="status"]'),followup=section.querySelector('.page-feedback-followup');
   const votes=[...section.querySelectorAll('[data-page-vote]')];

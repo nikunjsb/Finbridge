@@ -383,6 +383,7 @@ export function mountAtlas({states, explainLetter, openCalculator, report}) {
   }
   return {
     open,
+    close:()=>panel.close(),
     setPage(route){
       if(route===current) return;
       current=route;

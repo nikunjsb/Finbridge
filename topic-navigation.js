@@ -1,7 +1,7 @@
 import { countrySections, countries, countryPage, countryHref, india, tabsForCountry } from './country-data.js?v=d99b1afd0346';
-import { detailTopics } from './country-context.js?v=79ccb08acd45';
-import { portalTopics } from './portal.js?v=702c98a64fb8';
-import { topics as publicPages } from './topic-pages.js?v=9656146acca9';
+import { detailTopics } from './country-context.js?v=ab9847c98c4e';
+import { portalTopics } from './portal.js?v=2d9a75d3018a';
+import { topics as publicPages } from './topic-pages.js?v=df463fae3cb6';
 
 const escapeHTML = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const home = topic => 'topic/' + topic.id;
@@ -10,7 +10,7 @@ const pagesByPath = new Map(publicPages.map(([path, route]) => [path + '/', rout
 pagesByPath.set('tools/german-net-salary-calculator/', 'salary');
 
 // The same page can be a tab in more than one section. Keep its entry point
-// in the fragment so reload, history and opening a link in a new tab agree.
+// in the internal route. Browser links expose the page’s canonical path.
 // Existing unscoped bookmarks and public guide paths still resolve normally.
 export function readTopicRoute(raw) {
   const match = /^topic\/([^/]+)\/(.+)$/.exec(raw);
@@ -57,7 +57,7 @@ export function navigationFor(route, { section, sections = [], articles = [], pa
   return { topic, tabs, active: active[0], exact: Boolean(exact || (selectedCountry && country && countrySections.some(([, ,r])=>r===route))), country };
 }
 
-function countryPicker(country, index, compact = false) {
+function countryPicker(country, index, navigate, compact = false) {
   const select = document.createElement('select');
   select.className = 'abroad-picker';
   select.setAttribute('aria-label', 'Country paired with Germany');
@@ -65,7 +65,7 @@ function countryPicker(country, index, compact = false) {
     select.add(new Option(compact ? option.short || option.name : option.name,
       countryHref(option, index), false, option.slug === country.slug));
   }
-  select.onchange = () => location.assign(new URL(select.value, document.baseURI));
+  select.onchange = () => navigate(select.value.slice(1));
   return select;
 }
 
@@ -92,7 +92,7 @@ const internalLink = 'a[href]:not([download]):not([target])';
 export function watchTopicLinks(root, sections) {
   function prepare(event) {
     const link = event.target.closest(internalLink);
-    if (!link || link.closest('#atlasTopicNav,.atlas-page-end')) return;
+    if (!link || link.dataset.route || link.closest('#atlasTopicNav,.atlas-page-end')) return;
     const topic = topicById(root.querySelector('#atlasTopicNav')?.dataset.section);
     if (topic) scopeLink(link, topic, sections);
   }
@@ -111,7 +111,7 @@ function alignIntro(root, topic) {
   label.classList.add('atlas-page-label');
 }
 
-export function renderTopicNavigation(route, { section, sections, articles, startPages, previous, selectedCountry }) {
+export function renderTopicNavigation(route, { section, sections, articles, startPages, previous, selectedCountry, navigate }) {
   const [page, id] = route.split('/');
   const root = document.getElementById('content');
   const currentTitle = (selectedCountry && root.querySelector('h1')?.textContent) || startPages.get(route) || root.querySelector('h1')?.textContent || startPages.get(page) || 'Overview';
@@ -129,10 +129,11 @@ export function renderTopicNavigation(route, { section, sections, articles, star
   }
   // The drawer's page list is a separate navigation level, not a sidebar item.
   for (const anchor of document.querySelectorAll('#navigation a.navitem')) {
-    if (anchor.hash === '#topic/crossborder') anchor.dataset.section = 'crossborder';
+    const destination = anchor.dataset.route || anchor.hash.slice(1);
+    if (destination === 'topic/crossborder') anchor.dataset.section = 'crossborder';
     const countryLink = anchor.dataset.section === 'crossborder';
     if (countryLink && nav?.country) anchor.setAttribute('href', countryHref(nav.country));
-    const selected = countryLink ? topic?.id === 'crossborder' : anchor.hash === '#' + sidebarRoute;
+    const selected = countryLink ? topic?.id === 'crossborder' : destination === sidebarRoute;
     anchor.classList.toggle('active', selected);
     if (selected) anchor.setAttribute('aria-current', (nav?.tabs[0][0] || sidebarRoute) === route ? 'page' : 'location');
     else anchor.removeAttribute('aria-current');
@@ -164,13 +165,13 @@ export function renderTopicNavigation(route, { section, sections, articles, star
       escapeHTML(topic.short) + '</span><select aria-label="Pages in ' + label + '">' +
       '<option hidden disabled value=""' + (exact ? '' : ' selected') + '>Choose a page</option>' + options + '</select></label>';
     const select = header.querySelector('select');
-    select.onchange = () => location.assign(new URL(href(select.value), document.baseURI));
+    select.onchange = () => navigate(href(select.value).slice(1));
     if (country) {
       header.classList.add('abroad-nav');
-      header.querySelector('.atlas-mobile-pages').before(countryPicker(country, index, true));
+      header.querySelector('.atlas-mobile-pages').before(countryPicker(country, index, navigate, true));
       const mobile = document.createElement('span');
       mobile.textContent = 'Germany ↔ ' + (country.short || country.name);
-      breadcrumb.replaceChildren(mobile, countryPicker(country, index));
+      breadcrumb.replaceChildren(mobile, countryPicker(country, index, navigate));
     } else if (page !== 'topic') {
       const current = document.createElement('span');
       if (exact) current.className = 'atlas-breadcrumb-tab';

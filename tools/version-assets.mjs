@@ -1,8 +1,9 @@
 import { validateNews, checkRelease } from './news-validation.mjs';
 import { withNewsSchema } from './news-schema.mjs';
-import { isCurrentNews, reviewNotice, renderNewsReview, editorialNote, renderNews } from '../news-reader.js';
+import { isCurrentNews, reviewNotice, renderNewsReview, editorialNote } from '../news-reader.js';
 import { filingReminder } from '../year-change.js';
-import { topics } from '../topic-pages.js';
+import { catalogue, pageContent } from '../app.js';
+import { staticLinks } from '../page-navigation.js';
 import { applySecurityPolicy, CSP_META, contentSecurityPolicy, reviewPolicy } from './security-policy.mjs';
 import { withSocialMetadata, stripSocialMetadata, makeLlmsTxt, articleImagePath } from './social-metadata.mjs';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -40,23 +41,11 @@ if (!index.includes('<code id="fbBuildVersion">' + buildVersion + '</code>')) {
   index = index.replace(/Website (?:build|last updated): [^·]+ · version/, 'Website last updated: <time datetime="' + now.toISOString() + '">' + date + ' (Berlin time)</time> · version');
 }
 index = index.replace(/(src="\.\/app\.js)\?v=[^"]+/, '$1?v=' + appVersion).replace(/(href="\.\/styles\.css)\?v=[^"]+/, '$1?v=' + cssVersion).replace(/(<code id="fbBuildVersion">)[^<]*(<\/code>)/, '$1' + buildVersion + '$2');
-pending.set(indexPath, withSocialMetadata(index, root));
-// Each generated page supplies its own canonical URL.
-const updated = index.match(/Website last updated: <time[^>]*>[^<]+<\/time>/)[0];
-const homeCanonical = '<link rel="canonical" href="https://atlas-everyday.com/"/>';
-if (!index.includes(homeCanonical)) throw new Error('Missing homepage canonical URL');
-const pageTemplate = index.replace(homeCanonical, '');
-// Build the calculator entry from the shared shell so navigation and asset versions stay in sync.
-const salaryPath = resolve(root, 'tools/german-net-salary-calculator/index.html');
-const salaryTitle = 'German Net Salary Calculator | AtlasEveryday';
-const salaryDescription = 'Estimate monthly take-home pay in Germany using gross salary, tax class, federal state and insurance contributions.';
-const salaryIndex = pageTemplate
-  .replace(CSP_META, CSP_META + '<base href="../../"/><link rel="canonical" href="https://atlas-everyday.com/tools/german-net-salary-calculator/"/>')
-  .replace(/<title>.*?<\/title>/, '<title>' + salaryTitle + '</title>')
-  .replace(/(<meta name="description" content=")[^"]*/, '$1' + salaryDescription)
-  .replace('<body>', '<body data-page="salary">')
-  .replace('id="content" tabindex="-1"></div>', 'id="content" tabindex="-1"><h1>German net salary calculator</h1><p>' + salaryDescription + '</p><noscript>Enable JavaScript to calculate your estimate.</noscript></div>');
-pending.set(salaryPath, withSocialMetadata(salaryIndex, root));
+// Keep one reusable shell. Drop the previous pre-render before regenerating it.
+const contentSlot = '<div class="content" id="content" tabindex="-1">';
+const shell = index.replace(/(<div class="content" id="content" tabindex="-1">)[\s\S]*?<\/div><footer><nav aria-label="Guides and news">/, '$1</div><footer><nav aria-label="Guides and news">');
+if(!shell.includes(contentSlot+'</div><footer>'))throw Error('Missing page content slot');
+const updated = shell.match(/Website last updated: <time[^>]*>[^<]+<\/time>/)[0];
 const stories = JSON.parse(readFileSync(resolve(root,'app.js'),'utf8').match(/const expatNews=(\[[\s\S]*?\n\]);/)[1]);
 // Produce headline-specific cards on normal builds when Python + Pillow are available.
 validateNews(stories);
@@ -69,12 +58,13 @@ if (!process.argv.includes('--check') && stories.some(s => !existsSync(resolve(r
   else process.stdout.write(cards.stdout);
 }
 const escape = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
-const pages = [...topics, ...stories.map(s => ['news/'+s.id,'news/'+s.id,s.title,s.summary,
-  renderNews(stories, undefined, s.id)])];
-const urls = ['','tools/german-net-salary-calculator/'];
-for(const [path,route,title,description,body] of pages){
-  const url='https://atlas-everyday.com/'+path+'/';
-  let content=body || '<h1>'+escape(title)+'</h1><p>'+escape(description)+'</p>';
+const urls = [];
+for(const page of catalogue.pages){
+  const {href,route,title,description,body,indexable}=page;
+  const path=href.slice(1,-1);
+  const url='https://atlas-everyday.com'+href;
+  const story=stories.find(s=>route==='news/'+s.id);
+  let content=body || pageContent(route).content;
   const introductions = {
     taxguide: 'Gather your wage tax certificate, work expenses and reimbursement records. Group receipts by tax year and separate private costs from work use.',
     'taxplan/prepare': 'Choose the income year first. Use the German labels to match your wage statement to Anlage N and check prefilled amounts before submitting.',
@@ -89,15 +79,29 @@ for(const [path,route,title,description,body] of pages){
   }
   if(route==='news') {
     const headlines = stories.filter(isCurrentNews).map(s=>'<li><a href="news/'+s.id+'/">'+escape(s.title)+'</a>'+reviewNotice(s,true)+'</li>').join('');
-    content = '<h1>Germany Expat Updates</h1>' + renderNewsReview(undefined, stories.filter(isCurrentNews)) + '<p class="news-site-updated">' + updated + '</p>' + '<p>' + escape(description) + '</p><ul>' + headlines + '</ul>' + editorialNote();
+    content = '<h1>Germany Expat Updates</h1>' + renderNewsReview(undefined, stories.filter(isCurrentNews)) + '<p class="news-site-updated">' + updated + '</p>' + '<p>' + escape(description) + '</p><p><a href="/news-archive/">Browse the archive</a></p><ul>' + headlines + '</ul>' + editorialNote();
   }
-  const pageHTML = pageTemplate.replace(CSP_META,CSP_META+'<base href="'+ '../'.repeat(path.split('/').length)+'"/><link rel="canonical" href="'+url+'"/>').replace(/<title>.*?<\/title>/,()=>'<title>'+escape(title)+' | AtlasEveryday</title>').replace(/(<meta name="description" content=")[^"]*/,(_,prefix)=>prefix+escape(description)).replace('<body>','<body data-page="'+route+'">').replace('id="content" tabindex="-1"></div>',()=>'id="content" tabindex="-1">'+content+'</div>');
-  const story = stories.find(s => path === 'news/'+s.id);
-  const shared = withSocialMetadata(pageHTML, root, story);
-  pending.set(resolve(root,path,'index.html'),story ? withNewsSchema(shared, story) : shared);
-  urls.push(path+'/');
+  // The static snapshot must neither submit personal data nor depend on a
+  // visitor's storage. The interactive render replaces it with live controls.
+  if(/<(input|select|textarea|button)\b/.test(content)){
+    content=content.replace(/<(input|select|textarea|button)\b(?![^>]*\sdisabled\b)/g,'<$1 disabled')+
+      '<noscript><p>Enable JavaScript to use interactive controls and calculations.</p></noscript>';
+  }
+  const base=path?'<base href="'+ '../'.repeat(path.split('/').length)+'"/>':'';
+  const pageHTML=shell.replace(CSP_META,CSP_META+base+(!indexable?'<meta name="robots" content="noindex">':''))
+    .replace(/<link rel="canonical" href="[^"]+"\/>/,'<link rel="canonical" href="'+url+'"/>')
+    .replace(/<title>.*?<\/title>/,()=>'<title>'+escape(title)+' | AtlasEveryday</title>')
+    .replace(/(<meta name="description" content=")[^"]*/,(_,prefix)=>prefix+escape(description))
+    .replace('<body>',path?'<body data-page="'+escape(route)+'">':'<body>')
+    .replace(contentSlot,()=>contentSlot+staticLinks(content,catalogue));
+  const shared=withSocialMetadata(pageHTML,root,story);
+  pending.set(resolve(root,path,'index.html'),story ? withNewsSchema(shared,story) : shared);
+  if(indexable)urls.push(href.slice(1));
 }
-pending.set(resolve(root,'llms.txt'),makeLlmsTxt(topics, salaryTitle, salaryDescription));
+const curated=catalogue.pages.filter(p=>p.indexable && !['overview','salary'].includes(p.route)
+  && !p.href.startsWith('/news/') && !p.href.startsWith('/glossary/'));
+const salary=catalogue.resolveRoute('salary').page;
+pending.set(resolve(root,'llms.txt'),makeLlmsTxt([...curated,catalogue.resolveRoute('news').page].map(p=>[p.href.slice(1,-1),p.route,p.title,p.description]),salary.title,salary.description));
 pending.set(resolve(root,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(path=>'  <url><loc>https://atlas-everyday.com/'+path+'</loc></url>').join('\n')+'\n</urlset>\n');
 
 // Publish the same early policy on standalone pages without changing their content.

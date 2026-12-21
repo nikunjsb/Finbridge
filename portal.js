@@ -1,5 +1,5 @@
 import { india, tabsForCountry } from './country-data.js?v=d99b1afd0346';
-import { countryIntro, countryLinks } from './country-guides.js?v=0a066460679a';
+import { countryIntro, countryLinks } from './country-guides.js?v=4032d6c2d86a';
 import { newsArt } from './illustrations.js?v=bda5255e7126';
 import { isCurrentNews, newsArtKind } from './news-reader.js?v=2b844d6fc4fa';
 // Editorial navigation over the existing guides and tools. No additional tracking or services.

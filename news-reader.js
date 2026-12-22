@@ -30,7 +30,7 @@ function date(value) {
 }
 // Record the actual end of the editorial check, including a check that could not finish verification.
 const newsReview = {
-  "checkedAt": "2026-12-22T14:00:45.354Z",
+  "checkedAt": "2026-12-22T20:08:47.827Z",
   "outcome": "incomplete",
   "lastCompletedDate": "2026-12-19",
   "previousAttempt": {
@@ -76,9 +76,9 @@ const topicOf = item => item.topic || (item.category === 'Insurance' ? 'Healthca
 export const isCurrentNews = item => !item.supersededBy && !item.archived;
 const statusGroups = new Map();
 for (const [group, statuses] of Object.entries({
-  'Approved or scheduled': ['Approved','Bundestag and Bundesrat approved','Scheduled','Official schedule','Upgrade deadline','Law published','Law in force — implementation scheduled','Regional agreements reached','Commitments accepted — compliance monitored'],
-  'Pending or proposed': ['Under discussion','In mediation','Bundestag approved — not yet in effect','Bundestag approved — further steps pending','Recommendations under review','Provisional agreement','Direction issued · implementation pending','Political agreement — formal adoption pending','Cabinet-approved draft','Cabinet decision','Proposed reform','Proposed pilot','Transition announced; reform pending'],
-  'Planned or announced': ['Announced','Launch planned','Operator plan announced','RBI announcement'],
+  'Approved or scheduled': ['Approved','Approved with amendments','Bundestag and Bundesrat approved','Scheduled','Official schedule','Upgrade deadline','Law published','Law in force — implementation scheduled','Regional agreements reached','Commitments accepted — compliance monitored'],
+  'Pending or proposed': ['Under discussion','Reported','Political agreement announced','In mediation','Bundestag approved — not yet in effect','Bundestag approved — further steps pending','Recommendations under review','Provisional agreement','Direction issued · implementation pending','Political agreement — formal adoption pending','Cabinet-approved draft','Cabinet decision','Proposed reform','Proposed pilot','Transition announced; reform pending'],
+  'Planned or announced': ['Announced','Direction issued','Launch planned','Operator plan announced','RBI announcement'],
   'In force or available': ['Available now','In force','In effect','In force in stages','In force — government clarification'],
   'Guidance and reminders': ['Official guidance','Current travel reminder'],
   'Statistics and results': ['Official statistics','State parliament elected']
@@ -101,20 +101,11 @@ function comparison(item) {
 }
 
 // Review flags do not change the underlying edition or its verification date.
-const corrections = new Map([
-  ['eu-digital-social-security-pass-2026','The two negotiating decisions are attributed to the same body below. Check the ministry notice for the separate decisions.'],
-  ['electricity-network-subsidy-2027-2029','The reference to a proposed electricity tax cut is outdated. The network subsidy and the electricity tax are separate measures.']
-]);
+const corrections = new Map();
 const followUps = new Map([
-  ['drivingreform2026','Check the amendments required for the implementing regulation before relying on its terms.'],
-  ['tk-2027-contribution-decision','We could not reconfirm the January rate directly with TK. Check your contribution notice before using this figure.'],
-  ['india-messaging-app-sim-binding-december-2026','The reported December deadline could not be verified against a current government notice.'],
-  ['eu-asylum-solidarity-pool-2027','The status below reflects the December agreement. Formal adoption still needs a follow-up check.'],
-  ['bafoeg-reform-2027-proposal','The linked government overview has been revised. Check the latest legislative status before budgeting.'],
-  ['metalelectropay2026','The union has updated its regional list. The date of the earlier update still needs checking.'],
-  ['pensionceiling2027','The linked government page has been revised since the source date shown here.'],
-  ['childcare2026vote','Check for a later mediation outcome before relying on the status shown below.'],
-  ['wallet2027','The launch timetable has been updated. Check the current government guidance before making plans.']
+  ['tk-2027-contribution-decision','The January rate is based on comparison services. We could not verify it directly with TK.'],
+  ['india-messaging-app-sim-binding-december-2026','We could not verify a current implementation deadline for providers.'],
+  ['eu-asylum-solidarity-pool-2027','The Council agenda lists formal adoption. We could not confirm the outcome in the published documents we reviewed.']
 ]);
 export function reviewNotice(item, short=false) {
   const message = corrections.get(item.id) || followUps.get(item.id);

@@ -5,7 +5,7 @@ import { countries, countrySections, tabsForCountry } from './country-data.js?v=
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
 import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=7c454efe395d';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
-import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=c9487a80e8b7';
+import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=58174af96cda';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=205edaf732fb';
 import { mountCampusFinder } from './student-city-apps.js?v=cfecb1f624d2';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
@@ -13,7 +13,7 @@ import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=ef0e91816472';
 import { yearLink, filingReminder, mountYearGuide, yearGuide, blueCardThresholds } from './year-change.js?v=c6a792161e44';
 import { registrationChecklist } from './topic-pages.js?v=46ccfe48d957';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './news-reader.js?v=5e448b8e35df';
+import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './news-reader.js?v=3423e2564ed4';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=a70c217e378f';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=43cc30afd9cf';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -26,7 +26,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=60c32369964c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=c3c4f03a1211';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=64db33e80c68';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=deeb60b36244';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=b13392136a8e';
 import { calculateExpenseCore } from './expense-rules.js?v=5c52adf4659d';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=c72c1257fa80';
@@ -40,7 +40,7 @@ import { mountAtlas } from './ask-atlas.js?v=c6cf11405a49';
 import { finbridgeInsightsEndpoint } from './insights-config.js?v=24f7c5d71d75';
 
 import { installNavigation } from './page-navigation.js?v=022547095ff0';
-import { makeCatalogue } from './page-catalogue.js?v=79e8058ee7c7';
+import { makeCatalogue } from './page-catalogue.js?v=28d05e5960e2';
 const browser=typeof document!=='undefined';
 const $=(s)=>document.querySelector(s);
 const money=(v)=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(v)||0);
@@ -224,6 +224,61 @@ return title('DISCOVER OPPORTUNITIES','Did you know?','Practical tax, investment
 
 
 const expatNews=[
+  {
+    "id": "ifo-employment-barometer-december-2026",
+    "category": "Employment",
+    "status": "Official statistics",
+    "effective": "December 2026 survey · released 21 December; no rule change",
+    "title": "German hiring outlook weakens as ifo employment barometer falls to 93.4",
+    "summary": "The ifo Institute’s employment barometer fell from 94.7 to 93.4 points in December, the second monthly fall in a row. Employers reported more cautious staffing plans.",
+    "detail": "The survey signals increased pressure on manufacturing, particularly the automotive industry. Electrical equipment makers, engineering offices and legal and tax advisory firms report recruitment intentions. Construction firms’ plans for hiring and reductions are nearly balanced. These results describe intentions, not measured job losses or individual companies’ decisions.",
+    "who": "Jobseekers and employees in Germany, including international professionals.",
+    "action": "Compare current vacancies across sectors. The survey does not introduce changes to employment or residence-permit requirements.",
+    "url": "https://www.ifo.de/en/facts/2026-12-21/companies-germany-plan-more-job-cuts-december-2026",
+    "sourceName": "ifo Institute · December employment barometer",
+    "sourceLanguage": "en",
+    "sourcePublished": "2026-12-21",
+    "route": "#everyday",
+    "moreSources": [
+      {
+        "url": "https://www.tagesschau.de/wirtschaft/konjunktur/ifo-stellenabbau-unternehmen-autobranche-elektroindustrie-100.html",
+        "label": "Tagesschau · employment outlook",
+        "lang": "de"
+      }
+    ],
+    "published": "2026-12-22",
+    "verified": "2026-12-22"
+  },
+  {
+    "id": "railway-ticket-gates-proposal-december-2026",
+    "category": "Transport",
+    "status": "Proposed pilot",
+    "effective": "Proposal reported 20 December 2026 · no start date or locations confirmed",
+    "title": "Transport minister proposes testing ticket gates at selected German railway stations",
+    "summary": "Federal transport minister Steffen Bilger said he wants to test access restrictions at selected stations to assess whether they improve safety. No trial locations or starting date have been announced.",
+    "detail": "In a direct interview updated on 20 December, Bilger described discussions with Deutsche Bahn and noted that station layouts differ, so a universal rollout would be impractical. The proposal does not introduce a national ticket-gate rule. No ministry trial announcement was identified in the sources reviewed.",
+    "who": "Train passengers and commuters in Germany.",
+    "action": "Continue following the existing ticket requirements for your journey. Check transport operator guidance before travelling; do not assume gates are being introduced at your station.",
+    "url": "https://www.t-online.de/nachrichten/deutschland/innenpolitik/id_101583990/deutsche-bahn-verkehrsminister-steffen-bilger-cdu-gibt-probleme-zu.html",
+    "sourceName": "t-online · direct interview with the transport minister",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-20",
+    "route": "#everyday",
+    "moreSources": [
+      {
+        "url": "https://www.deutschlandfunk.de/bundesverkehrsminister-bilger-will-ticketschranken-an-deutsche-bahnhoefen-testen-kritik-von-gruenen-100.html",
+        "label": "Deutschlandfunk · proposed station tests",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.tagesschau.de/inland/gesellschaft/bahn-bilger-ticketschranke-100.html",
+        "label": "Tagesschau · no locations or timeline announced",
+        "lang": "de"
+      }
+    ],
+    "published": "2026-12-22",
+    "verified": "2026-12-22"
+  },
   {
     "id": "barmer-dak-aok-bw-2027",
     "category": "Insurance",

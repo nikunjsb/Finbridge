@@ -98,6 +98,18 @@
       "revision": "9c52b1db7abd8eea99107d23d9e42e8bfa78f97e66c7eb770f295169135c520a",
       "decision": "approved",
       "editor": "Site owner — 2026-12-20 release instruction (date corrections only)"
+    },
+    {
+      "id": "ifo-employment-barometer-december-2026",
+      "revision": "ec1cad440605287bb290051b8e0588b939fef25499027ecee31ed693fafd10c3",
+      "decision": "approved",
+      "editor": "Site owner — 2026-12-22 chat release instruction for the two reviewed topics; independent GitHub review pending"
+    },
+    {
+      "id": "railway-ticket-gates-proposal-december-2026",
+      "revision": "0c94070063e41713b398d9a9768ba72e83c59f2291cb4567a9bc114d1b12bbbd",
+      "decision": "approved",
+      "editor": "Site owner — 2026-12-22 chat release instruction for the two reviewed topics; independent GitHub review pending"
     }
   ]
 }

@@ -25,7 +25,7 @@ export const portalTopics = [
   },
   {
     id: 'living', label: 'Living in Germany', short: 'Living', icon: 'home', tone: 'sand',
-    tabs: [["everyday", "Household"], ["healthaccess", "Doctors"], ["healthcompare", "Insurance"], ["language/courses", "German courses"], ["language/exams", "Exams"], ["guide/everyday-apps", "Useful apps"]],
+    tabs: [["everyday", "Daily life"], ["healthaccess", "Doctors"], ["healthcompare", "Health insurance"], ["language/courses", "German courses"], ["language/exams", "Exams"], ["language", "Glossary"], ["guide/everyday-apps", "Useful apps"]],
     description: 'Housing, healthcare, local services and the language of everyday life.',
     intro: 'Find practical explanations for running a household, understanding German paperwork and finding the right services.',
     start: ['everyday', 'Get the everyday essentials in order', 'Bring housing, contracts, registration, transport and local guidance into one practical starting point.'],
@@ -35,13 +35,13 @@ export const portalTopics = [
       ['language', 'Understand the paperwork', 'Look up German terms and explanations of common administrative phrases.']
     ],
     guides: ['everyday-apps', 'housing', 'driving-licence', 'everyday-insurance', 'household', 'credit', 'scams', 'products'],
-    tools: [['healthcompare', 'Health insurance comparison', 'Compare the available insurer information and contribution scenarios.', 'heart'], ['language', 'Language Bridge', 'Explain terms and common phrases in German letters.', 'language'], ['location', 'Local guidance', 'Choose your country and German federal state.', 'globe']],
+    tools: [['healthcompare', 'Health insurance comparison', 'Compare the available insurer information and contribution scenarios.', 'heart'], ['language', 'German glossary', 'Explain terms and common phrases in German letters.', 'language'], ['location', 'Local guidance', 'Choose your country and German federal state.', 'globe']],
     sources: [['Federal Ministry of Health', 'https://www.bundesgesundheitsministerium.de/'], ['Verbraucherzentrale: consumer information', 'https://www.verbraucherzentrale.de/']],
     keywords: 'living germany everyday housing rent doctor healthcare insurance transport language letters contracts'
   },
   {
     id: 'money', label: 'Finance & work', short: 'Finance & work', icon: 'wallet', tone: 'blue',
-    tabs: [["salary", "Net salary"], ["taxclasses", "Tax classes"], ["guide/salary", "Payslip"], ["taxplan/prepare", "Filing taxes"], ["budget", "Budget"]],
+    tabs: [["salary", "Net salary"], ["taxclasses", "Tax classes"], ["guide/salary", "Payslip"], ["taxplan/prepare", "ELSTER help"], ["budget", "Budget"]],
     description: 'Make sense of your payslip, tax preparation, spending and savings.',
     intro: 'Understand the paperwork first, use a relevant calculator, then keep the evidence you need for payroll or a tax adviser.',
     start: ['moneycheck', 'Find your next three money actions', 'Use the existing sixteen-point self-check to decide what deserves attention next.'],
@@ -57,7 +57,7 @@ export const portalTopics = [
   },
   {
     id: 'family', label: 'Study & family', short: 'Study & family', icon: 'family', tone: 'rose',
-    tabs: [["journey/newcomer", "Arrival checklist"], ["guide/familytax", "Family tax"], ["guide/benefits", "Benefits"], ["taxplan/cases", "Study & family costs"]],
+    tabs: [["journey/newcomer", "Arrival checklist"], ["guide/familytax", "Family tax"], ["guide/benefits", "Benefits"], ["taxplan/cases", "Study & family tax"]],
     description: 'Student starting points, household decisions and family tax preparation.',
     intro: 'Start with the parts of your situation that matter: studying, moving with family, household income and the records needed for review.',
     start: ['journey/newcomer', 'Choose your arrival situation', 'The arrival checklist includes student and family paths as well as employee steps.'],
@@ -99,7 +99,7 @@ export const portalTopics = [
       ['settings', 'Manage your saved entries', 'Review privacy controls and export a local backup when needed.']
     ],
     guides: ['salary', 'commute', 'moving', 'residency'],
-    tools: [['propertyplan', 'Property purchase planner', 'Cash needs, mortgage repayments, rental-tax scenarios and downside cases.', 'home'], ['salary', 'Monthly take-home pay', 'Regular 2026 employee payslip estimates.', 'wallet'], ['taxclasses', 'Tax classes & salary', 'Supported household withholding comparisons.', 'family'], ['tax', 'Tax expense workspace', 'Commuting, home office and work-expense candidates.', 'receipt'], ['doublehousehold', 'Double-household costs', 'A bounded worksheet for eligible cost components.', 'home'], ['invest', 'Investment & savings planner', 'Goals, growth assumptions, fees, inflation and saved comparisons.', 'chart'], ['budget', 'Budget & goals', 'Monthly planning and local transaction records.', 'wallet'], ['taxplan/export', 'Adviser preparation pack', 'Year-filtered text, CSV and print exports.', 'folder']],
+    tools: [['propertyplan', 'Property purchase planner', 'Cash needs, mortgage repayments, rental-tax scenarios and downside cases.', 'home'], ['salary', 'Monthly take-home pay', 'Compare take-home pay for 2026 and provisional 2027 payroll.', 'wallet'], ['taxclasses', 'Tax classes & salary', 'Supported household withholding comparisons.', 'family'], ['tax', 'Tax expense workspace', 'Commuting, home office and work-expense candidates.', 'receipt'], ['doublehousehold', 'Double-household costs', 'A bounded worksheet for eligible cost components.', 'home'], ['invest', 'Investment & savings planner', 'Goals, growth assumptions, fees, inflation and saved comparisons.', 'chart'], ['budget', 'Budget & goals', 'Monthly planning and local transaction records.', 'wallet'], ['taxplan/export', 'Adviser preparation pack', 'Year-filtered text, CSV and print exports.', 'folder']],
     sources: [['German Income Tax Act', 'https://www.gesetze-im-internet.de/estg/'], ['Federal Ministry of Finance', 'https://www.bundesfinanzministerium.de/']],
     keywords: 'calculators checklists tools salary tax planner budget commute double household adviser export'
   }

@@ -1,3 +1,4 @@
+import { guideSubject } from './guide-subjects.js?v=51c102827e19';
 import { india, tabsForCountry } from './country-data.js?v=d99b1afd0346';
 import { countryIntro, countryLinks } from './country-guides.js?v=7c454efe395d';
 import { newsArt } from './illustrations.js?v=bda5255e7126';
@@ -115,8 +116,8 @@ export function portalTopicCards(icons) {
 
 function guideCards(ids, articles, icons) {
   return '<div class="atlas-guide-grid">' + ids.map(id => articles.find(article => article.id === id)).filter(Boolean).map(article => {
-    const topic = portalTopics.find(item => item.guides.includes(article.id)) || portalTopics[2];
-    return '<a class="atlas-guide-card" href="#guide/' + esc(article.id) + '"><div class="atlas-guide-art atlas-tone-' + topic.tone + '" aria-hidden="true">' + icons(topic.icon) + '<span>' + esc(article.cat) + '</span></div><div class="atlas-guide-copy"><h3>' + esc(article.name) + '</h3><p>' + esc(article.summary) + '</p><span class="atlas-text-link">Read the guide ' + arrow + '</span></div></a>';
+    const subject = guideSubject(article.id) || { label: article.cat, icon: 'book', tone: 'sage' };
+    return '<a class="atlas-guide-card" href="#guide/' + esc(article.id) + '"><div class="atlas-guide-art atlas-tone-' + subject.tone + '">' + icons(subject.icon) + '<span>' + esc(subject.label) + '</span></div><div class="atlas-guide-copy"><h3>' + esc(article.name) + '</h3><p>' + esc(article.summary) + '</p><span class="atlas-text-link">Read the guide ' + arrow + '</span></div></a>';
   }).join('') + '</div>';
 }
 

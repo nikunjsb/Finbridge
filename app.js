@@ -6,7 +6,7 @@ import { countries, countrySections, tabsForCountry } from './country-data.js?v=
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
 import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=7c454efe395d';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
-import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=014e5229dbe5';
+import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=1f75bc9f597d';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=205edaf732fb';
 import { mountCampusFinder } from './student-city-apps.js?v=cfecb1f624d2';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
@@ -14,7 +14,7 @@ import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=ef0e91816472';
 import { yearLink, filingReminder, mountYearGuide, yearGuide, blueCardThresholds } from './year-change.js?v=c6a792161e44';
 import { registrationChecklist } from './topic-pages.js?v=ba1fc8b87157';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './news-reader.js?v=fe3f77b78b27';
+import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './news-reader.js?v=633c8c651229';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=a70c217e378f';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=43cc30afd9cf';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -27,7 +27,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=60c32369964c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=c3c4f03a1211';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=0b6dec6c520d';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=feb206b68136';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=b13392136a8e';
 import { calculateExpenseCore } from './expense-rules.js?v=5c52adf4659d';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=c72c1257fa80';
@@ -41,7 +41,7 @@ import { mountAtlas } from './ask-atlas.js?v=c6cf11405a49';
 import { finbridgeInsightsEndpoint } from './insights-config.js?v=24f7c5d71d75';
 
 import { installNavigation } from './page-navigation.js?v=022547095ff0';
-import { makeCatalogue } from './page-catalogue.js?v=c85c6c9d6434';
+import { makeCatalogue } from './page-catalogue.js?v=01fe6f2d5c5f';
 const browser=typeof document!=='undefined';
 const $=(s)=>document.querySelector(s);
 const money=(v)=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(v)||0);
@@ -228,6 +228,77 @@ return title('DISCOVER OPPORTUNITIES','Did you know?','Practical tax, investment
 
 
 const expatNews=[
+  {
+    "id": "rooftop-solar-feed-in-small-systems-2027",
+    "category": "Housing & utilities",
+    "status": "Bundestag and Bundesrat approved",
+    "effective": "Most provisions start on 1 January 2027",
+    "title": "Small rooftop solar systems can still qualify for 20 years of fixed payments",
+    "summary": "Germany’s new energy package keeps a fixed payment option for eligible rooftop solar systems below 20 kW that start operating by the end of 2030.",
+    "detail": "The federal government outlined the rules on 23 December after the Bundestag vote on 10 December and Bundesrat approval on 18 December. The payment covers power sent to the grid. For a household comparing quotes, the amount earned from exporting electricity is separate from the savings on electricity used at home.",
+    "who": "Households considering rooftop solar in Germany.",
+    "action": "Ask the installer to list the system capacity, commissioning date and expected exports separately. A system rated exactly 20 kW falls outside the under-20 kW category.",
+    "url": "https://www.bundesregierung.de/breg-de/suche/eeg-novelle-netzpaket-strom-2448636",
+    "sourceName": "Federal government · Renewable Energy Act and grid package",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-23",
+    "verified": "2026-12-23",
+    "route": "#guide/housing",
+    "published": "2026-12-23",
+    "publishedAt": "2026-12-23T22:04:15.797Z"
+  },
+  {
+    "id": "online-address-registration-january-2027",
+    "category": "Everyday life",
+    "status": "Announced",
+    "effective": "Nationwide rollout planned for January 2027",
+    "title": "Moving within Germany? Check whether you can register your address online",
+    "summary": "Germany plans to make online address registration available nationwide in January. Some municipalities already offer the service.",
+    "detail": "The federal government’s 22 December roundup includes online registration for a new home. The service covers a main or sole residence. Availability in a municipality and eligibility for a particular move are separate questions. Anyone arriving from abroad should check the first-registration instructions for their new city.",
+    "who": "People moving to a new main or sole residence in Germany.",
+    "action": "Search your municipality’s website for Elektronische Wohnsitzanmeldung. Check the identification requirements and keep any existing appointment until you know you can complete your registration online.",
+    "url": "https://www.bundesregierung.de/breg-de/aktuelles/gesetzliche-neuregelungen-2027-2467604",
+    "sourceName": "Federal government · January changes",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-22",
+    "moreSources": [
+      {
+        "url": "https://www.bundesregierung.de/breg-de/aktuelles/digitale-wohnsitz-anmeldung-2459770",
+        "label": "Federal government · electronic address registration",
+        "lang": "de"
+      }
+    ],
+    "verified": "2026-12-23",
+    "route": "#journey/newcomer",
+    "published": "2026-12-23",
+    "publishedAt": "2026-12-23T22:04:15.797Z"
+  },
+  {
+    "id": "respiratory-infections-germany-europe-week-50-2026",
+    "category": "Healthcare",
+    "status": "Official statistics",
+    "effective": "Surveillance week of 7–13 December 2026",
+    "title": "Germany recorded a rise in reported COVID-19 cases in early December",
+    "summary": "The Robert Koch Institute recorded a marked increase in COVID-19 notifications in Germany during 7–13 December compared with the previous week. European surveillance showed different trends across countries.",
+    "detail": "The RKI detected SARS-CoV-2 in 14% of 198 samples submitted through its monitoring network. That percentage describes the samples tested. It cannot tell us how many people in Germany had COVID-19. In its 21 December report for the same week, ECDC described elevated SARS-CoV-2 activity across the EU and EEA and rising influenza activity in most countries.",
+    "who": "Readers comparing German and European respiratory infection reports.",
+    "action": "Check the reporting week when comparing updates. These figures cover 7–13 December and cannot describe conditions over Christmas.",
+    "url": "https://www.ecdc.europa.eu/en/public-health-events/2023-irv-00007/2026-12-21",
+    "sourceName": "ECDC · EU/EEA respiratory surveillance, week 50",
+    "sourceLanguage": "en",
+    "sourcePublished": "2026-12-21",
+    "moreSources": [
+      {
+        "url": "https://edoc.rki.de/items/647aab7f-df11-4bb4-9315-53c31957d2f8",
+        "label": "Robert Koch Institute · Germany, week 50, 17 December",
+        "lang": "de"
+      }
+    ],
+    "verified": "2026-12-23",
+    "route": "#healthaccess",
+    "published": "2026-12-23",
+    "publishedAt": "2026-12-23T22:04:15.797Z"
+  },
   {
     "id": "ifo-employment-barometer-december-2026",
     "category": "Employment",
@@ -420,10 +491,10 @@ const expatNews=[
     "id": "eu-digital-social-security-pass-2026",
     "category": "Employment",
     "status": "Under discussion",
-    "effective": "Negotiations with European Parliament pending",
+    "effective": "Council positions agreed on 7 and 16 December 2026",
     "title": "EU advances digital social security documents for cross-border workers",
-    "summary": "European labour ministers agreed on a negotiating position for the European Social Security Pass (ESSPASS) and EU labour authority reforms.",
-    "detail": "The planned system is intended to let people obtain, carry and verify social insurance documents such as the A1 certificate and European Health Insurance Card digitally, using the European Digital Identity Wallet. The German Labour Ministry reported the development on 16 December. Negotiations with the European Parliament are still ahead; an accessible digital certificate is not yet guaranteed.",
+    "summary": "EU ministers agreed their position on the European Social Security Pass on 7 December. On 16 December, the Committee of Permanent Representatives agreed the Council’s negotiating mandate for reforms to the European Labour Authority.",
+    "detail": "The proposed pass would let people carry and verify documents such as the A1 certificate and European Health Insurance Card in the European Digital Identity Wallet. The Council’s position is a step towards negotiations with the European Parliament. It does not make the digital pass available to workers.",
     "who": "Employees temporarily working in another EU country and companies posting staff across borders.",
     "action": "Continue obtaining an A1 certificate where applicable and carrying valid health coverage documentation. Follow official announcements for future digital access.",
     "url": "https://www.bmas.de/DE/Service/Presse/Meldungen/2026/europaeischer-arbeitsmarkt-digitalisierung-und-modernisierung.html",
@@ -433,7 +504,8 @@ const expatNews=[
     "route": "#everyday",
     "published": "2026-12-19",
     "publishedAt": "2026-12-19T19:05:09.000Z",
-    "verified": "2026-12-19"
+    "verified": "2026-12-23",
+    "updatedAt": "2026-12-23T22:04:15.797Z"
   },
   {
     "id": "digital-euro-cash-safeguards-2026",
@@ -588,18 +660,23 @@ const expatNews=[
   {
     "id": "drivingreform2026",
     "category": "Transport",
-    "status": "Approved",
-    "effective": "Most provisions from 1 July 2027",
-    "title": "Driving-school reform clears the Bundesrat’s second vote",
-    "summary": "On 18 December the Bundesrat approved the training regulation that accompanies Germany’s published driving-school reform law. Most provisions of the law start on 1 July 2027.",
-    "who": "Learner drivers and newcomers comparing driving schools",
-    "action": "Ask your Fahrschule which rules apply to your course and request an itemised price estimate.",
-    "url": "https://www.bundesregierung.de/breg-de/aktuelles/kabinett-startet-reform-fahrschulausbildung-2431088",
+    "status": "Approved with amendments",
+    "effective": "Scheduled for 1 July 2027",
+    "title": "Germany’s new driving-school rules are due to start on 1 July 2027",
+    "summary": "On 18 December the Bundesrat approved the driving-school regulation with amendments. The new training rules are scheduled to take effect together on 1 July 2027.",
+    "who": "Learner drivers and newcomers comparing driving schools in Germany.",
+    "action": "Before practising outside lessons, ask your driving school whether your state participates and what permission, supervision and insurance you need.",
+    "url": "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1071/1071-pk.html#top-42",
     "route": "#guide/driving-licence",
-    "sourceName": "Federal Government · Driving-school reform clears the Bundesrat’s second vote",
+    "sourceName": "Bundesrat · December session, item 42",
     "sourceLanguage": "de",
-    "detail": "The reform allows more digital theory teaching and introduces supervised practice under specific conditions. Approval does not give learners permission to practise independently on public roads or guarantee a lower course price.",
+    "detail": "Learners will be able to study theory digitally. A five-year trial would also allow supervised practice with eligible people close to the learner. States can opt out. Learners must first pass the theory test, complete at least six practical training units and meet further conditions.",
     "moreSources": [
+      {
+        "url": "https://www.bundesrat.de/SharedDocs/drucksachen/2026/0301-0400/365-26%28B%29.pdf?__blob=publicationFile&v=1",
+        "label": "Bundesrat · resolution of 18 December (PDF)",
+        "lang": "de"
+      },
       {
         "url": "https://www.bmv.de/SharedDocs/DE/Anlage/Gesetze/Gesetze-21/gesetz-zur-aenderung-des-fahrlehrergesetzes-und-andere-strassenverkehrsrechtlicher-gesetze-bgbl.pdf?__blob=publicationFile",
         "label": "Federal Law Gazette · driving-instructor reform (PDF)",
@@ -607,9 +684,9 @@ const expatNews=[
       }
     ],
     "published": "2026-11-24",
-    "verified": "2026-12-19",
-    "sourcePublished": "2026-12-18",
-    "updatedAt": "2026-12-19T12:14:21.988Z"
+    "verified": "2026-12-23",
+    "sourcePublished": "2026-12-22",
+    "updatedAt": "2026-12-23T22:04:15.797Z"
   },
   {
     "id": "digitalproduct2026",
@@ -728,28 +805,21 @@ const expatNews=[
   {
     "id": "tk-2027-contribution-decision",
     "category": "Insurance",
-    "title": "TK confirms its 2027 additional contribution stays at 2.69%",
-    "summary": "Techniker Krankenkasse confirmed on 18 December that its insurer-specific additional contribution will remain at 2.69%.",
-    "detail": "For someone paying the general 14.6% rate, the combined health insurance rate is 17.29% before the employer share. Your euro deduction may still rise if more earnings fall below the higher ceiling. Long-term care insurance is calculated separately.",
+    "title": "TK confirms its additional contribution will stay at 2.69% in 2027",
+    "summary": "Techniker Krankenkasse’s board voted on 18 December to keep its additional health insurance contribution at 2.69% for 2027. The total general rate stays at 17.29%.",
+    "detail": "For employees on the general rate, the employer and employee each pay half. The 2.69% additional contribution is already included in the 17.29% total. The amount on your payslip also depends on the earnings subject to contributions.",
     "who": "TK members comparing January take-home pay or choosing a statutory health insurer.",
-    "action": "If you are insured with TK, use 2.69 in the additional rate field when comparing salaries. Check the insurer name before using this figure.",
+    "action": "When checking your January payslip, compare the health insurance deduction with your share of the total rate. In a calculator that asks only for the additional contribution, enter 2.69%.",
     "status": "Approved",
-    "effective": "1 January 2027",
+    "effective": "2027 contribution year",
     "url": "https://www.tk.de/presse/themen/gesundheitssystem/selbstverwaltung/zusatzbeitrag-2027-stabil-2231500",
-    "sourceName": "Techniker Krankenkasse",
+    "sourceName": "Techniker Krankenkasse · board decision",
     "sourceLanguage": "de",
     "route": "#salary",
     "published": "2026-12-14",
     "publishedAt": "2026-12-14T11:23:46.270Z",
-    "verified": "2026-12-18",
-    "updatedAt": "2026-12-18T21:33:55.216Z",
-    "moreSources": [
-      {
-        "url": "https://www.tk.de/presse/themen/gesundheitssystem/selbstverwaltung/zusatzbeitrag-2027-2229450",
-        "label": "Techniker Krankenkasse · 2027 contribution proposal",
-        "lang": "de"
-      }
-    ],
+    "verified": "2026-12-23",
+    "updatedAt": "2026-12-23T22:04:15.797Z",
     "sourcePublished": "2026-12-18"
   },
   {
@@ -1416,28 +1486,22 @@ const expatNews=[
   {
     "id": "india-messaging-app-sim-binding-december-2026",
     "category": "India connectivity",
-    "status": "Direction issued · implementation pending",
-    "effective": "31 December 2026 reported platform deadline",
-    "title": "India’s SIM-linking direction for messaging apps has a platform deadline",
-    "summary": "India directed covered messaging services to keep an account linked to the active Indian SIM used to register it. WhatsApp has raised concerns about implementation.",
-    "detail": "Reuters reported on 2 December that the implementation deadline for platforms is 31 December. The deadline concerns providers. It does not require every individual user to re-register by that date. Effects on users abroad depend on how providers implement the direction.",
+    "status": "Direction issued",
+    "effective": "From 1 January 2027",
+    "title": "What India’s SIM-linking direction means for messaging apps using Indian numbers",
+    "summary": "India’s Department of Telecommunications has instructed covered messaging providers to link new accounts to the registered SIM from 1 January 2027. For existing accounts, providers should first try an automatic check.",
+    "detail": "If you use an Indian number in Germany, a dual-SIM phone or a missing registered SIM may trigger an in-app prompt. Providers should offer help before gradually restricting access or logging an account out. A linked desktop or laptop can still use the web version without its own SIM.",
     "who": "Residents of Germany who use WhatsApp or another covered service with an Indian number.",
-    "action": "Check that you still control the registered number and can receive messages from your provider. Follow updates in the official app before changing your account.",
-    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2197146&lang=1&reg=6",
-    "sourceName": "Indian Department of Telecommunications",
-    "sourcePublished": "2025-12-01",
+    "action": "Keep the SIM for your registered number available and follow instructions inside the app. Existing users do not all have to register again on 1 January.",
+    "url": "https://www.dot.gov.in/static/uploads/2026/12/e65fb79e433a534949325d3e903fa38a.pdf",
+    "sourceName": "India’s Ministry of Communications · implementation notice (PDF)",
+    "sourcePublished": "2026-12-12",
     "route": "#everyday",
     "sourceLanguage": "en",
-    "moreSources": [
-      {
-        "label": "Reuters · implementation update",
-        "url": "https://www.reuters.com/legal/litigation/whatsapp-resists-indias-sim-card-rule-messaging-apps-latest-regulatory-spat-2026-12-02/",
-        "lang": "en"
-      }
-    ],
     "published": "2026-12-10",
     "publishedAt": "2026-12-10T08:52:10.000Z",
-    "verified": "2026-12-10"
+    "verified": "2026-12-23",
+    "updatedAt": "2026-12-23T22:04:15.797Z"
   },
   {
     "id": "saxony-anhalt-siegmund-elected-2026",
@@ -1483,22 +1547,29 @@ const expatNews=[
   {
     "id": "electricity-network-subsidy-2027-2029",
     "category": "Housing & utilities",
-    "status": "Bundestag and Bundesrat approved",
-    "effective": "2027–2029",
-    "title": "Germany approves €5.525 billion a year to ease electricity network costs",
-    "summary": "Federal support for electricity network charges will continue from 2027 to 2029. The Bundesrat has approved the relevant rules.",
-    "detail": "The annual subsidy will be €5.525 billion, down from €6.5 billion in 2026. It helps limit network charges, which are one part of your electricity bill. This is separate from the proposed household electricity tax cut.",
+    "status": "In force",
+    "effective": "Rules in force since 3 December 2026 · funding for 2027–2029",
+    "title": "Germany sets aside €5.525 billion a year for electricity network charges",
+    "summary": "Germany will pay transmission grid operators €5.525 billion each year from 2027 through 2029 to limit network charges.",
+    "detail": "The annual subsidy falls from €6.5 billion in 2026. Network charges are one part of your electricity bill. A separate household electricity tax cut for 2027 cleared the Bundesrat on 18 December.",
     "who": "Households and businesses with electricity contracts in Germany.",
     "action": "Compare your provider’s full tariff for 2027, including the price per kWh and standing charge. The subsidy does not guarantee a particular saving for every household.",
     "url": "https://www.bundesregierung.de/breg-de/aktuelles/niedrigere-netzentgelte-2382396",
-    "sourceName": "German federal government · Bundesrat approval",
+    "sourceName": "German federal government · network charges",
     "sourceLanguage": "de",
-    "sourcePublished": "2026-11-30",
+    "sourcePublished": "2026-12-07",
     "route": "#guide/housing",
     "published": "2026-12-07",
     "publishedAt": "2026-12-07T14:26:00.000Z",
-    "verified": "2026-12-07",
-    "updatedAt": "2026-12-07T14:38:36.079Z"
+    "verified": "2026-12-23",
+    "updatedAt": "2026-12-23T22:04:15.797Z",
+    "moreSources": [
+      {
+        "url": "https://www.bundesregierung.de/breg-de/bundesregierung/bundeskanzleramt/stromsteuer-spritpreisdeckel-2461514",
+        "label": "German federal government · household electricity tax",
+        "lang": "de"
+      }
+    ]
   },
   {
     "id": "electric-vehicle-tax-exemption-clarification",
@@ -1530,22 +1601,29 @@ const expatNews=[
   {
     "id": "eu-asylum-solidarity-pool-2027",
     "category": "Immigration",
-    "status": "Political agreement — formal adoption pending",
-    "effective": "2027 solidarity pool; formal decisions expected later in December 2026",
-    "title": "EU reaches political agreement on sharing asylum responsibilities in 2027",
-    "summary": "On 3 December, EU ministers agreed on how member states should support one another in managing asylum applications in 2027. Formal adoption is still pending.",
-    "detail": "The EU-wide reference level is 30,000 asylum-seeker relocations, equivalent to €600 million in financial contributions. Countries can contribute through relocations, funding or practical assistance. Germany is among the countries eligible for priority support because of potential migration pressure. The Council expects formal adoption later in December.",
+    "status": "Political agreement announced",
+    "effective": "Agreement reached 3 December 2026 for 2027",
+    "title": "EU ministers agree on a 2027 asylum solidarity pool",
+    "summary": "EU ministers agreed on a framework for countries to share responsibility for asylum applications in 2027. The Council listed formal adoption on its agenda for 15 December.",
+    "detail": "The EU-wide reference level is 30,000 relocations or €600 million in financial contributions. Countries can offer relocations, funding or practical support. Germany is among the countries eligible for priority assistance because of potential migration pressure.",
     "who": "People affected by asylum procedures and readers following EU migration policy.",
-    "action": "This agreement does not itself change regular work visa, EU Blue Card or citizenship eligibility. Continue to follow the requirements for your own residence category.",
-    "url": "https://www.consilium.europa.eu/de/press/press-releases/2026/12/03/pact-on-migration-and-asylum-council-agrees-on-solidarity-contributions-for-2027/",
+    "action": "Follow the rules for your own residence category. This agreement does not set work visa, EU Blue Card or citizenship requirements.",
+    "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/03/pact-on-migration-and-asylum-council-agrees-on-solidarity-contributions-for-2027/",
     "sourceName": "Council of the European Union",
-    "sourceLanguage": "de",
+    "sourceLanguage": "en",
     "sourcePublished": "2026-12-03",
     "route": "#immigration",
     "published": "2026-12-07",
     "publishedAt": "2026-12-07T14:26:00.000Z",
-    "verified": "2026-12-07",
-    "updatedAt": "2026-12-07T14:38:36.079Z"
+    "verified": "2026-12-23",
+    "updatedAt": "2026-12-23T22:04:15.797Z",
+    "moreSources": [
+      {
+        "url": "https://data.consilium.europa.eu/doc/document/ST-16923-2026-INIT/en/pdf",
+        "label": "Council of the EU · 15 December agenda, item 9 (PDF)",
+        "lang": "en"
+      }
+    ]
   },
   {
     "id": "healthcare-bureaucracy-reform-december-2026",
@@ -1619,27 +1697,27 @@ const expatNews=[
     "category": "Education",
     "status": "Proposed reform",
     "effective": "Summer semester 2027 and winter semester 2027/28 proposed",
-    "title": "BAföG student funding: higher housing and basic allowances proposed for 2027",
-    "summary": "Germany plans to raise the monthly housing allowance for eligible students living away from their parents from €380 to €440, starting in summer semester 2027.",
-    "detail": "The draft also proposes increasing the monthly basic student allowance from €475 to €503 in winter semester 2027/28. BAföG is state-funded educational assistance. Eligibility still depends on personal circumstances, including residence status for international students. The increases are not yet law.",
+    "title": "BAföG proposal would raise student housing support to €440 in 2027",
+    "summary": "Under the government proposal, the monthly housing allowance for eligible students living away from their parents would rise from €380 to €440 in the summer semester of 2027.",
+    "detail": "The basic monthly allowance would rise from €475 to €503 in the winter semester of 2027/28. BAföG is Germany’s student financial aid programme. Eligibility depends on personal circumstances, including residence status for international students.",
     "who": "Students and prospective applicants who may qualify for BAföG.",
     "action": "Ask your local BAföG office whether you qualify. Use the current confirmed rates when planning your budget.",
     "url": "https://www.bundesregierung.de/breg-de/service/fragen-und-antworten/entlastungen-fuer-deutschland-2386028",
-    "sourceName": "German federal government · 3 December relief overview",
+    "sourceName": "German federal government · relief measures",
     "sourceLanguage": "de",
-    "sourcePublished": "2026-12-03",
+    "sourcePublished": "2026-12-18",
     "route": "#journey/newcomer",
     "moreSources": [
       {
-        "url": "https://www.bundestag.de/ausschuesse/forschung/sitzungen/1231314-1231314",
-        "label": "Bundestag · November committee hearing",
+        "url": "https://www.bundesregierung.de/breg-de/aktuelles/faq-bafoeg-reform-2436150",
+        "label": "German federal government · proposed BAföG changes",
         "lang": "de"
       }
     ],
     "published": "2026-12-07",
     "publishedAt": "2026-12-07T13:48:38.000Z",
-    "verified": "2026-12-07",
-    "updatedAt": "2026-12-07T14:38:36.079Z"
+    "verified": "2026-12-23",
+    "updatedAt": "2026-12-23T22:04:15.797Z"
   },
   {
     "id": "urgent-specialist-pilot",
@@ -1767,27 +1845,20 @@ const expatNews=[
     "id": "metalelectropay2026",
     "category": "Employment",
     "status": "Regional agreements reached",
-    "effective": "Pilot agreement · first pay rise scheduled for May 2027",
-    "title": "More bargaining regions adopt the metal and electrical industry pay deal",
-    "summary": "The pay deal first agreed in Baden-Württemberg and North Rhine-Westphalia has also been adopted in Hesse, Rhineland-Palatinate, Saarland, Bavaria and Thuringia, IG Metall reported on 1 December.",
-    "detail": "The agreement raises collectively agreed pay by 2.0% from May 2027 and a further 2.3% from April 2028. Coverage depends on the regional agreement that applies to your job.",
+    "effective": "Pay rises on 1 May 2027 and 1 April 2028",
+    "title": "All bargaining regions adopt the metal and electrical industry pay deal",
+    "summary": "In its 7 December update, IG Metall confirmed that all bargaining regions had adopted the pilot agreement for Germany’s metal and electrical industry.",
+    "detail": "Covered pay rises by 2.0% from 1 May 2027 and by a further 2.3% from 1 April 2028. Your entitlement depends on the collective agreement that applies to your job.",
     "who": "Employees covered by a relevant metal and electrical industry collective agreement in Germany.",
     "action": "Ask your works council, union or payroll team which regional agreement applies before estimating changes to your gross or take-home pay.",
     "url": "https://www.igmetall.de/tarif/tarifrunden/metall-und-elektro/tarifrunde-metall-und-elektro-2026",
-    "sourceName": "IG Metall · bargaining results by region",
+    "sourceName": "IG Metall · bargaining results updated on 7 December",
     "sourcePublished": "2026-11-26",
     "route": "#salary",
-    "moreSources": [
-      {
-        "url": "https://www.igmetall.de/presse/termine/2026/tarifrunde-metall-und-elektroindustrie-2026",
-        "label": "IG Metall · Regional bargaining calendar",
-        "lang": "de"
-      }
-    ],
     "sourceLanguage": "de",
     "published": "2026-11-28",
-    "verified": "2026-12-02",
-    "updatedAt": "2026-12-02T08:03:15Z"
+    "verified": "2026-12-23",
+    "updatedAt": "2026-12-23T22:04:15.797Z"
   },
   {
     "id": "labourmarket2026nov",
@@ -1827,14 +1898,14 @@ const expatNews=[
     "status": "Approved",
     "effective": "1 January 2027",
     "title": "Germany raises the earnings ceiling for pension contributions in 2027",
-    "summary": "The general statutory pension insurance ceiling rises from €8,450 to €8,850 per month. Across a full year, the ceiling rises from €101,400 to €106,200.",
+    "summary": "The Bundesrat approved the new limits on 20 November. From 1 January 2027 the general statutory pension contribution ceiling rises from €8,450 to €8,850 a month, or from €101,400 to €106,200 a year.",
     "detail": "The ceiling limits the earnings used to calculate contributions. For example, with regular monthly pensionable earnings of €8,700, up to €8,450 counts in 2026 and the full €8,700 falls within the 2027 ceiling. A separate figure, €53,452, is the provisional average earnings level used to calculate pension points for 2027.",
     "who": "Employees paying into Germany’s general statutory pension scheme, especially those earning above the 2026 ceiling.",
     "action": "On your January payslip, look for RV-Brutto, the earnings used for pension insurance. The example assumes regular monthly earnings in one job. Ask payroll about one-off payments or months with partial employment.",
     "url": "https://www.bundesregierung.de/breg-de/aktuelles/beitragsbemessungsgrenzen-2027-2454638",
     "sourceName": "Federal government · 2027 social insurance figures",
     "sourceLanguage": "de",
-    "sourcePublished": "2026-11-20",
+    "sourcePublished": "2026-12-17",
     "route": "#salary",
     "comparison": {
       "caption": "Annual earnings counted for general pension contributions",
@@ -1851,7 +1922,8 @@ const expatNews=[
       ]
     },
     "published": "2026-11-27",
-    "verified": "2026-12-02"
+    "verified": "2026-12-23",
+    "updatedAt": "2026-12-23T22:04:15.797Z"
   },
   {
     "id": "heatingmeters2026",
@@ -1922,35 +1994,56 @@ const expatNews=[
     "category": "Families",
     "status": "In mediation",
     "effective": "20 November 2026 referral",
-    "title": "Childcare reform goes to mediation",
-    "summary": "After the Bundestag vote, the Bundesrat requested substantial revisions. The proposed nationwide changes are still under negotiation.",
-    "who": "Families with children in daycare",
+    "title": "Germany’s childcare reform remains in mediation",
+    "summary": "The Bundesrat referred the childcare bill for mediation on 20 November. The Mediation Committee still listed the case as pending on 23 December.",
+    "who": "Families with children in daycare in Germany.",
     "action": "Follow your local Kita’s current guidance while federal and state representatives negotiate.",
-    "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw47-vermittlungsausschuss-1237464",
+    "url": "https://www.vermittlungsausschuss.de/VA/DE/vermittlungsverfahren/laufend/laufende-node.html",
     "route": "#journey/newcomer",
-    "sourceName": "German Bundestag · mediation referral",
+    "sourceName": "Mediation Committee · pending cases",
     "sourceLanguage": "de",
-    "detail": "The proposal includes checking children’s language and development by their fifth year and offering support afterwards. Mediation gives the federal and state sides an opportunity to agree on revisions. Parents can continue to use the timetable and contacts supplied by their local daycare provider.",
+    "detail": "The proposed changes include checks on children’s language and development and support where needed. Federal and state representatives can negotiate revisions during mediation. The referral itself does not change your local daycare arrangements.",
     "published": "2026-11-13",
-    "verified": "2026-12-02"
+    "verified": "2026-12-23",
+    "moreSources": [
+      {
+        "url": "https://www.vermittlungsausschuss.de/VA/DE/termine/termine-node.html",
+        "label": "Mediation Committee · meeting calendar",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw47-vermittlungsausschuss-1237464",
+        "label": "German Bundestag · mediation referral",
+        "lang": "de"
+      }
+    ],
+    "updatedAt": "2026-12-23T22:04:15.797Z"
   },
   {
     "id": "wallet2027",
     "category": "Everyday life",
     "status": "Launch planned",
-    "effective": "Early January 2027",
-    "title": "Germany plans voluntary digital ID wallet",
-    "summary": "The Bundesrat approved the legal basis for d-you. The government plans a phased launch with participating services.",
-    "who": "Residents using digital identification",
+    "effective": "Launch scheduled for 2 January 2027",
+    "title": "Germany plans to launch its voluntary d-you digital wallet on 2 January",
+    "summary": "Germany’s Digital Identity Act entered into force on 12 December 2026. The government plans to launch its voluntary d-you wallet on 2 January 2027 with 40 partners.",
+    "who": "Residents who want to use digital identification in Germany.",
     "action": "Check which credentials and services are supported at launch. Physical identification remains available.",
     "url": "https://www.bundesregierung.de/breg-de/aktuelles/digitale-brieftasche-2431500",
     "route": "#everyday",
     "sourceName": "Federal government · d-you wallet",
     "sourceLanguage": "de",
-    "detail": "The government plans to start with participating organisations. Age checks and online identification are among the intended uses. Before an appointment, check whether that particular provider accepts the wallet and which document it needs.",
+    "detail": "The wallet is designed for age checks and online identification. Acceptance will depend on each service. Before an appointment, check which forms of identification the provider accepts.",
     "published": "2026-11-24",
-    "verified": "2026-12-02",
-    "sourcePublished": "2026-11-20"
+    "verified": "2026-12-23",
+    "sourcePublished": "2026-11-20",
+    "moreSources": [
+      {
+        "url": "https://bmds.bund.de/aktuelles/aktuelle-meldungen/detail/meldung-eudi-wallet",
+        "label": "Federal Ministry for Digital Transformation · EU digital identity wallet",
+        "lang": "de"
+      }
+    ],
+    "updatedAt": "2026-12-23T22:04:15.797Z"
   },
   {
     "id": "healthlimits2027",

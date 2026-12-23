@@ -6,7 +6,6 @@
     "ecb-interest-rates-december-2026": "1ef5aa2908b30abd24d13192974446391655c103fa1ee8663f0fc5ae41caad6c",
     "eu-india-fta-december-2026": "7fd345e9bc817e232a1b15366b5f6c036faf43d1501c76e53465f53b36dd3774",
     "partial-sick-leave-2028": "8f73905415e37231e71c107335a8c82adeaa26caa0503543216d67735b94aa4b",
-    "eu-digital-social-security-pass-2026": "57a4cc76e64de44e76311284d82ca62fba54cf47d38899e3d40f4d92c0405688",
     "digital-euro-cash-safeguards-2026": "5ae75831c715ffec5146c834e50cfe2ef68bb9432c6b6ec9214b3d2101c620cf",
     "occupational-pension-reform-2027": "0fb75d03bf88c88d7c2de48cb2f8869b325aeb9e40ec8eecf83b8d7e48b856b6",
     "pension-division-divorce-2026": "515381ab6b98e38854ac61c849e9119ef0ce1802e03d1e0e71b1636306d26dd0",
@@ -14,12 +13,10 @@
     "mother-child-fund-2027": "92350288a61c611550876e5cecea35a611ba5039bbffe4bf145e074b2229c8cb",
     "digitallicence2026": "3c3af20652d8e23c2a61ba9bce7b0a864c89009fd9c8b5184a63a1a2a70746c8",
     "employment-agency-digital-contact": "7ca7ce9cdc8a3d6cb40bfd01d7a982282221d9195f0aa81213976ca74bb1d8a8",
-    "drivingreform2026": "11c0926e67093cfb80fcc01f6b7712f7170cf4882b67fc3acbdd3d0d50778ed1",
     "digitalproduct2026": "0c0dfd4922bfc9808731b06103766fee7014b32a9cb0b5c2b0e231bd54440808",
     "income-tax-2027-payroll-transition": "3443b1effc5c0fe946b632e8b852a9c94ebe4f922ba08f0342a3e86366cf9a1e",
     "ticket2027": "d7b3766a454d9ebe1339a64f3537047779ad91d0e313e9a234585d12daf02254",
     "care-insurance-2027": "511f0af39789728aa91c6f324bc1756dc80ecb0f14d5ae8c266a468f7936a760",
-    "tk-2027-contribution-decision": "108d4d37ccf17639a2087c2d7f2c919b159b83606c1e60cf7f1d45a7f60e6eea",
     "fuel-price-ceilings": "dae98511ac49f1d311c825d540246c9daa67e17ae76d479cf826c426c6c152ab",
     "electricitytax2027vote": "8741f06d7367aa63184a3603ab666b2c17acb17fb508ab3e0d22e89d484f0021",
     "wohngeld2027budget": "2e4b6af2bde3da87e3cebd39eb30f9a670108e7710c903ada4e28b88be07743f",
@@ -48,28 +45,20 @@
     "rbi-bank-foreign-exchange-disclosures-2026": "fbd2b4c9e1eb8b749db7b712d3ceb579a5b713dcaf0056504c7e1ee32885103a",
     "ice4-family-seats-2027": "2fa4c5072d3f05dd09f6c10ad844ff0b2cf994003464b8b638c51997960d25e2",
     "india-arrival-card-foreign-passport-oci": "89371038e3b1b829a571645d4b129cbbf8a106c8e779f877884183edff6a0fd8",
-    "india-messaging-app-sim-binding-december-2026": "285810277b724f025b8de4d74d1500e71c36ee08913640e7a18853f0c1fd4b7b",
     "saxony-anhalt-siegmund-elected-2026": "70bb37b0c4f434385daaac7abf7635c29e41cd9fe17550d8addef27c5dafb880",
-    "electricity-network-subsidy-2027-2029": "62e38f9fb6c2fcc59efcfe04865aab38d322bac8f878cb0725c164afc89414c3",
     "electric-vehicle-tax-exemption-clarification": "bb671faf69dcff61085cd91d38a4d2f5928cba14e5c87b394c524be53df90bbf",
-    "eu-asylum-solidarity-pool-2027": "853183c6a7bbcbb2944756cd432e2d959c1fed0600aaa3a9e5b98707e6257e80",
     "healthcare-bureaucracy-reform-december-2026": "70dc8cec3887e327bd888c176dcac7fcb10a0e5963735842bccb5d7ad2e32e5a",
     "pension-reform-december-discussions": "10e08c6b2f25b23182bc35f33396e5326e6c3a68549fb9a15cc31abe72af8c3a",
     "gebaeudetyp-e-cabinet-2026": "205a4f14c2b260c00606870b025f382f17167e2eea9ec67e72429d82b88e42dc",
-    "bafoeg-reform-2027-proposal": "57cd376a78f5ebf605d43c1698250c394c5c23fad6ac1fa86a7dc238ec1ca1bf",
     "urgent-specialist-pilot": "10335557f25deeb7d9988a516c84b854cb3f4c2f8b77085594e077351d6a163d",
     "flixtrain-db-booking": "5e4c5cebcc5a14ed46dc1313c63a910e9e8f23dacadf782451117ea51bda58ca",
     "inflation-november-2026": "905f139ab7e2d1514ca94c00333431a5e1a2be4a2d4571b1822a8cee4b5e891f",
     "euro7-new-vehicle-types": "b1f4d1d48e072bd2bb6f0698e970a7d5a9c4d408dc5c75f1fee2429057312883",
     "trier-christmas-market-notice": "97a1a09c2ba38fb998cb361735fd5f74dfe477089caf6482e025b0a6d64f3bb8",
-    "metalelectropay2026": "56a5f978bad22132f3d69cb8d4b743fb5d538102d53adcd54baee664aff1fc25",
     "labourmarket2026nov": "a75e584cbaf2785bb6c70438fca04d43a44f46347ffc7f282e59ec95d1141707",
-    "pensionceiling2027": "d7a2acecbfd5516f1ef8c5494d125453c67f144709cf72b831c4162bfb2ea6eb",
     "heatingmeters2026": "181c3931c1795a693554e1d662542a7aeb19b1b2bcd1e2ef783dcef6cb8f27a2",
     "broadcast2026": "0d9a4b9be1bf15f239fc3f670a9a0af7e8e3b0110e1bd480a228fef78d411aac",
     "raildec2026": "3f8e57ca981d8514ccf07282504a145df3d67ea403f8db9923d98eb5fbbe731b",
-    "childcare2026vote": "789e43e0387f797b4e2deca3b063a45ba4c046c81ee9ecca93f5c5c120f83a07",
-    "wallet2027": "9bb96e07843e0952965146d6992dbd0dcb41d8910291ff043388d317e324a14c",
     "healthlimits2027": "53ae5da233a534c7006996c2f15d0464acdbaade4640b292da54342160b7cb3e",
     "credit2026nov": "46c8136af1a6b9154dbe19592059bc93b7eadeb9eaa54b84d98167e3025c3a4c",
     "healthrecognition2026nov": "58615effe840e22d4f1781cc64e450cf6eb60e2a75b85565ae91a567bf6c49f0",
@@ -110,6 +99,90 @@
       "revision": "9fb4e7807d2d80bb529019f07113fe7c1858678042a66fac8a2b7a4bf8593bd0",
       "decision": "approved",
       "editor": "Site owner — approved both topics on 22 December and requested live publication on 23 December 2026"
+    },
+    {
+      "id": "rooftop-solar-feed-in-small-systems-2027",
+      "revision": "3a597b521910cb06190fecbee243b27bccf1cdf4eb28aac29e06f01bb051575e",
+      "decision": "approved",
+      "editor": "Site owner — 23 December 2026 chat selection of all three new stories and eleven corrections"
+    },
+    {
+      "id": "online-address-registration-january-2027",
+      "revision": "58bc4360a2d472e56df299ed0ac5c7354c34a1475969c59516841fe50f4bba2b",
+      "decision": "approved",
+      "editor": "Site owner — 23 December 2026 chat selection of all three new stories and eleven corrections"
+    },
+    {
+      "id": "respiratory-infections-germany-europe-week-50-2026",
+      "revision": "951c787411319267c73a2a732af7b96fb9741a36f6fe14b2ef3ce6ec959b0a96",
+      "decision": "approved",
+      "editor": "Site owner — 23 December 2026 chat selection of all three new stories and eleven corrections"
+    },
+    {
+      "id": "eu-digital-social-security-pass-2026",
+      "revision": "5cf9366f4827f0a80726cb105dc2f871417f7a5d67e9db5f890977c21b433570",
+      "decision": "approved",
+      "editor": "Site owner — 23 December 2026 chat selection of all three new stories and eleven corrections"
+    },
+    {
+      "id": "drivingreform2026",
+      "revision": "ecc0cbae652a55c7f9da6d9583226c0316a2fcf215f3f94f8f3798a1a966f244",
+      "decision": "approved",
+      "editor": "Site owner — 23 December 2026 chat selection of all three new stories and eleven corrections"
+    },
+    {
+      "id": "tk-2027-contribution-decision",
+      "revision": "14b3eae4b09fe828bcae0c3becfe3908f051ae2881e5b2556b1c1b409bf5fd22",
+      "decision": "approved",
+      "editor": "Site owner — 23 December 2026 chat selection of all three new stories and eleven corrections"
+    },
+    {
+      "id": "india-messaging-app-sim-binding-december-2026",
+      "revision": "da432e83d6f216e2c5a43b68cc31794f161e2c3834ba7a5468fa6759c4fcf042",
+      "decision": "approved",
+      "editor": "Site owner — 23 December 2026 chat selection of all three new stories and eleven corrections"
+    },
+    {
+      "id": "electricity-network-subsidy-2027-2029",
+      "revision": "95128c9e169341cb66f964ddfd1b2b1c8c93acba66ad15ceb88437703a790a6c",
+      "decision": "approved",
+      "editor": "Site owner — 23 December 2026 chat selection of all three new stories and eleven corrections"
+    },
+    {
+      "id": "eu-asylum-solidarity-pool-2027",
+      "revision": "358fb9e415ea094f81ed88f1120a5a7006f2d4ebc8f555780cbdee5f874a6a2e",
+      "decision": "approved",
+      "editor": "Site owner — 23 December 2026 chat selection of all three new stories and eleven corrections"
+    },
+    {
+      "id": "bafoeg-reform-2027-proposal",
+      "revision": "f1bc913d4c44952bdc7de358e3099c085837b4559c6da1f4498393559d643920",
+      "decision": "approved",
+      "editor": "Site owner — 23 December 2026 chat selection of all three new stories and eleven corrections"
+    },
+    {
+      "id": "metalelectropay2026",
+      "revision": "733976743d23a7f13ee6572ef80c81a71d99908263c8622791a0db1fdb2a774e",
+      "decision": "approved",
+      "editor": "Site owner — 23 December 2026 chat selection of all three new stories and eleven corrections"
+    },
+    {
+      "id": "pensionceiling2027",
+      "revision": "76de2d674758345769500d45c126f4857a20436fba2d003f0342bd5c75a7cf0c",
+      "decision": "approved",
+      "editor": "Site owner — 23 December 2026 chat selection of all three new stories and eleven corrections"
+    },
+    {
+      "id": "childcare2026vote",
+      "revision": "b3d299a81a98fb58fa4b7b2abe07c9df8701c2aa234ad5aa839eb8918e567064",
+      "decision": "approved",
+      "editor": "Site owner — 23 December 2026 chat selection of all three new stories and eleven corrections"
+    },
+    {
+      "id": "wallet2027",
+      "revision": "3ac65ad195b0b954475e74169dd34eefce21ad6dfca49cb79952bb6c2a034e41",
+      "decision": "approved",
+      "editor": "Site owner — 23 December 2026 chat selection of all three new stories and eleven corrections"
     }
   ]
 }

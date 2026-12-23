@@ -1,0 +1,67 @@
+[
+  {
+    "id": "rooftop-solar-feed-in-small-systems-2027",
+    "category": "Housing & utilities",
+    "status": "Bundestag and Bundesrat approved",
+    "effective": "Most provisions start on 1 January 2027",
+    "title": "Small rooftop solar systems can still qualify for 20 years of fixed payments",
+    "summary": "Germany’s new energy package keeps a fixed payment option for eligible rooftop solar systems below 20 kW that start operating by the end of 2030.",
+    "detail": "The federal government outlined the rules on 23 December after the Bundestag vote on 10 December and Bundesrat approval on 18 December. The payment covers power sent to the grid. For a household comparing quotes, the amount earned from exporting electricity is separate from the savings on electricity used at home.",
+    "who": "Households considering rooftop solar in Germany.",
+    "action": "Ask the installer to list the system capacity, commissioning date and expected exports separately. A system rated exactly 20 kW falls outside the under-20 kW category.",
+    "url": "https://www.bundesregierung.de/breg-de/suche/eeg-novelle-netzpaket-strom-2448636",
+    "sourceName": "Federal government · Renewable Energy Act and grid package",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-23",
+    "verified": "2026-12-23",
+    "route": "#guide/housing"
+  },
+  {
+    "id": "online-address-registration-january-2027",
+    "category": "Everyday life",
+    "status": "Announced",
+    "effective": "Nationwide rollout planned for January 2027",
+    "title": "Moving within Germany? Check whether you can register your address online",
+    "summary": "Germany plans to make online address registration available nationwide in January. Some municipalities already offer the service.",
+    "detail": "The federal government’s 22 December roundup includes online registration for a new home. The service covers a main or sole residence. Availability in a municipality and eligibility for a particular move are separate questions. Anyone arriving from abroad should check the first-registration instructions for their new city.",
+    "who": "People moving to a new main or sole residence in Germany.",
+    "action": "Search your municipality’s website for Elektronische Wohnsitzanmeldung. Check the identification requirements and keep any existing appointment until you know you can complete your registration online.",
+    "url": "https://www.bundesregierung.de/breg-de/aktuelles/gesetzliche-neuregelungen-2027-2467604",
+    "sourceName": "Federal government · January changes",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-22",
+    "moreSources": [
+      {
+        "url": "https://www.bundesregierung.de/breg-de/aktuelles/digitale-wohnsitz-anmeldung-2459770",
+        "label": "Federal government · electronic address registration",
+        "lang": "de"
+      }
+    ],
+    "verified": "2026-12-23",
+    "route": "#journey/newcomer"
+  },
+  {
+    "id": "respiratory-infections-germany-europe-week-50-2026",
+    "category": "Healthcare",
+    "status": "Official statistics",
+    "effective": "Surveillance week of 7–13 December 2026",
+    "title": "Germany recorded a rise in reported COVID-19 cases in early December",
+    "summary": "The Robert Koch Institute recorded a marked increase in COVID-19 notifications in Germany during 7–13 December compared with the previous week. European surveillance showed different trends across countries.",
+    "detail": "The RKI detected SARS-CoV-2 in 14% of 198 samples submitted through its monitoring network. That percentage describes the samples tested. It cannot tell us how many people in Germany had COVID-19. In its 21 December report for the same week, ECDC described elevated SARS-CoV-2 activity across the EU and EEA and rising influenza activity in most countries.",
+    "who": "Readers comparing German and European respiratory infection reports.",
+    "action": "Check the reporting week when comparing updates. These figures cover 7–13 December and cannot describe conditions over Christmas.",
+    "url": "https://www.ecdc.europa.eu/en/public-health-events/2023-irv-00007/2026-12-21",
+    "sourceName": "ECDC · EU/EEA respiratory surveillance, week 50",
+    "sourceLanguage": "en",
+    "sourcePublished": "2026-12-21",
+    "moreSources": [
+      {
+        "url": "https://edoc.rki.de/items/647aab7f-df11-4bb4-9315-53c31957d2f8",
+        "label": "Robert Koch Institute · Germany, week 50, 17 December",
+        "lang": "de"
+      }
+    ],
+    "verified": "2026-12-23",
+    "route": "#healthaccess"
+  }
+]

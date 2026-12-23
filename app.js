@@ -1,3 +1,4 @@
+import { guideSubject } from './guide-subjects.js?v=51c102827e19';
 import { mountTransport } from './transport-map.js?v=02c82aca3792';
 import { examGuide, mountExamGuide, professionalExams } from './german-exams.js?v=8181f63140bd';
 import { detailTopics, detailHTML, selectedContext, mountContext, guideAddress } from './country-context.js?v=ab9847c98c4e';
@@ -5,7 +6,7 @@ import { countries, countrySections, tabsForCountry } from './country-data.js?v=
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
 import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=7c454efe395d';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
-import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=c9487a80e8b7';
+import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=86f62f747ccd';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=205edaf732fb';
 import { mountCampusFinder } from './student-city-apps.js?v=cfecb1f624d2';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
@@ -26,7 +27,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=60c32369964c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=c3c4f03a1211';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=64db33e80c68';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=e77591aec81d';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=b13392136a8e';
 import { calculateExpenseCore } from './expense-rules.js?v=5c52adf4659d';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=c72c1257fa80';
@@ -40,7 +41,7 @@ import { mountAtlas } from './ask-atlas.js?v=c6cf11405a49';
 import { finbridgeInsightsEndpoint } from './insights-config.js?v=24f7c5d71d75';
 
 import { installNavigation } from './page-navigation.js?v=022547095ff0';
-import { makeCatalogue } from './page-catalogue.js?v=79e8058ee7c7';
+import { makeCatalogue } from './page-catalogue.js?v=9cc3caa690f0';
 const browser=typeof document!=='undefined';
 const $=(s)=>document.querySelector(s);
 const money=(v)=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(v)||0);
@@ -103,6 +104,9 @@ const sourceLinks=[['German Income Tax Act','https://www.gesetze-im-internet.de/
 const title=(k,h,d)=>'<div class="eyebrow page-kicker">'+escapeHTML(k)+'</div><h1 class="h1">'+escapeHTML(h)+'</h1><p class="lead">'+escapeHTML(d)+'</p>';
 
 const fbIconShapes={
+apps:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+car:'<path d="M3 16v-5l3-7h12l3 7v5H3zm0-6h18M5 16v3h2v-3m10 0v3h2v-3M6 13h2m8 0h2"/>',
+transfer:'<path d="M3 7h18l-4-4M21 17H3l4 4"/>',
 home:'<path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/>',
 news:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
 search:'<circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/>',
@@ -147,7 +151,7 @@ function nav(){
  const utilities=sections.filter(row=>row[3]==='RESOURCES & SETTINGS').map(([route,label])=>item(route,label,fbNavIcons[route])).join('');
  $('#navigation').innerHTML='<div id="atlasDrawerPages" hidden></div>'+item('overview','Home','home')+topics+item('news','Expat updates','news')+item('discover','Explore all pages','search')+'<details><summary class="navitem">Resources &amp; settings</summary>'+utilities+'</details>';
 }
-function cards(list){return '<div class="grid">'+list.map(a=>'<a href="#guide/'+a.id+'" class="card link"><span class="icon">'+fbIcon('book')+'</span><div class="tag">'+escapeHTML(a.cat)+'</div><h3>'+escapeHTML(a.name)+'</h3><p>'+escapeHTML(a.summary)+'</p><span class="arrow">Read guide →</span></a>').join('')+'</div>'}
+function cards(list){return '<div class="grid">'+list.map(a=>'<a href="#guide/'+a.id+'" class="card link"><span class="icon">'+fbIcon(guideSubject(a.id)?.icon||'book')+'</span><div class="tag">'+escapeHTML(guideSubject(a.id)?.label||a.cat)+'</div><h3>'+escapeHTML(a.name)+'</h3><p>'+escapeHTML(a.summary)+'</p><span class="arrow">Read guide →</span></a>').join('')+'</div>'}
 
 const normalizeTerm = v => String(v||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const looseTerm = v => normalizeTerm(v).replace(/\s/g,'');
@@ -2364,7 +2368,7 @@ return [...matchesByCountry, ...other];
 let fbDiscoverQuery='';
 function discover(filter=''){
 const q=normalizeSearchQuery(filter);
-const a=articles.filter(x=>normalizeTerm(x.name+' '+x.cat+' '+x.summary+' '+x.overview).includes(q));
+const a=articles.filter(x=>normalizeTerm(x.name+' '+x.cat+' '+(guideSubject(x.id)?.label||'')+' '+x.summary+' '+x.overview).includes(q));
 const g=filter?glossaryResults(filter,8):[];
 const matched=filter?searchToolMatches(filter):searchableTools.slice(0,4);
 return title('KNOWLEDGE LIBRARY','Explore topics and tools','Search AtlasEveryday guides, calculators and German terminology. Try “PR”, “doctor”, “Steuerklasse”, “salary” or “NRE”.')+
@@ -2386,7 +2390,7 @@ const a=articles.find(x=>x.id===id);if(!a)return discover();
 const preparationTool=['commute','homeoffice','equipment','training'].includes(id)?'work':id==='household'?'household':'';
 const preparationLink=preparationTool?'<p><a class="button secondary" href="#taxplan/'+preparationTool+'">Open '+(preparationTool==='work'?'detailed work-expense':'household-services')+' worksheet →</a></p>':'';
 const references=(a.sources||[]).map(([label,url])=>'<p><a class="biglink" href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(label)+' ↗</a></p>').join('');
-return title(a.cat.toUpperCase(),a.name,a.summary)+preparationLink+(id==='housing'?rentingSteps:'')+'<article class="card guidebody"><h2>Understand the topic</h2><p>'+escapeHTML(a.overview)+'</p><h2>Questions and evidence to check</h2><ol>'+a.checks.map(x=>'<li>'+escapeHTML(x)+'</li>').join('')+'</ol><div class="note"><b>Important:</b> '+escapeHTML(a.caution)+'</div><h2>Official sources</h2>'+references+(a.reviewed?'<p class="muted">Reviewed '+escapeHTML(a.reviewed)+'. '+escapeHTML(a.applicability||'Confirm the rules for the relevant year and your circumstances.')+'</p>':'')+'<a class="biglink" href="/sources-and-updates/">Source directory →</a>'+(id==='accounts'?'<div class="note"><b>Official banking source:</b> <a class="biglink" href="https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=3" target="_blank" rel="noopener noreferrer">RBI FAQs on NRE, NRO and FCNR(B) ↗</a></div>':'')+'</article><div class="sectionhead"><h2>Continue exploring</h2></div><div class="row fb-money-actions"><a href="#moneycheck" class="button secondary">Review my next actions →</a><a href="#ask" class="button">Ask or suggest a missing topic →</a></div>';
+return title((guideSubject(a.id)?.label||a.cat).toUpperCase(),a.name,a.summary)+preparationLink+(id==='housing'?rentingSteps:'')+'<article class="card guidebody"><h2>Understand the topic</h2><p>'+escapeHTML(a.overview)+'</p><h2>Questions and evidence to check</h2><ol>'+a.checks.map(x=>'<li>'+escapeHTML(x)+'</li>').join('')+'</ol><div class="note"><b>Important:</b> '+escapeHTML(a.caution)+'</div><h2>Official sources</h2>'+references+(a.reviewed?'<p class="muted">Reviewed '+escapeHTML(a.reviewed)+'. '+escapeHTML(a.applicability||'Confirm the rules for the relevant year and your circumstances.')+'</p>':'')+'<a class="biglink" href="/sources-and-updates/">Source directory →</a>'+(id==='accounts'?'<div class="note"><b>Official banking source:</b> <a class="biglink" href="https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=3" target="_blank" rel="noopener noreferrer">RBI FAQs on NRE, NRO and FCNR(B) ↗</a></div>':'')+'</article><div class="sectionhead"><h2>Continue exploring</h2></div><div class="row fb-money-actions"><a href="#moneycheck" class="button secondary">Review my next actions →</a><a href="#ask" class="button">Ask or suggest a missing topic →</a></div>';
 }
 
 const expenseCategoryGuides={"Commuting":{"heading":"Commuting to your first workplace","text":"Enter your one-way distance and qualifying office days in the commuting calculator below. Keep train, bus and taxi spending separately for your personal budget. Ordinary travel spending is not automatically added to the distance-based tax allowance.","proof":"Office attendance log; distance; tickets; employer subsidies."},"Home office":{"heading":"Days worked mainly from home","text":"Track eligible home-working days, not just electricity or internet costs. The statutory daily allowance has an annual cap and special conditions; check the selected tax year.","proof":"Home-office dates; work arrangements; employer reimbursements."},"Work equipment":{"heading":"Items needed for your job","text":"Examples: laptop, monitor, keyboard, desk, office chair, headset, professional software and tools. Only the work-related share may count, and expensive assets can require different treatment.","proof":"Purchase invoice; purchase date; work-use percentage."},"Professional education":{"heading":"Learning related to your work","text":"Examples: professional courses, seminars, exams, specialist books, and eligible travel for training. Distinguish continuing professional education from initial education.","proof":"Course invoices; exam receipts; employer reimbursements."},"Business travel":{"heading":"Trips away from your usual workplace","text":"Examples: eligible business-trip train fares, mileage, hotels, parking and meal allowances. These use different rules from ordinary home-to-first-workplace commuting.","proof":"Trip purpose; dates; tickets; receipts; reimbursement amounts."},"Insurance":{"heading":"Potentially relevant insurance contributions","text":"Examples: qualifying health, long-term-care and liability insurance contributions. Some are special expenses (Sonderausgaben), not employee work expenses, and limits differ.","proof":"Annual provider certificates; contribution amounts; tax year."},"Support to family":{"heading":"Financial support to eligible relatives","text":"Examples: qualifying support to dependent relatives, including possible cross-border family support. Eligibility, income and asset checks, proof of payments and country-specific limits may apply. Not every family transfer is deductible.","proof":"Bank transfer evidence; relationship; recipient finances; required declarations."},"Other":{"heading":"Other expenses to review","text":"Examples: eligible job applications, union dues or professional memberships. Specify the expense and check its legal category before claiming; general personal spending is not automatically deductible.","proof":"Receipt; date; purpose; relevant tax year."}};
@@ -3955,7 +3959,7 @@ if(['fbDiscoverSearchForm','fbOverviewQuestionForm'].includes(e.target.id)){
  const home=e.target.id==='fbOverviewQuestionForm';
  fbDiscoverQuery=String(new FormData(e.target).get(home?'question':'query')||'').trim().slice(0,200);
  if(!fbDiscoverQuery)return;
- const found=searchToolMatches(fbDiscoverQuery).length>0||articles.some(x=>normalizeTerm(x.name+' '+x.cat+' '+x.summary+' '+x.overview).includes(normalizeTerm(fbDiscoverQuery)))||glossaryResults(fbDiscoverQuery,1).length>0;
+ const found=searchToolMatches(fbDiscoverQuery).length>0||articles.some(x=>normalizeTerm(x.name+' '+x.cat+' '+(guideSubject(x.id)?.label||'')+' '+x.summary+' '+x.overview).includes(normalizeTerm(fbDiscoverQuery)))||glossaryResults(fbDiscoverQuery,1).length>0;
  fbInsightsSend(home?'overview_search':'library_search',fbInsightsTopicForSearch(fbDiscoverQuery),found?'matched':'unmatched');
  if(currentPage().route==='discover'){render();fbFocusContent(true);}
  else navigate('discover');

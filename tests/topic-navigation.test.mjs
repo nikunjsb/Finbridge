@@ -51,7 +51,7 @@ test('detail pages keep the parent tab without adding a title to the navigation'
     ['moving','immigration/stages','anmeldung','immigration'],
     ['moving','guide/opportunity-card','immigration','immigration'],
     ['moving','budget','unrelated','topic/moving'],
-    ['living','language/glossary','everyday','language/courses'],
+    ['living','language/glossary','everyday','language'],
     ['money','taxplan/finder','budget','taxplan/prepare'],
     ['family','taxplan/work','guide/benefits','taxplan/cases'],
     ['tools','taxclasses','salary','salary']
@@ -75,5 +75,13 @@ test('public entry paths and internal pages retain context, global exits and for
   ]) assert.equal(contentRoute(href, sections), key);
   for (const href of ['#overview','#topic/living','#news','#news/archive','#settings','#discover','#ppPurchase','https://example.com/']) {
     assert.equal(contentRoute(href, sections), undefined);
+  }
+});
+
+test('language resources and German terms do not highlight classes by mistake',()=>{
+  for (const [route,active] of [['language','language'],['term/Steuer-ID','language'],['language/letters','language'],['language/exams','language/exams'],['language/courses','language/courses']]){
+    const nav=navigationFor(route,{section:'living',parentTab:'language/courses'});
+    assert.equal(nav.active,active);
+    assert.equal(nav.tabs.find(([key])=>key==='language')[1],'Glossary');
   }
 });

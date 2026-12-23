@@ -1,7 +1,7 @@
 import { countrySections, countries, countryPage, countryHref, india, tabsForCountry } from './country-data.js?v=d99b1afd0346';
 import { detailTopics } from './country-context.js?v=ab9847c98c4e';
-import { portalTopics } from './portal.js?v=deeb60b36244';
-import { topics as publicPages } from './topic-pages.js?v=46ccfe48d957';
+import { portalTopics } from './portal.js?v=0b6dec6c520d';
+import { topics as publicPages } from './topic-pages.js?v=ba1fc8b87157';
 
 const escapeHTML = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const home = topic => 'topic/' + topic.id;
@@ -49,8 +49,8 @@ export function navigationFor(route, { section, sections = [], articles = [], pa
   const tabs = country ? tabsForCountry(country) : [[home(topic), 'Overview'], ...topic.tabs];
   // Details keep their parent highlight. They never add, remove or reorder tabs.
   const exact = tabs.find(([key]) => key === route);
-  const family = tabs.find(([key]) => key === page ||
-    (['language','taxplan'].includes(page) && key.startsWith(page + '/')));
+  const family = tabs.find(([key]) => key === (page === 'term' ? 'language' : page)) ||
+    (page === 'taxplan' && tabs.find(([key]) => key.startsWith('taxplan/')));
   const index = country && (route==='taxplan/parents' ? 3 : Object.hasOwn(detailTopics,route) ? detailTopics[route] : tabsForCountry(india).findIndex(([r])=>r===route));
   const related = country && index>=0 ? tabs[index] : undefined;
   const active = exact || related || family || tabs.find(([key]) => key === parentTab) || tabs[0];

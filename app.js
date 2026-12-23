@@ -238,7 +238,7 @@ const expatNews=[
     "detail": "The survey signals increased pressure on manufacturing, particularly the automotive industry. Electrical equipment makers, engineering offices and legal and tax advisory firms report recruitment intentions. Construction firms’ plans for hiring and reductions are nearly balanced. These results describe intentions, not measured job losses or individual companies’ decisions.",
     "who": "Jobseekers and employees in Germany, including international professionals.",
     "action": "Compare current vacancies across sectors. The survey does not introduce changes to employment or residence-permit requirements.",
-    "url": "https://www.ifo.de/en/facts/2026-12-21/companies-germany-plan-more-job-cuts-december-2026",
+    "url": "https://www.ifo.de/en/press-release/2026-12-21/companies-germany-plan-more-job-cuts-december-2026",
     "sourceName": "ifo Institute · December employment barometer",
     "sourceLanguage": "en",
     "sourcePublished": "2026-12-21",
@@ -250,8 +250,9 @@ const expatNews=[
         "lang": "de"
       }
     ],
-    "published": "2026-12-22",
-    "verified": "2026-12-22"
+    "published": "2026-12-23",
+    "verified": "2026-12-23",
+    "publishedAt": "2026-12-23T21:44:41.549Z"
   },
   {
     "id": "railway-ticket-gates-proposal-december-2026",
@@ -280,8 +281,9 @@ const expatNews=[
         "lang": "de"
       }
     ],
-    "published": "2026-12-22",
-    "verified": "2026-12-22"
+    "published": "2026-12-23",
+    "verified": "2026-12-23",
+    "publishedAt": "2026-12-23T21:44:41.549Z"
   },
   {
     "id": "barmer-dak-aok-bw-2027",

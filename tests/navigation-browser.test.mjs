@@ -68,6 +68,26 @@ async function openPage(path,width){
   await wait();
   check(c.querySelector('#languageQuery')&&!c.querySelector('#courseCity'),'glossary');
  }
+ for(const width of [393,720,1024,1440]){
+  const [w,d]=await openPage('/guides/living-in-germany/',width);
+  const position=()=>Math.round(d.querySelector('#content h1').getBoundingClientRect().top+w.scrollY);
+  const baseline=position();
+  const labels=()=>Array.from(d.querySelectorAll('.atlas-guide-tabs a'),a=>a.textContent).join('|');
+  const original=labels();
+  for(const name of ['German courses','Exams','Glossary','Health insurance']){
+   const select=d.querySelector('.atlas-mobile-pages select');
+   select.value=Array.from(select.options).find(o=>o.textContent===name).value;
+   select.dispatchEvent(new w.Event('change',{bubbles:true}));
+   await wait();
+   check(d.querySelector('.atlas-guide-tabs [aria-current]').textContent===name,'active '+name);
+   check(labels()===original && d.querySelector('#atlasTopicNav').dataset.section==='living','section changed on '+name);
+   check(d.querySelector('#content h1 + .lead'),'intro displaced on '+name);
+   check(Math.abs(baseline-position())<=1,'heading shifted on '+name+' '+width);
+  }
+  await openPage('/guides/moving-to-germany/',width);
+  const next=frame.contentDocument.querySelector('#content h1');
+  check(Math.abs(baseline-next.getBoundingClientRect().top-frame.contentWindow.scrollY)<=1,'topic heading shift at '+width);
+ }
  result.textContent='OK';
 })().catch(error=>{result.textContent+=' - '+error.message});
 </script>`;

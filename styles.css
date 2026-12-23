@@ -1096,7 +1096,15 @@
  .atlas-topic-nav{column-gap:6px}
  .atlas-topic-nav a{font-size:.875rem}
 }
-@media(min-width:1141px) and (max-width:1360px){.top .notice-label{display:none}}
+/* Allow two lines per tablet row even when the device uses wider fonts. */
+@media(min-width:701px) and (max-width:850px){
+ .atlas-topic-nav a{display:flex;align-items:center;padding-block:0;min-height:2lh}
+}
+@media(min-width:1141px) and (max-width:1360px){
+ .top .notice-label{display:none}
+ .atlas-topic-nav{column-gap:12px}
+ .atlas-topic-nav a{font-size:.875rem}
+}
 @media(max-width:700px){
  .content{--atlas-intro-gap:23px}
  .atlas-portal>.atlas-topic-nav a{min-height:44px;display:flex;align-items:center}

@@ -6,13 +6,13 @@ import { countries, countrySections, tabsForCountry } from './country-data.js?v=
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
 import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=7c454efe395d';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
-import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=86f62f747ccd';
+import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=9ae6e99a735e';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=205edaf732fb';
 import { mountCampusFinder } from './student-city-apps.js?v=cfecb1f624d2';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
 import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=ef0e91816472';
 import { yearLink, filingReminder, mountYearGuide, yearGuide, blueCardThresholds } from './year-change.js?v=c6a792161e44';
-import { registrationChecklist } from './topic-pages.js?v=46ccfe48d957';
+import { registrationChecklist } from './topic-pages.js?v=ba1fc8b87157';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
 import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './news-reader.js?v=5e448b8e35df';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=a70c217e378f';
@@ -20,14 +20,14 @@ import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
 import { propertyPage, mountPropertyPlanner } from './property-planner.js?v=ec063120fe54';
 import { questionHistoryHTML, parseGeneralBackup, MAX_BACKUP_BYTES } from './backup-safety.js?v=99c5fe98af0d';
-import { relocationPage, mountRelocation } from './relocation-workbench.js?v=8a352b881e58';
+import { relocationPage, mountRelocation } from './relocation-workbench.js?v=379b131c9a67';
 import { healthInsuranceGuide } from './health-insurance-guide.js?v=8ebec38df71a';
 import { prepareExpenseWorkspace,workspaceOverview,expenseEditorExtras,workspaceComparison,workspaceRecords,workspacePlanning,workspaceExports,commitExpense,mountExpenseWorkspace } from './expense-workspace.js?v=f950178a60da';
 import { spendingLabel } from './expense-workspace-core.js?v=60c32369964c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=c3c4f03a1211';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=e77591aec81d';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=ec30d5279c8a';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=b13392136a8e';
 import { calculateExpenseCore } from './expense-rules.js?v=5c52adf4659d';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=c72c1257fa80';
@@ -41,7 +41,7 @@ import { mountAtlas } from './ask-atlas.js?v=c6cf11405a49';
 import { finbridgeInsightsEndpoint } from './insights-config.js?v=24f7c5d71d75';
 
 import { installNavigation } from './page-navigation.js?v=022547095ff0';
-import { makeCatalogue } from './page-catalogue.js?v=9cc3caa690f0';
+import { makeCatalogue } from './page-catalogue.js?v=f987c729b68d';
 const browser=typeof document!=='undefined';
 const $=(s)=>document.querySelector(s);
 const money=(v)=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(v)||0);
@@ -3882,7 +3882,7 @@ if(['tax','salary','taxclasses','doublehousehold','healthcompare'].includes(page
 }
 if(page==='year2027')mountYearGuide();
 if(['overview','salary','healthcompare','immigration','taxguide','taxplan/prepare'].includes(hash)){
- const heading=$('#content h1')||$('#content');
+ const heading=$('#content h1 + .lead, #content .atlas-home-intro h1 + p')||$('#content h1')||$('#content');
  const reminder=['taxguide','taxplan/prepare'].includes(hash)&&Date.now()<Date.parse('2026-12-31T23:00:00Z')?filingReminder:'';
  heading.insertAdjacentHTML(heading.id==='content'?'afterbegin':'afterend',reminder+'<p>'+yearLink+'</p>');
 }

@@ -4,6 +4,23 @@ Public website name: **AtlasEveryday — Germany · Deutschland** (approved 13 N
 
 Owner selection: 13 November 2026. IDs 1–18 match the original chat checklist; items 19–22 record the security work, homepage/topic organization, investment-planner expansion and shared colour accents approved on 13 November. Check an item only after its implementation and relevant published-site verification. The wider roadmap can retain additional coverage even when a bounded release item is complete.
 
+## Content and navigation requests — 23 December 2026
+
+### High priority
+
+- [ ] Feature frequently used guides on Home. Use “Featured guides” until traffic data supports a popularity ranking.
+- [ ] Keep news filters compact on phones so readers see headlines immediately. Preserve the selected filters and scroll position on return.
+- [ ] Show relevant guides and calculators under every news article. Use shared topic metadata and check link destinations.
+- [ ] Create city pages linking local registration, public transport, language classes and official services. Preserve the selected city across tabs.
+
+### Medium priority
+
+- [ ] Offer an opt-in weekly email digest with an unsubscribe link.
+- [ ] Add events and community activities with city and date filters. Hide expired events.
+- [ ] Create a verified expat services directory with review dates and clear sponsorship disclosures.
+
+See the [23 December news review](REVIEWS/2026-12-23-news.md) for the separate publication queue.
+
 ## Completed — 13 December 2026
 
 - [x] Desktop and mobile redesign completed, confirmed by the owner. Item 3 covers remaining device testing.

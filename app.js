@@ -732,34 +732,22 @@ const expatNews=[
   {
     "id": "tk-2027-contribution-decision",
     "category": "Insurance",
-    "title": "TK’s 2027 additional contribution is reported at 2.69%",
-    "summary": "The statutory health insurance association lists Techniker Krankenkasse’s current additional contribution at 2.69% on 22 December. Two comparison services report that the rate will stay the same in January 2027.",
-    "detail": "If the rate stays at 2.69%, the total with the general 14.6% rate would be 17.29% before the employer share. Your monthly deduction could still rise if more earnings fall below the higher contribution ceiling. Long-term care insurance is calculated separately.",
+    "title": "TK confirms its additional contribution will stay at 2.69% in 2027",
+    "summary": "Techniker Krankenkasse’s board voted on 18 December to keep its additional health insurance contribution at 2.69% for 2027. The total general rate stays at 17.29%.",
+    "detail": "For employees on the general rate, the employer and employee each pay half. The 2.69% additional contribution is already included in the 17.29% total. The amount on your payslip also depends on the earnings subject to contributions.",
     "who": "TK members comparing January take-home pay or choosing a statutory health insurer.",
-    "action": "Check your personal TK notice before using the rate to estimate your January take-home pay.",
-    "status": "Reported",
-    "effective": "January 2027 estimate",
-    "url": "https://www.gkv-spitzenverband.de/krankenkassenliste.pdf",
-    "sourceName": "GKV-Spitzenverband · current rates (PDF)",
+    "action": "When checking your January payslip, compare the health insurance deduction with your share of the total rate. In a calculator that asks only for the additional contribution, enter 2.69%.",
+    "status": "Approved",
+    "effective": "2027 contribution year",
+    "url": "https://www.tk.de/presse/themen/gesundheitssystem/selbstverwaltung/zusatzbeitrag-2027-stabil-2231500",
+    "sourceName": "Techniker Krankenkasse · board decision",
     "sourceLanguage": "de",
     "route": "#salary",
     "published": "2026-12-14",
     "publishedAt": "2026-12-14T11:23:46.270Z",
-    "verified": "2026-12-22",
-    "updatedAt": "2026-12-22T20:08:47.827Z",
-    "moreSources": [
-      {
-        "url": "https://www.krankenkassen.de/gesetzliche-krankenkassen/krankenkasse-beitrag/zusatzbeitrag/",
-        "label": "Krankenkassen.de · reported January rates",
-        "lang": "de"
-      },
-      {
-        "url": "https://www.gesetzlichekrankenkassen.de/zusatzbeitrag/zusatzbeitrag.html",
-        "label": "GesetzlicheKrankenkassen.de · reported January rates",
-        "lang": "de"
-      }
-    ],
-    "sourcePublished": "2026-12-22"
+    "verified": "2026-12-23",
+    "updatedAt": "2026-12-23T21:39:06.253Z",
+    "sourcePublished": "2026-12-18"
   },
   {
     "id": "fuel-price-ceilings",

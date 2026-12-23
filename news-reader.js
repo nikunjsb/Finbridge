@@ -103,7 +103,6 @@ function comparison(item) {
 // Review flags do not change the underlying edition or its verification date.
 const corrections = new Map();
 const followUps = new Map([
-  ['tk-2027-contribution-decision','The January rate is based on comparison services. We could not verify it directly with TK.'],
   ['india-messaging-app-sim-binding-december-2026','We could not verify a current implementation deadline for providers.'],
   ['eu-asylum-solidarity-pool-2027','The Council agenda lists formal adoption. We could not confirm the outcome in the published documents we reviewed.']
 ]);

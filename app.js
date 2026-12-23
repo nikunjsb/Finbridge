@@ -229,6 +229,63 @@ return title('DISCOVER OPPORTUNITIES','Did you know?','Practical tax, investment
 
 const expatNews=[
   {
+    "id": "ifo-employment-barometer-december-2026",
+    "category": "Employment",
+    "status": "Official statistics",
+    "effective": "December 2026 survey · released 21 December; no rule change",
+    "title": "German hiring outlook weakens as ifo employment barometer falls to 93.4",
+    "summary": "The ifo Institute’s employment barometer fell from 94.7 to 93.4 points in December, the second monthly fall in a row. Employers reported more cautious staffing plans.",
+    "detail": "The survey signals increased pressure on manufacturing, particularly the automotive industry. Electrical equipment makers, engineering offices and legal and tax advisory firms report recruitment intentions. Construction firms’ plans for hiring and reductions are nearly balanced. These results describe intentions, not measured job losses or individual companies’ decisions.",
+    "who": "Jobseekers and employees in Germany, including international professionals.",
+    "action": "Compare current vacancies across sectors. The survey does not introduce changes to employment or residence-permit requirements.",
+    "url": "https://www.ifo.de/en/press-release/2026-12-21/companies-germany-plan-more-job-cuts-december-2026",
+    "sourceName": "ifo Institute · December employment barometer",
+    "sourceLanguage": "en",
+    "sourcePublished": "2026-12-21",
+    "route": "#everyday",
+    "moreSources": [
+      {
+        "url": "https://www.tagesschau.de/wirtschaft/konjunktur/ifo-stellenabbau-unternehmen-autobranche-elektroindustrie-100.html",
+        "label": "Tagesschau · employment outlook",
+        "lang": "de"
+      }
+    ],
+    "published": "2026-12-23",
+    "verified": "2026-12-23",
+    "publishedAt": "2026-12-23T21:44:41.549Z"
+  },
+  {
+    "id": "railway-ticket-gates-proposal-december-2026",
+    "category": "Transport",
+    "status": "Proposed pilot",
+    "effective": "Proposal reported 20 December 2026 · no start date or locations confirmed",
+    "title": "Transport minister proposes testing ticket gates at selected German railway stations",
+    "summary": "Federal transport minister Steffen Bilger said he wants to test access restrictions at selected stations to assess whether they improve safety. No trial locations or starting date have been announced.",
+    "detail": "In a direct interview updated on 20 December, Bilger described discussions with Deutsche Bahn and noted that station layouts differ, so a universal rollout would be impractical. The proposal does not introduce a national ticket-gate rule. No ministry trial announcement was identified in the sources reviewed.",
+    "who": "Train passengers and commuters in Germany.",
+    "action": "Continue following the existing ticket requirements for your journey. Check transport operator guidance before travelling; do not assume gates are being introduced at your station.",
+    "url": "https://www.t-online.de/nachrichten/deutschland/innenpolitik/id_101583990/deutsche-bahn-verkehrsminister-steffen-bilger-cdu-gibt-probleme-zu.html",
+    "sourceName": "t-online · direct interview with the transport minister",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-20",
+    "route": "#everyday",
+    "moreSources": [
+      {
+        "url": "https://www.deutschlandfunk.de/bundesverkehrsminister-bilger-will-ticketschranken-an-deutsche-bahnhoefen-testen-kritik-von-gruenen-100.html",
+        "label": "Deutschlandfunk · proposed station tests",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.tagesschau.de/inland/gesellschaft/bahn-bilger-ticketschranke-100.html",
+        "label": "Tagesschau · no locations or timeline announced",
+        "lang": "de"
+      }
+    ],
+    "published": "2026-12-23",
+    "verified": "2026-12-23",
+    "publishedAt": "2026-12-23T21:44:41.549Z"
+  },
+  {
     "id": "barmer-dak-aok-bw-2027",
     "category": "Insurance",
     "status": "Approved",

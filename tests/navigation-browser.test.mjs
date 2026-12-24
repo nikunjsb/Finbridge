@@ -34,7 +34,7 @@ async function openPage(path,width){
   check(gross&&!gross.disabled,'inactive salary form');
   gross.value='5000';
   gross.dispatchEvent(new w.Event('input',{bubbles:true}));
-  const updated=()=>d.querySelector('#salaryResult .pay-gross')?.textContent.includes('5.000,00');
+  const updated=()=>d.querySelector('#salaryToBudget:enabled')&&d.querySelector('#salaryResult .pay-gross')?.textContent.includes('5.000,00');
   for(let i=0;i<60&&!updated();i++)await wait();
   check(updated()&&d.querySelectorAll('.pay-bar span').length===4,'live salary breakdown '+width);
   check(Array.from(d.querySelectorAll('.pay-totals')).some(el=>{

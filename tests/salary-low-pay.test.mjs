@@ -47,3 +47,12 @@ test('working students pay pension only and apprentices bypass the transition ba
   assert.equal(report(325,{jobType:'apprentice'}).net,325);
   assert.equal(report(1000,{jobType:'apprentice',care:'under23'}).net,788.5);
 });
+test('quick totals match the report and exclude non-regular payments',()=>{
+  const mini=report(500,{miniTax:'employee'});
+  assert.match(mini.totals,/Monthly net<strong>472\.00/);
+  assert.match(mini.totals,/Regular annual net<strong>5664\.00/);
+  const extra=report(4000,{holiday:1000});
+  assert.equal(extra.totals,report(4000).totals);
+  assert.match(extra.html,/Annual gross incl. extras<\/th><td>49000\.00/);
+  assert.match(report(620,{year:'compare'}).totals,/2027 Regular annual net/);
+});

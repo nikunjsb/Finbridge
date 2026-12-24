@@ -1328,3 +1328,55 @@ aside.news-flag p{margin:.35rem 0 0;color:inherit}
 .atlas-directory ul{columns:2 22rem;padding-left:1.2rem;column-gap:2.5rem}
 .atlas-directory li{break-inside:avoid;padding:0.35rem 0;overflow-wrap:anywhere;line-height:1.5}
 .atlas-directory a{text-decoration:underline;text-underline-offset:.2em}
+
+/* Net salary workspace */
+.salary-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start;margin:0 0 20px;font-variant-numeric:tabular-nums}
+.salary-layout .card{padding:clamp(16px,2vw,24px)}
+#salaryForm,#salaryForm .formgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end}
+#salaryForm :is(details,button,#payBand,#annualBasisHint){grid-column:1/-1;min-width:0}
+#salaryForm .field{font-size:13px;gap:6px;margin:0}
+#salaryForm :is(input,select){min-width:0;max-width:100%;font-size:16px;padding:10px;min-height:44px}
+#salaryForm [name=gross]{font-weight:750;color:#254d40;background:#f6faf6;border-color:#94af9d}
+#salaryForm :is(details,p,#fundNote,#annualBasisHint),.salary-layout #salaryResult p,.salary-input .privacy-inline{font-size:13px;line-height:1.5}
+#salaryForm details,.pay-table{border-block-start:1px solid #dce4de;padding-top:12px}
+.salary-layout summary{cursor:pointer;font-size:14px;font-weight:700;color:#284e40;line-height:1.55}
+.salary-layout details[open] summary{margin-bottom:14px}
+#salaryAssumptions{display:block;color:#54635d;font-weight:450;font-size:12px;line-height:1.5;margin:5px 0 0;overflow-wrap:anywhere}
+#payBand{font-size:13px;color:#34634f}
+#salaryForm details>.field,#miniSettings .field{margin:12px 0}
+#salaryForm #miniSettings{padding:2px 12px;background:#f1f5ee;border-radius:12px}
+.salary-input .privacy-inline{margin:12px 0 0}
+.salary-layout .salary-output{background:#f8fbf6;border:1px solid #d2e0d4}
+#payBand:empty{display:none}
+#payPreview[aria-busy=true],#salaryResult[aria-busy=true]{opacity:.64}
+.pay-year{font-size:13px;color:#416250;font-weight:700}
+.pay-totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,166px),1fr));gap:12px;margin:16px 0 6px}
+.pay-totals>div{color:#41534b;font-size:13px;font-weight:600;min-width:0}
+.pay-totals strong{color:#214b3a;display:block;font-weight:750;font-size:clamp(21px,2vw,28px);line-height:1.3;letter-spacing:-.03em;margin-top:3px}
+#salaryResult .pay-caption{margin:8px 0 20px;color:#54635d}
+.pay-gross,.pay-key>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;line-height:1.5}
+.pay-bar{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:10px 0 14px}
+.pay-take{background:#285543}.pay-tax{background:#b35f40}.pay-cover{background:#527d9b}.pay-retire{background:#cc9b3d}
+.pay-key{margin:0 0 16px}
+.pay-key>div{padding:5px 0}
+.pay-key dt{display:flex;align-items:baseline;gap:8px}
+.pay-key i{flex:none;width:10px;height:10px;border-radius:3px}
+.pay-key dd{margin:0;font-weight:650;white-space:nowrap}
+.pay-table th:first-child{text-align:left}
+.pay-table td{white-space:nowrap}
+#salaryToBudget{width:100%;white-space:normal}
+@media(max-width:960px){
+ .salary-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+ .pay-totals{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #salaryForm{gap:10px}
+ #salaryForm .formgrid{grid-template-columns:minmax(0,1fr)}
+ .pay-totals strong{font-size:clamp(18px,5.1vw,25px)}
+}
+#payPreview{display:none}
+@media(max-width:960px){
+ #salaryResult .pay-desktop{display:none}
+ #payPreview:not(:empty){display:block;grid-column:1/-1;background:#edf4eb;padding:12px;border-radius:12px;font-size:14px;color:#234737}
+ #payPreview .pay-totals{margin:8px 0 0;gap:6px;grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr))}
+ #payPreview .pay-totals>div{font-size:12px}
+ #payPreview .pay-totals strong{font-size:clamp(16px,4.6vw,23px)}
+}

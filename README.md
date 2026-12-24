@@ -52,6 +52,16 @@ The website runs on **GitHub Pages**. It is a static site; the AI, location, fee
 
 Before creating or pushing a release commit, read the current `main` head and its Pages workflow. Proceed only after the previous head has a successful deployment and no Pages deployment is queued or in progress. Combine related edits into one tested release; wait for its deployment before another commit. Recheck the branch head immediately before writing so concurrent work is preserved.
 
+### Sitemap and IndexNow
+
+Run `node tools/version-assets.mjs` as part of the existing release process. Commit both `tools/sitemap-state.json` and `sitemap.xml` when they change. The state file tracks the page content fingerprint and its last meaningful update. Keep this file across builds. The generator ignores global navigation, build stamps, illustrations, related-news teasers and review-only timestamps. Update the dependency list in `tools/sitemap.mjs` when moving calculator logic or adding new modules.
+
+The initial dates come from article publication and revision records, supersession or archive dates and the December 21–24 main-branch releases that published or revised the rendered guides and tools. Day-only dates indicate release-level precision. Future changes use the first build of the new content.
+
+The IndexNow action runs on main after the release checks and Pages deployment succeed. It verifies the public root key file and the published sitemap, then reports only new, changed or removed public paths since the previous successful run. Initial setup skips previously published pages. The public verification file is intentionally served at the site root. No user credentials or visitor data are sent.
+
+Preview a release locally with `node tools/indexnow.mjs "$(git rev-parse HEAD)"` after rebuilding, before committing. For a committed change, supply the previous release SHA. The default command does not send anything. If a submission fails, inspect the IndexNow action and run it manually on main after resolving the error. HTTP 200 confirms receipt and 202 means key validation is pending. Check actual coverage in Bing Webmaster Tools.
+
 ## Tax preparation release
 The tax preparation planner (`#taxplan/finder`) includes a guided opportunity screen, insurance/pension review, ordinary donation and childcare checks, family/student/part-year paths, Germany–India scenarios, a manually entered transfer-quote comparison, and an adviser TXT/CSV/print pack. The expanded residence screen uses Indian current/prior-year tests and distinguishes the 1961/2025 Acts. Personal amounts and evidence references stay in the existing local backup controls.
 

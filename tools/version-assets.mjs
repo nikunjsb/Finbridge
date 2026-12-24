@@ -1,4 +1,5 @@
 import { validateNews, checkRelease } from './news-validation.mjs';
+import { calculationInputs, pageDigest, sitemapFiles } from './sitemap.mjs';
 import { withNewsSchema } from './news-schema.mjs';
 import { isCurrentNews, reviewNotice, renderNewsReview } from '../news-reader.js';
 import { filingReminder } from '../year-change.js';
@@ -57,7 +58,8 @@ if (!process.argv.includes('--check') && stories.some(s => !existsSync(resolve(r
   else process.stdout.write(cards.stdout);
 }
 const escape = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
-const urls = [];
+const sitemapPages = [];
+const source = name => pending.get(resolve(root,name)) ?? readFileSync(resolve(root,name),'utf8');
 for(const page of catalogue.pages){
   const {href,route,title,description,body,indexable}=page;
   const path=href.slice(1,-1);
@@ -94,14 +96,21 @@ for(const page of catalogue.pages){
     .replace('<body>',path?'<body data-page="'+escape(route)+'">':'<body>')
     .replace(contentSlot,()=>contentSlot+staticLinks(content,catalogue));
   const shared=withSocialMetadata(pageHTML,root,story);
-  pending.set(resolve(root,path,'index.html'),story ? withNewsSchema(shared,story) : shared);
-  if(indexable)urls.push(href.slice(1));
+  const rendered = story ? withNewsSchema(shared,story) : shared;
+  pending.set(resolve(root,path,'index.html'),rendered);
+  if (indexable) {
+    const digest = pageDigest(rendered, calculationInputs(route, source));
+    sitemapPages.push({href,digest});
+  }
 }
 const curated=catalogue.pages.filter(p=>p.indexable && !['overview','salary'].includes(p.route)
   && !p.href.startsWith('/news/') && !p.href.startsWith('/glossary/'));
 const salary=catalogue.resolveRoute('salary').page;
 pending.set(resolve(root,'llms.txt'),makeLlmsTxt([...curated,catalogue.resolveRoute('news').page].map(p=>[p.href.slice(1,-1),p.route,p.title,p.description]),salary.title,salary.description));
-pending.set(resolve(root,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(path=>'  <url><loc>https://atlas-everyday.com/'+path+'</loc></url>').join('\n')+'\n</urlset>\n');
+const statePath = resolve(root,'tools/sitemap-state.json');
+const sitemap = sitemapFiles(sitemapPages, JSON.parse(readFileSync(statePath,'utf8')));
+pending.set(statePath, sitemap.state);
+pending.set(resolve(root,'sitemap.xml'), sitemap.xml);
 
 // Publish the same early policy on standalone pages without changing their content.
 for (const [name,policy] of [['impressum.html',contentSecurityPolicy],['guides/elster-in-english/index.html',contentSecurityPolicy],['REVIEWS/2026-11-14-expense-responsive.html',reviewPolicy]]) {

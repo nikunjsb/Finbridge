@@ -6,7 +6,7 @@ import { countries, countrySections, tabsForCountry } from './country-data.js?v=
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
 import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=7c454efe395d';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
-import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=1f75bc9f597d';
+import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=41d58983eabc';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=205edaf732fb';
 import { mountCampusFinder } from './student-city-apps.js?v=cfecb1f624d2';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
@@ -14,7 +14,7 @@ import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=ef0e91816472';
 import { yearLink, filingReminder, mountYearGuide, yearGuide, blueCardThresholds } from './year-change.js?v=c6a792161e44';
 import { registrationChecklist } from './topic-pages.js?v=ba1fc8b87157';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './news-reader.js?v=633c8c651229';
+import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './news-reader.js?v=e7df324deb70';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=a70c217e378f';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=43cc30afd9cf';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -27,7 +27,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=60c32369964c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=c3c4f03a1211';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=feb206b68136';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=41220d54d46d';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=b13392136a8e';
 import { calculateExpenseCore } from './expense-rules.js?v=5c52adf4659d';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=c72c1257fa80';
@@ -41,7 +41,7 @@ import { mountAtlas } from './ask-atlas.js?v=c6cf11405a49';
 import { finbridgeInsightsEndpoint } from './insights-config.js?v=24f7c5d71d75';
 
 import { installNavigation } from './page-navigation.js?v=022547095ff0';
-import { makeCatalogue } from './page-catalogue.js?v=01fe6f2d5c5f';
+import { makeCatalogue } from './page-catalogue.js?v=31d0ff9f7a9b';
 const browser=typeof document!=='undefined';
 const $=(s)=>document.querySelector(s);
 const money=(v)=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(v)||0);
@@ -229,6 +229,115 @@ return title('DISCOVER OPPORTUNITIES','Did you know?','Practical tax, investment
 
 const expatNews=[
   {
+    "id": "india-fast-track-immigration-14-airports",
+    "category": "India travel",
+    "status": "Available now",
+    "effective": "14 airports confirmed on 23 December 2026",
+    "title": "India offers fast-track immigration at 14 airports for enrolled travellers",
+    "summary": "Indian citizens and Overseas Citizen of India (OCI) cardholders who complete enrolment in the Fast Track Immigration – Trusted Traveller Programme can use dedicated immigration e-gates at 14 Indian airports.",
+    "detail": "The Ministry of Home Affairs lists New Delhi, Mumbai, Navi Mumbai, Chennai, Bengaluru, Ahmedabad, Kolkata, Hyderabad, Kochi, Lucknow, Kozhikode, Thiruvananthapuram, Amritsar and Tiruchirappalli. Chandigarh was still being set up when the ministry issued its update.",
+    "who": "Indian passport holders and OCI cardholders travelling between Germany and India.",
+    "action": "Start on the official FTI-TTP portal before travelling. Eligible applicants must enrol their fingerprints and facial image at a designated airport during international travel or at a participating Foreigners Regional Registration Office. Check your application status before relying on the e-gates.",
+    "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2354056&lang=1&reg=3",
+    "sourceName": "India’s Ministry of Home Affairs · parliamentary reply",
+    "sourcePublished": "2026-12-23",
+    "sourceLanguage": "en",
+    "moreSources": [
+      {
+        "url": "https://ftittp.mha.gov.in/",
+        "label": "Official FTI-TTP application and enrolment locations",
+        "lang": "en"
+      }
+    ],
+    "route": "#residency",
+    "published": "2026-12-24",
+    "publishedAt": "2026-12-24T13:39:53.090Z",
+    "verified": "2026-12-24"
+  },
+  {
+    "id": "german-driving-licence-exchange-january-2027",
+    "category": "Transport",
+    "status": "Current travel reminder",
+    "effective": "Exchange deadline · 19 January 2027",
+    "title": "German driving licence issued in 2002–2004? Check field 4a before January",
+    "summary": "Most drivers with German card licences issued in 2002, 2003 or 2004 must exchange them by 19 January 2027. Drivers born before 1953 have until 19 January 2033, regardless of the issue year.",
+    "detail": "The date that matters for this group is the issue date on the front of the current card in field 4a. The dates next to individual vehicle categories on the back can be much earlier. This exchange concerns the document itself.",
+    "who": "Holders of older German card licences. Foreign licence conversion follows separate rules.",
+    "action": "Check field 4a and your year of birth. If the January deadline applies, contact your local Führerscheinstelle now for appointment options and the required documents.",
+    "url": "https://www.bundesregierung.de/breg-de/aktuelles/gesetzliche-neuregelungen-2027-2467604",
+    "sourceName": "Federal government · January changes",
+    "sourcePublished": "2026-12-22",
+    "sourceLanguage": "de",
+    "moreSources": [
+      {
+        "url": "https://www.bundesregierung.de/breg-de/schwerpunkte/wirksam-regieren/faq-fuehrerschein-umtausch-1842574",
+        "label": "Federal government · exchange deadlines and exceptions",
+        "lang": "de"
+      }
+    ],
+    "route": "#guide/driving-licence",
+    "published": "2026-12-24",
+    "publishedAt": "2026-12-24T13:39:53.090Z",
+    "verified": "2026-12-24"
+  },
+  {
+    "id": "dental-prosthesis-subsidies-january-2027",
+    "category": "Insurance",
+    "status": "Scheduled",
+    "effective": "From 1 January 2027",
+    "title": "German statutory insurers will pay a smaller basic subsidy for dental prostheses",
+    "summary": "From 1 January, the basic fixed subsidy for Zahnersatz, including crowns and dentures, falls from 60% to 50% of the cost of standard care for the diagnosis.",
+    "detail": "With five years of documented check-ups, the subsidy will cover 60% of standard care, down from 70%. With ten years it will cover 65%, down from 75%. Hardship provisions stay unchanged. These percentages apply to the standard treatment benchmark. A more expensive option can leave you with a larger share of the actual bill.",
+    "who": "People with German statutory health insurance who are considering crowns, bridges or dentures.",
+    "action": "Show your dentist your Bonusheft and request a written treatment and cost plan. Ask your insurer to confirm the subsidy in euros and which rules apply if treatment spans the year-end.",
+    "url": "https://www.g-ba.de/presse/pressemitteilungen-meldungen/1369/",
+    "sourceName": "Federal Joint Committee · dental fixed subsidies",
+    "sourcePublished": "2026-12-18",
+    "sourceLanguage": "de",
+    "route": "#healthcompare",
+    "published": "2026-12-24",
+    "publishedAt": "2026-12-24T13:39:53.090Z",
+    "verified": "2026-12-24"
+  },
+  {
+    "id": "child-raising-pension-credits-2027",
+    "category": "Pensions",
+    "status": "Scheduled",
+    "effective": "Entitlement from 2027 · retroactive payment in 2028",
+    "title": "Parents who raised children born before 1992 can receive more pension credit",
+    "summary": "Germany’s Mütterrente III reform extends the recognised child-raising period to up to three years per eligible child born before 1992.",
+    "detail": "The measure takes effect in 2027. The federal government says the increase for 2027 will be paid retroactively in 2028. The three years describe the total period that can be credited per child. They are not three extra years on top of existing credits.",
+    "who": "Parents whose German pension records include child-raising periods for children born before 1992.",
+    "action": "Check the Kindererziehungszeiten entries in your pension insurance record. If a period is missing, ask Deutsche Rentenversicherung how to document it. Allow for the payment timing when planning your 2027 budget.",
+    "url": "https://www.bundesregierung.de/breg-de/aktuelles/gesetzliche-neuregelungen-2027-2467604",
+    "sourceName": "Federal government · Mütterrente III",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-22",
+    "route": "#budget",
+    "published": "2026-12-24",
+    "publishedAt": "2026-12-24T13:39:53.090Z",
+    "verified": "2026-12-24"
+  },
+  {
+    "id": "german-import-prices-november-2026",
+    "category": "Cost of living",
+    "status": "Official statistics",
+    "effective": "November 2026 · released 23 December",
+    "title": "German import prices rose 11.3% over the year but fell slightly in November",
+    "summary": "Goods imported into Germany cost 11.3% more in November 2026 than a year earlier, according to Destatis. Compared with October, import prices fell by 0.3%.",
+    "detail": "The annual rate eased from 12.2% in October. Both comparisons can be true because the starting months differ. The import price index tracks prices for goods entering Germany. Shop prices also reflect other costs and can move differently.",
+    "who": "Households tracking living costs and businesses buying goods abroad.",
+    "action": "Use the consumer price index for a broader picture of household inflation. Avoid applying the 11.3% increase directly to your grocery budget.",
+    "url": "https://www.destatis.de/EN/Press/2026/12/PE26_455_614.html",
+    "sourceName": "Destatis · import and export price indices, release 455",
+    "sourceLanguage": "en",
+    "sourcePublished": "2026-12-23",
+    "route": "#budget",
+    "published": "2026-12-24",
+    "publishedAt": "2026-12-24T13:39:53.090Z",
+    "verified": "2026-12-24"
+  },
+  {
     "id": "rooftop-solar-feed-in-small-systems-2027",
     "category": "Housing & utilities",
     "status": "Bundestag and Bundesrat approved",
@@ -277,27 +386,33 @@ const expatNews=[
     "id": "respiratory-infections-germany-europe-week-50-2026",
     "category": "Healthcare",
     "status": "Official statistics",
-    "effective": "Surveillance week of 7–13 December 2026",
-    "title": "Germany recorded a rise in reported COVID-19 cases in early December",
-    "summary": "The Robert Koch Institute recorded a marked increase in COVID-19 notifications in Germany during 7–13 December compared with the previous week. European surveillance showed different trends across countries.",
-    "detail": "The RKI detected SARS-CoV-2 in 14% of 198 samples submitted through its monitoring network. That percentage describes the samples tested. It cannot tell us how many people in Germany had COVID-19. In its 21 December report for the same week, ECDC described elevated SARS-CoV-2 activity across the EU and EEA and rising influenza activity in most countries.",
+    "effective": "Surveillance through 20 December 2026",
+    "title": "RKI confirms Germany’s flu wave began in early December",
+    "summary": "Germany’s flu wave began in the week of 7–13 December, according to the Robert Koch Institute. Its next report, covering 14–20 December, found widespread influenza circulation in wastewater monitoring.",
+    "detail": "Overall respiratory illness in the population remained at a very high level during 14–20 December, broadly unchanged from the previous week. Influenza and other viruses, including SARS-CoV-2, were circulating. The earlier report recorded a rise in German COVID-19 notifications during 7–13 December. That finding applies to the earlier week.",
     "who": "Readers comparing German and European respiratory infection reports.",
-    "action": "Check the reporting week when comparing updates. These figures cover 7–13 December and cannot describe conditions over Christmas.",
-    "url": "https://www.ecdc.europa.eu/en/public-health-events/2023-irv-00007/2026-12-21",
-    "sourceName": "ECDC · EU/EEA respiratory surveillance, week 50",
-    "sourceLanguage": "en",
-    "sourcePublished": "2026-12-21",
+    "action": "Check the reporting period before comparing figures. The RKI report published on 23 December covers the week ending 20 December, before the Christmas holidays.",
+    "url": "https://edoc.rki.de/items/57138b4c-58b6-4538-ab99-1e5d79713ad8",
+    "sourceName": "Robert Koch Institute · respiratory surveillance, week 51",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-23",
     "moreSources": [
       {
         "url": "https://edoc.rki.de/items/647aab7f-df11-4bb4-9315-53c31957d2f8",
         "label": "Robert Koch Institute · Germany, week 50, 17 December",
         "lang": "de"
+      },
+      {
+        "url": "https://www.ecdc.europa.eu/en/public-health-events/2023-irv-00007/2026-12-21",
+        "label": "ECDC · EU/EEA respiratory surveillance, week 50",
+        "lang": "en"
       }
     ],
-    "verified": "2026-12-23",
+    "verified": "2026-12-24",
     "route": "#healthaccess",
     "published": "2026-12-23",
-    "publishedAt": "2026-12-23T22:04:15.797Z"
+    "publishedAt": "2026-12-23T22:04:15.797Z",
+    "updatedAt": "2026-12-24T13:39:53.090Z"
   },
   {
     "id": "ifo-employment-barometer-december-2026",

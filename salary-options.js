@@ -20,9 +20,9 @@ export function updateSalaryOptions(form){
   const valid=cases.every(x=>Number.isFinite(x.monthly)&&x.monthly>0);
   const mini=valid&&cases.some(x=>x.kind==='Minijob');
   form.querySelector('#miniSettings').hidden=!mini;
-  form.querySelector('#payBand').textContent=valid?cases.map(x=>x.year+' · '+x.label).join(' / ')+
-    (cases.some(x=>x.kind==='Midijob')?' — Reduced employee contributions applied automatically.':'')+
-    (mini?' — Check the pension and tax settings below.':''):'Enter a positive gross amount.';
+  form.querySelector('#payBand').textContent=valid?
+    (cases.some(x=>x.kind==='Midijob')?'Reduced employee contributions applied automatically.':'')+
+    (mini?' Check pension and tax under Job & insurance.':''):'';
 }
 // Annual units match the payroll callback. Round each contribution per payslip.
 function payDeductions(p,scenario,rate,regular){
@@ -51,14 +51,17 @@ function amount(p,num,key,label,max=300000,initial=0) {
   return `<label class="field">${label}<input type="number" step=".01" min="0" max="${max}" name="${key}" value="${num(p[key],initial)}"></label>`;
 }
 export function salaryControls(p,options,num) {
-  return `<label class="field">Calculation year<select name="year">${options([
+  return `${amount(p,num,'gross','Gross pay (€)',960000,4000)}
+  <label class="field">Pay period<select name="basis">${options([['month','Monthly'],['annual','Annual']],p.basis||'month')}</select></label>
+  <label class="field">Calculation year<select name="year">${options([
     [2025,'2025'],[2026,'2026'],[2027,'2027 · provisional'],['compare','Compare 2026 and 2027']
-  ],p.year||2026)}</select></label>
-  <label class="field">Gross pay basis<select name="basis">${options([['month','Monthly base'],['annual','Annual including extra months, excluding bonuses']],p.basis||'month')}</select></label>
-  ${amount(p,num,'gross','Gross pay (€)',960000,4000)}
+  ],p.year||2026)}</select></label>`;
+}
+export function employmentControls(p,options) {
+  return `
   <label class="field">Employment type<select name="jobType">${options([['regular','Employee · automatic'],['student','Werkstudent'],['apprentice','Ausbildung · apprentice']],p.jobType||'regular')}</select></label>
   <div style="grid-column:1/-1">
-    <strong id="payBand" aria-live="polite"></strong>
+
     <p>For one regular job, enter your gross pay. Select Werkstudent only if payroll applies student status. Apprentices should select Ausbildung even on low pay.</p>
     <div id="miniSettings" hidden>
       <label class="field">Minijob employer<select name="miniEmployer">${options([['business','Business or organisation'],['home','Private household']],p.miniEmployer)}</select></label>
@@ -72,7 +75,7 @@ export function salaryControls(p,options,num) {
 export function salaryExtras(p,options,num) {
   return `<details style="grid-column:1/-1"><summary>Advanced · extra pay, raise and insurance</summary>
   <label class="field">Salary payments per year<select name="payments">${options([12,13,13.5,13.8].map(n=>[n,n]),p.payments||12)}</select></label>
-  <p>Include a payment either in the salary multiplier or below, once.</p>
+  <p>Annual pay includes extra months. Enter separate bonuses only once, below.</p>
   ${amount(p,num,'holiday','Holiday pay (€)')}
   ${amount(p,num,'christmas','Christmas pay (€)')}
   ${amount(p,num,'bonus','Other annual bonus (€)')}
@@ -81,6 +84,21 @@ export function salaryExtras(p,options,num) {
   <label class="field">2027 additional rate (%) · blank uses main rate<input type="number" name="nextRate" min="0" max="10" step=".01" value="${p.nextRate ? num(p.nextRate,0):''}"></label>
   ${amount(p,num,'privateCost','Optional private health + care, monthly after employer subsidy (€)',10000)}
   <p>Compare costs using a personal quote. Eligibility and private insurance tax treatment require a separate check.</p></details>`;
+}
+// Use the same monthly components as the payslip table, including flat Minijob tax.
+function paySummary(r,money) {
+  const parts=[
+    ['take','Take-home pay',r.net],
+    ['tax','Taxes',r.wage+r.solidarity+r.church+r.flatTax],
+    ['cover','Health & care',r.health+r.care],
+    ['retire','Pension & unemployment',r.pension+r.unemployment]
+  ];
+  const bar=parts.map(([key,,value])=>`<span class="pay-${key}" style="width:${100*Math.max(0,value)/r.monthly}%"></span>`).join('');
+  const key=parts.map(([key,label,value])=>`<div><dt><i class="pay-${key}"></i>${label}</dt><dd>${money(value)}</dd></div>`).join('');
+  return `    <p class="pay-caption">Annual net covers 12 regular months. Extra payments and bonuses are excluded.</p>
+    <div class="pay-gross">Monthly gross <strong>${money(r.monthly)}</strong></div>
+    ${r.net>=0?`<div class="pay-bar" aria-hidden="true">${bar}</div>`:''}
+    <dl class="pay-key">${key}</dl>`;
 }
 export function salaryReport(p,calculate,money) {
   const compare=p.year==='compare';
@@ -122,17 +140,21 @@ export function salaryReport(p,calculate,money) {
     if(compare)values.push(values[1]-values[0]);
     return `<tr><th scope="row">${label}</th>${values.map(v=>'<td>'+money(v)+'</td>').join('')}</tr>`;
   }).join('');
-  return {net:primary.net,html:`<p>${years.at(-1)} monthly net${years.includes(2027)?' · provisional':''}</p>
-    <div class="stat">${money(primary.net)}</div>
-    <p>${cases.map(c=>c.year+' · '+c.label).join(' / ')}</p>
+  const totals=`<div class="pay-year">${cases.map(c=>c.year+" · "+c.label).join(" / ")}${years.at(-1)===2027?' · provisional':''}</div>
+    <div class="pay-totals">
+      <div>${compare?'2027 ':''}Monthly net<strong>${money(primary.net)}</strong></div>
+      <div>${compare?'2027 ':''}Regular annual net<strong>${money(primary.annualNet)}</strong></div>
+    </div> `;
+  return {net:primary.net,totals,html:`<div class="pay-desktop">${totals}</div>${paySummary(primary,money)}
+    ${compare?`<p>Monthly net change from 2026 to 2027: <strong>${money(primary.net-results[0].net)}</strong> including any simulated raise or insurer change.</p>`:''}
     ${cases.some(c=>c.student||c.kind==='Minijob')?'<p>Separate health and care insurance payments are outside this payslip. A Minijob alone does not give you health cover.</p>':''}
     ${cases.some(c=>c.kind==='Minijob'&&c.monthly<175)&&p.miniPension!=='exempt'?'<p>Includes the €175 minimum pension base for a full month with no other compulsory coverage.</p>':''}
     ${cases.some(c=>c.kind==='Midijob')?'<p>Midijob employee contributions rise gradually to the full rate at €2,000. <a href="https://www.deutsche-rentenversicherung.de/DRV/DE/Experten/Arbeitgeber-und-Steuerberater/summa-summarum/Lexikon/U/uebergangsbereich.html">Calculation rules ↗</a></p>':''}
+    <details class="pay-table" ${compare?'open':''}><summary>${compare?'Compare 2026 and 2027':'Full breakdown & annual gross'}</summary>
     <div style="overflow:auto;max-width:100%" tabindex="0" role="region" aria-label="Salary breakdown">
-    <table style="font-size:14px;text-align:right;width:100%"><thead><tr><th>Pay and deductions</th>${years.map(y=>'<th>'+y+'</th>').join('')}${compare?'<th>Change</th>':''}</tr></thead><tbody>${rows}</tbody></table></div>
+    <table style="font-size:14px;text-align:right;width:100%"><thead><tr><th>Pay and deductions</th>${years.map(y=>'<th>'+y+'</th>').join('')}${compare?'<th>Change</th>':''}</tr></thead><tbody>${rows}</tbody></table></div></details>
     ${cases.some(c=>c.kind==='Minijob')?'<p>Minijob pension and tax follow the settings above. <a href="https://www.minijob-zentrale.de/">Minijob-Zentrale ↗</a></p>':''}
     ${cases.some(c=>c.kind==='Minijob'&&c.year===2027)&&p.miniTax==='employee'?'<p>This estimate uses a 2% flat tax. The proposed increase to 5% still needs approval. Check your employer’s actual deduction. <a href="https://magazin.minijob-zentrale.de/minijob-2027-alle-aenderungen/">Minijob changes for 2027</a></p>':''}
-    <p>Regular net excludes extra months and bonuses. Annual gross includes them. Insurance rates and contribution ceilings affect your deductions. Child settings adjust care contributions only.</p>
-    ${compare?'<p>Monthly net change: '+money(primary.net-results[0].net)+'. Includes any simulated raise and insurer rate change.</p>':''}
+    <p>Annual gross includes extra payments and bonuses. Child settings adjust care contributions only.</p>
     <button type="button" class="button secondary" id="salaryToBudget">Use ${years.at(-1)} monthly net in budget →</button>`};
 }

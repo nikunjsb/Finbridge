@@ -3057,41 +3057,76 @@ function salaryPage(){
 const p=state.salaryInputs||{};
 const num=(v,d)=>Number.isFinite(Number(v))?Number(v):d;
 const options=(items,value)=>items.map(([k,l])=>'<option value="'+escapeHTML(k)+'" '+(String(value)===String(k)?'selected':'')+'>'+escapeHTML(l)+'</option>').join('');
-return title('SALARY / GERMANY','German net salary calculator','Convert gross pay (Brutto) to take-home pay (Netto). Compare monthly deductions and annual pay for 2026 and provisional 2027 payroll.')+privacyNote('saved')+guideFlow('salary')+
-'<div class="note">2027 is provisional. The Finance Ministry instructs employers to use the 2026 wage-tax procedure temporarily. We apply 2027 insurance ceilings and the 0.9 percentage point childless care surcharge where applicable. Payroll corrections may follow. <a href="https://www.bundesfinanzministerium.de/Content/DE/Downloads/Steuern/Steuerarten/Lohnsteuer/Programmablaufplan/2026-12-04-berechnung-ermittlung-LSt-ab-Januar-2027.pdf?__blob=publicationFile&amp;v=3">Ministry guidance</a></div>'+
-'<div class="card" style="margin-bottom:18px"><h3>Reading an actual payslip?</h3><p>Understand the seven common tax and insurance lines, gross figures, employer contributions and the amount transferred to your bank.</p><a class="biglink" href="#guide/salary">Read the payslip explainer →</a></div>'+
-'<div class="grid two"><div class="card"><h3>Salary inputs</h3><form id="salaryForm" class="formgrid">'+
+return title('SALARY / GERMANY','German net salary calculator','Enter your gross pay (Brutto) to estimate take-home pay (Netto).')+
+'<div class="salary-layout"><div class="card salary-input"><form id="salaryForm" class="formgrid">'+
 salaryControls(p,options,num)+
 '<label class="field">Tax class<select name="taxClass" aria-describedby="salaryTaxClassHint">'+options([1,2,3,4,5,6].map(n=>[n,'Class '+n]),p.taxClass||1)+'</select></label>'+
-'<div class="note" id="salaryTaxClassHint" aria-live="polite" style="margin:0 0 12px;grid-column:1/-1">'+salaryTaxClassDescription(p.taxClass||1)+'</div>'+
+'<span id="annualBasisHint" hidden>Include extra salary months in annual pay. Enter bonuses separately under Advanced.</span>'+
+'<div id="payPreview" role="status"></div><strong id="payBand"></strong>'+
+'<details id="salaryProfile"><summary>Job &amp; insurance<small id="salaryAssumptions"></small></summary><div class="formgrid">'+
+employmentControls(p,options)+
 '<label class="field">Federal state<select name="state">'+options(fbStates.map(row=>[row[0],row[0]]),p.state||fbGeoState.state||'Hesse (Hessen)')+'</select></label>'+
+'<div class="note" id="salaryTaxClassHint" aria-live="polite" style="margin:0 0 12px;grid-column:1/-1">'+salaryTaxClassDescription(p.taxClass||1)+'</div>'+
 salaryFundField(p)+
 '<label class="field">Additional rate · Zusatzbeitrag (%)<input name="rate" type="number" required min="0" max="10" step=".01" value="'+num(p.rate,2.9)+'"></label>'+
 '<label class="field">Care insurance<select name="care">'+options([['none','Childless, 23+'],['under23','Under age 23 / no childless surcharge'],['one','1 child'],['two','2 eligible children under 25'],['three','3 eligible children under 25'],['four','4 eligible children under 25'],['five','5+ eligible children under 25']],p.care||'none')+'</select></label>'+
 '<label class="field">Church tax<select name="church">'+options([['no','No'],['yes','Yes']],p.church||'no')+'</select></label>'+
+'</div></details>'+
 salaryExtras(p,options,num)+
-'<div><button class="button">Calculate monthly net →</button></div></form></div><div class="card"><h3>Normal month — estimated</h3><div class="result" id="salaryResult" aria-live="polite">Calculating…</div></div></div>'+
+'<button type="submit" class="button">Calculate monthly net →</button></form>'+privacyNote('saved')+'</div>'+
+'<div class="card salary-output"><div id="salaryResult" aria-live="polite" aria-atomic="true">Calculating…</div></div></div>'+
+'<div class="note">2027 is provisional. The Finance Ministry instructs employers to use the 2026 wage-tax procedure temporarily. We apply 2027 insurance ceilings and the 0.9 percentage point childless care surcharge where applicable. Payroll corrections may follow. <a href="https://www.bundesfinanzministerium.de/Content/DE/Downloads/Steuern/Steuerarten/Lohnsteuer/Programmablaufplan/2026-12-04-berechnung-ermittlung-LSt-ab-Januar-2027.pdf?__blob=publicationFile&amp;v=3">Ministry guidance</a></div>'+
+'<div class="card" style="margin-bottom:18px"><h3>Reading an actual payslip?</h3><p>Understand the seven common tax and insurance lines, gross figures, employer contributions and the amount transferred to your bank.</p><a class="biglink" href="#guide/salary">Read the payslip explainer →</a></div>'+
+guideFlow('salary')+
 '<div class="card" style="margin-top:16px"><h3>Annual bonuses and collective agreements</h3><p>IG Metall performance allowances, holiday pay, Christmas bonuses, T-ZUG and other special payments need their own payroll treatment. Include recurring monthly allowances in gross salary; do not add one-time bonuses to the regular monthly net estimate. This calculator displays bonus gross separately, rather than inventing a net bonus amount.</p><p>For couples, <a href="#taxclasses">compare tax classes and partner pay →</a></p></div>'+
 '<div class="note">Estimates assume one job for a full month, statutory cover and no tax allowances or class IV factor. Multiple jobs, short-term work and fluctuating earnings need a separate payroll check. Enter your own insurer rate. Confirm with your payslip and the <a target="_blank" rel="noopener noreferrer" href="https://www.bmf-steuerrechner.de/">official BMF payroll tax calculator ↗</a>. Income tax assessment and salary withholding are not the same.</div>';
 }
-import { salaryControls, salaryExtras, salaryReport, updateSalaryOptions, needsWageTax } from './salary-options.js?v=9bb9fa8d63ed';
-let salaryRequestSeq=0;
+import { salaryControls, employmentControls, salaryExtras, salaryReport, updateSalaryOptions, needsWageTax } from './salary-options.js?v=963dea10a69c';
+let salaryRequestSeq=0, salaryTimer;
+function refreshSalaryFields(form){
+  updateSalaryOptions(form);
+  const el=form.elements;
+  form.querySelector('#annualBasisHint').hidden=el.basis.value!=='annual';
+  form.querySelector('#salaryAssumptions').textContent=[
+    el.jobType.selectedOptions[0].textContent.split(' · ')[0],el.state.value,
+    el.fund.value?el.fund.selectedOptions[0].textContent:'Manual rate '+el.rate.value+'%',
+    el.care.selectedOptions[0].textContent,el.church.value==='yes'?'Church tax':'No church tax'
+  ].join(' · ');
+}
 if(browser)document.addEventListener('input',event=>{
-  if(event.target.form?.id !== 'salaryForm')return;
-  updateFund(event.target.form,event.target.name);
-  updateSalaryOptions(event.target.form);
+  const f=event.target.form;
+  if(f?.id!=='salaryForm')return;
+  updateFund(f,event.target.name);
+  refreshSalaryFields(f);
   salaryRequestSeq++;
-  document.getElementById('salaryResult').textContent='Calculate again to see the updated estimate.';
+  clearTimeout(salaryTimer);
+  if(f.dataset.review)return;
+  const out=document.getElementById('salaryResult');
+  out.setAttribute('aria-busy','true');
+  document.getElementById('payPreview').setAttribute('aria-busy','true');
+  const budget=out.querySelector('#salaryToBudget');
+  if(budget)budget.disabled=true;
+  salaryTimer=setTimeout(()=>{if(f.isConnected)salaryCalculate()},250);
 });
 async function salaryCalculate(){
 const f=document.getElementById('salaryForm'),out=document.getElementById('salaryResult');if(!f||!out)return;
+clearTimeout(salaryTimer);
+delete f.dataset.review;
 if(!f.dataset.fundReady){updateFund(f);f.dataset.fundReady='1'}
-updateSalaryOptions(f);
+refreshSalaryFields(f);
 const p=Object.fromEntries(new FormData(f));
 const seq=++salaryRequestSeq;
+const expanded=out.querySelector('.pay-table')?.open;
+out.setAttribute('aria-busy','true');
 try{
-  if(!f.checkValidity())throw Error('Check the highlighted inputs');
-  out.textContent='Calculating…';
+  const invalid=f.querySelector(':invalid');
+  if(invalid){
+    const group=invalid.closest('details');
+    if(group)group.open=true;
+    out.textContent=invalid.validationMessage;
+    return;
+  }
+  if(!Number(p.gross)){out.textContent='Enter a positive gross amount.';return}
   const calc=needsWageTax(p)?await loadTaxClassPayroll():null;
   if(seq!==salaryRequestSeq||!f.isConnected)return;
   const estimate=salaryReport(p,(year,annual,rate,scenario)=>{
@@ -3112,7 +3147,17 @@ try{
   state.salaryEstimatedNet=Math.round(estimate.net*100)/100;
   save();
   out.innerHTML=estimate.html;
-}catch(e){out.textContent='Estimate unavailable: '+e.message+'. Check official BMF payroll tax guidance instead.'}
+  document.getElementById('payPreview').innerHTML=estimate.totals;
+  if(expanded && p.year!=='compare')out.querySelector('.pay-table').open=true;
+}catch(e){
+  if(seq===salaryRequestSeq&&f.isConnected)out.textContent='Estimate unavailable: '+e.message;
+}finally{
+  if(seq===salaryRequestSeq && f.isConnected){
+    out.removeAttribute('aria-busy');
+    document.getElementById('payPreview').removeAttribute('aria-busy');
+    if(!out.querySelector('.pay-totals'))document.getElementById('payPreview').textContent=out.textContent;
+  }
+}
 }
 
 const financeEur=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(n)||0);
@@ -3928,7 +3973,8 @@ function applyAtlasTransfer(page){
   if(page==='salary'){
     updateFund(form);
     form.dataset.fundReady='1';
-    updateSalaryOptions(form);
+    form.dataset.review='true';
+    refreshSalaryFields(form);
     salaryRequestSeq++;
     form.elements.taxClass.dispatchEvent(new Event('change',{bubbles:true}));
     document.getElementById('salaryResult').textContent='Review your inputs, including any saved settings, then calculate.';
@@ -4141,19 +4187,19 @@ const [page,id]=hash.split('/');
 const {content,international,country}=pageContent(document.body.dataset.page || 'overview');
 $('#content').innerHTML=content;
 if(international||page==='cross')mountCountryTools($('#content'),international);
-if(['tax','salary','taxclasses','doublehousehold','healthcompare'].includes(page)){
+if(['tax','taxclasses','doublehousehold','healthcompare'].includes(page)){
  const intro=$('#content .lead')||$('#content h1');
  intro?.insertAdjacentHTML('afterend',fbTaxLocationSuggestion());
 }
 if(page==='year2027')mountYearGuide();
 if(['overview','salary','healthcompare','immigration','taxguide','taxplan/prepare'].includes(hash)){
- const heading=$('#content h1 + .lead, #content .atlas-home-intro h1 + p')||$('#content h1')||$('#content');
+ const heading=$('#content .salary-layout')||$('#content h1 + .lead, #content .atlas-home-intro h1 + p')||$('#content h1')||$('#content');
  const reminder=['taxguide','taxplan/prepare'].includes(hash)&&Date.now()<Date.parse('2026-12-31T23:00:00Z')?filingReminder:'';
  heading.insertAdjacentHTML(heading.id==='content'?'afterbegin':'afterend',reminder+'<p>'+yearLink+'</p>');
 }
 atlas.setPage(hash);
 if(Object.hasOwn(fbAiTopics,page)||page==='ask'){
- const anchor=$('#content .lead')||$('#content h1')||$('#content');
+ const anchor=$('#content .salary-layout')||$('#content .lead')||$('#content h1')||$('#content');
  const askButton=document.createElement('button');
  askButton.className='biglink atlas-inline';
  askButton.textContent='✦ Ask Atlas · '+(fbAiTopics[page]||'Ask a question');

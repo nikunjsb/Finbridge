@@ -51,12 +51,15 @@ export function installNavigation(catalogue, preferred, onNavigate) {
     const {page,href}=target;
     const here=catalogue.paths.get(location.pathname.replace(/index\.html$/,''));
     if(mode==='push'){
-      if(raw===document.body.dataset.page && !location.hash)return true;
+      if(raw===document.body.dataset.page && !location.hash){
+        if(raw==='overview')window.scrollTo({top:0,behavior:'instant'});
+        return true;
+      }
       history.replaceState({...history.state,atlasY:window.scrollY},'');
     }
     // Keep server-supplied article schema, headline artwork and dates together.
     if(here!==page && (isArticle(page)||here&&isArticle(here))){
-      if(mode==='push')location.assign(href); else location.replace(href);
+      if(mode==='push')location.assign(raw==='overview'?'/?view=home':href); else location.replace(href);
       return true;
     }
     const saved=mode==='push'?{atlasBack:true}:history.state;
@@ -116,7 +119,8 @@ export function installNavigation(catalogue, preferred, onNavigate) {
   });
   const old=readFragment(location.hash,catalogue);
   const entry=urlRoute()||document.body.dataset.page||'overview';
-  const raw=old?.raw || history.state?.atlasRoute || (entry==='overview'&&!location.hash && catalogue.resolveRoute(preferred)?preferred:entry);
+  const explicitHome=new URL(location.href).searchParams.get('view')==='home';
+  const raw=old?.raw || history.state?.atlasRoute || (entry==='overview'&&!explicitHome&&!location.hash && catalogue.resolveRoute(preferred)?preferred:entry);
   show(raw,'replace',true);
   return show;
 }

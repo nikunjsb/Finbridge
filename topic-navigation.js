@@ -1,6 +1,6 @@
 import { countrySections, countries, countryPage, countryHref, india, tabsForCountry } from './country-data.js?v=d99b1afd0346';
-import { detailTopics } from './country-context.js?v=51d044dd58b0';
-import { portalTopics } from './portal.js?v=5dec5e9342ee';
+import { detailTopics, guideAddress } from './country-context.js?v=51d044dd58b0';
+import { portalTopics } from './portal.js?v=8b8182e2503d';
 import { topics as publicPages } from './topic-pages.js?v=2bf18f3ca86a';
 
 const escapeHTML = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -32,7 +32,7 @@ function defaultTopic(route, sections, articles) {
   // A real tab outranks a suggestion or tool card on another overview.
   const tabs = portalTopics.filter(t => t.tabs.some(([key]) => key === route || key === page));
   if (tabs.length) return tabs.find(t => t.id === byGroup[group]) || tabs[0];
-  const listed = portalTopics.find(t => page === 'guide' ? t.guides.includes(id)
+  const listed = portalTopics.find(t => t.groups?.some(([,links])=>links.some(([key])=>key===route)) && (byGroup[group]===t.id || !group)) || portalTopics.find(t => page === 'guide' ? t.guides.includes(id)
     : [t.start, ...t.steps, ...t.tools].some(([key]) => key === route));
   if (listed) return listed;
   const category = page === 'guide' && articles.find(a => a.id === id)?.cat;
@@ -74,27 +74,35 @@ function countryPicker(country, index, navigate, compact = false) {
 export function contentRoute(href, sections, topic) {
   const route = href.startsWith('#') ? href.slice(1) : pagesByPath.get(href.replace(/^\.\//, ''));
   if (!route) return;
-  const page = route.split('/')[0];
+  const page = route.split('?')[0].split('/')[0];
   if (['guide','journey','term','year2027','anmeldung'].includes(page)) return route;
   if (['overview','news','discover'].includes(page)) return;
   if (topic && [...topic.steps, ...topic.tools].some(([key]) => key === route)) return route;
   if (sections.some(([key,,,group]) => key === page && group !== 'RESOURCES & SETTINGS')) return route;
 }
 
-function scopeLink(link, topic, sections) {
-  const route = contentRoute(link.getAttribute('href'), sections, topic);
-  if (route) link.setAttribute('href', topicHref(topic, route));
+function scopeLink(link, topic, sections, catalogue) {
+  const url=new URL(link.getAttribute('href'),document.baseURI);
+  if(url.origin!==location.origin)return;
+  // Resolve canonical paths and links inserted after render as well as legacy hashes.
+  const raw=link.dataset.route || (url.hash ? url.hash.slice(1) : catalogue.fromURL(url));
+  if(!raw || raw.startsWith('topic/') || !catalogue.resolveRoute(raw))return;
+  const route=contentRoute('#'+raw, sections, topic);
+  if(!route)return;
+  const scoped=topicHref(topic,route);
+  if(link.dataset.route)link.dataset.route=scoped.slice(1);
+  else link.setAttribute('href',scoped);
 }
 
 const internalLink = 'a[href]:not([download]):not([target])';
 
 // Also cover links created after the initial render by searches or form results.
-export function watchTopicLinks(root, sections) {
+export function watchTopicLinks(root, sections, catalogue) {
   function prepare(event) {
     const link = event.target.closest(internalLink);
-    if (!link || link.dataset.route || link.closest('#atlasTopicNav,.atlas-page-end')) return;
+    if (!link || link.closest('#atlasTopicNav,.atlas-page-end')) return;
     const topic = topicById(root.querySelector('#atlasTopicNav')?.dataset.section);
-    if (topic) scopeLink(link, topic, sections);
+    if (topic) scopeLink(link, topic, sections, catalogue);
   }
   for (const type of ['click', 'auxclick', 'contextmenu']) root.addEventListener(type, prepare);
 }
@@ -111,7 +119,106 @@ function alignIntro(root, topic) {
   label.classList.add('atlas-page-label');
 }
 
-export function renderTopicNavigation(route, { section, sections, articles, startPages, previous, selectedCountry, navigate }) {
+// Previewing a group never changes the URL or the active page.
+function expandGroup(menu, id) {
+  for(const branch of menu.querySelectorAll('.fb-page-branch')){
+    const open=branch.dataset.section===id;
+    branch.querySelector('button').setAttribute('aria-expanded',String(open));
+    branch.querySelector('ul').hidden=!open;
+  }
+  if(id)menu.querySelector(':scope > details').open=false;
+}
+
+export function setupSidebar(menu){
+  menu.addEventListener('click',event=>{
+    const button=event.target.closest('.fb-branch-toggle');
+    if(!button){
+      const section=event.target.closest('.fb-page-row a')?.closest('.fb-page-branch');
+      if(section)expandGroup(menu,section.dataset.section);
+      return;
+    }
+    const branch=button.closest('.fb-page-branch');
+    const before=button.getBoundingClientRect().top;
+    const open=button.getAttribute('aria-expanded')==='false';
+    expandGroup(menu,open?branch.dataset.section:null);
+    menu.scrollTop+=button.getBoundingClientRect().top-before;
+    if(open){
+      const list=branch.querySelector('ul');
+      const room=menu.getBoundingClientRect();
+      const bounds=list.getBoundingClientRect();
+      menu.scrollTop+=Math.max(0,Math.min(bounds.bottom-room.bottom,button.getBoundingClientRect().top-room.top));
+    }
+  });
+  menu.querySelector(':scope > details').addEventListener('toggle',event=>{
+    if(event.target.open)expandGroup(menu,null);
+  });
+}
+
+function updateSidebar(nav, route, page, previous, currentTitle){
+  const menu=document.getElementById('navigation');
+  const current=page==='news'?'news':nav?.topic.id;
+  const scroll=menu.scrollTop;
+  for(const group of menu.querySelectorAll('.fb-page-branch')){
+    const id=group.dataset.section;
+    const topic=topicById(id);
+    const country=id==='crossborder' ? nav?.country || india : null;
+    const tabs=country ? tabsForCountry(country) : topic ?
+      [[home(topic),'Overview'],...topic.tabs,...(topic.shortcuts||[])] :
+      [['news','Latest updates'],['news/archive','News archive']];
+    const list=group.querySelector('ul');
+    // Keep existing nodes and keyboard focus when only the active page changes.
+    if(!list.children.length || list.dataset.country!== (country?.slug||'')){
+      list.dataset.country=country?.slug||'';
+      const item=([key,label])=>{
+        const scoped=topicHref(topic,key);
+        const href=country && !tabs.some(([k])=>k===key) ? guideAddress(scoped.slice(1),country) : scoped;
+        return '<li><a data-key="'+escapeHTML(key)+'" href="'+escapeHTML(href)+'">'+escapeHTML(label)+'</a></li>';
+      };
+      const groups=[...(topic?.groups||[])];
+      if(country===india)groups.push(['India guides',[
+        ['guide/nre','NRE & NRO accounts'],['guide/epf','EPF & PPF'],['guide/returnindia','Return checklist'],
+        ['guide/residency','Tax residence guide'],['guide/remittance','Sending money'],['guide/inherit','Wills & inheritance']
+      ]]);
+      list.innerHTML=tabs.map(item).join('')+groups.map(([name,links])=>
+        '<li><details><summary>'+escapeHTML(name)+'</summary><ul>'+links.map(item).join('')+'</ul></details></li>').join('');
+    }
+    list.querySelector('[data-current-detail]')?.remove();
+    const links=Array.from(list.querySelectorAll('a'));
+    for(const a of links)a.removeAttribute('aria-current');
+    if(id!==current)continue;
+    let active=links.find(a=>a.dataset.key===route);
+    if(!active && topic && page!=='term'){
+      // An in-section link can open a guide usually listed under another topic.
+      const row=document.createElement('li');
+      row.dataset.currentDetail='';
+      active=document.createElement('a');
+      active.href=location.href;
+      active.textContent=currentTitle;
+      row.append(active);
+      list.append(row);
+    }
+    if(!active){
+      links.find(a=>a.dataset.key===(nav?.active||'news'))?.setAttribute('aria-current','location');
+    }else{
+      active.setAttribute('aria-current','page');
+      const nested=active.closest('details');
+      if(nested)nested.open=true;
+    }
+  }
+  if(previous?.route!==document.body.dataset.page){
+    expandGroup(menu,current);
+    const resources=menu.querySelector(':scope > details');
+    resources.open=!!resources.querySelector('a.active');
+    menu.scrollTop=scroll;
+    const target=menu.querySelector('ul [aria-current]')||menu.querySelector('a.active');
+    if(target && menu.clientHeight){
+      const area=menu.getBoundingClientRect(),box=target.getBoundingClientRect();
+      if(box.top<area.top || box.bottom>area.bottom)menu.scrollTop+=box.top-area.top-area.height/2;
+    }
+  }
+}
+
+export function renderTopicNavigation(route, { section, sections, articles, startPages, previous, selectedCountry, navigate, catalogue }) {
   const [page, id] = route.split('/');
   const root = document.getElementById('content');
   const currentTitle = (selectedCountry && root.querySelector('h1')?.textContent) || startPages.get(route) || root.querySelector('h1')?.textContent || startPages.get(page) || 'Overview';
@@ -127,12 +234,16 @@ export function renderTopicNavigation(route, { section, sections, articles, star
   if (saved?.atlasTopic !== topic?.id || saved?.atlasTab !== nav?.active) {
     history.replaceState({ ...saved, atlasTopic: topic?.id, atlasTab: nav?.active }, '');
   }
-  // The drawer's page list is a separate navigation level, not a sidebar item.
+  // Each parent link opens its overview independently of its disclosure button.
   for (const anchor of document.querySelectorAll('#navigation a.navitem')) {
     const destination = anchor.dataset.route || anchor.hash.slice(1);
     if (destination === 'topic/crossborder') anchor.dataset.section = 'crossborder';
     const countryLink = anchor.dataset.section === 'crossborder';
-    if (countryLink && nav?.country) anchor.setAttribute('href', countryHref(nav.country));
+    if (countryLink) {
+      const href=countryHref(nav?.country || india);
+      anchor.dataset.route=href.slice(1);
+      anchor.setAttribute('href',href);
+    }
     const selected = countryLink ? topic?.id === 'crossborder' : destination === sidebarRoute;
     anchor.classList.toggle('active', selected);
     if (selected) anchor.setAttribute('aria-current', (nav?.tabs[0][0] || sidebarRoute) === route ? 'page' : 'location');
@@ -140,9 +251,9 @@ export function renderTopicNavigation(route, { section, sections, articles, star
   }
   const header = document.createElement('div');
   header.id = 'atlasTopicNav';
-  const drawer = document.getElementById('atlasDrawerPages');
-  header.hidden = drawer.hidden = !topic;
-  drawer.replaceChildren();
+  header.dataset.route=document.body.dataset.page;
+  header.hidden=true;
+  updateSidebar(nav,route,page,previous,currentTitle);
   const breadcrumb = document.getElementById('breadcrumb');
   breadcrumb.textContent = topic?.label || currentTitle;
   breadcrumb.classList.toggle('abroad-crumb', Boolean(nav?.country));
@@ -151,24 +262,14 @@ export function renderTopicNavigation(route, { section, sections, articles, star
     const href = key => topicHref(topic, key);
     const index = tabs.findIndex(([key]) => key === active);
     const sectionName = country ? 'Germany ↔ ' + country.name : topic.label;
-    const label = escapeHTML(sectionName);
-    const links = tabs.map(([key, text]) => link(href(key), text, key === active ? (exact ? 'page' : 'location') : '')).join('');
-    const options = tabs.map(([key, text]) => '<option value="' + escapeHTML(key) + '"' +
-      (exact && key === active ? ' selected' : '') + '>' + escapeHTML(text) + '</option>').join('');
-    for (const anchor of root.querySelectorAll(internalLink)) scopeLink(anchor, topic, sections);
+    for (const anchor of root.querySelectorAll(internalLink)) scopeLink(anchor, topic, sections, catalogue);
     alignIntro(root, topic);
     header.dataset.section = topic.id;
     header.dataset.tab = active;
-    drawer.innerHTML = '<div class="navgroup">' + label + '</div>' + links;
-    header.innerHTML = '<nav class="atlas-topic-nav atlas-guide-tabs" aria-label="Pages in ' + label + '">' + links + '</nav>' +
-      '<label class="atlas-mobile-pages"><span>' + label + '</span><span class="atlas-short-label">' +
-      escapeHTML(topic.short) + '</span><select aria-label="Pages in ' + label + '">' +
-      '<option hidden disabled value=""' + (exact ? '' : ' selected') + '>Choose a page</option>' + options + '</select></label>';
-    const select = header.querySelector('select');
-    select.onchange = () => navigate(href(select.value).slice(1));
     if (country) {
+      header.hidden=false;
       header.classList.add('abroad-nav');
-      header.querySelector('.atlas-mobile-pages').before(countryPicker(country, index, navigate, true));
+      header.append(countryPicker(country, index, navigate, true));
       const mobile = document.createElement('span');
       mobile.textContent = 'Germany ↔ ' + (country.short || country.name);
       breadcrumb.replaceChildren(mobile, countryPicker(country, index, navigate));
@@ -184,23 +285,6 @@ export function renderTopicNavigation(route, { section, sections, articles, star
     if (page === 'journey') controls.push(link(href('journeys'), 'All journeys'));
     if (page === 'guide') controls.push(link('#discover', 'All topics'));
   }
-  // The header survives route changes. Only go back to a known internal entry.
-  let back=document.getElementById('atlasMobileBack');
-  if(!back){
-    back=document.createElement('button');
-    back.id='atlasMobileBack';
-    back.type='button';
-    breadcrumb.before(back);
-  }
-  const stack=window.navigation;
-  const prior=stack?.entries?.()[stack.currentEntry?.index-1]?.url;
-  const internal=prior ? new URL(prior).origin===location.origin :
-    saved?.atlasBack || (history.length>1 && document.referrer.startsWith(location.origin+'/') && page==='news' && id);
-  const parent=nav?.tabs[0][0];
-  const fallback=page==='news' && id ? 'news' : parent && route!==parent ? parent : 'overview';
-  back.hidden=page==='overview';
-  back.textContent=internal?'← Back':fallback==='overview'?'← Home':fallback==='news'?'← News':'← Overview';
-  back.onclick=()=>internal?history.back():navigate(fallback);
   root.prepend(header);
   if (page === 'news' && id) controls.push(link('#news', 'Back to news overview'));
   if (page !== 'overview') controls.push(link('#overview', 'Home'));

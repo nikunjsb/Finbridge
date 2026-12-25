@@ -155,6 +155,38 @@ async function checkAtlas(w,d,width){
   const next=frame.contentDocument.querySelector('#content h1');
   check(Math.abs(baseline-next.getBoundingClientRect().top-frame.contentWindow.scrollY)<=1,'topic heading shift at '+width);
  }
+ // Regress the shared header at laptop, wide desktop, tablet and phone sizes.
+ for(const width of [320,390,701,768,1024,1280,1536,1920]){
+  result.textContent='Header '+width;
+  frame.width=width;
+  await new Promise(done=>{frame.onload=done;frame.src='/news/'});
+  await wait();
+  const w=frame.contentWindow,d=w.document;
+  const header=d.querySelector('header.top'), left=d.querySelector('.fb-header-left'), tools=d.querySelector('.top .tools');
+  const location=d.querySelector('#fbLocationButton'), instagram=d.querySelector('.atlas-instagram-follow'), ticker=d.querySelector('.notice-strip');
+  d.querySelector('#fbHeaderPlace').textContent=': Baden-Württemberg';
+  const box=el=>el.getBoundingClientRect();
+  check(w.getComputedStyle(location).whiteSpace==='nowrap','location wraps '+width);
+  check(box(left).right<=box(tools).left+1,'page label overlaps tools '+width);
+  check(box(location).right<=box(instagram).left+1,'location overlaps Instagram '+width);
+  check(box(instagram).right<=box(header).right+1,'right edge overflows '+width);
+  if(width>1250){
+   check(Math.abs(box(header).height-64)<=1,'desktop header height '+width);
+   check(location.scrollWidth<=location.clientWidth+1,'location truncates on desktop '+width);
+   check(box(left).right<=box(ticker).left+1 && box(ticker).right<=box(tools).left+1,'ticker overlaps desktop controls '+width);
+  }else if(width>700){
+   check(box(ticker).top>=Math.max(box(left).bottom,box(tools).bottom)-1,'ticker overlaps upper row '+width);
+  }else{
+   check(ticker.parentElement!==header,'mobile ticker must remain separate '+width);
+  }
+  check(header.scrollWidth<=header.clientWidth+1,'header horizontal overflow '+width);
+ }
+ for(const width of [701,768,1440]){
+  result.textContent='Country header '+width;
+  const [w,d]=await openPage('/guides/germany-uk/gold-and-customs/',width);
+  const left=d.querySelector('.fb-header-left').getBoundingClientRect(), tools=d.querySelector('.top .tools').getBoundingClientRect();
+  check(left.right<=tools.left+1,'country picker overlaps location '+width);
+ }
  result.textContent='OK';
 })().catch(error=>{result.textContent+=' - '+error.message});
 </script>`;

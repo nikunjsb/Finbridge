@@ -1,4 +1,5 @@
 import { finbridgeAiEndpoint } from './ai-config.js?v=83a1eae01790';
+import { checkEvidence } from './atlas-evidence.js?v=287aca4f27a2';
 import { searchAtlas } from './atlas-search.js?v=f11107fb54ee';
 
 const languages = ['English', 'Deutsch', 'हिन्दी'];
@@ -281,6 +282,7 @@ export function mountAtlas({states, explainLetter, openCalculator, report}) {
         if(!searchOnly){
           try{
             result=await generate(text,history,task.signal,{language:languages[language],profile:profile?profiles[profile][0]:''});
+            result=await checkEvidence(result,text,history,language,task.signal);
           }catch{
             if(task.signal.aborted)return;
             report(topic,'error');

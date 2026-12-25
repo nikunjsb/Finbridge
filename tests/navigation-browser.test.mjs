@@ -33,6 +33,14 @@ async function checkAtlas(w,d,width){
    if(!String(url).includes('finbridge-ai.'))return real(url,options);
    const payload=JSON.parse(options.body);
    requests.push(payload);
+   if(payload.question==='What documents should I bring for Anmeldung?'){
+     return w.Response.json({ok:true,mode:'answer',answer:'Bring a utility bill and proof of health insurance.',sources:[
+       {name:'Anmeldung',url:'https://atlas-everyday.com/guides/anmeldung/'}]});
+   }
+   if(payload.question==='What is the telc B1 exam fee?'){
+     return w.Response.json({ok:true,mode:'excerpts',answer:'Find language exams.',sources:[
+       {name:'German exams',url:'https://atlas-everyday.com/guides/german-exams/',summary:'Find language exams.'}]});
+   }
    if(requests.length>1)throw Error('offline');
    return w.Response.json({ok:true,mode:'answer',answer:'Compare online classes with your local VHS.',sources:[
      {name:'German courses',url:'https://atlas-everyday.com/guides/german-courses/'},
@@ -62,6 +70,10 @@ async function checkAtlas(w,d,width){
  const fallback=await submit('Anmeldung');
  check(requests.length===2&&requests[1].history.length===1,'private searches reached the Worker');
  check(fallback.querySelector('a').pathname==='/guides/anmeldung/'&&fallback.textContent.includes('AI is unavailable'),'offline fallback');
+ const docs=await submit('What documents should I bring for Anmeldung?');
+ check(docs.textContent.includes('Wohnungsgeberbestätigung')&&!docs.textContent.includes('utility bill'),'unsupported document list');
+ const fee=await submit('What is the telc B1 exam fee?');
+ check(fee.textContent.includes('confirmed fee')&&fee.textContent.includes('telc Deutsch B1')&&!fee.textContent.includes('€25'),'unrelated exam fee');
  check(panel.scrollWidth<=panel.clientWidth+1,'Ask Atlas overflow '+width);
  panel.close();
  w.fetch=real;

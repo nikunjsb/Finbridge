@@ -161,12 +161,12 @@ function article(item, items) {
   const editions = history.length ? '<section><h2>Update history</h2><ul>' + history.map(old => '<li>' + date(old.supersededOn) +
     ' · Replaced the earlier report. <a class="biglink" href="' + articleLink(old) + '">' + escape(old.title) + '</a></li>').join('') + '</ul></section>' : '';
   return (newer || item.archived ? '<a class="biglink news-back" href="#news/archive">← News archive</a>' : '<a class="biglink news-back" href="#news">← All updates</a>') + '<article class="news-story">' + changeNote + reviewNotice(item) +
-    '<header class="news-masthead"><div>' + meta(item) + '<h1 class="h1">' + escape(item.title) + '</h1></div>' + illustratedPanel(newsArtKind(item)) + '</header>' + articleDates(item, history) +
+    '<header class="news-masthead"><div>' + meta(item) + '<h1 class="h1">' + escape(item.title) + '</h1></div>' + illustratedPanel(newsArtKind(item)) + '</header>' +
     '<div class="news-prose"><p class="news-intro">' + escape(item.summary) + '</p>' +
     comparison(item) + (item.detail ? '<p>' + escape(item.detail) + '</p>' : '') + '<section><h2>Who this affects</h2><p>' + escape(item.who) +
     '</p></section><section><h2>What to do</h2><p>' + escape(item.action) + '</p>' + relatedGuide(item) + (related ? '<p><a class="biglink" href="' + articleLink(related) + '">' + escape(related.title) + ' →</a></p>' : '') + '<a class="biglink" href="' + escape(item.route) +
     '">Open the related guide →</a></section><section class="news-sources"><h2>' + heading +
-    '</h2><ul>' + sources + '</ul></section>' + editions + '</div></article>';
+    '</h2><ul>' + sources + '</ul></section>' + editions + '</div>' + articleDates(item, history) + '</article>';
 }
 
 export function renderNews(items, _edition, id) {
@@ -178,15 +178,16 @@ export function renderNews(items, _edition, id) {
   const select = (name,label,all,values) => '<label class="field">'+label+'<select name="'+name+'"><option value="">'+all+'</option>' +
     [...new Set(values)].sort().map(value=>'<option>'+escape(value)+'</option>').join('')+'</select></label>';
   return '<header class="news-masthead"><div><h1 class="h1">' + (archive ? 'News archive' : 'Germany Expat Updates') + '</h1>' +
-    (archive ? '' : renderNewsReview(undefined, list)) + '<p class="lead">' +
+    '<p class="lead">' +
     (archive ? 'Browse by publication date, including earlier editions of updated stories.' : 'Rule changes and announcements for people living in Germany, explained in English.') +
     '</p><a class="biglink" href="'+(archive?'#news':'#news/archive')+'">'+(archive?'← Latest updates':'Browse the archive →')+'</a></div>' + newsArt() + '</header>' + missing +
     '<form id="newsFilters" role="search" aria-label="Search news" data-view="'+(archive?'archive':'latest')+'"><label class="field">Search articles<input type="search" name="query" placeholder="Try pension or driving licence" maxlength="160"></label>' +
+    '<button type="button" class="button secondary news-toggle" aria-expanded="false" aria-controls="newsOptions">Filters</button><div id="newsOptions">' +
     select('topic','Topic','All topics',list.map(topicOf)) +
     select('year','Year','All years',list.flatMap(newsYears)) + select('status','Status','All statuses',list.map(groupOf)) +
     (archive ? select('month','Published in','All months',list.filter(i=>i.published).map(i=>i.published.slice(0,7))) : '') +
-    '<button type="reset" class="button secondary">Clear filters</button></form><p class="muted">Year includes when an article was published and the years mentioned in its headline, timing or summary.</p><p id="newsCount" role="status"></p><div id="newsResults" class="grid news-grid">' +
-    list.map(card).join('') + '</div>' +
+    '<button type="reset" class="button secondary">Clear filters</button><small>Year includes publication dates and years mentioned in the story.</small></div></form><p id="newsCount" role="status"></p><div id="newsResults" class="grid news-grid">' +
+    list.map(card).join('') + '</div>' + (archive ? '' : renderNewsReview(undefined, list)) +
     '<p><a class="biglink" href="/feedback/">Suggest a news topic →</a></p>';
 }
 
@@ -196,7 +197,14 @@ export function mountNewsFilters(items) {
   const form = document.getElementById('newsFilters');
   if (!form) return;
   const view = form.dataset.view;
-  const choices = viewFilters.get(view) || {};
+  const choices = history.state?.atlasFilters || viewFilters.get(view) || {};
+  const toggle=form.querySelector('.news-toggle');
+  if(history.state?.atlasFiltersOpen)toggle.setAttribute('aria-expanded','true');
+  toggle.onclick=()=>{
+    const open=toggle.getAttribute('aria-expanded')!=='true';
+    toggle.setAttribute('aria-expanded',String(open));
+    history.replaceState({...history.state,atlasFiltersOpen:open},'');
+  };
   for (const [name,value] of Object.entries(choices)) if (form.elements[name]) form.elements[name].value=value;
   const container = document.getElementById('newsResults');
   const rows = [...container.children];
@@ -206,6 +214,9 @@ export function mountNewsFilters(items) {
   const update = () => {
     const fields = Object.fromEntries(new FormData(form));
     viewFilters.set(view, fields);
+    history.replaceState({...history.state,atlasFilters:fields},'');
+    const active=Object.entries(fields).filter(([name,value])=>name!=='query' && value).length;
+    toggle.textContent=active?'Filters ('+active+')':'Filters';
     const words = fields.query.toLowerCase().trim().split(/\s+/).filter(Boolean);
     let visible = 0;
     entries.forEach((item,index) => {

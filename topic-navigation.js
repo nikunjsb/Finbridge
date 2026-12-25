@@ -1,7 +1,7 @@
 import { countrySections, countries, countryPage, countryHref, india, tabsForCountry } from './country-data.js?v=d99b1afd0346';
-import { detailTopics } from './country-context.js?v=ab9847c98c4e';
-import { portalTopics } from './portal.js?v=a438def68dd7';
-import { topics as publicPages } from './topic-pages.js?v=ba1fc8b87157';
+import { detailTopics } from './country-context.js?v=51d044dd58b0';
+import { portalTopics } from './portal.js?v=5dec5e9342ee';
+import { topics as publicPages } from './topic-pages.js?v=2bf18f3ca86a';
 
 const escapeHTML = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const home = topic => 'topic/' + topic.id;
@@ -184,6 +184,23 @@ export function renderTopicNavigation(route, { section, sections, articles, star
     if (page === 'journey') controls.push(link(href('journeys'), 'All journeys'));
     if (page === 'guide') controls.push(link('#discover', 'All topics'));
   }
+  // The header survives route changes. Only go back to a known internal entry.
+  let back=document.getElementById('atlasMobileBack');
+  if(!back){
+    back=document.createElement('button');
+    back.id='atlasMobileBack';
+    back.type='button';
+    breadcrumb.before(back);
+  }
+  const stack=window.navigation;
+  const prior=stack?.entries?.()[stack.currentEntry?.index-1]?.url;
+  const internal=prior ? new URL(prior).origin===location.origin :
+    saved?.atlasBack || (history.length>1 && document.referrer.startsWith(location.origin+'/') && page==='news' && id);
+  const parent=nav?.tabs[0][0];
+  const fallback=page==='news' && id ? 'news' : parent && route!==parent ? parent : 'overview';
+  back.hidden=page==='overview';
+  back.textContent=internal?'← Back':fallback==='overview'?'← Home':fallback==='news'?'← News':'← Overview';
+  back.onclick=()=>internal?history.back():navigate(fallback);
   root.prepend(header);
   if (page === 'news' && id) controls.push(link('#news', 'Back to news overview'));
   if (page !== 'overview') controls.push(link('#overview', 'Home'));

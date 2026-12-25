@@ -1,5 +1,5 @@
 import { countries, countrySections, countryHref, references, india, tabsForCountry } from './country-data.js?v=d99b1afd0346';
-import { extraSteps, guideAddress } from './country-context.js?v=ab9847c98c4e';
+import { extraSteps, guideAddress } from './country-context.js?v=51d044dd58b0';
 import { destinationQuote } from './tax-rules.js?v=c72c1257fa80';
 
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -27,9 +27,7 @@ export function countryIntro(country) {
   return '<div class="atlas-topic-intro">' +
     '<div class="eyebrow">AtlasEveryday / Country guide</div><h1>Germany ↔ ' + esc(country.name) +
     '</h1><p>' + esc(country.intro) + '</p>' + countryLinks(country) + '</div>' +
-    '<section class="atlas-topic-start atlas-tone-sage"><div><span class="eyebrow">EUR → ' + country.currency +
-    '</span><h2>How much will arrive?</h2><p>Compare two quotes for the same euro amount, including fees at both ends.</p></div>' +
-    '<a class="button" href="' + countryHref(country,1) + '">Compare transfers →</a></section>';
+    '<a class="atlas-quick atlas-tone-sage" href="' + countryHref(country,1) + '">Compare transfers · EUR → ' + country.currency + '</a>';
 }
 
 export function countryOverview(country) {

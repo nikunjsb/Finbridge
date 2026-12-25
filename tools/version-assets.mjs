@@ -82,7 +82,7 @@ for(const page of catalogue.pages){
   }
   if(route==='news') {
     const headlines = stories.filter(isCurrentNews).map(s=>'<li><a href="news/'+s.id+'/">'+escape(s.title)+'</a>'+reviewNotice(s,true)+'</li>').join('');
-    content = '<h1>Germany Expat Updates</h1>' + renderNewsReview(undefined, stories.filter(isCurrentNews)) + '<p>' + escape(description) + '</p><p><a href="/news-archive/">Browse the archive</a></p><ul>' + headlines + '</ul>';
+    content = '<h1>Germany Expat Updates</h1>' + '<p>' + escape(description) + '</p><p><a href="/news-archive/">Browse the archive</a></p><ul>' + headlines + '</ul>' + renderNewsReview(undefined, stories.filter(isCurrentNews));
   }
   // The static snapshot must neither submit personal data nor depend on a
   // visitor's storage. The interactive render replaces it with live controls.

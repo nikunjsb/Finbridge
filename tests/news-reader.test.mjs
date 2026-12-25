@@ -46,12 +46,13 @@ test('public update date uses Berlin time without displaying internal review det
   assert.ok(winter.includes('30 November 2026') && winter.includes('10:34 (Berlin time)'));
 });
 
-test('live and static news pages keep the review below the title without duplicating the policy', () => {
+test('live and static news pages place the review after the headlines without duplicating the policy', () => {
   const live = renderNews(data);
   const page = readFileSync(new URL('../news/index.html', import.meta.url), 'utf8');
   const staticBody = page.split('id="content" tabindex="-1">')[1].split('</div><footer><nav')[0];
   for (const html of [live, staticBody]) {
-    assert.match(html, /Germany Expat Updates<\/h1><div class="news-review"><p><strong>Last reviewed/);
+    assert.ok(html.indexOf('class="news-review"') > html.lastIndexOf('href="news/'));
+    assert.ok(html.includes('href="news/'));
     assert.ok(html.includes(renderNewsReview(undefined,data.filter(item=>!item.supersededBy))));
     for(const label of ['Review outcome','Monitoring schedule','Earlier review']) assert.ok(!html.includes(label));
     assert.ok(html.includes('Latest article published'));
@@ -67,6 +68,7 @@ test('article editions keep their own dates on the direct link and in the app', 
     const page = readFileSync(new URL('../news/' + item.id + '/index.html', import.meta.url), 'utf8');
     const dates = live.match(/<dl class="news-dates">.*?<\/dl>/)[0];
     assert.ok(page.includes(dates));
+    for(const html of [live,page])assert.ok(html.indexOf(dates)>html.indexOf('class="news-sources"'));
     assert.ok(!dates.includes('Last checked'));
     for (const value of [item.publishedAt || item.published, item.updatedAt].filter(Boolean)) {
       assert.ok(dates.includes('datetime="' + value + '"'));

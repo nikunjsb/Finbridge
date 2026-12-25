@@ -41,7 +41,7 @@ export const guideFaqs = {
     ['Which relocation expenses can I claim as a German tax deduction?', 'Start by documenting why the move was work-related. Separate movers’ invoices and travel costs from incidental expenses that may fall under the Umzugskostenpauschale. Record employer reimbursements and avoid claiming the same cost twice.']
   ],
   anmeldung: [
-    ['Which documents belong on my Anmeldung checklist in Germany?', 'Start with your passport or accepted ID, the housing provider’s confirmation and any registration form your municipality requires. Check the local appointment page for family documents or authorisation if someone is registering for you.'],
+    ['Which documents belong on my Anmeldung checklist in Germany?', 'Start with your passport or accepted ID, the housing provider’s confirmation (Wohnungsgeberbestätigung) and any registration form your municipality requires. Check the local appointment page for family documents or authorisation if someone is registering for you.'],
     ['What should a Wohnungsgeberbestätigung template include?', 'Use the municipality’s form. Check the housing provider’s name and address, the owner’s name if different, the property address, actual move-in date and everyone moving in. Have the provider confirm the details. A rental agreement alone does not replace this confirmation.', 'https://www.gesetze-im-internet.de/bmg/__19.html', 'Housing provider requirements']
   ],
   'term/Steuer-ID': [

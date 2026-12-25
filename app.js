@@ -1,4 +1,4 @@
-import { renderGuideFaqs } from './guide-faqs.js?v=fdb82b2c5b1d';
+import { renderGuideFaqs } from './guide-faqs.js?v=65e562fb8790';
 import { guideSubject } from './guide-subjects.js?v=51c102827e19';
 import { mountTransport } from './transport-map.js?v=02c82aca3792';
 import { examGuide, mountExamGuide, professionalExams } from './german-exams.js?v=8181f63140bd';

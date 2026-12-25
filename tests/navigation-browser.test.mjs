@@ -25,6 +25,47 @@ async function openPage(path,width){
  check(!w.location.hash,'old fragment on '+path);
  return [w,d];
 }
+async function checkAtlas(w,d,width){
+ const panel=d.querySelector('#atlas-chat');
+ const requests=[];
+ const real=w.fetch.bind(w);
+ w.fetch=async (url,options)=>{
+   if(!String(url).includes('finbridge-ai.'))return real(url,options);
+   const payload=JSON.parse(options.body);
+   requests.push(payload);
+   if(requests.length>1)throw Error('offline');
+   return w.Response.json({ok:true,mode:'answer',answer:'Compare online classes with your local VHS.',sources:[
+     {name:'German courses',url:'https://atlas-everyday.com/guides/german-courses/'},
+     {name:'Duplicate',url:'https://atlas-everyday.com/guides/german-courses/'},
+     {name:'Unsafe',url:'javascript:void(0)'}]});
+ };
+ d.querySelector('#atlas-launch').click();
+ const who=panel.querySelector('main select');
+ who.value='2';who.dispatchEvent(new w.Event('change'));
+ async function submit(query,local=false){
+   const before=panel.querySelectorAll('article').length;
+   panel.querySelector('textarea').value=query;
+   panel.querySelectorAll('.atlas-actions button')[Number(local)].click();
+   for(let i=0;i<60&&panel.querySelectorAll('article').length===before;i++)await wait();
+   check(panel.querySelectorAll('article').length===before+1,'missing reply '+query);
+   return panel.querySelector('article:last-child');
+ }
+ const answer=await submit('Where can I learn German for 200 euros?');
+ check(requests[0]?.profile==='Student'&&requests[0]?.topic==='search','incorrect profile or forced topic');
+ check(answer.querySelectorAll('a').length===1 && answer.querySelector('a').pathname==='/guides/german-courses/','unexpected static, unsafe or duplicate link');
+ const local=await submit('salary calculator',true);
+ check(local.querySelector('a').pathname==='/tools/german-net-salary-calculator/'&&requests.length===1,'local search called AI or opened calculator');
+ const news=await submit('Latest news',true);
+ check(news.querySelectorAll('a').length===5,'search pagination');
+ news.querySelector('button').click();
+ check(news.querySelectorAll('a').length===10,'more search results');
+ const fallback=await submit('Anmeldung');
+ check(requests.length===2&&requests[1].history.length===1,'private searches reached the Worker');
+ check(fallback.querySelector('a').pathname==='/guides/anmeldung/'&&fallback.textContent.includes('AI is unavailable'),'offline fallback');
+ check(panel.scrollWidth<=panel.clientWidth+1,'Ask Atlas overflow '+width);
+ panel.close();
+ w.fetch=real;
+}
 (async()=>{
  for(const width of [390,1280]){
   result.textContent='Salary '+width;
@@ -53,6 +94,8 @@ async function openPage(path,width){
   w.history.back();
   await wait();
   check(w.location.pathname==='/tools/monthly-budget-calculator-germany/'&&d.querySelector('#financeAddForm'),'browser history');
+  result.textContent='Ask Atlas '+width;
+  await checkAtlas(w,d,width);
   const [g,doc]=await openPage('/#gold',width);
   check(g.location.pathname==='/guides/buying-gold-in-germany/'&&doc.querySelector('#goldScenario'),'gold bookmark');
   const [u,c]=await openPage('/guides/germany-uk/gold-and-customs/',width);
@@ -106,7 +149,7 @@ test('desktop and mobile salary, budget, history, gold, country pages, correctio
    }
    const pathname=new URL(req.url,'http://localhost').pathname;
    const file=resolve(root,'.'+pathname+(pathname.endsWith('/')?'index.html':''));
-   if(!file.startsWith(root)||!['.js','.css','.html','.geojson'].includes(extname(file))||!existsSync(file)){
+   if(!file.startsWith(root)||(!['.js','.css','.html','.geojson'].includes(extname(file))&&pathname!=='/atlas-search.json')||!existsSync(file)){
      res.writeHead(404);return res.end();
    }
    res.setHeader('Content-Security-Policy',"default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'");

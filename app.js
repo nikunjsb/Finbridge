@@ -15,7 +15,7 @@ import { yearLink, filingReminder, mountYearGuide, yearGuide, blueCardThresholds
 import { registrationChecklist } from './topic-pages.js?v=ba1fc8b87157';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
 import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './news-reader.js?v=e7df324deb70';
-import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=a70c217e378f';
+import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=bdaf19d5d21e';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=43cc30afd9cf';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
 import { propertyPage, mountPropertyPlanner } from './property-planner.js?v=ec063120fe54';
@@ -37,7 +37,7 @@ import { moneyCheckItems, moneyCheckPage, moneyCheckProgress, moneyNextSteps, ho
 import { glossary, conceptBridge } from './language-data.js?v=b97967f223d6';
 import { feedbackEndpoint, turnstileSiteKey } from './feedback-config.js?v=e95f1804c02e';
 import { locationTrialEndpoint } from './location-config.js?v=a4d8404b441d';
-import { mountAtlas } from './ask-atlas.js?v=c6cf11405a49';
+import { mountAtlas } from './ask-atlas.js?v=2dc6d1f9359e';
 import { finbridgeInsightsEndpoint } from './insights-config.js?v=24f7c5d71d75';
 
 import { installNavigation } from './page-navigation.js?v=022547095ff0';

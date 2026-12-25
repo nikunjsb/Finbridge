@@ -6,7 +6,7 @@ import { countries, countrySections, tabsForCountry } from './country-data.js?v=
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
 import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=7c454efe395d';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
-import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=41d58983eabc';
+import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=8a407cb5c53d';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=205edaf732fb';
 import { mountCampusFinder } from './student-city-apps.js?v=cfecb1f624d2';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
@@ -14,7 +14,7 @@ import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=ef0e91816472';
 import { yearLink, filingReminder, mountYearGuide, yearGuide, blueCardThresholds } from './year-change.js?v=c6a792161e44';
 import { registrationChecklist } from './topic-pages.js?v=ba1fc8b87157';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './news-reader.js?v=e7df324deb70';
+import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './news-reader.js?v=903bde089327';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=bdaf19d5d21e';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=43cc30afd9cf';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -27,7 +27,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=60c32369964c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=c3c4f03a1211';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=41220d54d46d';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=a438def68dd7';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=b13392136a8e';
 import { calculateExpenseCore } from './expense-rules.js?v=5c52adf4659d';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=c72c1257fa80';
@@ -41,7 +41,7 @@ import { mountAtlas } from './ask-atlas.js?v=2366f1102e31';
 import { finbridgeInsightsEndpoint } from './insights-config.js?v=24f7c5d71d75';
 
 import { installNavigation } from './page-navigation.js?v=022547095ff0';
-import { makeCatalogue } from './page-catalogue.js?v=31d0ff9f7a9b';
+import { makeCatalogue } from './page-catalogue.js?v=c939ae593104';
 const browser=typeof document!=='undefined';
 const $=(s)=>document.querySelector(s);
 const money=(v)=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(v)||0);
@@ -228,6 +228,73 @@ return title('DISCOVER OPPORTUNITIES','Did you know?','Practical tax, investment
 
 
 const expatNews=[
+  {
+    "id": "international-workers-thuringia-saxony-anhalt-2026",
+    "category": "Employment",
+    "status": "Labour market assessment",
+    "effective": "25 December 2026",
+    "title": "Thuringia and Saxony-Anhalt rely on international workers in care and logistics",
+    "summary": "The regional head of Germany’s Federal Employment Agency says workers from abroad have helped offset a decline in German employees in both states. He singled out care and logistics as growth areas.",
+    "detail": "As older workers retire, fewer young people are entering the workforce. In Saxony-Anhalt, the agency counted 75,300 foreign nationals in jobs covered by social insurance in 2025, up from 20,260 a decade earlier. These figures count people already employed across all sectors. They do not measure current vacancies.",
+    "who": "People considering work in central Germany, especially in nursing, care services, warehousing or transport.",
+    "action": "Search the Federal Employment Agency’s Jobsuche portal for Pflege or Logistik. Try Erfurt and Jena in Thuringia and Halle (Saale) and Magdeburg in Saxony-Anhalt. Check each listing for language, qualification and shift requirements. The agency’s assessment does not change visa or professional recognition rules.",
+    "url": "https://www.deutschlandfunk.de/arbeitsagentur-haelt-zuwanderung-in-sachsen-anhalt-und-thueringen-fuer-unverzichtbar-100.html",
+    "sourceName": "Deutschlandfunk · regional employment agency interview reported by dpa",
+    "sourcePublished": "2026-12-25",
+    "sourceLanguage": "de",
+    "moreSources": [
+      {
+        "url": "https://www.arbeitsagentur.de/vor-ort/rd-sat/presse/2026-22-auslandische-beschaftigte-gewinnen-fur-sachsen-anhalts-arbeitsmarkt-zunehmend-an-bedeutung",
+        "label": "Federal Employment Agency · employment in Saxony-Anhalt",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.arbeitsagentur.de/vor-ort/rd-sat/presse/2026-19-beschaftigungsquoten-in-thuringen",
+        "label": "Federal Employment Agency · employment rates in Thuringia",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.arbeitsagentur.de/jobsuche/",
+        "label": "Search current vacancies on Jobsuche",
+        "lang": "de"
+      }
+    ],
+    "route": "#guide/opportunity-card",
+    "published": "2026-12-25",
+    "publishedAt": "2026-12-25T21:21:23.321Z",
+    "verified": "2026-12-25"
+  },
+  {
+    "id": "germany-mobile-border-checks-january-2027",
+    "category": "Travel",
+    "status": "Announced",
+    "effective": "From 1 January 2027",
+    "title": "Germany plans fewer fixed border checks and more mobile patrols from January",
+    "summary": "From 1 January, Germany plans to shift some police checks away from fixed land crossings. Travellers may still be stopped after crossing the border.",
+    "detail": "The Interior Ministry announced the change on 22 December. Federal police plan more mobile checks within 30 kilometres of the border. Germany’s current notice to the European Commission covers land border controls through 15 March 2027. Neighbouring countries set their own schedules. Poland’s notice for its German border runs through 30 March.",
+    "who": "Cross-border commuters and people returning to Germany by car, coach or train after the holidays.",
+    "action": "Keep the travel documents required for your journey within reach. Check both countries’ border notices before leaving and allow time for checks on the return trip, even if the outbound crossing was clear.",
+    "url": "https://www.tagesschau.de/inland/aenderungen-grenzkontrollen-100.html",
+    "sourceName": "Tagesschau · Interior Ministry announcement",
+    "sourcePublished": "2026-12-23",
+    "sourceLanguage": "de",
+    "moreSources": [
+      {
+        "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-area/temporary-reintroduction-border-control_en",
+        "label": "European Commission · current border control dates by country",
+        "lang": "en"
+      },
+      {
+        "url": "https://www.swr.de/swraktuell/rheinland-pfalz/grenzkontrollen-ab-januar-2027-mehr-mobil-in-den-grenzregionen-100.html",
+        "label": "SWR · implications for commuters",
+        "lang": "de"
+      }
+    ],
+    "route": "#immigration",
+    "published": "2026-12-25",
+    "publishedAt": "2026-12-25T21:21:23.321Z",
+    "verified": "2026-12-25"
+  },
   {
     "id": "india-fast-track-immigration-14-airports",
     "category": "India travel",

@@ -30,11 +30,11 @@ function date(value) {
 }
 // Record the actual end of the editorial check, including a check that could not finish verification.
 const newsReview = {
-  "checkedAt": "2026-12-24T13:39:53.090Z",
+  "checkedAt": "2026-12-25T21:21:23.321Z",
   "outcome": "published",
-  "lastCompletedDate": "2026-12-24",
+  "lastCompletedDate": "2026-12-25",
   "previousAttempt": {
-    "checkedAt": "2026-12-23T22:04:15.797Z",
+    "checkedAt": "2026-12-24T13:39:53.090Z",
     "outcome": "published"
   }
 };
@@ -81,7 +81,7 @@ for (const [group, statuses] of Object.entries({
   'Planned or announced': ['Announced','Direction issued','Launch planned','Operator plan announced','RBI announcement'],
   'In force or available': ['Available now','In force','In effect','In force in stages','In force — government clarification'],
   'Guidance and reminders': ['Official guidance','Current travel reminder'],
-  'Statistics and results': ['Official statistics','State parliament elected']
+  'Statistics and results': ['Labour market assessment','Official statistics','State parliament elected']
 })) for (const status of statuses) statusGroups.set(status,group);
 export const groupOf = item => item.supersededBy ? 'Superseded' : item.archived ? 'Archived notice' : statusGroups.get(item.status) || item.status;
 const categoryArt = {Employment:'jobs', Insurance:'recognition', Pensions:'salary', Tax:'expenses', Banking:'transfer'};

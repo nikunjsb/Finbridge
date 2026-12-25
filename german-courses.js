@@ -109,7 +109,7 @@ const localNames = {
   Nürnberg:'Bildungszentrum Nürnberg (VHS)',
   'Cologne (Köln)':'Kölner VHS'
 };
-const classrooms = [
+export const classrooms = [
   ...localCentres.map(([city,path])=>({
     city, name:localNames[city] || 'VHS '+city,
     url:'https://'+path,
@@ -124,7 +124,7 @@ const classrooms = [
   {city: 'Munich (München)', name: 'Goethe-Institut Munich', detail: 'German classroom courses in Munich.', url: goethe + 'ort/mue.html'}
 ];
 classrooms.sort((a,b)=>a.city.localeCompare(b.city,'de'));
-const online = [
+export const online = [
   {name: 'Goethe-Institut', detail: 'Compare online group courses and independent study options.', url: goethe + 'kur/typ.html'},
   {name: 'Lingoda', detail: 'Live German lessons online in small groups or one-to-one.', url: 'https://www.lingoda.com/en/german/'},
   cube

@@ -1,4 +1,5 @@
 import { validateNews, checkRelease } from './news-validation.mjs';
+import { buildAtlasIndex } from './atlas-index.mjs';
 import { calculationInputs, pageDigest, sitemapFiles } from './sitemap.mjs';
 import { withNewsSchema } from './news-schema.mjs';
 import { isCurrentNews, reviewNotice, renderNewsReview } from '../news-reader.js';
@@ -59,6 +60,7 @@ if (!process.argv.includes('--check') && stories.some(s => !existsSync(resolve(r
 }
 const escape = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const sitemapPages = [];
+const searchable = [];
 const source = name => pending.get(resolve(root,name)) ?? readFileSync(resolve(root,name),'utf8');
 for(const page of catalogue.pages){
   const {href,route,title,description,body,indexable}=page;
@@ -99,10 +101,12 @@ for(const page of catalogue.pages){
   const rendered = story ? withNewsSchema(shared,story) : shared;
   pending.set(resolve(root,path,'index.html'),rendered);
   if (indexable) {
+    searchable.push({href,title,description,content});
     const digest = pageDigest(rendered, calculationInputs(route, source));
     sitemapPages.push({href,digest});
   }
 }
+pending.set(resolve(root,'atlas-search.json'),JSON.stringify(buildAtlasIndex(searchable))+'\n');
 const curated=catalogue.pages.filter(p=>p.indexable && !['overview','salary'].includes(p.route)
   && !p.href.startsWith('/news/') && !p.href.startsWith('/glossary/'));
 const salary=catalogue.resolveRoute('salary').page;

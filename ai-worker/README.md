@@ -1,37 +1,26 @@
-# FinBridge contextual AI assistant (optional deployment)
+# Ask Atlas on Cloudflare Workers
 
-This is a separate Worker named `finbridge-ai`. It must not replace `finbridge-location-trial` or the feedback Worker.
+Ask Atlas looks up published AtlasEveryday content before writing an answer. Search Atlas runs the same keyword ranking in the browser without sending a query to the Worker. Neither mode searches the open web. References come from the public site, including provider links and source links on the selected pages.
 
-## Configure and deploy
+## Updating the existing Worker
 
-1. In Cloudflare **Workers & Pages**, create a **new Worker** named `finbridge-ai`.
-2. Copy `ai-worker/src/index.js` into the Worker's code editor and deploy.
-3. Open the new Worker's **Bindings** tab and add **Workers AI** with binding name exactly `AI`.
-4. Add a **Rate Limiting** binding named `RATE_LIMITER`. Set 10 requests per 60 seconds and a free namespace ID not used elsewhere (the Wrangler file uses `3127`; if the UI requires a different available namespace ID, use that).
-5. Deploy again after adding both bindings, and check the Worker logs for configuration errors.
-6. Copy the new Worker public URL (typically `https://finbridge-ai.<your-subdomain>.workers.dev/`) to `ai-config.js` as the `finbridgeAiEndpoint` string. Never paste API keys or service tokens into public website files.
-7. Refresh GitHub Pages with Ctrl+Shift+R. Open `#immigration`, `#salary` or `#budget`, expand **Ask FinBridge AI**, and submit a general test question.
+1. From the repository root with Node 24, run `node tools/version-assets.mjs` to refresh the website and its search index. Review the generated changes.
+2. Run `node --test tests/ask-atlas.test.mjs` and `node tools/version-assets.mjs --check`.
+3. Produce the self-contained dashboard file with `node tools/bundle-atlas-worker.mjs > finbridge-ai.txt`. On Windows PowerShell 5, use `cmd /c "node tools/bundle-atlas-worker.mjs > finbridge-ai.txt"` to preserve UTF-8. The file should end with `// END finbridge-ai`. Keep this generated export out of Git.
+4. Save the current version of `finbridge-ai` for rollback. In its Cloudflare code editor, replace the entire entry file with the generated module. The source in `src/index.js` imports other files and cannot be pasted by itself.
+5. Keep the existing Workers AI binding `AI` and Rate Limiting binding `RATE_LIMITER`. The repository configuration uses 10 requests per 60 seconds with namespace 3127. Keep existing routes, domain settings and other Workers unchanged.
+6. Deploy the Worker first. Then release the matching website pages, JavaScript and `atlas-search.json` together. The old chat sends compatible question prefixes but can still append its own unrelated shortcut. The new chat can fall back to local search while the Worker is unavailable.
+7. Test on https://atlas-everyday.com/ with a new chat. Switch from monthly budget to Anmeldung, ask what documents to bring, then try sending money to Pakistan. Confirm that the references change. Try Search Atlas for a glossary term and check the browser sends no AI request. If needed, use the previous Worker version in Cloudflare Deployments.
 
-**Only after you deploy the new Worker and add its real endpoint will AI answers work.** Until then the frontend intentionally shows “AI assistant setup pending”, not a fake answer.
+## Data flow and limits
 
-## Privacy and usage
-
-- The browser sends only the manually entered question, topic tag and up to 4 recent chat messages to the new Worker.
-- It does **not** automatically upload your local salary inputs, expense records, savings, personal location or local backups.
-- The Worker doesn't store chat questions, response history, IP addresses, names or cookies in D1/GitHub. Cloudflare may process request metadata and operate platform logs under its terms.
-- Chat text is held temporarily in browser JavaScript memory and cleared on reload.
-- The Worker uses the official-source guidance embedded by topic. Those sources are **verification links**, not proof that an AI answer was independently checked against live law.
-- Use within the applicable Cloudflare Workers AI model usage quota. A rate-limit binding helps reduce abuse but isn't a strict global budget cap; monitor AI usage and set platform spending limits as available.
-
-## Cost and model
-
-Cloudflare Workers AI model: `@cf/meta/llama-3.3-70b-instruct-fp8-fast`. See the Cloudflare official model catalog and billing pages for current availability and prices. Models and costs change. Do not use older deprecated 8B models without checking their support status.
+- The site build indexes public titles, descriptions, addresses and words from article bodies. It includes course directory entries used by the interactive site. The generated index is served as a public JSON file and refreshed with the normal site build.
+- The Worker checks the public index, using the packaged snapshot when unavailable. It reads up to four selected public page bodies. If a body cannot be fetched, the corresponding description can still be used. The packaged index has the coverage of the build that generated it. Rebuild and deploy the Worker when changing the search logic or snapshot format.
+- Workers AI uses `@cf/meta/llama-3.3-70b-instruct-fp8-fast`. Weak matches can require one extra model call to rephrase the query. Monitor actual usage and latency. A rate limiter is not a spending cap.
+- The chat sends the question, selected language, optional situation and up to three recent questions within a 4,000-byte request. The Worker considers earlier questions only for a follow-up. It ignores legacy topic hints. Avoid sensitive details. The separate letter flow sends only excerpts explicitly submitted for explanation. It never searches for the letter text.
+- The Worker does not persist requests or answers. It does not forward prompts to the website, read local transactions or query D1. Public page requests are ordinary GETs without visitor headers. Existing platform processing and rate limiting still apply.
+- Responses are educational. A model can still misinterpret an article. Check dates, eligibility, fees and other consequential details with the responsible office or provider.
 
 ## Troubleshooting
 
-- HTTP 403: call must originate from `https://atlas-everyday.com` (the published FinBridge site).
-- HTTP 503 not_configured: verify both the `AI` and `RATE_LIMITER` bindings.
-- HTTP 429: the rate limit was exceeded; retry later.
-- A “setup pending” banner means the public frontend endpoint hasn't been filled in.
-
-The app is informational, not a qualified immigration, financial or tax adviser. The assistant should not be allowed to make official eligibility decisions.
+Direct navigation to the Worker URL is not a chat test. The browser sends JSON by POST from the allowed website origin. A 403 means a different or missing origin, 413 means the body is too large, 429 indicates rate limiting and 503 can indicate a missing limiter or another temporarily unavailable dependency. If replies are always labelled as excerpts, check the AI binding, model availability and usage limits. Search-only reads the public index without AI.

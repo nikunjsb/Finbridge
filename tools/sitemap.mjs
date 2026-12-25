@@ -44,7 +44,11 @@ export function pageDigest(html, dependencies = []) {
   const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
   const body = html.match(/<div class="content" id="content" tabindex="-1">([\s\S]*?)<\/div><footer>/)?.[1];
   if (!title || !description || !body) throw Error('Missing page content for sitemap');
+  // Keep the original digest order when dates move to the footer. A layout
+  // change alone should not republish the entire news archive to crawlers.
   const content = body
+    .replace(/(<\/header>)(<div class="news-prose">[\s\S]*?)(<dl class="news-dates">[\s\S]*?<\/dl>)/, '$1$3$2')
+    .replace(/(<\/h1>)(<p>[\s\S]*?)(<div class="news-review">[\s\S]*?<\/div>)/, '$1$3$2')
     .replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, '')
     .replace(/<aside class="news-related"[^>]*>[\s\S]*?<\/aside>/g, '')
     .replace(/<div class="news-review"><p><strong>Last reviewed[\s\S]*?<\/p>/g, '')

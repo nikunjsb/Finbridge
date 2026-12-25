@@ -143,7 +143,8 @@ export function mountContext(root,route,country,navigate){
   box.className='world-context';
   const label=route==='guide/driving-licence'?'Licence issued in':route==='gold'?'Destination':single?'Country for this guide':'Country guides';
   box.innerHTML='<label class="world-choice">'+label+'<select>'+countryOptions(country?.slug||(single?'india':''),single?'':'Choose country')+'</select></label><div class="world-result" aria-live="polite"></div>';
-  anchor.after(box);
+  if(route==='journey/newcomer')root.querySelector('#newcomerAudience').closest('.card').after(box);
+  else anchor.after(box);
   const select=box.querySelector('select'),out=box.lastElementChild;
   const destinations=[...root.querySelectorAll('a[href^="#"]')].map(a=>[a,a.getAttribute('href')]);
   select.onchange=()=>{

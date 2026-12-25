@@ -50,12 +50,16 @@ export function installNavigation(catalogue, preferred, onNavigate) {
     if(!target)return false;
     const {page,href}=target;
     const here=catalogue.paths.get(location.pathname.replace(/index\.html$/,''));
+    if(mode==='push'){
+      if(raw===document.body.dataset.page && !location.hash)return true;
+      history.replaceState({...history.state,atlasY:window.scrollY},'');
+    }
     // Keep server-supplied article schema, headline artwork and dates together.
     if(here!==page && (isArticle(page)||here&&isArticle(here))){
       if(mode==='push')location.assign(href); else location.replace(href);
       return true;
     }
-    const saved=mode==='push'?{}:history.state;
+    const saved=mode==='push'?{atlasBack:true}:history.state;
     const url=new URL(href,location.origin);
     if(mode==='replace'){
       for(const [name,value] of new URLSearchParams(location.search)){
@@ -84,7 +88,7 @@ export function installNavigation(catalogue, preferred, onNavigate) {
     const robots=document.querySelector('meta[name="robots"]');
     if(page.indexable)robots?.remove();
     else if(!robots)document.head.insertAdjacentHTML('beforeend','<meta name="robots" content="noindex">');
-    if(!initial)onNavigate();
+    if(!initial)onNavigate(mode==='pop');
     return true;
   }
   function restore(){
@@ -93,6 +97,10 @@ export function installNavigation(catalogue, preferred, onNavigate) {
     const raw=history.state?.atlasRoute||urlRoute();
     if(raw && raw!==document.body.dataset.page)show(raw,'pop');
   }
+  window.addEventListener('pageshow',event=>{
+    if(!event.persisted && history.state?.atlasY && performance.getEntriesByType('navigation')[0]?.type==='back_forward')
+      window.scrollTo({top:history.state.atlasY,behavior:'instant'});
+  });
   window.addEventListener('popstate',restore);
   window.addEventListener('hashchange',restore);
   document.addEventListener('click',event=>{

@@ -1,20 +1,20 @@
 import { guideSubject } from './guide-subjects.js?v=51c102827e19';
 import { mountTransport } from './transport-map.js?v=02c82aca3792';
 import { examGuide, mountExamGuide, professionalExams } from './german-exams.js?v=8181f63140bd';
-import { detailTopics, detailHTML, selectedContext, mountContext, guideAddress } from './country-context.js?v=ab9847c98c4e';
+import { detailTopics, detailHTML, selectedContext, mountContext, guideAddress } from './country-context.js?v=51d044dd58b0';
 import { countries, countrySections, tabsForCountry } from './country-data.js?v=d99b1afd0346';
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
-import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=7c454efe395d';
+import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=a565976df899';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
-import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=8a407cb5c53d';
+import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=b0ffe0d2ad6b';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=205edaf732fb';
 import { mountCampusFinder } from './student-city-apps.js?v=cfecb1f624d2';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
 import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=ef0e91816472';
 import { yearLink, filingReminder, mountYearGuide, yearGuide, blueCardThresholds } from './year-change.js?v=c6a792161e44';
-import { registrationChecklist } from './topic-pages.js?v=ba1fc8b87157';
+import { registrationChecklist } from './topic-pages.js?v=2bf18f3ca86a';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './news-reader.js?v=903bde089327';
+import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './news-reader.js?v=a8c300a70b25';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=bdaf19d5d21e';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=43cc30afd9cf';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -27,7 +27,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=60c32369964c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=c3c4f03a1211';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=a438def68dd7';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=5dec5e9342ee';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=b13392136a8e';
 import { calculateExpenseCore } from './expense-rules.js?v=5c52adf4659d';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=c72c1257fa80';
@@ -40,8 +40,8 @@ import { locationTrialEndpoint } from './location-config.js?v=a4d8404b441d';
 import { mountAtlas } from './ask-atlas.js?v=2366f1102e31';
 import { finbridgeInsightsEndpoint } from './insights-config.js?v=24f7c5d71d75';
 
-import { installNavigation } from './page-navigation.js?v=022547095ff0';
-import { makeCatalogue } from './page-catalogue.js?v=c939ae593104';
+import { installNavigation } from './page-navigation.js?v=ac4f41b51cf7';
+import { makeCatalogue } from './page-catalogue.js?v=d7897e60e391';
 const browser=typeof document!=='undefined';
 const $=(s)=>document.querySelector(s);
 const money=(v)=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(v)||0);
@@ -3812,7 +3812,7 @@ function newcomerJourney(){
  const allTasks=enabled.flatMap(g=>g.items);
  const count=allTasks.length;
  const done=allTasks.filter(x=>state['newcomer:'+x[0]]).length;
- return title('LIFE JOURNEY / FIRST 90 DAYS','Just arrived in Germany','A practical checklist for arriving, settling in, arranging services and preparing important documents. Choose the situation that matches you.')+
+ return title('LIFE JOURNEY / FIRST 90 DAYS','Just arrived in Germany','Choose who’s moving to personalise your first 90 days.')+
  '<div class="card"><div class="grid two"><label class="field">I am arriving as<select id="newcomerAudience">'+newcomerOptions.map(([id,label])=>'<option value="'+id+'" '+(audience===id?'selected':'')+'>'+escapeHTML(label)+'</option>').join('')+'</select></label>'+
  '<label class="field">Who is moving with me?<select id="newcomerCompanions">'+[['alone','Just me'],['partner','With my partner'],['children','With children / family']].map(([id,label])=>'<option value="'+id+'" '+(companions===id?'selected':'')+'>'+label+'</option>').join('')+'</select></label></div>'+
  (audience==='jobseeker'?'<p><a class="biglink" href="guides/opportunity-card/">Read the Opportunity Card guide for jobseekers →</a></p>':'')+
@@ -4107,7 +4107,7 @@ function fbInitNavigation(){
   const mobile=fbMobileNavQuery.matches;
   const header=document.querySelector('header.top');
   const strip=document.querySelector('.notice-strip');
-  if(mobile && strip.parentElement===header)header.after(strip);
+  if(mobile)document.getElementById('content').after(strip);
   if(!mobile && strip.parentElement!==header)header.insertBefore(strip,header.querySelector('.tools'));
   if(!mobile)document.body.classList.remove('fb-mobile-nav-open');
   const modal=mobile&&document.body.classList.contains('fb-mobile-nav-open');
@@ -4169,11 +4169,11 @@ function fbInitNavigation(){
   if(wasOpen||(wasInSidebar&&sidebar.inert))toggle.focus({preventScroll:true});
  });
  sync();
- return ()=>{
+ return (restoring)=>{
   atlas.close();
   closeMobile(false);
   render();
-  if(!currentPage().route.startsWith('immigration/'))window.scrollTo({top:0,left:0,behavior:'instant'});
+  if(!currentPage().route.startsWith('immigration/'))window.scrollTo({top:restoring ? history.state?.atlasY || 0 : 0,left:0,behavior:'instant'});
   fbFocusContent();
  };
 }

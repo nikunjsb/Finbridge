@@ -1,8 +1,8 @@
 import { guideSubject } from './guide-subjects.js?v=51c102827e19';
 import { india, tabsForCountry } from './country-data.js?v=d99b1afd0346';
-import { countryIntro, countryLinks } from './country-guides.js?v=7c454efe395d';
+import { countryIntro, countryLinks } from './country-guides.js?v=a565976df899';
 import { newsArt } from './illustrations.js?v=bda5255e7126';
-import { isCurrentNews, newsArtKind } from './news-reader.js?v=903bde089327';
+import { isCurrentNews, newsArtKind } from './news-reader.js?v=a8c300a70b25';
 // Editorial navigation over the existing guides and tools. No additional tracking or services.
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 
@@ -11,7 +11,7 @@ export const portalTopics = [
     id: 'moving', label: 'Moving to Germany', short: 'Moving', icon: 'suitcase', tone: 'sage',
     tabs: [["guide/housing", "Finding a home"], ["anmeldung", "Registration"], ["healthaccess", "Finding a doctor"], ["journey/newcomer", "Arrival checklist"], ["immigration", "Residence permits"]],
     description: 'From planning the move to finding your feet in the first few months.',
-    intro: 'Start with your reason for moving, then work through documents, housing and the practical steps of settling in.',
+    intro: 'Plan your move, from finding a home to registering your address.',
     start: ['immigration', 'Check your residence pathway', 'Explore permits, professional recognition, permanent residence and citizenship in the existing guide.'],
     steps: [
       ['immigration', 'Before you arrive', 'Review your residence pathway and the documents relevant to your situation.'],
@@ -27,7 +27,7 @@ export const portalTopics = [
     id: 'living', label: 'Living in Germany', short: 'Living', icon: 'home', tone: 'sand',
     tabs: [["everyday", "Daily life"], ["healthaccess", "Doctors"], ["healthcompare", "Health insurance"], ["language/courses", "German courses"], ["language/exams", "Exams"], ["language", "Glossary"], ["guide/everyday-apps", "Useful apps"]],
     description: 'Housing, healthcare, local services and the language of everyday life.',
-    intro: 'Find practical explanations for running a household, understanding German paperwork and finding the right services.',
+    intro: 'Find local services and manage everyday paperwork.',
     start: ['everyday', 'Get the everyday essentials in order', 'Bring housing, contracts, registration, transport and local guidance into one practical starting point.'],
     steps: [
       ['everyday', 'Organize your household', 'Start with address changes, contracts, transport and recurring costs.'],
@@ -43,7 +43,7 @@ export const portalTopics = [
     id: 'money', label: 'Finance & work', short: 'Finance & work', icon: 'wallet', tone: 'blue',
     tabs: [["salary", "Net salary"], ["taxclasses", "Tax classes"], ["guide/salary", "Payslip"], ["taxplan/prepare", "ELSTER help"], ["budget", "Budget"]],
     description: 'Make sense of your payslip, tax preparation, spending and savings.',
-    intro: 'Understand the paperwork first, use a relevant calculator, then keep the evidence you need for payroll or a tax adviser.',
+    intro: 'Check your pay, plan your spending and prepare for tax season.',
     start: ['moneycheck', 'Find your next three money actions', 'Use the existing sixteen-point self-check to decide what deserves attention next.'],
     steps: [
       ['guide/salary', 'Understand your payslip', 'Read the main deductions and distinguish gross pay from the bank payout.'],
@@ -59,7 +59,7 @@ export const portalTopics = [
     id: 'family', label: 'Study & family', short: 'Study & family', icon: 'family', tone: 'rose',
     tabs: [["journey/newcomer", "Arrival checklist"], ["guide/familytax", "Family tax"], ["guide/benefits", "Benefits"], ["taxplan/cases", "Study & family tax"]],
     description: 'Student starting points, household decisions and family tax preparation.',
-    intro: 'Start with the parts of your situation that matter: studying, moving with family, household income and the records needed for review.',
+    intro: 'Explore study options, childcare and family benefits.',
     start: ['journey/newcomer', 'Choose your arrival situation', 'The arrival checklist includes student and family paths as well as employee steps.'],
     steps: [
       ['journey/newcomer', 'Choose the right arrival path', 'Select student or family steps in the existing newcomer checklist.'],
@@ -91,7 +91,7 @@ export const portalTopics = [
     id: 'tools', label: 'Calculators & checklists', short: 'Tools', icon: 'chart', tone: 'blue',
     tabs: [["salary", "Net salary"], ["budget", "Budget"], ["propertyplan", "Property"], ["invest", "Investments"], ["tax", "Expense tracker"]],
     description: 'Practical tools that turn a guide into your next useful step.',
-    intro: 'Choose a tool for the question in front of you. Read its scope and assumptions before using an estimate or saving entries on your device.',
+    intro: 'Estimate costs and organise your paperwork.',
     start: ['moneycheck', 'Start with a quick self-check', 'Find your next three money and paperwork actions before opening a more detailed tool.'],
     steps: [
       ['salary', 'Understand your income', 'Estimate a regular payslip or compare supported tax-class scenarios.'],
@@ -157,10 +157,11 @@ export function portalTopicPage(id, articles, icons) {
   const topic = portalTopics.find(item => item.id === id);
   if (!topic) return '<div class="atlas-portal"><a href="#discover" class="biglink">← Explore all topics</a><h1 class="h1">Choose a topic</h1><p class="lead">That topic could not be found. Choose one of the guides below.</p>' + portalTopicCards(icons) + '</div>';
   const intro = id === 'crossborder' ? countryIntro(india) :
-    '<div class="atlas-topic-intro"><span class="atlas-topic-icon atlas-tone-' + topic.tone + '">' + icons(topic.icon) + '</span><div class="eyebrow">ATLASEVERYDAY / TOPIC GUIDE</div><h1>' + esc(topic.label) + '</h1><p>' + esc(topic.intro) + '</p></div>' +
-    '<section class="atlas-topic-start atlas-tone-' + topic.tone + '"><div><span class="eyebrow">A GOOD PLACE TO START</span><h2>' + esc(topic.start[1]) + '</h2><p>' + esc(topic.start[2]) + '</p></div><a class="button" href="#' + esc(topic.start[0]) + '">Start here →</a></section>';
+    '<div class="atlas-topic-intro"><h1>' + esc(topic.label) + '</h1><p>' + esc(topic.intro) + '</p></div>';
+  const quick = id === 'crossborder' ? '' :
+    '<a class="atlas-quick atlas-tone-' + topic.tone + '" href="#' + esc(topic.start[0]) + '">' + esc(topic.start[1]) + ' →</a>';
   return '<div class="atlas-portal atlas-topic-page">' + intro +
-    '<section aria-label="Suggested steps">' + heading('Find your next step') + '<ol class="atlas-next-steps">' + topic.steps.map(([route, name, description], i) => '<li><span class="atlas-step-count">' + (i + 1) + '</span><div><h3><a href="#' + esc(route) + '">' + esc(name) + ' ' + arrow + '</a></h3><p>' + esc(description) + '</p></div></li>').join('') + '</ol></section>' +
+    '<section aria-label="Suggested steps">' + '<ol class="atlas-next-steps">' + topic.steps.map(([route, name, description], i) => '<li><span class="atlas-step-count">' + (i + 1) + '</span><div><h3><a href="#' + esc(route) + '">' + esc(name) + ' ' + arrow + '</a></h3><p>' + esc(description) + '</p></div></li>').join('') + '</ol></section>' + quick +
     '<section aria-label="Topic guides">' + heading('Understand the essentials', '#discover', 'Search the full library →') + guideCards(topic.guides, articles, icons) + '</section>' +
     '<section class="atlas-tool-section" aria-label="Related tools">' + heading('Put it into practice') + '<div class="atlas-tool-grid">' + topic.tools.map(item => linkCard(item, icons)).join('') + '</div></section>' +
     '<section class="atlas-official-sources" aria-labelledby="atlasSourcesHeading"><div><span class="eyebrow">CHECK AT THE SOURCE</span><h2 id="atlasSourcesHeading">Official starting points</h2><p>Check the current information for your situation and the relevant year. These links open the organizations’ own websites.</p></div><ul>' + topic.sources.map(([name, url]) => '<li><a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(name) + ' ↗</a></li>').join('') + '</ul></section>' +

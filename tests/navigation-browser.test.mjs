@@ -177,7 +177,14 @@ async function checkAtlas(w,d,width){
   }else if(width>700){
    check(box(ticker).top>=Math.max(box(left).bottom,box(tools).bottom)-1,'ticker overlaps upper row '+width);
   }else{
-   check(ticker.parentElement!==header,'mobile ticker must remain separate '+width);
+   check(d.getElementById('content').nextElementSibling===ticker,'mobile ticker after content '+width);
+   check(box(d.querySelector('#newsResults h2')).top<650,'news headline below first screen '+width);
+   const filters=d.querySelector('.news-toggle');
+   check(!box(d.getElementById('newsOptions')).height,'filters initially collapsed');
+   filters.click();
+   check(box(d.getElementById('newsOptions')).height>0,'expand filters');
+   filters.click();
+   check(box(d.querySelector('#atlasMobileBack')).height>=44,'back tap target');
   }
   check(header.scrollWidth<=header.clientWidth+1,'header horizontal overflow '+width);
  }

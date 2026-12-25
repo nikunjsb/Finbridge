@@ -10,6 +10,7 @@ export const portalTopics = [
   {
     id: 'moving', label: 'Moving to Germany', short: 'Moving', icon: 'suitcase', tone: 'sage',
     tabs: [["guide/housing", "Finding a home"], ["anmeldung", "Registration"], ["healthaccess", "Finding a doctor"], ["journey/newcomer", "Arrival checklist"], ["immigration", "Residence permits"]],
+    shortcuts: [["guide/opportunity-card", "Opportunity Card"], ["healthcare", "Medical careers"]],
     description: 'From planning the move to finding your feet in the first few months.',
     intro: 'Plan your move, from finding a home to registering your address.',
     start: ['immigration', 'Check your residence pathway', 'Explore permits, professional recognition, permanent residence and citizenship in the existing guide.'],
@@ -26,6 +27,7 @@ export const portalTopics = [
   {
     id: 'living', label: 'Living in Germany', short: 'Living', icon: 'home', tone: 'sand',
     tabs: [["everyday", "Daily life"], ["healthaccess", "Doctors"], ["healthcompare", "Health insurance"], ["language/courses", "German courses"], ["language/exams", "Exams"], ["language", "Glossary"], ["guide/everyday-apps", "Useful apps"]],
+    shortcuts: [["guide/driving-licence", "Driving licence"], ["guide/everyday-insurance", "Home contents insurance"]],
     description: 'Housing, healthcare, local services and the language of everyday life.',
     intro: 'Find local services and manage everyday paperwork.',
     start: ['everyday', 'Get the everyday essentials in order', 'Bring housing, contracts, registration, transport and local guidance into one practical starting point.'],
@@ -42,6 +44,7 @@ export const portalTopics = [
   {
     id: 'money', label: 'Finance & work', short: 'Finance & work', icon: 'wallet', tone: 'blue',
     tabs: [["salary", "Net salary"], ["taxclasses", "Tax classes"], ["guide/salary", "Payslip"], ["taxplan/prepare", "ELSTER help"], ["budget", "Budget"]],
+    shortcuts: [["taxplan/finder", "Tax-saving planner"], ["doublehousehold", "Double household"], ["propertyplan", "Property purchase"]],
     description: 'Make sense of your payslip, tax preparation, spending and savings.',
     intro: 'Check your pay, plan your spending and prepare for tax season.',
     start: ['moneycheck', 'Find your next three money actions', 'Use the existing sixteen-point self-check to decide what deserves attention next.'],
@@ -58,6 +61,7 @@ export const portalTopics = [
   {
     id: 'family', label: 'Study & family', short: 'Study & family', icon: 'family', tone: 'rose',
     tabs: [["journey/newcomer", "Arrival checklist"], ["guide/familytax", "Family tax"], ["guide/benefits", "Benefits"], ["taxplan/cases", "Study & family tax"]],
+    shortcuts: [["guide/training", "Training & degrees"]],
     description: 'Student starting points, household decisions and family tax preparation.',
     intro: 'Explore study options, childcare and family benefits.',
     start: ['journey/newcomer', 'Choose your arrival situation', 'The arrival checklist includes student and family paths as well as employee steps.'],
@@ -90,6 +94,7 @@ export const portalTopics = [
   {
     id: 'tools', label: 'Calculators & checklists', short: 'Tools', icon: 'chart', tone: 'blue',
     tabs: [["salary", "Net salary"], ["budget", "Budget"], ["propertyplan", "Property"], ["invest", "Investments"], ["tax", "Expense tracker"]],
+    shortcuts: [["moneycheck", "Money self-check"], ["doublehousehold", "Double household"]],
     description: 'Practical tools that turn a guide into your next useful step.',
     intro: 'Estimate costs and organise your paperwork.',
     start: ['moneycheck', 'Start with a quick self-check', 'Find your next three money and paperwork actions before opening a more detailed tool.'],

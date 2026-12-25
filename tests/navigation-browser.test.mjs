@@ -105,7 +105,7 @@ async function checkAtlas(w,d,width){
   d.querySelector('#salaryToBudget').click();
   await wait();
   check(w.location.pathname==='/tools/monthly-budget-calculator-germany/','salary transfer');
-  const link=d.querySelector('#atlasTopicNav a[href="/tools/german-net-salary-calculator/"]');
+  const link=d.querySelector('#pages-money a[href="/tools/german-net-salary-calculator/"]');
   check(link,'missing direct salary link');
   link.click();
   await wait();
@@ -139,14 +139,27 @@ async function checkAtlas(w,d,width){
   const [w,d]=await openPage('/guides/living-in-germany/',width);
   const position=()=>Math.round(d.querySelector('#content h1').getBoundingClientRect().top+w.scrollY);
   const baseline=position();
-  const labels=()=>Array.from(d.querySelectorAll('.atlas-guide-tabs a'),a=>a.textContent).join('|');
+  const labels=()=>Array.from(d.querySelectorAll('#pages-living a'),a=>a.textContent).join('|');
   const original=labels();
+  const search=d.querySelector('#fbNavFilter');
+  search.value='home insurance';
+  search.dispatchEvent(new w.Event('input',{bubbles:true}));
+  await wait();
+  check(d.querySelector('#fbNavMatches a')?.pathname.includes('insurance-for-renters'),'home insurance search');
+  search.value='';
+  search.dispatchEvent(new w.Event('input',{bubbles:true}));
+  const openMenu=()=>{if(width<=700)d.getElementById('fbMenuToggle').click()};
+  openMenu();
+  const start=w.location.href;
+  d.querySelector('[aria-controls="pages-money"]').click();
+  check(w.location.href===start && !d.querySelector('#pages-money').hidden && d.querySelector('#pages-living').hidden,'preview without navigating');
+  d.querySelector('[aria-controls="pages-living"]').click();
   for(const name of ['German courses','Exams','Glossary','Health insurance']){
-   const select=d.querySelector('.atlas-mobile-pages select');
-   select.value=Array.from(select.options).find(o=>o.textContent===name).value;
-   select.dispatchEvent(new w.Event('change',{bubbles:true}));
+   if(width<=700&&!d.body.classList.contains('fb-mobile-nav-open'))openMenu();
+   Array.from(d.querySelectorAll('#pages-living a')).find(a=>a.textContent===name).click();
    await wait();
-   check(d.querySelector('.atlas-guide-tabs [aria-current]').textContent===name,'active '+name);
+   check(d.querySelector('#pages-living [aria-current]').textContent===name,'active '+name);
+   check(!d.body.classList.contains('fb-mobile-nav-open'),'drawer still open');
    check(labels()===original && d.querySelector('#atlasTopicNav').dataset.section==='living','section changed on '+name);
    check(d.querySelector('#content h1 + .lead'),'intro displaced on '+name);
    check(Math.abs(baseline-position())<=1,'heading shifted on '+name+' '+width);
@@ -170,6 +183,11 @@ async function checkAtlas(w,d,width){
   check(box(left).right<=box(tools).left+1,'page label overlaps tools '+width);
   check(box(location).right<=box(instagram).left+1,'location overlaps Instagram '+width);
   check(box(instagram).right<=box(header).right+1,'right edge overflows '+width);
+  const logo=d.querySelector('.atlas-mobile-home');
+  if(width<=700){
+   check(box(logo).width>=44 && box(logo).height>=44,'home logo tap area '+width);
+   check(box(d.querySelector('#fbMenuToggle')).right<=box(logo).left && box(logo).right<=box(tools).left,'home logo fit '+width);
+  }else check(!box(logo).width,'mobile logo visible on desktop');
   if(width>1250){
    check(Math.abs(box(header).height-64)<=1,'desktop header height '+width);
    check(location.scrollWidth<=location.clientWidth+1,'location truncates on desktop '+width);
@@ -184,7 +202,7 @@ async function checkAtlas(w,d,width){
    filters.click();
    check(box(d.getElementById('newsOptions')).height>0,'expand filters');
    filters.click();
-   check(box(d.querySelector('#atlasMobileBack')).height>=44,'back tap target');
+   check(!d.querySelector('#atlasMobileBack'),'redundant header Back button');
   }
   check(header.scrollWidth<=header.clientWidth+1,'header horizontal overflow '+width);
  }

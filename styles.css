@@ -1556,7 +1556,7 @@ aside.news-flag p{margin:.35rem 0 0;color:inherit}
 #newsFilters{margin:12px 0 6px}
 #newsOptions{display:contents}
 #newsOptions small{flex-basis:100%;color:#526057}
-#atlasMobileBack,.news-toggle{display:none}
+.news-toggle{display:none}
 #newsCount{margin:8px 0}
 #content .news-review,#content .news-dates{font-size:14px;margin-top:24px}
 @media(max-width:700px){
@@ -1565,10 +1565,6 @@ aside.news-flag p{margin:.35rem 0 0;color:inherit}
  #content .abroad-nav{padding-bottom:8px}
  #content .abroad-nav .atlas-mobile-pages{padding:0}
  #content .lead,#content .atlas-topic-intro>p{font-size:15px;line-height:1.45;margin-bottom:12px}
- .top #atlasMobileBack:not([hidden]){display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 5px;color:#234737;background:transparent;font:inherit;font-weight:650;border:none;white-space:nowrap;cursor:pointer}
- #atlasMobileBack:not([hidden])~.breadcrumb{display:none}
- .top:has(#atlasMobileBack:not([hidden])) .fb-menu-label{display:none}
- .top:has(#atlasMobileBack:not([hidden])) .fb-menu-toggle{width:44px;flex:0 0 44px}
  main>.notice-strip{position:static;margin:8px 14px 18px}
  .atlas-topic-page .atlas-next-steps{gap:0}
  .atlas-topic-page .atlas-next-steps li{padding:10px 0;gap:9px}
@@ -1589,4 +1585,54 @@ aside.news-flag p{margin:.35rem 0 0;color:inherit}
  #newsFilters #newsOptions small{grid-column:1/-1}
  #newsFilters #newsOptions button{grid-column:auto}
  #newsFilters[data-view=archive] #newsOptions button{grid-column:1/-1}
+}
+
+/* Mobile home link shares the menu row. Leave Instagram at the right edge. */
+.atlas-mobile-home{display:none}
+@media(max-width:700px){
+ .top .breadcrumb,.top .fb-menu-label{display:none}
+ .top .fb-menu-toggle{width:44px;flex:0 0 44px}
+ .top .atlas-mobile-home{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;color:#202020;border-radius:10px;font-size:16px;font-weight:800;letter-spacing:-.6px}
+ .atlas-mobile-home .mark{width:34px;height:34px;border-radius:10px;background:#202020;color:#fff}
+ .atlas-mobile-home:focus-visible{outline:2px solid #285543}
+ .top .tools #fbLocationButton{max-width:calc(100vw - 325px)}
+}
+@media(max-width:500px){
+ .top .tools #fbLocationButton{max-width:none}
+ #fbHeaderPlace{display:none}
+}
+@media(max-width:369px){
+ .mobile-wordmark{display:none}
+}
+
+/* One section tree for the sidebar and the mobile menu. */
+#fbSidebar .fb-drawer-filter{display:block;margin:10px 0;flex:none}
+#fbSidebar #fbNavFilter{width:100%;min-height:42px;border:1px solid #525255;border-radius:9px;padding:8px 12px;background:#29292b;color:#fff;font:inherit;font-size:16px}
+#fbSidebar #fbNavFilter::placeholder{color:#c8c8c9}
+#fbNavFilterStatus:not(:empty){font-size:13px;color:#ddd;margin:9px 3px 2px}
+#fbSidebar :focus-visible{outline:2px solid #a6dfc9;outline-offset:-2px}
+#fbSidebar nav{overflow-y:auto;overscroll-behavior:contain;overflow-anchor:none;scrollbar-width:thin}
+#fbSidebar nav>*{flex-shrink:0}
+#fbSidebar .fb-page-row{gap:0;align-items:center;border-radius:9px}
+#fbSidebar .fb-page-row:has(.active){background:#383838}
+#fbSidebar .fb-page-row a.navitem{padding:9px 0 9px 8px;gap:7px;line-height:1.35}
+#fbSidebar .fb-branch-toggle{color:#d8d8d8;cursor:pointer;line-height:1}
+#fbSidebar .fb-branch-toggle:hover{background:#474749}
+#fbSidebar .fb-page-branch ul{margin:4px 0 6px 18px;padding:0 0 0 8px;border-color:#515457}
+#navigation .fb-page-branch li a{display:flex;align-items:center;padding:6px 10px;line-height:1.35;font-size:13px;color:#ceced0;border-radius:6px;min-height:34px}
+#navigation .fb-page-branch li a:hover{background:#333;color:#fff}
+#navigation .fb-page-branch li a[aria-current]{background:#293e36;color:#def5e9;font-weight:650;box-shadow:inset 3px 0 #91c9ac}
+#content>.atlas-portal>.atlas-topic-nav{display:none}
+#content .atlas-home-intro{padding-top:0}
+#atlasTopicNav.abroad-nav{display:none}
+@media(min-width:701px){
+ #fbSidebar .brand{padding-bottom:8px}
+ #fbSidebar .fb-drawer-filter{margin-bottom:14px}
+ #fbSidebar .fb-branch-toggle{flex-basis:34px}
+ #fbSidebar .sidefoot{padding-top:10px;margin-top:8px}
+}
+@media(max-width:700px){
+ #navigation .fb-page-branch li a{min-height:44px;font-size:14px}
+ #atlasTopicNav.abroad-nav{display:flex;align-items:center;gap:12px}
+ #atlasTopicNav.abroad-nav::before{content:'Germany ↔';white-space:nowrap;color:#385345;font-size:14px;font-weight:650}
 }

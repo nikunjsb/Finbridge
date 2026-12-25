@@ -6,7 +6,7 @@ import { countries, countrySections, tabsForCountry } from './country-data.js?v=
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
 import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=a565976df899';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
-import { contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=b0ffe0d2ad6b';
+import { setupSidebar, contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=0588026cbd5f';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=205edaf732fb';
 import { mountCampusFinder } from './student-city-apps.js?v=cfecb1f624d2';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
@@ -27,7 +27,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=60c32369964c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=c3c4f03a1211';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=5dec5e9342ee';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=d813e855dd6f';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=b13392136a8e';
 import { calculateExpenseCore } from './expense-rules.js?v=5c52adf4659d';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=c72c1257fa80';
@@ -40,8 +40,8 @@ import { locationTrialEndpoint } from './location-config.js?v=a4d8404b441d';
 import { mountAtlas } from './ask-atlas.js?v=2366f1102e31';
 import { finbridgeInsightsEndpoint } from './insights-config.js?v=24f7c5d71d75';
 
-import { installNavigation } from './page-navigation.js?v=ac4f41b51cf7';
-import { makeCatalogue } from './page-catalogue.js?v=d7897e60e391';
+import { installNavigation } from './page-navigation.js?v=b7e7aa2f7778';
+import { makeCatalogue } from './page-catalogue.js?v=05b442b9b167';
 const browser=typeof document!=='undefined';
 const $=(s)=>document.querySelector(s);
 const money=(v)=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(v)||0);
@@ -147,9 +147,13 @@ function fbSteps(items,prefix,icons){return '<div class="fb-steps">'+items.map((
 
 function nav(){
  const item=(route,label,icon)=>'<a class="navitem" href="#'+escapeHTML(route)+'"><span class="sym">'+fbIcon(icon)+'</span><span class="fb-nav-text">'+escapeHTML(label)+'</span></a>';
- const topics=portalTopics.map(t=>item('topic/'+t.id,t.label,t.icon)).join('');
+ const branch=(id,route,label,icon)=>'<div class="fb-page-branch" data-section="'+id+'"><div class="fb-page-row">'+
+   item(route,label,icon)+'<button type="button" class="fb-branch-toggle" aria-label="Toggle '+escapeHTML(label)+' pages" aria-controls="pages-'+id+'" aria-expanded="false"><span aria-hidden="true">›</span></button></div>'+
+   '<ul id="pages-'+id+'" aria-label="'+escapeHTML(label)+' pages" hidden></ul></div>';
+ const topics=portalTopics.map(t=>branch(t.id,'topic/'+t.id,t.label,t.icon)).join('');
  const utilities=sections.filter(row=>row[3]==='RESOURCES & SETTINGS').map(([route,label])=>item(route,label,fbNavIcons[route])).join('');
- $('#navigation').innerHTML='<div id="atlasDrawerPages" hidden></div>'+item('overview','Home','home')+topics+item('news','Expat updates','news')+item('discover','Explore all pages','search')+'<details><summary class="navitem">Resources &amp; settings</summary>'+utilities+'</details>';
+ $('#navigation').innerHTML=item('overview','Home','home')+topics+branch('news','news','Expat updates','news')+item('discover','Explore all pages','search')+'<details><summary class="navitem">Resources &amp; settings</summary>'+utilities+'</details>';
+ setupSidebar($('#navigation'));
 }
 function cards(list){return '<div class="grid">'+list.map(a=>'<a href="#guide/'+a.id+'" class="card link"><span class="icon">'+fbIcon(guideSubject(a.id)?.icon||'book')+'</span><div class="tag">'+escapeHTML(guideSubject(a.id)?.label||a.cat)+'</div><h3>'+escapeHTML(a.name)+'</h3><p>'+escapeHTML(a.summary)+'</p><span class="arrow">Read guide →</span></a>').join('')+'</div>'}
 
@@ -2663,6 +2667,7 @@ const searchableTools=[
 {id:'guide/driving-licence',title:'Driving licence exchange in Germany',summary:'Use or exchange a foreign car licence and find the local office.',keywords:'drivers license driving licence Führerschein Fuehrerschein Umschreibung Indian car theory practical test'},
 {id:'guide/'+opportunityGuide.id,title:opportunityGuide.name,summary:opportunityGuide.summary,keywords:opportunityGuide.overview},
 {id:'guide/'+appsGuide.id,title:appsGuide.name,summary:appsGuide.summary,keywords:appsGuide.overview+' apps shopping supermarket groceries offers toogoodtogo ideali kaufda local flyers train tickets furniture electronics'},
+{id:'guide/everyday-insurance',title:'Home contents insurance and personal liability',summary:'Check cover for your belongings, damage to rented property and lost keys.',keywords:'home insurance renters household contents Hausratversicherung Privathaftpflicht'},
 {id:'guide/housing',title:'Rent your first flat or WG room',summary:'Find housing, arrange a viewing and budget for moving in.',keywords:'rent flat apartment Wohnung WG Kaution Warmmiete landlord viewing'}
 ];
 searchableTools.push(...portalTopics.map(topic=>({id:'topic/'+topic.id,title:topic.label,summary:topic.description,keywords:topic.keywords})));
@@ -4075,7 +4080,7 @@ function fbInitNavigation(){
  try{if(localStorage.getItem(fbSidebarStorageKey)==='yes')document.body.classList.add('fb-sidebar-hidden')}catch{}
 
  const results=document.getElementById('fbNavMatches');
- const aliases={'guide/driving-licence':'drivers license driver licence Führerschein Fuehrerschein Umschreibung','guide/housing':'housing rent renting flat Wohnung WG','guide/everyday-insurance':'Hausrat Haftpflicht','healthcompare':'Krankenkasse','taxplan/export':'Steuerberater tax adviser','healthcare':'sworn translator recognition'};
+ const aliases={'guide/driving-licence':'drivers license driver licence Führerschein Fuehrerschein Umschreibung','guide/housing':'housing rent renting flat Wohnung WG','guide/everyday-insurance':'home insurance Hausrat Haftpflicht','healthcompare':'Krankenkasse','taxplan/export':'Steuerberater tax adviser','healthcare':'sworn translator recognition'};
  function filterPages(){
   const terms=normalizeTerm(filter.value).split(' ').filter(Boolean);
   const searching=terms.length>0;
@@ -4093,13 +4098,22 @@ function fbInitNavigation(){
   }
   for(const link of navigation.querySelectorAll('a')){
    const route=link.dataset.route||link.hash.slice(1);
-   const group=link.closest('.fb-page-branch')?.querySelector('[data-nav]')?.textContent||sections.find(section=>section[0]===route)?.[3]||'';
+   const group=link.closest('.fb-page-branch')?.querySelector('.fb-nav-text')?.textContent||sections.find(section=>section[0]===route)?.[3]||'';
    const label=normalizeTerm([link.textContent,group,aliases[route]].join(' '));
-   if(found.has(route)||!terms.every(term=>label.includes(term)))continue;
-   found.add(route);
+   const key=readTopicRoute(route).route;
+   if(found.has(key)||!terms.every(term=>label.includes(term)))continue;
+   found.add(key);
    const result=document.createElement('a');
    result.className='navitem';result.href='#'+route;result.textContent=link.textContent;
    results.append(result);
+  }
+  for(const entry of catalogue.pages){
+   if(found.has(entry.route)||!entry.indexable)continue;
+   const label=normalizeTerm(entry.title+' '+entry.href.replace(/[/-]/g,' '));
+   if(!terms.every(term=>label.includes(term)))continue;
+   const result=document.createElement('a');
+   result.className='navitem';result.href=entry.href;result.textContent=entry.title;
+   results.append(result);found.add(entry.route);
   }
   status.textContent=found.size?found.size+' '+(found.size===1?'page':'pages')+' found':'No matching pages. Try another word.';
  }
@@ -4136,6 +4150,7 @@ function fbInitNavigation(){
   if(fbMobileNavQuery.matches){
    document.body.classList.add('fb-mobile-nav-open');
    sync();
+   navigation.querySelector('[aria-expanded="true"]')?.closest('.fb-page-branch').querySelector('[aria-current],a')?.scrollIntoView({block:'nearest'});
    close.focus({preventScroll:true});
   }else{
    document.body.classList.toggle('fb-sidebar-hidden');
@@ -4159,6 +4174,7 @@ function fbInitNavigation(){
   const link=e.target.closest('a[href]');
   if(!link||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
   closeMobile(false);
+  if(filter.value){filter.value='';filterPages()}
   if(link.href===location.href && !link.dataset.route){e.preventDefault();window.scrollTo(0,0);fbFocusContent()}
  });
  skip.addEventListener('click',e=>{e.preventDefault();fbFocusContent(true)});

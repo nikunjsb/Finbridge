@@ -32,7 +32,7 @@ import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-pl
 import { calculateExpenseCore } from './expense-rules.js?v=5c52adf4659d';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=c72c1257fa80';
 import { payrollYears, taxClassSocial2026, employeeHealthAnnual } from './financial-core.js?v=344147587f91';
-import { extraArticles } from './content.js?v=3c7a749543bd';
+import { extraArticles } from './content.js?v=56136b0efc26';
 import { moneyCheckItems, moneyCheckPage, moneyCheckProgress, moneyNextSteps, householdEvidence, departureEvidence, moneyEvidencePanel, payslipGuide, healthHouseholdReview } from './money-guidance.js?v=0d484353a0cd';
 import { glossary, conceptBridge } from './language-data.js?v=b97967f223d6';
 import { feedbackEndpoint, turnstileSiteKey } from './feedback-config.js?v=e95f1804c02e';
@@ -2667,7 +2667,7 @@ const searchableTools=[
 {id:'guide/driving-licence',title:'Driving licence exchange in Germany',summary:'Use or exchange a foreign car licence and find the local office.',keywords:'drivers license driving licence Führerschein Fuehrerschein Umschreibung Indian car theory practical test'},
 {id:'guide/'+opportunityGuide.id,title:opportunityGuide.name,summary:opportunityGuide.summary,keywords:opportunityGuide.overview},
 {id:'guide/'+appsGuide.id,title:appsGuide.name,summary:appsGuide.summary,keywords:appsGuide.overview+' apps shopping supermarket groceries offers toogoodtogo ideali kaufda local flyers train tickets furniture electronics'},
-{id:'guide/everyday-insurance',title:'Home contents insurance and personal liability',summary:'Check cover for your belongings, damage to rented property and lost keys.',keywords:'home insurance renters household contents Hausratversicherung Privathaftpflicht'},
+{id:'guide/everyday-insurance',title:'Home contents insurance and personal liability',summary:'Check cover for your belongings, your rented home and your pets.',keywords:'home insurance renters household contents Hausratversicherung Privathaftpflicht pet owners cats dogs Tierhalterhaftpflicht'},
 {id:'guide/housing',title:'Rent your first flat or WG room',summary:'Find housing, arrange a viewing and budget for moving in.',keywords:'rent flat apartment Wohnung WG Kaution Warmmiete landlord viewing'}
 ];
 searchableTools.push(...portalTopics.map(topic=>({id:'topic/'+topic.id,title:topic.label,summary:topic.description,keywords:topic.keywords})));
@@ -2859,7 +2859,7 @@ return title('LIVING IN GERMANY','Everyday life in Germany','Practical tasks, lo
 '<div class="card"><h3>Rundfunkbeitrag and household post</h3><p>The public broadcasting contribution generally applies <b>per dwelling</b>, not separately to every person living there. Check whether someone in the household already pays before registering or replying to a letter. Exemptions can apply to certain circumstances.</p>'+ext('https://www.rundfunkbeitrag.de/','Official Beitragsservice')+'</div>'+
 '<div class="card"><h3>Doctors, pharmacies and emergencies</h3><p>Know how to find a Hausarzt and specialist, and keep your health insurance information available. For urgent medical help that is not life-threatening, contact <b>116117</b>; for an emergency, call <b>112</b>.</p><a href="#healthaccess" class="biglink">Family doctor, hospitals and appointments →</a><p><a href="#healthcompare" class="biglink">Compare health insurers →</a></p></div>'+
 '<div class="card"><h3>Driving with a foreign licence</h3><p>Check how long you can drive after moving and how to arrange the exchange.</p><a class="biglink" href="#guide/driving-licence">Driving licence checklist and local office →</a></div>'+
-'<div class="card"><h3>Everyday insurance</h3><p>Check cover for your rented home, family or dog.</p><a class="biglink" href="#guide/everyday-insurance">Which policy covers what? →</a></div>'+
+'<div class="card"><h3>Everyday insurance</h3><p>Check cover for your rented home, family or pets.</p><a class="biglink" href="#guide/everyday-insurance">Which policy covers what? →</a></div>'+
 '<div class="card"><h3>Waste sorting, house rules and neighbours</h3><p>Follow local rules for recycling, collection days and bulky waste. Check the building’s <b>Hausordnung</b> for quiet hours, communal facilities and other requirements. Your municipality and building management are the best sources for local rules.</p>'+ext('https://www.make-it-in-germany.com/en/arriving-living/getting-started/housing-registration','Official housing and daily-life guidance')+'</div>'+
 '<div class="card"><h3>Banking, bills and monthly spending</h3><p>Use your bank account for rent and recurring bills, check direct debits (<b>Lastschrift</b>) and set aside money for annual statements and irregular costs. Keep important account and contract information private.</p><a href="#budget" class="biglink">Budget and expense manager →</a></div>'+
 '<div class="card"><h3>German letters and appointments</h3><p>Look for the sender, any deadline (<b>Frist</b>) and required documents (<b>Unterlagen</b>). Book appointments using the official municipality or service website, and verify any payment request before responding.</p><a href="#language" class="biglink">Understand German terms →</a><p><a href="#discover" class="biglink">Find more practical guides →</a></p></div>'+

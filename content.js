@@ -32,19 +32,19 @@ export const extraArticles = [
   },
   {
     id: 'everyday-insurance',
-    name: 'Everyday insurance for renters, families and dog owners',
+    name: 'Everyday insurance for renters, families and pet owners',
     cat: 'Living in Germany',
-    summary: 'Compare personal liability, household contents, legal expenses, dental and dog-owner cover.',
+    summary: 'Compare personal liability, household contents, legal expenses, dental and pet liability cover.',
     overview: 'Start with who or what could suffer a loss. If a leak from your washing machine damages a neighbour’s furniture, ask your liability insurer about the claim. Damage to your own belongings is a different question for your household contents insurer.',
     checks: [
       'Renting? For private liability (Privathaftpflicht), check damage to rented property and lost keys. For household contents (Hausrat), compare the cost of replacing your belongings after an insured event such as a fire with the premium and deductible.',
       'Living with a partner or children? Ask who is named or included in each contract. Check household and age conditions before cancelling duplicate policies.',
-      'Have a dog? Check dog-owner liability (Hundehalterhaftpflicht) separately and check your federal state’s rules. Veterinary bills are a separate risk.',
+      'Have a pet? Personal liability insurance usually covers damage caused by cats, rabbits and other small pets. For dogs and horses, check separate animal liability cover (Tierhalterhaftpflicht). Dog liability rules vary by federal state. Veterinary bills are a separate expense.',
       'Considering legal expenses cover (Rechtsschutz)? Check the areas covered, waiting periods, exclusions for existing disputes and any advice already available through a tenants’ association or union.',
       'Considering supplementary dental cover (Zahnzusatz)? Compare reimbursement limits, initial caps and treatment already recommended with the amount you could pay yourself.'
     ],
     caution: 'Use your current policy wording and request written confirmation for uncertain cases. An insurance premium and a tax deduction are separate questions.',
-    sources: [['Verbraucherzentrale insurance needs check (German)', 'https://www.verbraucherzentrale.de/wissen/geld-versicherungen/weitere-versicherungen/check-welche-versicherungen-brauche-ich-113573'], ['Verbraucherzentrale personal liability guide (German)', 'https://www.verbraucherzentrale.de/wissen/geld-versicherungen/weitere-versicherungen/private-haftpflichtversicherung-ein-absolutes-muss-fuer-alle-13891']],
+    sources: [['Verbraucherzentrale · liability for pets (German)', 'https://www.verbraucherzentrale.de/wissen/geld-versicherungen/weitere-versicherungen/haftpflichtversicherung-fuer-haustiere-33442'], ['Verbraucherzentrale insurance needs check (German)', 'https://www.verbraucherzentrale.de/wissen/geld-versicherungen/weitere-versicherungen/check-welche-versicherungen-brauche-ich-113573'], ['Verbraucherzentrale personal liability guide (German)', 'https://www.verbraucherzentrale.de/wissen/geld-versicherungen/weitere-versicherungen/private-haftpflichtversicherung-ein-absolutes-muss-fuer-alle-13891']],
     reviewed: '19 November 2026'
   },
   {

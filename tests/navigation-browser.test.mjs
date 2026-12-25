@@ -41,6 +41,9 @@ async function checkAtlas(w,d,width){
      return w.Response.json({ok:true,mode:'excerpts',answer:'Find language exams.',sources:[
        {name:'German exams',url:'https://atlas-everyday.com/guides/german-exams/',summary:'Find language exams.'}]});
    }
+   if(['What does it cost?','zxqunknown'].includes(payload.question)){
+     return w.Response.json({ok:true,mode:'answer',answer:'No confirmed price is listed.',sources:[]});
+   }
    if(requests.length>1)throw Error('offline');
    return w.Response.json({ok:true,mode:'answer',answer:'Compare online classes with your local VHS.',sources:[
      {name:'German courses',url:'https://atlas-everyday.com/guides/german-courses/'},
@@ -74,6 +77,10 @@ async function checkAtlas(w,d,width){
  check(docs.textContent.includes('Wohnungsgeberbestätigung')&&!docs.textContent.includes('utility bill'),'unsupported document list');
  const fee=await submit('What is the telc B1 exam fee?');
  check(fee.textContent.includes('confirmed fee')&&fee.textContent.includes('telc Deutsch B1')&&!fee.textContent.includes('€25'),'unrelated exam fee');
+ const related=await submit('What does it cost?');
+ check(related.textContent.includes('Related Atlas pages')&&related.querySelector('a').pathname==='/guides/german-exams/','missing independently matched guide');
+ const unknown=await submit('zxqunknown');
+ check(!unknown.querySelector('a'),'unmatched query inherited an unrelated link');
  check(panel.scrollWidth<=panel.clientWidth+1,'Ask Atlas overflow '+width);
  panel.close();
  w.fetch=real;

@@ -1,0 +1,67 @@
+name: ZAP passive security review
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: atlas-everyday-zap-baseline
+  cancel-in-progress: false
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Run passive scan and encrypt reports
+        id: scan
+        env:
+          REPORT_CERT_B64: ${{ secrets.ZAP_REPORT_CERT_B64 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work="$RUNNER_TEMP/atlas-zap"
+          mkdir -p "$work/results"
+          # Fail closed: never scan or publish plaintext reports on a public repo.
+          if [[ -z "$REPORT_CERT_B64" ]]; then
+            echo 'Configure ZAP_REPORT_CERT_B64 before running this review.' >&2
+            exit 1
+          fi
+          printf '%s' "$REPORT_CERT_B64" | base64 --decode > "$work/recipient.pem"
+          openssl x509 -in "$work/recipient.pem" -noout -checkend 3600 >/dev/null
+          unset REPORT_CERT_B64
+          cp tools/security/zap-baseline.yaml "$work/plan.yaml"
+          cd "$work"
+          curl --fail --location --silent --show-error --retry 2 --max-time 240 \
+            'https://github.com/zaproxy/zaproxy/releases/download/v2.17.1/ZAP_2.17.1_Linux.tar.gz' \
+            -o zap.tar.gz
+          echo '422ef5424c291a6ed7154894e83df3f4e6fbad511465c0ceaf0fc47b0eb24a58  zap.tar.gz' | sha256sum -c
+          tar -xzf zap.tar.gz
+          set +e
+          timeout 8m ./ZAP_2.17.1/zap.sh -cmd -dir "$work/zap-home" -autorun "$work/plan.yaml" > scan.log 2>&1
+          status=$?
+          set -e
+          tar -czf report.tar.gz results scan.log
+          openssl cms -encrypt -binary -aes-256-gcm -outform DER \
+            -in report.tar.gz -out "$RUNNER_TEMP/atlas-zap-report.cms" recipient.pem
+          test -s "$RUNNER_TEMP/atlas-zap-report.cms"
+          echo 'encrypted=true' >> "$GITHUB_OUTPUT"
+          if [[ "$status" != 0 ]] || [[ ! -s results/AtlasEveryday-ZAP-Baseline.json ]] || [[ ! -s results/AtlasEveryday-ZAP-Baseline.html ]]; then
+            echo 'Scan did not complete successfully; review encrypted diagnostics.' >&2
+            exit 1
+          fi
+          echo 'Passive review completed. Download the encrypted result for private review.'
+      - name: Upload encrypted report only
+        if: ${{ always() && steps.scan.outputs.encrypted == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-zap-encrypted-report
+          path: ${{ runner.temp }}/atlas-zap-report.cms
+          retention-days: 7
+          if-no-files-found: error

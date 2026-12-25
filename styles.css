@@ -1642,3 +1642,9 @@ aside.news-flag p{margin:.35rem 0 0;color:inherit}
 .fb-page-branch details ul{margin:0 0 4px 11px;padding-left:4px}
 .fb-page-branch details summary::marker{color:#91b5a3}
 @media(max-width:700px){.fb-page-branch summary{min-height:44px;font-size:14px;padding-block:12px}}
+
+.guide-faqs {margin-block:1.5rem;overflow-wrap:anywhere}
+.guide-faqs details {border-top:1px solid var(--line,#dce1dc)}
+.guide-faqs summary {cursor:pointer;padding: .85rem 0;font-weight:650;line-height:1.5}
+.guide-faqs p {max-width:76ch;line-height:1.65;margin:0 0 1rem}
+.guide-faqs a {text-decoration:underline}

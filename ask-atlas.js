@@ -76,7 +76,7 @@ async function generate(question, history, signal, options) {
 
 // Load the public index on demand. A search-only query stays in this browser.
 let localIndex;
-async function searchPages(text,history,signal) {
+async function searchPages(text,history,signal,relatedOnly=false) {
   if(!localIndex) {
     const response=await fetch(new URL('./atlas-search.json',import.meta.url),{
       credentials:'omit',signal:AbortSignal.any([signal,AbortSignal.timeout(8000)])
@@ -87,9 +87,10 @@ async function searchPages(text,history,signal) {
     localIndex=data;
   }
   const found=searchAtlas(localIndex,text,history);
+  const pages=relatedOnly?found.pages.filter(p=>p.pinned || p.score>=60).slice(0,3):found.pages;
   return [
-    ...found.pages.map(p=>({name:p.title,url:'https://atlas-everyday.com'+p.path,summary:p.summary})),
-    ...found.providers.map(p=>({name:p.name,url:p.url,summary:p.detail}))
+    ...pages.map(p=>({name:p.title,url:'https://atlas-everyday.com'+p.path,summary:p.summary})),
+    ...(relatedOnly?[]:found.providers).map(p=>({name:p.name,url:p.url,summary:p.detail}))
   ];
 }
 
@@ -141,7 +142,7 @@ export function mountAtlas({states, explainLetter, openCalculator, report}) {
     link.href='#'+route;
     link.onclick=()=>panel.close();
   }
-  function references(reply,sources,summaries) {
+  function references(reply,sources,summaries,related) {
     const seen=new Set(), links=[];
     for(const source of sources) {
       try{
@@ -152,7 +153,7 @@ export function mountAtlas({states, explainLetter, openCalculator, report}) {
       }catch{}
     }
     if(!links.length)return;
-    if(!summaries)node(reply,'strong',t('References','Quellen','संदर्भ'),'atlas-references');
+    if(!summaries)node(reply,'strong',related?t('Related Atlas pages','Passende Atlas-Seiten','संबंधित Atlas पेज'):t('References','Quellen','संदर्भ'),'atlas-references');
     let offset=0;
     function showNext() {
       const end=Math.min(offset+(summaries?5:3),links.length);
@@ -282,6 +283,12 @@ export function mountAtlas({states, explainLetter, openCalculator, report}) {
         if(!searchOnly){
           try{
             result=await generate(text,history,task.signal,{language:languages[language],profile:profile?profiles[profile][0]:''});
+            // A page can answer the broader question even when it omits the
+            // specific detail requested. Never present these as AI citations.
+            if(result.mode==='answer' && !result.sources?.length){
+              const matches=await searchPages(text,history,task.signal,true).catch(()=>[]);
+              if(matches.length)result={...result,related:true,sources:matches};
+            }
             result=await checkEvidence(result,text,history,language,task.signal);
           }catch{
             if(task.signal.aborted)return;
@@ -301,7 +308,7 @@ export function mountAtlas({states, explainLetter, openCalculator, report}) {
         }
         node(log,'p',text,'mine');
         const reply=node(log,'article',result.answer);
-        references(reply,result.sources||[],result.mode==='search');
+        references(reply,result.sources||[],result.mode==='search',result.related);
         question.value='';
         status.textContent='';
         if(result.mode!=='search')report(topic,'success');

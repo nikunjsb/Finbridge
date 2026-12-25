@@ -225,6 +225,22 @@ async function checkAtlas(w,d,width){
   const left=d.querySelector('.fb-header-left').getBoundingClientRect(), tools=d.querySelector('.top .tools').getBoundingClientRect();
   check(left.right<=tools.left+1,'country picker overlaps location '+width);
  }
+ for(const width of [390,1440]){
+  for(const slug of ['renting-an-apartment-in-germany','german-exams','child-benefit-and-parental-benefits-germany','everyday-apps']){
+   result.textContent='FAQ '+slug+' '+width;
+   const [w,d]=await openPage('/guides/'+slug+'/',width);
+   const rows=d.querySelectorAll('.guide-faqs details');
+   check(rows.length>=2,'missing questions');
+   for(const row of rows){
+    const summary=row.querySelector('summary');
+    summary.click();
+    check(row.open && row.querySelector('p').offsetHeight>0,'answer hidden');
+    check(row.scrollWidth<=row.clientWidth+1,'answer overflow');
+    summary.click();
+    check(!row.open,'answer did not close');
+   }
+  }
+ }
  result.textContent='OK';
 })().catch(error=>{result.textContent+=' - '+error.message});
 </script>`;

@@ -1384,3 +1384,155 @@ aside.news-flag p{margin:.35rem 0 0;color:inherit}
  #payPreview .pay-totals>div{font-size:12px}
  #payPreview .pay-totals strong{font-size:clamp(16px,4.6vw,23px)}
 }
+
+/* Shared header: content-sized breadcrumb, unbroken location label,
+   flexible ticker, and a second ticker row at constrained widths. */
+.top {
+  gap: 12px;
+}
+.top .tools {
+  flex: 0 0 auto;
+  gap: 8px;
+  margin-left: 0;
+  align-items: center;
+}
+.top .tools #fbLocationButton {
+  display: inline-block;
+  max-width: 280px;
+  min-height: 40px;
+  padding: 10px 12px;
+  line-height: 18px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  overflow-wrap: normal;
+  word-break: normal;
+  text-overflow: ellipsis;
+}
+.top .tools #fbHeaderPlace {
+  white-space: inherit;
+  overflow-wrap: normal;
+}
+@media (min-width: 701px) {
+  .top {
+    height: 64px;
+    padding: 0 24px;
+  }
+  .top .fb-header-left {
+    flex: 0 1 auto;
+    max-width: 28%;
+    gap: 10px;
+  }
+  .top .breadcrumb:not(.abroad-crumb) {
+    display: block;
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top .fb-header-left:has(.abroad-crumb) {
+    flex-shrink: 0;
+    max-width: none;
+  }
+  .top > .notice-strip {
+    gap: 10px;
+    padding: 0;
+    min-width: 0;
+  }
+  .top > .notice-strip .notice-body {
+    min-width: 0;
+    gap: 10px;
+  }
+  .top > .notice-strip #noticeText {
+    min-width: 0;
+  }
+  .top > .notice-strip .notice-controls {
+    gap: 5px;
+  }
+  .top > .notice-strip .notice-controls button {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+  }
+}
+/* With the sidebar open on smaller desktops and tablets, give the
+   announcement its own row rather than squeezing the location or page label. */
+@media (min-width: 701px) and (max-width: 1250px) {
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    height: auto;
+    padding: 10px 18px;
+  }
+  .top .fb-header-left {
+    max-width: none;
+  }
+  .top .tools {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .top > .notice-strip {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    border-top: 1px solid #e4e4e4;
+    padding-top: 8px;
+  }
+  .top .tools #fbLocationButton {
+    max-width: min(280px, 30vw);
+  }
+  .top .notice-label {
+    display: inline-block;
+  }
+}
+@media (min-width: 701px) and (max-width: 850px) {
+  .top .notice-label {
+    display: none;
+  }
+  .top .tools #fbLocationButton {
+    max-width: 27vw;
+  }
+  .top .fb-header-left:has(.abroad-crumb) {
+    min-width: 0;
+  }
+  .top .abroad-crumb .abroad-picker {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+@media (max-width: 700px) {
+  .top {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .top .fb-header-left {
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .top .tools {
+    gap: 4px;
+  }
+  .top .tools #fbLocationButton {
+    max-width: 38vw;
+    min-height: 44px;
+    padding: 12px 9px;
+  }
+  .top .breadcrumb {
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+}
+@media (max-width: 480px) {
+  .top .tools #fbLocationButton {
+    max-width: none;
+  }
+  .top .fb-menu-label {
+    display: none;
+  }
+  .top .fb-menu-toggle {
+    width: 44px;
+    flex: 0 0 44px;
+  }
+}

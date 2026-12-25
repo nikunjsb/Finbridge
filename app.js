@@ -6,7 +6,7 @@ import { countries, countrySections, tabsForCountry } from './country-data.js?v=
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
 import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=a565976df899';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
-import { setupSidebar, contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=0588026cbd5f';
+import { setupSidebar, contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=ae576751ec0b';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=205edaf732fb';
 import { mountCampusFinder } from './student-city-apps.js?v=cfecb1f624d2';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
@@ -27,7 +27,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=60c32369964c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=c3c4f03a1211';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=d813e855dd6f';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=8b8182e2503d';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=b13392136a8e';
 import { calculateExpenseCore } from './expense-rules.js?v=5c52adf4659d';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=c72c1257fa80';
@@ -41,7 +41,7 @@ import { mountAtlas } from './ask-atlas.js?v=2366f1102e31';
 import { finbridgeInsightsEndpoint } from './insights-config.js?v=24f7c5d71d75';
 
 import { installNavigation } from './page-navigation.js?v=b7e7aa2f7778';
-import { makeCatalogue } from './page-catalogue.js?v=05b442b9b167';
+import { makeCatalogue } from './page-catalogue.js?v=95f271f7c5e2';
 const browser=typeof document!=='undefined';
 const $=(s)=>document.querySelector(s);
 const money=(v)=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(v)||0);
@@ -152,7 +152,7 @@ function nav(){
    '<ul id="pages-'+id+'" aria-label="'+escapeHTML(label)+' pages" hidden></ul></div>';
  const topics=portalTopics.map(t=>branch(t.id,'topic/'+t.id,t.label,t.icon)).join('');
  const utilities=sections.filter(row=>row[3]==='RESOURCES & SETTINGS').map(([route,label])=>item(route,label,fbNavIcons[route])).join('');
- $('#navigation').innerHTML=item('overview','Home','home')+topics+branch('news','news','Expat updates','news')+item('discover','Explore all pages','search')+'<details><summary class="navitem">Resources &amp; settings</summary>'+utilities+'</details>';
+ $('#navigation').innerHTML=item('overview','Home','home')+topics+branch('news','news','Expat updates','news')+item('discover','Explore all pages','search')+'<details><summary class="navitem">Resources &amp; settings</summary>'+utilities+item('directory','Full site directory','file')+'</details>';
  setupSidebar($('#navigation'));
 }
 function cards(list){return '<div class="grid">'+list.map(a=>'<a href="#guide/'+a.id+'" class="card link"><span class="icon">'+fbIcon(guideSubject(a.id)?.icon||'book')+'</span><div class="tag">'+escapeHTML(guideSubject(a.id)?.label||a.cat)+'</div><h3>'+escapeHTML(a.name)+'</h3><p>'+escapeHTML(a.summary)+'</p><span class="arrow">Read guide →</span></a>').join('')+'</div>'}
@@ -4068,7 +4068,7 @@ function fbFocusContent(scroll=false){
  if(scroll)target.scrollIntoView({block:'start'});
 }
 function fbInitNavigation(){
- watchTopicLinks(document.getElementById('content'),sections);
+ watchTopicLinks(document.getElementById('content'),sections,catalogue);
  const sidebar=document.getElementById('fbSidebar');
  const toggle=document.getElementById('fbMenuToggle');
  const close=document.getElementById('fbNavClose');
@@ -4097,6 +4097,7 @@ function fbInitNavigation(){
    results.append(result);
   }
   for(const link of navigation.querySelectorAll('a')){
+   if(link.closest('[data-current-detail]'))continue;
    const route=link.dataset.route||link.hash.slice(1);
    const group=link.closest('.fb-page-branch')?.querySelector('.fb-nav-text')?.textContent||sections.find(section=>section[0]===route)?.[3]||'';
    const label=normalizeTerm([link.textContent,group,aliases[route]].join(' '));
@@ -4324,7 +4325,7 @@ if(page==='immigration')fbImmigrationToolResult();if(page==='healthcare'){
 if(page==='tax'){updateExpensePreview();mountExpenseWorkspace({state,save,render,updateExpenseFields,updateExpensePreview});}if(page==='doublehousehold')mountRelocation({state,save});if(page==='taxclasses'){updateTaxHealthOption();renderTaxClassResults();}if(page==='healthcompare')renderHealthCompare();
 const locationTab=document.getElementById('fbLocationButton');if(locationTab)locationTab.hidden=(page==='overview');
 applyPageAccents($('#content'),page,id,portalTopics,articles);
-renderTopicNavigation(hash,{section:topicId,sections,articles,startPages:fbStartPages,previous,selectedCountry,navigate});
+renderTopicNavigation(hash,{section:topicId,sections,articles,startPages:fbStartPages,previous,selectedCountry,navigate,catalogue});
 mountContext($('#content'),hash,selectedCountry,navigate);
 fbUpdateStartPage();
 if(page==='guide' && id===appsGuide.id){

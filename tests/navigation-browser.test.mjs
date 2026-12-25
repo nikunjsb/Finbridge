@@ -164,6 +164,19 @@ async function checkAtlas(w,d,width){
    check(d.querySelector('#content h1 + .lead'),'intro displaced on '+name);
    check(Math.abs(baseline-position())<=1,'heading shifted on '+name+' '+width);
   }
+  const nested=d.querySelector('#pages-living a[data-key="guide/housing"]');
+  nested.click();
+  await wait();
+  check(d.querySelector('#atlasTopicNav').dataset.section==='living' && nested.closest('details').open && nested.getAttribute('aria-current')==='page','nested active guide '+width);
+  const related=d.createElement('a');
+  related.href='/tools/german-net-salary-calculator/';
+  d.querySelector('#content').append(related);
+  related.click();
+  await wait();
+  check(d.querySelector('#salaryForm') && d.querySelector('#atlasTopicNav').dataset.section==='living','canonical link lost parent '+width);
+  w.history.back();
+  await wait();
+  check(nested.getAttribute('aria-current')==='page','back lost nested page '+width);
   await openPage('/guides/moving-to-germany/',width);
   const next=frame.contentDocument.querySelector('#content h1');
   check(Math.abs(baseline-next.getBoundingClientRect().top-frame.contentWindow.scrollY)<=1,'topic heading shift at '+width);

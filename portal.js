@@ -9,6 +9,10 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&a
 export const portalTopics = [
   {
     id: 'moving', label: 'Moving to Germany', short: 'Moving', icon: 'suitcase', tone: 'sage',
+    groups: [
+      ["Arrival & paperwork", [["guide/newcomer", "First 90 days"], ["guide/moving", "Moving expenses"], ["guide/arrival-tax", "Arrival year tax"], ["journeys", "Life checklists"], ["guide/scams", "Avoid scams"]]],
+      ["Permits & recognition", [["immigration/stages", "Permit stages"], ["immigration/documents", "Documents"], ["immigration/pr", "Permanent residence"], ["immigration/citizenship", "Citizenship"], ["immigration/professions", "Regulated professions"], ["immigration/alternatives", "Other pathways"], ["healthcare/physician", "Doctors"], ["healthcare/nurse", "Nurses"]]],
+    ],
     tabs: [["guide/housing", "Finding a home"], ["anmeldung", "Registration"], ["healthaccess", "Finding a doctor"], ["journey/newcomer", "Arrival checklist"], ["immigration", "Residence permits"]],
     shortcuts: [["guide/opportunity-card", "Opportunity Card"], ["healthcare", "Medical careers"]],
     description: 'From planning the move to finding your feet in the first few months.',
@@ -26,6 +30,10 @@ export const portalTopics = [
   },
   {
     id: 'living', label: 'Living in Germany', short: 'Living', icon: 'home', tone: 'sand',
+    groups: [
+      ["Housing & bills", [["guide/housing", "Renting a home"], ["guide/household", "Household services"], ["guide/credit", "SCHUFA & credit"], ["guide/products", "Savings accounts"], ["guide/scams", "Avoid scams"]]],
+      ["Language & services", [["language/letters", "German letters"], ["language/concepts", "Key concepts"], ["year2027", "Changes in 2027"]]],
+    ],
     tabs: [["everyday", "Daily life"], ["healthaccess", "Doctors"], ["healthcompare", "Health insurance"], ["language/courses", "German courses"], ["language/exams", "Exams"], ["language", "Glossary"], ["guide/everyday-apps", "Useful apps"]],
     shortcuts: [["guide/driving-licence", "Driving licence"], ["guide/everyday-insurance", "Home contents insurance"]],
     description: 'Housing, healthcare, local services and the language of everyday life.',
@@ -43,6 +51,11 @@ export const portalTopics = [
   },
   {
     id: 'money', label: 'Finance & work', short: 'Finance & work', icon: 'wallet', tone: 'blue',
+    groups: [
+      ["Tax return", [["taxguide", "What can I claim?"], ["tax", "Expense tracker"], ["taxplan/work", "Work expenses"], ["taxplan/household", "Household costs"], ["taxplan/parents", "Support for parents"], ["taxplan/checks", "Insurance & donations"], ["taxplan/cases", "Personal situations"], ["taxplan/cross", "Cross-border tax"], ["taxplan/effect", "Tax impact"], ["taxplan/export", "Adviser export"]]],
+      ["Work & expenses", [["guide/commute", "Commuting"], ["guide/homeoffice", "Home office"], ["guide/equipment", "Work equipment"], ["guide/training", "Training costs"], ["guide/insurance-tax", "Insurance premiums"], ["guide/selfemployment", "Side jobs"], ["guide/rsu", "Employee shares"], ["guide/rsu-plans", "Stock options & RSUs"], ["moneycheck", "Money self-check"]]],
+      ["Saving & investing", [["invest", "Investment planner"], ["invest/compare", "Compare investments"], ["guide/etf", "ETFs"], ["guide/capitaltax", "Investment tax"], ["guide/retirement", "Pensions"], ["guide/fees", "Fees & risk"], ["guide/products", "Savings accounts"], ["guide/fraud", "Investment fraud"], ["journey/invest", "Start investing"]]],
+    ],
     tabs: [["salary", "Net salary"], ["taxclasses", "Tax classes"], ["guide/salary", "Payslip"], ["taxplan/prepare", "ELSTER help"], ["budget", "Budget"]],
     shortcuts: [["taxplan/finder", "Tax-saving planner"], ["doublehousehold", "Double household"], ["propertyplan", "Property purchase"]],
     description: 'Make sense of your payslip, tax preparation, spending and savings.',
@@ -60,6 +73,9 @@ export const portalTopics = [
   },
   {
     id: 'family', label: 'Study & family', short: 'Study & family', icon: 'family', tone: 'rose',
+    groups: [
+      ["Study & support", [["taxplan/student", "Students"], ["taxplan/singleparent", "Single parents"], ["taxplan/childcare", "Childcare costs"], ["taxplan/partyear", "Part-year returns"], ["journey/support", "Family support"], ["language/courses", "German courses"], ["language/exams", "Exams"]]],
+    ],
     tabs: [["journey/newcomer", "Arrival checklist"], ["guide/familytax", "Family tax"], ["guide/benefits", "Benefits"], ["taxplan/cases", "Study & family tax"]],
     shortcuts: [["guide/training", "Training & degrees"]],
     description: 'Student starting points, household decisions and family tax preparation.',
@@ -77,6 +93,10 @@ export const portalTopics = [
   },
   {
     id: 'crossborder', label: 'Germany ↔ World', short: 'Germany ↔ World', icon: 'globe', tone: 'sage',
+    groups: [
+      ["Travel & assets", [["guide/driving-licence", "Driving licence"], ["gold", "Gold & customs"], ["guide/incoming", "Money to Germany"], ["guide/property", "Property abroad"], ["guide/gift", "Gifts & inheritance"]]],
+      ["Tax & investments", [["guide/indianinterest", "Bank interest"], ["guide/indianfunds", "Funds & investments"], ["guide/trc", "Proof of residence"], ["guide/pension", "Pension records"], ["taxplan/parents", "Parent support tax"], ["taxplan/cross", "Cross-border tax"]]],
+    ],
     tabs: tabsForCountry(india).slice(1),
     description: 'Compare transfers and explore banking, tax and moving back for India, Türkiye, the UK, Pakistan, Nepal and Brazil.',
     intro: india.intro,
@@ -93,6 +113,10 @@ export const portalTopics = [
   },
   {
     id: 'tools', label: 'Calculators & checklists', short: 'Tools', icon: 'chart', tone: 'blue',
+    groups: [
+      ["More tools", [["taxclasses", "Tax classes"], ["healthcompare", "Health insurance"], ["invest/compare", "Compare investments"], ["taxplan/finder", "Tax-saving planner"], ["taxplan/effect", "Tax impact"], ["taxplan/export", "Adviser export"]]],
+      ["Checklists", [["journeys", "Life checklists"], ["journey/newcomer", "Moving to Germany"], ["journey/invest", "Start investing"], ["journey/support", "Family support"], ["journey/return", "Moving back"]]],
+    ],
     tabs: [["salary", "Net salary"], ["budget", "Budget"], ["propertyplan", "Property"], ["invest", "Investments"], ["tax", "Expense tracker"]],
     shortcuts: [["moneycheck", "Money self-check"], ["doublehousehold", "Double household"]],
     description: 'Practical tools that turn a guide into your next useful step.',

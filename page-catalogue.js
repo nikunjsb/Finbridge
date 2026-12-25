@@ -1,7 +1,7 @@
 import { topics } from './topic-pages.js?v=2bf18f3ca86a';
 import { countryPages, countrySections, countries, tabsForCountry } from './country-data.js?v=d99b1afd0346';
 import { detailTopics, selectedContext, detailHTML } from './country-context.js?v=51d044dd58b0';
-import { readTopicRoute } from './topic-navigation.js?v=0588026cbd5f';
+import { readTopicRoute } from './topic-navigation.js?v=ae576751ec0b';
 import { glossary } from './language-data.js?v=b97967f223d6';
 
 // Permanent, human-readable addresses, independent of display copy and the menu

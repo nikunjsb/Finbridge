@@ -36,11 +36,45 @@ const suggestions = {
   healthcare: ['How does recognition work?', 'Wie läuft die Anerkennung ab?', 'योग्यता की मान्यता कैसे मिलेगी?']
 };
 
+
+const searchAliases = [
+ [/german language|deutsch|language|telc|goethe|\\b[abc][12]\\b|sprachkurs|जर्मन/i,'german courses german exams'],
+ [/driving|driver.?s licen[cs]e|führerschein/i,'driving licence'],
+ [/rent|apartment|wohnung|miete/i,'renting apartment'],
+ [/health insurance|krankenkasse/i,'health insurance'],
+ [/citizenship|naturalisation|einbürgerung/i,'citizenship residence permits'],
+ [/job seeker|chancenkarte|opportunity card/i,'opportunity card'],
+ [/elster|steuererklärung/i,'tax return elster']
+];
+async function findAtlasPages(question, signal) {
+  const alias=searchAliases.find(([pattern])=>pattern.test(question))?.[1]||'';
+  const words=[...new Set((alias||question).toLowerCase().match(/[\\p{L}\\p{N}]+/gu)||[])].filter(w=>w.length>2&&!['the','and','for','how','what','where','can','germany','german','with','about','find','need','ich','und','wie'].includes(w));
+  if(!words.length)return [];
+  const response=await fetch('/sitemap.xml',{signal,credentials:'omit'});
+  if(!response.ok)return [];
+  const xml=new DOMParser().parseFromString(await response.text(),'application/xml');
+  const candidates=[...xml.querySelectorAll('loc')].map(n=>new URL(n.textContent)).filter(u=>u.origin===location.origin&&/^\\/(guides|tools)\\//.test(u.pathname)).map(u=>{
+    const tokens=u.pathname.toLowerCase().split(/[^a-z0-9]+/);
+    return {url:u.href,score:words.filter(w=>tokens.includes(w)).length};
+  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,3);
+  const pages=await Promise.all(candidates.map(async ({url})=>{
+    try {
+      const r=await fetch(url,{signal,credentials:'omit'});
+      if(!r.ok)return null;
+      const doc=new DOMParser().parseFromString(await r.text(),'text/html');
+      const title=doc.querySelector('#content h1')?.textContent?.trim()||doc.title.split('|')[0].trim();
+      const summary=doc.querySelector('#content .lead')?.textContent?.trim()||doc.querySelector('meta[name=description]')?.content||'';
+      return {url,title,summary};
+    }catch{return null;}
+  }));
+  return pages.filter(Boolean);
+}
+
 function subject(text) {
   if (/steuerklasse|tax class|टैक्स क्लास/i.test(text)) return 'taxclasses';
   if (/steuer|elster|finanzamt|tax|deduct|कर कटौती|टैक्स/i.test(text)) return 'tax';
   if (/salary|payroll|gehalt|gross|brutto|वेतन|सैलरी/i.test(text)) return 'salary';
-  if (/budget|rent|miete|expenses|बजट|किराया/i.test(text)) return 'budget';
+  if (/budget|expenses|बजट/i.test(text)) return 'budget';
   if (/approbation|berufserlaubnis|medical qualification|healthcare|मान्यता/i.test(text)) return 'healthcare';
   if (/visa|permit|residen|immigration|anmeld|register|blue card|aufenthalt|वीज़ा|पंजीकरण/i.test(text)) return 'immigration';
 }
@@ -212,7 +246,8 @@ export function mountAtlas({states, explainLetter, openCalculator, report}) {
         }
         return;
       }
-      topic=subject(text)||topic;
+      const detected=subject(text);
+      topic=detected||'general';
       question.readOnly=true;
       const task=new AbortController();
       pending=task;
@@ -220,12 +255,20 @@ export function mountAtlas({states, explainLetter, openCalculator, report}) {
       status.textContent=t('Thinking…','Einen Moment…','जवाब तैयार हो रहा है…');
       const context=profile?' Situation: '+profiles[profile][0]+'.':'';
       try {
-        const result=await generate(topic,'Reply in '+languages[language]+'.'+context+' '+text,history,task.signal);
+        const pages=await findAtlasPages(text,task.signal).catch(()=>[]);
+        if(task.signal.aborted)return;
+        let result;
+        if(!detected || searchAliases.some(([pattern])=>pattern.test(text))) {
+          result={answer:pages.length ? t('Relevant AtlasEveryday guides:','Passende AtlasEveryday-Ratgeber:','संबंधित AtlasEveryday गाइड:')+'\n'+pages.map(p=>p.title+': '+p.summary).join('\n\n') : t('I could not find a matching guide. Could you specify what you want to know?','Kein passender Ratgeber gefunden. Was möchten Sie genau wissen?','संबंधित गाइड नहीं मिली। कृपया अपना सवाल स्पष्ट करें।'),sources:[]};
+        }else{
+          result=await generate(topic,'Reply in '+languages[language]+'.'+context+' '+text,history,task.signal);
+        }
         if(task.signal.aborted) return;
         history.push({role:'user',content:text},{role:'assistant',content:result.answer});
         node(log,'p',text,'mine');
         const reply=node(log,'article',result.answer);
-        guide(reply,topic);
+        for(const page of pages){const a=node(reply,'a',page.title+' ↗');a.href=page.url;a.onclick=()=>panel.close();}
+        if(!pages.length&&detected&&guides[topic]&&result.sources?.length)guide(reply,topic);
         for(const source of result.sources||[]) {
           if(/^https:\/\//.test(source.url)){
             const a=node(reply,'a',source.name+' ↗');

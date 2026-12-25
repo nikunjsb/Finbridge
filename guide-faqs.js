@@ -1,0 +1,79 @@
+// One primary page per question. Shared by pre-rendering and interactive navigation.
+const payroll = 'https://www.gesetze-im-internet.de/estg/__39b.html';
+const opportunity = 'https://www.make-it-in-germany.com/en/visa-recognition/opportunity-card';
+export const guideFaqs = {
+  salary: [
+    ['How can I compare my net salary in Germany for 2026 vs 2027?', 'Enter your gross pay once and select “Compare 2026 and 2027” under Calculation year. Leave the raise at zero to compare the same salary. Then add a proposed raise to see how much extra you might take home.'],
+    ['Which German tax changes does the 2027 calculator include?', 'The calculator uses provisional 2027 payroll assumptions. Open Advanced to enter your insurer’s new additional rate. A difference in net pay can come from social insurance as well as wage tax. Check the breakdown before attributing it to a tax change.'],
+    ['How do I calculate my Werkstudent net salary in Germany?', 'Choose Werkstudent under Employment type if your employer uses that payroll status. Enter gross monthly earnings. If you pay your health insurer directly, subtract that bill from the estimated bank payment when planning your budget.'],
+    ['How do I calculate net pay during an Ausbildung?', 'Choose Ausbildung under Employment type and enter your monthly gross training allowance (Ausbildungsvergütung). Use the allowance for your current training year. A low allowance alone does not make an apprenticeship a Minijob.'],
+    ['How do I check a Minijob pension exemption for 2027?', 'Select 2027 and enter monthly pay. If the Minijob controls appear, choose the employer type and compare the pension options. Use the exempt result for budgeting only once payroll confirms the exemption for that job. Selecting it here does not apply for one.'],
+    ['How is a Christmas bonus taxed in Germany?', 'Payroll generally treats a one-off Weihnachtsgeld as a special payment. It compares annual wage tax with and without the bonus. Enter it once under Christmas pay. The calculator shows gross extras separately and estimates net pay for regular months only.', payroll, 'Wage tax on special payments'],
+    ['Can I calculate my IG Metall T-ZUG net payout here?', 'You can include the gross T-ZUG amount under Other annual bonus if it is paid in cash and excluded from your other entries. This tool does not calculate the separate net payout. Ask payroll for a sample calculation for the payment month.'],
+    ['How do I enter a 13th-month salary and estimate German tax?', 'For €52,000 paid in 13 equal instalments, choose Annual and 13 payments. That gives €4,000 gross per instalment. Do not enter the same €4,000 again as Christmas pay. The net estimate covers 12 regular months and excludes tax on the extra payment.']
+  ],
+  healthcompare: [
+    ['Where is the 2027 Zusatzbeitrag list for German health insurers?', 'Find your Krankenkasse in the table above. Compare its December and January rates, then open the insurer link to confirm the effective date. A pending entry means we have not verified the new rate. It does not mean zero.'],
+    ['What is the 2027 income threshold for public vs private health insurance in Germany?', 'The general employee threshold (Jahresarbeitsentgeltgrenze) is €84,150 a year in 2027. The €76,500 ceiling limits the income used to calculate contributions. It does not decide eligibility. Ask payroll when a change would take effect for you.', 'https://www.bundesregierung.de/breg-de/aktuelles/beitragsbemessungsgrenzen-2027-2454638', 'Federal government income limits']
+  ],
+  taxclasses: [
+    ['How do German tax classes III/V compare with IV/IV with factor?', 'III/V divides wage tax withholding unevenly between partners. IV/IV with factor uses both expected incomes to bring withholding closer to the couple’s estimated joint tax. Compare both partners’ combined monthly pay. A larger payment to one partner alone does not show a household tax saving.']
+  ],
+  'guide/salary': [
+    ['What do the German payslip abbreviations KV, RV, AV and PV mean?', 'KV is health insurance, RV pension insurance, AV unemployment insurance and PV long-term care insurance. Look for AN (employee) and AG (employer) before adding up deductions. Only the employee share comes out of your pay.'],
+    ['What does Vorsorgepauschale mean on a German payslip?', 'It is an allowance payroll uses to account for certain insurance expenses when estimating wage tax. If you see it in a calculation, do not subtract it again from your net pay.', payroll, 'German wage tax calculation'],
+    ['When does the childless care insurance surcharge start at age 23?', 'For most childless members of statutory long-term care insurance, the surcharge starts the month after their 23rd birthday. For a birthday in May, check the June PV entry. If you are a parent and see a surcharge, ask payroll to check your parental status.', 'https://www.bundesgesundheitsministerium.de/themen/pflege/online-ratgeber-pflege/die-pflegeversicherung/finanzierung', 'Federal health ministry guidance']
+  ],
+  'taxplan/prepare': [
+    ['How can I file a German tax return in English with ELSTER step by step?', 'Choose the filing year in this English walkthrough. Match each German field label to Mein ELSTER, enter the figures from your documents there, run Prüfen, then use Versenden and save the submission receipt. AtlasEveryday does not submit your return.'],
+    ['How long is the ELSTER activation code wait time?', 'Allow up to two weeks if you choose postal activation. The activation ID arrives by email and the code by letter. If only the email arrives, check your registered postal address and the instructions in the email before restarting.', 'https://www.elster.de/eportal/registrierung-auswahl', 'Mein ELSTER registration']
+  ],
+  'guide/homeoffice': [
+    ['How do I estimate the German home-office lump sum for 2026 or 2027?', 'For 2026, count qualifying days at €6 each, up to €1,260. For example, 80 qualifying days give a €480 deduction, not a €480 refund. Keep a separate calendar for 2027 and check the rule for that filing year.', 'https://www.gesetze-im-internet.de/estg/__4.html', 'Home-office daily allowance']
+  ],
+  'guide/commute': [
+    ['What distance goes into a German commuting allowance calculator?', 'For the Entfernungspauschale, use the one-way distance to your first workplace and the days you actually travelled there. For 18 km each way on 100 days, enter 18 km and 100 days. Record employer reimbursements separately.']
+  ],
+  'guide/training': [
+    ['Can I deduct a German language course on my taxes?', 'General German lessons for daily life are usually private expenses. For a specialist course such as medical German, keep the syllabus, invoice and employer’s explanation of the job requirement so the professional connection can be assessed.']
+  ],
+  'guide/moving': [
+    ['Which relocation expenses can I claim as a German tax deduction?', 'Start by documenting why the move was work-related. Separate movers’ invoices and travel costs from incidental expenses that may fall under the Umzugskostenpauschale. Record employer reimbursements and avoid claiming the same cost twice.']
+  ],
+  anmeldung: [
+    ['Which documents belong on my Anmeldung checklist in Germany?', 'Start with your passport or accepted ID, the housing provider’s confirmation (Wohnungsgeberbestätigung) and any registration form your municipality requires. Check the local appointment page for family documents or authorisation if someone is registering for you.'],
+    ['What should a Wohnungsgeberbestätigung template include?', 'Use the municipality’s form. Check the housing provider’s name and address, the owner’s name if different, the property address, actual move-in date and everyone moving in. Have the provider confirm the details. A rental agreement alone does not replace this confirmation.', 'https://www.gesetze-im-internet.de/bmg/__19.html', 'Housing provider requirements']
+  ],
+  'term/Steuer-ID': [
+    ['How can I get a Steuer-ID without Anmeldung?', 'If you already had a German tax ID, look on an old wage tax certificate (Lohnsteuerbescheinigung). If you are not required to register in Germany but need an ID for payroll, ask your employer’s Finanzamt about the application for nicht meldepflichtige Personen. This route does not waive a registration obligation.']
+  ],
+  'guide/opportunity-card': [
+    ['What blocked account amount do I need for a German Opportunity Card in 2027?', 'The 2026 figure above is not a confirmed 2027 amount. Check the monthly requirement with your German mission before transferring funds. Multiply the confirmed monthly shortfall after accepted income by the number of months you must cover.', opportunity, 'Official Opportunity Card guidance'],
+    ['What are the Opportunity Card part-time work rules in Germany?', 'During the job search, count all your part-time jobs together. The limit is an average of 20 hours per week. If one job averages 15 hours, that leaves five for a second job. Trial work has separate conditions.', 'https://www.gesetze-im-internet.de/aufenthg_2004/__20a.html', 'Chancenkarte employment rules']
+  ],
+  healthaccess: [
+    ['How do I book a specialist doctor appointment in Germany through 116117?', 'If you have statutory insurance, ask your referring practice whether you need a Vermittlungscode for the specialty. Call 116117 or use the appointment service with your postcode and the code if required. Check the practice address and what to bring before confirming.', 'https://www.116117.de/de/terminservice.php', '116117 appointment service']
+  ],
+  'guide/residency': [
+    ['How does the India–Germany double taxation agreement work?', 'First establish treaty residence for the relevant period. Then check the article for each income type, such as salary or interest. The treaty determines which country may tax it and how to relieve double taxation. Keep proof of foreign tax paid even if you expect relief.']
+  ],
+  gold: [
+    ['What is the customs duty limit when bringing gold from Germany to India?', 'There is no single duty-free limit for every traveller and every form of gold. Check jewellery separately from bars and coins. Before flying, verify the current passenger rules for your time abroad, weight and type of gold. Keep the invoice and declare dutiable items on arrival.']
+  ],
+  'guide/remittance': [
+    ['What tax rules apply when sending money from Germany to India?', 'Distinguish a transfer between your own accounts from a gift, loan or payment for work. Record the source, recipient, relationship and purpose. A bank transfer receipt shows the money moved but does not establish how the underlying income or gift is taxed.']
+  ],
+  'guide/pension': [
+    ['Can I get a German pension refund when leaving Germany?', 'Leaving Germany does not automatically qualify you for a Rentenversicherung contribution refund. Ask Deutsche Rentenversicherung to check your insurance record, nationality, destination and right to contribute voluntarily. Compare any refund with the pension rights you would give up before applying.']
+  ]
+};
+
+export function renderGuideFaqs(route, escape) {
+  const rows = Object.hasOwn(guideFaqs, route) && guideFaqs[route];
+  if (!rows) return '';
+  return '<section class="card guide-faqs" aria-labelledby="faq-heading"><h2 id="faq-heading">Frequently asked questions</h2>' +
+    rows.map(([question, answer, url, label]) =>
+      '<details><summary>' + escape(question) + '</summary><p>' + escape(answer) +
+      (url ? ' <a href="' + escape(url) + '">' + escape(label) + '</a>' : '') + '</p></details>'
+    ).join('') + '</section>';
+}

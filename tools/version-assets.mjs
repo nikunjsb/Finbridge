@@ -1,3 +1,4 @@
+import { renderGuideFaqs } from '../guide-faqs.js';
 import { validateNews, checkRelease } from './news-validation.mjs';
 import { buildAtlasIndex } from './atlas-index.mjs';
 import { calculationInputs, pageDigest, sitemapFiles } from './sitemap.mjs';
@@ -67,7 +68,7 @@ for(const page of catalogue.pages){
   const path=href.slice(1,-1);
   const url='https://atlas-everyday.com'+href;
   const story=stories.find(s=>route==='news/'+s.id);
-  let content=body || pageContent(route).content;
+  let content=body ? body+renderGuideFaqs(route,escape) : pageContent(route).content;
   const introductions = {
     taxguide: 'Gather your wage tax certificate, work expenses and reimbursement records. Group receipts by tax year and separate private costs from work use.',
     'taxplan/prepare': 'Choose the income year first. Use the German labels to match your wage statement to Anlage N and check prefilled amounts before submitting.',

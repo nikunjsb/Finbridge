@@ -1,3 +1,4 @@
+import { renderGuideFaqs } from './guide-faqs.js?v=65e562fb8790';
 import { guideSubject } from './guide-subjects.js?v=51c102827e19';
 import { mountTransport } from './transport-map.js?v=02c82aca3792';
 import { examGuide, mountExamGuide, professionalExams } from './german-exams.js?v=8181f63140bd';
@@ -4255,6 +4256,7 @@ case 'propertyplan':content=propertyPage();break;case 'invest':content=id==='com
 case 'journeys':content=journeys();break;case 'journey':content=journey(id);break;case 'ask':content=ask();break;case 'feedback':content=feedback(id==='correction');break;
 case 'sources':content=sources();break;case 'privacy':content=privacyPage();break;case 'settings':content=settings();break;default:content=overview();
 }
+if(!country)content+=renderGuideFaqs(hash,escapeHTML);
 if(!country&&['guide','healthcompare','everyday','salary','topic'].includes(page))content+=relatedNews(expatNews,'#'+hash);
 if(!country && (page==='taxplan'||['invest','budget','propertyplan','doublehousehold','tax','insights'].includes(hash))){
  const heading=catalogue.resolveRoute(hash)?.page.title.split(' | ')[0];

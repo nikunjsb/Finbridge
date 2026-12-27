@@ -92,6 +92,13 @@ function targets(q,words) {
   const paths=new Map();
   const pin=(path,score=100)=>paths.set(path,Math.max(score,paths.get(path)||0));
   const has=(...keys)=>keys.some(k=>words.includes(k));
+  if(/\b(basiskonto|basic bank account|bank account without (?:an? )?(?:permanent )?address)\b/.test(q))pin('/guides/first-90-days-in-germany/',125);
+  if(/\b(arbeitsuchend|arbeitssuchend|arbeitslosmeldung|jobseeker registration)\b/.test(q))pin('/glossary/arbeitslosengeld/',130);
+  if(/\b(einspruch|tax assessment appeal|appeal a tax assessment)\b/.test(q))pin('/glossary/einspruch/',132);
+  if(/\bschufa\b/.test(q) && /\b(free|kostenlos|datenkopie)\b/.test(q))pin('/glossary/schufa/',135);
+  if(/\b(heizkostenabrechnung|stromvertrag|heating bill)\b/.test(q))pin('/guides/renting-an-apartment-in-germany/',115);
+  if(/\b(parkraumbewirtschaftung|street parking|parking zones|free parking|fahrgastrechte|train delay compensation)\b/.test(q))pin('/guides/everyday-apps/',125);
+  if(/\b(zuzahlung|hospital costs|hospital co payment|prescription co payment)\b/.test(q))pin('/guides/healthcare-in-germany/',135);
   const taxClass=/\b(steuerklass\w*|tax class(?:es)?|tax bracket\w*)\b|टैक्स क्लास/.test(q);
   const professional=/\b(approbation|berufserlaubnis|anerkennung|recognition|fsp|fachsprach\w*|kenntnispr\w*|medical licensing|medical german|foreign doctor|nursing qualification|(?:as|become) (?:a )?(?:doctor|nurse|physician)|nursing jobs?)\b|मान्यता/.test(q);
   const civic=/\b(einbue?rgerungstest|citizenship (?:test|exam)|naturalisation test|leben in deutschland|lid test)\b/.test(q);
@@ -173,6 +180,11 @@ export function searchAtlas(index,question,history=[]) {
   const query=[...previous,question].join(' ');
   const q=plain(query), words=tokens(query).slice(0,32);
   const pins=targets(q,words);
+  // Older downloaded indexes omit questions. Keep topic matching as fallback.
+  if(index.questions && Object.hasOwn(index.questions,q)){
+    const page=pages[index.questions[q]];
+    if(page)pins.set(page.path,250);
+  }
   const cityMatches=locations(question,schools);
   const local=cityMatches.length?cityMatches:/\bonline\b/.test(plain(question))?[]:locations(query,schools);
   const matched=new Map();

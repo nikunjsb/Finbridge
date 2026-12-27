@@ -30,11 +30,11 @@ function date(value) {
 }
 // Record the actual end of the editorial check, including a check that could not finish verification.
 const newsReview = {
-  "checkedAt": "2026-12-25T21:21:23.321Z",
+  "checkedAt": "2026-12-27T08:26:58.481Z",
   "outcome": "published",
-  "lastCompletedDate": "2026-12-25",
+  "lastCompletedDate": "2026-12-27",
   "previousAttempt": {
-    "checkedAt": "2026-12-24T13:39:53.090Z",
+    "checkedAt": "2026-12-25T21:21:23.321Z",
     "outcome": "published"
   }
 };
@@ -76,9 +76,9 @@ const topicOf = item => item.topic || (item.category === 'Insurance' ? 'Healthca
 export const isCurrentNews = item => !item.supersededBy && !item.archived;
 const statusGroups = new Map();
 for (const [group, statuses] of Object.entries({
-  'Approved or scheduled': ['Approved','Approved with amendments','Bundestag and Bundesrat approved','Scheduled','Official schedule','Upgrade deadline','Law published','Law in force — implementation scheduled','Regional agreements reached','Commitments accepted — compliance monitored'],
+  'Approved or scheduled': ['Local restrictions','National training reform','Approved','Approved with amendments','Bundestag and Bundesrat approved','Scheduled','Official schedule','Upgrade deadline','Law published','Law in force — implementation scheduled','Regional agreements reached','Commitments accepted — compliance monitored'],
   'Pending or proposed': ['Under discussion','Reported','Political agreement announced','In mediation','Bundestag approved — not yet in effect','Bundestag approved — further steps pending','Recommendations under review','Provisional agreement','Direction issued · implementation pending','Political agreement — formal adoption pending','Cabinet-approved draft','Cabinet decision','Proposed reform','Proposed pilot','Transition announced; reform pending'],
-  'Planned or announced': ['Announced','Direction issued','Launch planned','Operator plan announced','RBI announcement'],
+  'Planned or announced': ['Regulator statement','Announced','Direction issued','Launch planned','Operator plan announced','RBI announcement'],
   'In force or available': ['Available now','In force','In effect','In force in stages','In force — government clarification'],
   'Guidance and reminders': ['Official guidance','Current travel reminder'],
   'Statistics and results': ['Labour market assessment','Official statistics','State parliament elected']

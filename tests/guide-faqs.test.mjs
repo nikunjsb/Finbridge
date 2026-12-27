@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { catalogue, pageContent } from '../app.js';
-import { guideFaqs } from '../guide-faqs.js';
+import { guideFaqs, renderGuideFaqs } from '../guide-faqs.js';
 
 test('FAQ questions appear once in both published HTML and interactive pages', () => {
   const questions = new Set();
@@ -11,7 +11,12 @@ test('FAQ questions appear once in both published HTML and interactive pages', (
     assert.ok(page?.indexable,route);
     const html = readFileSync('.'+page.href+'index.html','utf8');
     const live = pageContent(route).content;
-    for (const [q, a] of rows) {
+    const expected = renderGuideFaqs(route, s => s.replaceAll('&','&amp;').replaceAll("'",'&#39;'));
+    for (const source of [html,live]) {
+      assert.equal(source.split(expected).length,2,route);
+    }
+    for (const [q, a, url, label] of rows) {
+      if (url) assert.ok(new URL(url).protocol === 'https:' && label, q);
       assert.ok(!questions.has(q) && a.length > 0, q);
       questions.add(q);
       for (const source of [html,live]) {
@@ -22,5 +27,5 @@ test('FAQ questions appear once in both published HTML and interactive pages', (
       }
     }
   }
-  assert.ok(questions.size >= 30);
+  assert.ok(questions.size >= 50);
 });

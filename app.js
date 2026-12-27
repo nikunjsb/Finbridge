@@ -1,4 +1,4 @@
-import { renderGuideFaqs } from './guide-faqs.js?v=65e562fb8790';
+import { renderGuideFaqs } from './guide-faqs.js?v=a464957e27b4';
 import { guideSubject } from './guide-subjects.js?v=51c102827e19';
 import { mountTransport } from './transport-map.js?v=02c82aca3792';
 import { examGuide, mountExamGuide, professionalExams } from './german-exams.js?v=8181f63140bd';
@@ -7,7 +7,7 @@ import { countries, countrySections, tabsForCountry } from './country-data.js?v=
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
 import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=a565976df899';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
-import { setupSidebar, contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=ae576751ec0b';
+import { setupSidebar, contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=7455fe6ed4c4';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=205edaf732fb';
 import { mountCampusFinder } from './student-city-apps.js?v=cfecb1f624d2';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
@@ -15,7 +15,7 @@ import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=ef0e91816472';
 import { yearLink, filingReminder, mountYearGuide, yearGuide, blueCardThresholds } from './year-change.js?v=c6a792161e44';
 import { registrationChecklist } from './topic-pages.js?v=2bf18f3ca86a';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './news-reader.js?v=a8c300a70b25';
+import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './news-reader.js?v=f601327d0016';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=bdaf19d5d21e';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=43cc30afd9cf';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -28,7 +28,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=60c32369964c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=c3c4f03a1211';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=8b8182e2503d';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=4dc780eb6441';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=b13392136a8e';
 import { calculateExpenseCore } from './expense-rules.js?v=5c52adf4659d';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=c72c1257fa80';
@@ -42,7 +42,7 @@ import { mountAtlas } from './ask-atlas.js?v=2366f1102e31';
 import { finbridgeInsightsEndpoint } from './insights-config.js?v=24f7c5d71d75';
 
 import { installNavigation } from './page-navigation.js?v=b7e7aa2f7778';
-import { makeCatalogue } from './page-catalogue.js?v=95f271f7c5e2';
+import { makeCatalogue } from './page-catalogue.js?v=873cdd05a6c9';
 const browser=typeof document!=='undefined';
 const $=(s)=>document.querySelector(s);
 const money=(v)=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(v)||0);
@@ -234,6 +234,96 @@ return title('DISCOVER OPPORTUNITIES','Did you know?','Practical tax, investment
 
 const expatNews=[
   {
+    "id": "rail-construction-notices-december-2026",
+    "category": "Transport",
+    "status": "Regulator statement",
+    "effective": "27 December 2026",
+    "title": "German rail regulator warns of late notice for engineering works",
+    "summary": "Germany’s rail regulator says late information about construction work is making it harder for operators to arrange replacement services and warn passengers.",
+    "detail": "In remarks reported by Deutschlandfunk on 27 December, Bundesnetzagentur president Klaus Müller said the regulator had set a deadline for the railway to improve how it shares construction information. The compensation he described concerns affected rail companies. It does not create an automatic payment for passengers.",
+    "who": "Anyone connecting between long-distance and regional trains over the holidays.",
+    "action": "Check your saved journey in DB Navigator before leaving. If the route includes a replacement bus, look for the departure stop and check whether you can still make your connection.",
+    "url": "https://www.deutschlandfunk.de/bundesnetzagentur-kritisiert-baustellen-management-der-deutschen-bahn-102.html",
+    "sourceName": "Deutschlandfunk · remarks by the head of the Federal Network Agency",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-27",
+    "route": "#guide/everyday-apps",
+    "published": "2026-12-27",
+    "publishedAt": "2026-12-27T08:26:58.481Z",
+    "verified": "2026-12-27",
+    "moreSources": [
+      {
+        "url": "https://www.bahn.de/",
+        "label": "Deutsche Bahn · current journey planner",
+        "lang": "de"
+      }
+    ]
+  },
+  {
+    "id": "berlin-new-year-fireworks-zones-2026",
+    "category": "Everyday life",
+    "status": "Local restrictions",
+    "effective": "31 December 2026 at 18:00 to 1 January 2027 at 06:00",
+    "title": "Berlin names three fireworks ban zones for New Year’s Eve",
+    "summary": "Berlin’s police order covers Alexanderplatz, part of Sonnenallee and nearby side streets in Neukölln, and parts of the Märkisches Viertel in Reinickendorf.",
+    "detail": "The restrictions run for 12 hours from 18:00 on 31 December. The Märkisches Viertel zone is new this year. The order also covers weapons and knives. The zone boundaries do not follow entire district boundaries.",
+    "who": "People planning to celebrate, visit friends or travel through these parts of Berlin.",
+    "action": "Check current police notices and signs for the exact streets before heading out. Other local restrictions can apply outside these three areas.",
+    "url": "https://www.berlin.de/aktuelles/10839620-958090-drei-boellerverbotszonen-zu-silvester.html",
+    "sourceName": "Berlin.de · city notice reporting the police order",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-25",
+    "route": "#everyday",
+    "published": "2026-12-27",
+    "publishedAt": "2026-12-27T08:26:58.481Z",
+    "verified": "2026-12-27"
+  },
+  {
+    "id": "nursing-assistant-training-germany-2027",
+    "category": "Employment",
+    "status": "National training reform",
+    "effective": "From 1 January 2027",
+    "title": "Germany introduces paid nursing assistant training nationwide",
+    "summary": "From January, Germany’s new Pflegefachassistenz programme will usually take 18 months full time. Part-time training is also possible.",
+    "detail": "The national training framework replaces 27 state-level training routes. Trainees receive pay during the programme. This is a nursing assistant qualification. Recognition of an overseas qualification as a registered nurse remains a separate process.",
+    "who": "People looking for an entry route into care work and applicants comparing training programmes across federal states.",
+    "action": "Search for Pflegefachassistenz Ausbildung 2027 in your area. Ask the school and employer about intake dates, language requirements, pay and part-time places.",
+    "url": "https://www.bundesregierung.de/breg-de/aktuelles/gesetzliche-neuregelungen-2027-2467604",
+    "sourceName": "Federal government · January changes to care training",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-22",
+    "route": "#healthcare",
+    "published": "2026-12-27",
+    "publishedAt": "2026-12-27T08:26:58.481Z",
+    "verified": "2026-12-27"
+  },
+  {
+    "id": "fruehstartrente-children-2027",
+    "category": "Family",
+    "status": "Approved",
+    "effective": "From 1 January 2027",
+    "title": "Germany’s €10 monthly pension contribution starts with children born in 2020 and 2021",
+    "summary": "The first two birth years covered by Germany’s Frühstartrente in January are 2020 and 2021. The state contribution goes towards retirement savings for eligible children.",
+    "detail": "The €10 per month is invested for retirement and is separate from Kindergeld. Parents can arrange an eligible individual retirement account. If they do not open one, the government provides for the funds to be invested collectively.",
+    "who": "Parents and guardians of children born in 2020 or 2021.",
+    "action": "Check the official information for your child’s year of birth. You do not need to open a private account simply to preserve the collective option. If considering an individual account, compare fees and terms first.",
+    "url": "https://www.bundesregierung.de/breg-de/aktuelles/gesetzliche-neuregelungen-2027-2467604",
+    "sourceName": "Federal government · January 2027 changes for families",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-22",
+    "route": "#guide/benefits",
+    "published": "2026-12-27",
+    "publishedAt": "2026-12-27T08:26:58.481Z",
+    "verified": "2026-12-27",
+    "moreSources": [
+      {
+        "url": "https://www.bundesregierung.de/breg-de/schwerpunkte/deutsche-einheit/fruehstartrente-2449404",
+        "label": "Federal government · individual accounts and collective investment",
+        "lang": "de"
+      }
+    ]
+  },
+  {
     "id": "international-workers-thuringia-saxony-anhalt-2026",
     "category": "Employment",
     "status": "Labour market assessment",
@@ -416,17 +506,18 @@ const expatNews=[
     "effective": "Most provisions start on 1 January 2027",
     "title": "Small rooftop solar systems can still qualify for 20 years of fixed payments",
     "summary": "Germany’s new energy package keeps a fixed payment option for eligible rooftop solar systems below 20 kW that start operating by the end of 2030.",
-    "detail": "The federal government outlined the rules on 23 December after the Bundestag vote on 10 December and Bundesrat approval on 18 December. The payment covers power sent to the grid. For a household comparing quotes, the amount earned from exporting electricity is separate from the savings on electricity used at home.",
+    "detail": "For eligible systems below 20 kW, the government lists a planned feed-in rate of 7 cents per kWh for 2027 and 2028, 6.5 cents for 2029 and 6 cents for 2030. At 7 cents, exporting 1,000 kWh would earn €70. Electricity used at home affects the household bill separately. The wider grid package prioritises available network capacity for large renewable installations.",
     "who": "Households considering rooftop solar in Germany.",
-    "action": "Ask the installer to list the system capacity, commissioning date and expected exports separately. A system rated exactly 20 kW falls outside the under-20 kW category.",
+    "action": "Ask your installer to confirm capacity, expected commissioning date, grid connection and which rate applies. A system rated exactly 20 kW falls outside the under-20 kW category.",
     "url": "https://www.bundesregierung.de/breg-de/suche/eeg-novelle-netzpaket-strom-2448636",
     "sourceName": "Federal government · Renewable Energy Act and grid package",
     "sourceLanguage": "de",
     "sourcePublished": "2026-12-23",
-    "verified": "2026-12-23",
+    "verified": "2026-12-27",
     "route": "#guide/housing",
     "published": "2026-12-23",
-    "publishedAt": "2026-12-23T22:04:15.797Z"
+    "publishedAt": "2026-12-23T22:04:15.797Z",
+    "updatedAt": "2026-12-27T08:26:58.481Z"
   },
   {
     "id": "online-address-registration-january-2027",
@@ -461,7 +552,7 @@ const expatNews=[
     "effective": "Surveillance through 20 December 2026",
     "title": "RKI confirms Germany’s flu wave began in early December",
     "summary": "Germany’s flu wave began in the week of 7–13 December, according to the Robert Koch Institute. Its next report, covering 14–20 December, found widespread influenza circulation in wastewater monitoring.",
-    "detail": "Overall respiratory illness in the population remained at a very high level during 14–20 December, broadly unchanged from the previous week. Influenza and other viruses, including SARS-CoV-2, were circulating. The earlier report recorded a rise in German COVID-19 notifications during 7–13 December. That finding applies to the earlier week.",
+    "detail": "The RKI reported more notifications of influenza, COVID-19 and RSV in Germany during 14–20 December than in the previous week. Of 174 samples submitted by participating outpatient practices, 27% tested positive for influenza and 10% for SARS-CoV-2. These percentages describe the samples tested, not the share of all residents infected.",
     "who": "Readers comparing German and European respiratory infection reports.",
     "action": "Check the reporting period before comparing figures. The RKI report published on 23 December covers the week ending 20 December, before the Christmas holidays.",
     "url": "https://edoc.rki.de/items/57138b4c-58b6-4538-ab99-1e5d79713ad8",
@@ -480,11 +571,11 @@ const expatNews=[
         "lang": "en"
       }
     ],
-    "verified": "2026-12-24",
+    "verified": "2026-12-27",
     "route": "#healthaccess",
     "published": "2026-12-23",
     "publishedAt": "2026-12-23T22:04:15.797Z",
-    "updatedAt": "2026-12-24T13:39:53.090Z"
+    "updatedAt": "2026-12-27T08:26:58.481Z"
   },
   {
     "id": "ifo-employment-barometer-december-2026",

@@ -2,6 +2,48 @@
 const payroll = 'https://www.gesetze-im-internet.de/estg/__39b.html';
 const opportunity = 'https://www.make-it-in-germany.com/en/visa-recognition/opportunity-card';
 export const guideFaqs = {
+  'guide/housing': [
+    ['How much Kaution can a landlord ask for in Germany?', 'For a standard residential tenancy, the deposit is capped at three months of rent excluding separately listed operating costs. If your Kaltmiete is €850 and your Nebenkosten are €200, the maximum deposit is €2,550.', 'https://www.gesetze-im-internet.de/bgb/__551.html', 'German Civil Code § 551'],
+    ['Can I pay my rental deposit in instalments?', 'Yes. For a cash deposit, you can pay in three equal monthly instalments. The first is due when the tenancy starts and the others with the next two rent payments. For a €2,550 deposit, that means €850 each time.', 'https://www.gesetze-im-internet.de/bgb/__551.html', 'Deposit payment rules']
+  ],
+  'everyday': [
+    ['Which Beitragsnummer should I use if my flatmate already pays the Rundfunkbeitrag?', 'A shared flat generally pays one broadcasting contribution. Ask the person paying for their nine-digit Beitragsnummer. Reply to the letter using your own Aktenzeichen and their contribution number so the service can match you to the household.', 'https://www.rundfunkbeitrag.de/antworten', 'Reply to the Beitragsservice']
+  ],
+  'guide/everyday-apps': [
+    ['Can I use the Deutschlandticket on an ICE if part of the trip is regional?', 'Normally you need a separate ticket for the ICE, IC or EC leg. For example, you can use the Deutschlandticket for the S-Bahn to the station and buy a ticket for the ICE from there. Check the exact service for any route-specific exceptions.', 'https://www.bahn.de/faq/deutschlandticket-verkehrsmittel-deutschland', 'Deutsche Bahn validity guide'],
+    ['Can I lend my Deutschlandticket to a friend for the weekend?', 'No. The ticket is personal, even on days you do not travel. The passenger named on it must carry official photo ID. Your friend needs their own valid ticket.', 'https://www.bahn.de/faq/deutschlandticket-uebertragbar', 'Deutsche Bahn ticket rules']
+  ],
+  'guide/driving-licence': [
+    ['When does the six-month period for driving with an Indian licence start?', 'For a valid Indian driving licence, the usual six months start when you establish normal residence in Germany. The date you apply for a German licence does not restart the clock. Ask the local driving licence authority if your residence date is unclear.', 'https://www.bmv.de/SharedDocs/EN/Articles/StV/Roadtraffic/validity-foreign-driving-licences-in-germany.html', 'Federal transport ministry guidance'],
+    ['Can I extend the six months if my German work assignment lasts ten months?', 'You can ask the driving licence authority for an extension of up to six additional months if you can show that your normal residence in Germany will last no more than twelve months in total. Apply before the initial period ends. An application alone does not extend permission to drive.', 'https://www.bmv.de/SharedDocs/EN/Articles/StV/Roadtraffic/validity-foreign-driving-licences-in-germany.html', 'Temporary stays and foreign licences']
+  ],
+  'language/courses': [
+    ['How do I find a BAMF integration course near my postcode?', 'Open BAMF-NAvI, choose integration courses and enter your postcode. Contact a nearby provider to check the start date, available places and which admission documents to bring.', 'https://bamf-navi.bamf.de/en/', 'Search BAMF-NAvI'],
+    ['Do I have to start an integration course at A1 if I already speak some German?', 'The course provider uses a placement test (Einstufungstest) to identify a suitable course and starting module. Ask for the placement appointment before booking a beginner class.', 'https://www.bamf.de/SharedDocs/Anlagen/EN/Integration/Integrationskurse/Kursteilnehmer/Merkblaetter/630-122_merkblatt-verpflichtung-Integrationskurse.pdf?__blob=publicationFile&v=6', 'BAMF course information (PDF)']
+  ],
+  'language/exams': [
+    ['Where can I register for telc B1 and how much does it cost?', 'Choose a telc examination centre and ask for the next telc Deutsch B1 date, local registration deadline and total fee. Centres set their own prices, so two centres in the same city may quote different amounts.', 'https://www.telc.net/en/language-examinations/language-examinations-support-faq/', 'telc exam registration and fees'],
+    ['How many correct answers do I need to pass the Einbürgerungstest?', 'You need at least 17 correct answers out of 33 in 60 minutes. For a practice run, set a one-hour timer and mark the topics you missed before trying another paper.', 'https://www.gesetze-im-internet.de/einbtestv/__1.html', 'Federal citizenship test rules']
+  ],
+  'healthcare': [
+    ['Is a general B2 German certificate enough to work as a doctor?', 'Usually you also need to demonstrate medical German at C1 level, often through the Fachsprachprüfung. Before paying for an exam, check which language certificates and tests the licensing authority in your federal state accepts.', 'https://www.make-it-in-germany.com/en/working-in-germany/job-search-application/professions-in-demand/physicians', 'Official physician licensing guide'],
+    ['If my nursing qualification has gaps, do I have to take the Kenntnisprüfung?', 'For a qualification from outside the EU, an adaptation period (Anpassungslehrgang) may be an alternative to the knowledge test. Check the differences listed in your recognition notice and ask the authority which approved programmes address them.', 'https://www.make-it-in-germany.com/en/working-in-germany/professions-in-demand/nursing', 'Official nursing recognition guide']
+  ],
+  'immigration': [
+    ['Can I change employers in my first year on an EU Blue Card?', 'Yes. If you change jobs during the first year of employment, notify your local Ausländerbehörde. It checks whether the new job still meets the Blue Card conditions. Have the new contract, salary and job description ready.', 'https://www.make-it-in-germany.com/en/visa-recognition/visa-types/eu-blue-card', 'EU Blue Card job changes']
+  ],
+  'topic/family': [
+    ['Does uni-assist send my VPD application to the university for me?', 'For the VPD procedure, you apply to the university yourself. Request the preliminary review documentation (Vorprüfungsdokumentation) from uni-assist, then follow the university’s application instructions and deadline.', 'https://www.uni-assist.de/en/how-to-apply/apply-online/select-your-chosen-course', 'uni-assist application steps'],
+    ['How long is a uni-assist VPD valid if I apply next semester?', 'A VPD is valid for one year from its issue date. Check the date on the document and make sure it was issued for the university you are applying to. The university’s application deadline still applies.', 'https://www.uni-assist.de/en/how-to-apply/apply-online/select-your-chosen-course', 'uni-assist VPD validity']
+  ],
+  'guide/benefits': [
+    ['Can I receive Kindergeld for months before I applied?', 'If you qualified during that period, the Familienkasse can generally pay up to six months retroactively. Apply promptly and keep the submission confirmation so you can document when the application arrived.', 'https://www.arbeitsagentur.de/familie-und-kinder/anspruch-hoehe-dauer', 'Federal Employment Agency guidance'],
+    ['How far back can I claim Elterngeld after my baby is born?', 'Elterngeld can be paid retroactively for up to three months of the child’s life. These run from the birth date. For a baby born on 12 May, the first month runs from 12 May through 11 June. Apply within the first three months to avoid losing payments.', 'https://familienportal.de/familienportal/familienleistungen/elterngeld/faq/wie-kann-ich-elterngeld-beantragen--124762', 'Federal family portal application guide']
+  ],
+  'guide/everyday-insurance': [
+    ['Does Hausratversicherung cover water damage to my furniture if a pipe bursts?', 'Household contents insurance typically covers your belongings when water escapes from an insured pipe. Photograph damaged furniture and keep receipts. Report damage to the building to your landlord separately.', 'https://www.verbraucherzentrale.de/wissen/geld-versicherungen/weitere-versicherungen/hausratversicherung-auf-den-wert-der-einrichtung-kommts-an-13889', 'Consumer advice on contents insurance'],
+    ['Does household contents insurance cover flooding after heavy rain?', 'Check for Elementarschadenversicherung in your policy. Flooding from outside and sewer backflow generally need additional natural hazard cover. Look for Überschwemmung and Rückstau in the terms and check your deductible.', 'https://www.verbraucherzentrale.de/wissen/geld-versicherungen/weitere-versicherungen/versicherungsschutz-gegen-elementarschaeden-11440', 'Consumer advice on flood cover']
+  ],
   salary: [
     ['How can I compare my net salary in Germany for 2026 vs 2027?', 'Enter your gross pay once and select “Compare 2026 and 2027” under Calculation year. Leave the raise at zero to compare the same salary. Then add a proposed raise to see how much extra you might take home.'],
     ['Which German tax changes does the 2027 calculator include?', 'The calculator uses provisional 2027 payroll assumptions. Open Advanced to enter your insurer’s new additional rate. A difference in net pay can come from social insurance as well as wage tax. Check the breakdown before attributing it to a tax change.'],

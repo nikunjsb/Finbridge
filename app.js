@@ -1,4 +1,4 @@
-import { renderGuideFaqs } from './guide-faqs.js?v=a464957e27b4';
+import { renderGuideFaqs } from './guide-faqs.js?v=e2a3f5b3c7a7';
 import { guideSubject } from './guide-subjects.js?v=51c102827e19';
 import { mountTransport } from './transport-map.js?v=02c82aca3792';
 import { examGuide, mountExamGuide, professionalExams } from './german-exams.js?v=8181f63140bd';
@@ -7,7 +7,7 @@ import { countries, countrySections, tabsForCountry } from './country-data.js?v=
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
 import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=a565976df899';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
-import { setupSidebar, contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=7455fe6ed4c4';
+import { setupSidebar, contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=37b375816b26';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=205edaf732fb';
 import { mountCampusFinder } from './student-city-apps.js?v=cfecb1f624d2';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
@@ -15,7 +15,7 @@ import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=ef0e91816472';
 import { yearLink, filingReminder, mountYearGuide, yearGuide, blueCardThresholds } from './year-change.js?v=c6a792161e44';
 import { registrationChecklist } from './topic-pages.js?v=2bf18f3ca86a';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './news-reader.js?v=f601327d0016';
+import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './news-reader.js?v=315027935214';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=bdaf19d5d21e';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=43cc30afd9cf';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -28,7 +28,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=60c32369964c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=c3c4f03a1211';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=4dc780eb6441';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=a5dbcebe7263';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=b13392136a8e';
 import { calculateExpenseCore } from './expense-rules.js?v=5c52adf4659d';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=c72c1257fa80';
@@ -38,11 +38,11 @@ import { moneyCheckItems, moneyCheckPage, moneyCheckProgress, moneyNextSteps, ho
 import { glossary, conceptBridge } from './language-data.js?v=b97967f223d6';
 import { feedbackEndpoint, turnstileSiteKey } from './feedback-config.js?v=e95f1804c02e';
 import { locationTrialEndpoint } from './location-config.js?v=a4d8404b441d';
-import { mountAtlas } from './ask-atlas.js?v=2366f1102e31';
+import { mountAtlas } from './ask-atlas.js?v=9469c0fa4e30';
 import { finbridgeInsightsEndpoint } from './insights-config.js?v=24f7c5d71d75';
 
 import { installNavigation } from './page-navigation.js?v=b7e7aa2f7778';
-import { makeCatalogue } from './page-catalogue.js?v=873cdd05a6c9';
+import { makeCatalogue } from './page-catalogue.js?v=a2a81e748dd1';
 const browser=typeof document!=='undefined';
 const $=(s)=>document.querySelector(s);
 const money=(v)=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(v)||0);
@@ -233,6 +233,102 @@ return title('DISCOVER OPPORTUNITIES','Did you know?','Practical tax, investment
 
 
 const expatNews=[
+  {
+    "id": "health-copayments-january-2027",
+    "category": "Healthcare",
+    "status": "Scheduled",
+    "effective": "1 January 2027",
+    "title": "German hospital co-payments rise to €15 a day in January",
+    "summary": "Adults in statutory health insurance will generally pay €15 per chargeable inpatient day, up from €10. The minimum and maximum charges for covered prescription medicines also rise.",
+    "detail": "Four chargeable hospital days in 2027 will cost €60 instead of €40. The inpatient limit remains 28 days per calendar year. For medicines subject to the standard co-payment, the rate stays at 10%, with a new minimum of €7.50 and maximum of €15. The charge cannot exceed the price of the medicine. Exemptions still apply.",
+    "who": "People covered by statutory insurance who use prescription medicines or expect an inpatient stay.",
+    "action": "Keep pharmacy and hospital receipts. Ask your Krankenkasse whether your household qualifies for a co-payment exemption and which receipts count towards the annual limit.",
+    "url": "https://www.vdek.com/politik/was-aendert-sich/gesundheitswesen-2027.html",
+    "sourceName": "Association of Substitute Health Insurance Funds (vdek) · 2027 changes",
+    "sourceLanguage": "de",
+    "route": "#healthaccess",
+    "published": "2026-12-27",
+    "publishedAt": "2026-12-27T22:10:20.169Z",
+    "verified": "2026-12-27",
+    "sourcePublished": "2026-12-22",
+    "moreSources": [
+      {
+        "url": "https://www.gesetze-im-internet.de/sgb_5/__39.html",
+        "label": "Social Code V § 39 · inpatient co-payment limit",
+        "lang": "de"
+      }
+    ]
+  },
+  {
+    "id": "berlin-single-fares-january-2027",
+    "category": "Transport",
+    "status": "Scheduled",
+    "effective": "1 January 2027",
+    "title": "Berlin ABC single ticket rises to €5.20 while AB stays at €4",
+    "summary": "The standard Berlin ABC fare rises by 20 cents in January. The reduced ABC fare increases from €3.50 to €3.60, while the reduced AB fare stays at €2.50.",
+    "detail": "BVG says eligible unused tickets that still require validation and have changed in price can be used or exchanged through 30 June 2027. These include qualifying single tickets and unused sections of four-trip tickets. Unvalidated tickets with unchanged prices remain valid.",
+    "who": "Occasional passengers in Berlin and Brandenburg, especially anyone with tickets bought before the fare change.",
+    "action": "Check the zones on your journey before buying. For a paper ticket exchange, look for the issuing operator’s logo and contact that operator. BVG handles its own paper tickets at customer centres.",
+    "url": "https://www.vbb.de/tickets/einzelfahrausweise/einzelfahrausweis/",
+    "sourceName": "VBB · Berlin fares before and after 1 January",
+    "sourceLanguage": "de",
+    "route": "#guide/everyday-apps",
+    "published": "2026-12-27",
+    "publishedAt": "2026-12-27T22:10:20.169Z",
+    "verified": "2026-12-27",
+    "moreSources": [
+      {
+        "url": "https://www.bvg.de/de/abos-und-tickets/tarifaenderungen",
+        "label": "BVG · validity and exchange of older tickets",
+        "lang": "de"
+      }
+    ]
+  },
+  {
+    "id": "dual-apprenticeship-minimum-pay-2027",
+    "category": "Employment",
+    "status": "Scheduled",
+    "effective": "Dual apprenticeships starting in 2027",
+    "title": "Starting an Ausbildung in 2027? First-year minimum pay rises to €764",
+    "summary": "The standard first-year minimum for covered dual apprenticeships starting in 2027 is €764 gross per month, about 5.6% above the 2026 starting figure.",
+    "detail": "For the same intake, the monthly minimums are €902 in year two, €1,031 in year three and €1,070 in year four where applicable. These are gross amounts for dual training under the Vocational Training Act or Crafts Code. Binding collective agreements can set different rates.",
+    "who": "Applicants comparing apprenticeship offers for 2027 and families planning a training budget.",
+    "action": "Check the start year and each year’s allowance in your contract. In the salary calculator, choose Ausbildung and enter the actual monthly gross figure. The 2027 net estimate is provisional.",
+    "url": "https://www.bibb.de/de/pressemitteilung_229684.php",
+    "sourceName": "Federal Institute for Vocational Education and Training · 2027 pay table",
+    "sourceLanguage": "de",
+    "route": "#salary",
+    "published": "2026-12-27",
+    "publishedAt": "2026-12-27T22:10:20.169Z",
+    "verified": "2026-12-27",
+    "sourcePublished": "2026-10-07"
+  },
+  {
+    "id": "heating-cost-outlook-december-2026",
+    "category": "Housing & utilities",
+    "status": "Reported",
+    "effective": "Consumer outlook for 2027",
+    "title": "German consumer group warns renters about heating costs in 2027",
+    "summary": "Germany’s consumer federation has raised concerns about gas and heating oil prices. It wants landlords to pass supplier price notices on to tenants promptly.",
+    "detail": "Federation head Ramona Pop outlined the concern in comments reported on 26 December. The request to forward notices is a proposal. It does not set a new deadline for landlords or predict the amount on any individual heating bill.",
+    "who": "Renters paying monthly heating advances, especially where the landlord holds the energy contract.",
+    "action": "Ask which energy price applies to your building and from what date. Compare the unit price, consumption and credited advances on your Heizkostenabrechnung before changing your budget.",
+    "url": "https://www.deutschlandfunk.de/verbraucherzentralen-warnen-auch-2027-wird-ein-teures-jahr-100.html",
+    "sourceName": "Deutschlandfunk · dpa interview with the consumer federation",
+    "sourceLanguage": "de",
+    "route": "#guide/housing",
+    "published": "2026-12-27",
+    "publishedAt": "2026-12-27T22:10:20.169Z",
+    "verified": "2026-12-27",
+    "sourcePublished": "2026-12-26",
+    "moreSources": [
+      {
+        "url": "https://www.verbraucherzentrale.de/wissen/energie/heizen-und-warmwasser/heizkostenabrechnungen-pruefen-so-erkennen-sie-teure-fehler-29217",
+        "label": "Consumer advice centre · checking a heating bill",
+        "lang": "de"
+      }
+    ]
+  },
   {
     "id": "rail-construction-notices-december-2026",
     "category": "Transport",
@@ -2924,7 +3020,7 @@ const benefitDetails=[
 {id:'tk',benefits:{
 dental:{text:'€40 once/year for insured adults aged 18+',url:'https://www.tk.de/techniker/versicherung/tk-leistungen/zaehne/zahnvorsorge-und-bonusheft/zahlt-tk-professionelle-zahnreinigung-2002368'},
 osteopathy:{text:'Up to three sessions × €40 (max €120/year), advance doctor certificate and qualified therapist required',url:'https://www.tk.de/techniker/versicherung/tk-leistungen/weitere-leistungen/alternative-medizin/osteopathie/zuzahlung-osteopathie-2001882'},
-travel:{text:'Eligible STIKO-recommended private-travel vaccinations; statutory vaccine copayment normally €5–€10',url:'https://www.tk.de/techniker/versicherung/tk-leistungen/weitere-leistungen/praevention/impfungen/voraussetzungen-kostenuebernahme-reiseschutzimpfung-2007720'}}},
+travel:{text:'Eligible STIKO-recommended private-travel vaccinations; check the co-payment for your vaccination date with TK',url:'https://www.tk.de/techniker/versicherung/tk-leistungen/weitere-leistungen/praevention/impfungen/voraussetzungen-kostenuebernahme-reiseschutzimpfung-2007720'}}},
 {id:'barmer',benefits:{
 dental:{text:'Bonus-program reimbursement, or special pregnancy benefit; no universal fixed PZR cash amount confirmed',url:'https://www.barmer.de/unsere-leistungen/leistungen-a-z/zahngesundheit/professionelle-zahnreinigung-1055474'},
 osteopathy:{text:'Bonus-program reimbursement or eligible pregnancy/newborn extras; no general fixed osteopathy amount confirmed',url:'https://www.barmer.de/unsere-leistungen/leistungen-a-z/alternative-medizin/osteopathie-1055466'},
@@ -2971,7 +3067,7 @@ return title('LIVING IN GERMANY / HEALTH','Healthcare in Germany: doctors, hospi
 '<div class="card"><h3>3. When the doctor is closed</h3><p>For urgent but non-life-threatening problems outside office hours, <b>116117</b> can help locate an on-call practice or recommend an appropriate level of care. For life-threatening emergencies and serious acute danger, use <b>112</b>. Do not use an emergency department simply to bypass routine appointment waiting times.</p>'+ext('https://www.116117.de/de/englisch.php','116117 information in English')+'</div>'+
 '<div class="card"><h3>4. Find a hospital (Krankenhaus)</h3><p>For planned treatment, your treating doctor can explain whether hospital referral or admission is appropriate. The official <b>Bundes-Klinik-Atlas</b> helps compare hospitals and departments by services and quality information. Emergency hospital treatment follows a different pathway.</p>'+ext('https://gesund.bund.de/en/service/krankenhaussuche','Official hospital search')+'<p class="muted" style="margin-top:12px">'+ext('https://bundes-klinik-atlas.de/krankenhaussuche/','Open Federal Hospital Atlas')+'</p></div>'+
 '<div class="card"><h3>5. Insurance card, prescriptions and records</h3><p>Bring your health insurance card (<b>elektronische Gesundheitskarte / eGK</b>) or other proof of coverage, relevant medical documents and a medication list. Most standard statutory-insurance prescription medicines use an <b>E-Rezept</b>, which may be redeemed at a pharmacy using the health card, an app or a printout. The <b>electronic patient record (ePA)</b> is available under the applicable opt-out and access rules.</p>'+ext('https://gesund.bund.de/en/das-e-rezept','Electronic prescriptions explained')+'<p class="muted" style="margin-top:12px">'+ext('https://www.bundesgesundheitsministerium.de/epa-na-sicher/','Official ePA information')+'</p></div>'+
-'<div class="card"><h3>6. Typical costs and insurance cover</h3><p>Statutory health insurance usually covers medically necessary contracted treatment, but co-payments and exclusions can apply. Adults usually pay <b>€10 per day</b> for covered inpatient hospital stays, limited to <b>28 days per calendar year</b>, with exemptions. Certain prescriptions also have co-payments. Private-insurance coverage depends on the contract; elective extras may cost more.</p>'+ext('https://gesund.bund.de/en/leistungen-und-wahlleistungen-im-krankenhaus','Hospital coverage and co-payments')+'<p class="muted" style="margin-top:12px">'+ext('https://gesund.bund.de/en/zuzahlungen-und-zuzahlungsbefreiung','Co-payments and exemptions')+'</p></div>'+
+'<div class="card"><h3>6. Typical costs and insurance cover</h3><p>Statutory health insurance usually covers medically necessary contracted treatment, but co-payments and exclusions can apply. For covered inpatient stays, the usual adult co-payment is <b>€10 per day through December 2026</b> and <b>€15 from 1 January 2027</b>, for up to 28 days per calendar year. Exemptions apply. See the <a href="https://www.vdek.com/politik/was-aendert-sich/gesundheitswesen-2027.html">2027 co-payment changes</a> for prescription costs. Private-insurance coverage depends on the contract; elective extras may cost more.</p>'+ext('https://gesund.bund.de/en/leistungen-und-wahlleistungen-im-krankenhaus','Hospital coverage and co-payments')+'<p class="muted" style="margin-top:12px">'+ext('https://gesund.bund.de/en/zuzahlungen-und-zuzahlungsbefreiung','Co-payments and exemptions')+'</p></div>'+
 '</div>'+
 '<div class="sectionhead"><h2>Useful German terms</h2></div>'+
 '<div class="card"><div class="grid two"><div><p><b>Hausarzt</b> — family doctor / GP</p><p><b>Facharzt</b> — specialist doctor</p><p><b>Überweisung</b> — referral</p><p><b>Termin</b> — appointment</p></div><div><p><b>Notaufnahme</b> — emergency department</p><p><b>Rezept / E-Rezept</b> — prescription</p><p><b>Krankenversicherung</b> — health insurance</p><p><b>Apotheke</b> — pharmacy</p></div></div><a class="biglink" href="#language">More German terms and letters →</a></div>'+

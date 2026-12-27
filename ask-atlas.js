@@ -1,6 +1,6 @@
 import { finbridgeAiEndpoint } from './ai-config.js?v=83a1eae01790';
-import { checkEvidence } from './atlas-evidence.js?v=287aca4f27a2';
-import { searchAtlas } from './atlas-search.js?v=f11107fb54ee';
+import { checkEvidence } from './atlas-evidence.js?v=6aa92f0e098a';
+import { searchAtlas } from './atlas-search.js?v=0f6b4663affb';
 
 const languages = ['English', 'Deutsch', 'हिन्दी'];
 const profiles = [

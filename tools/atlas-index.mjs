@@ -5,7 +5,7 @@ import { classrooms, online } from '../german-courses.js';
 // Each posting packs the page number and 3 bits of field weight. Common terms are cheap
 // to skip and the Worker never has to download hundreds of pages for one question.
 export function buildAtlasIndex(documents) {
-  const pages=[], terms=Object.create(null);
+  const pages=[], questions=Object.create(null), terms=Object.create(null);
   const schools=[...classrooms,...online].map(({city='',name,url,detail})=>{
     const aliases=city.split(/[(),]/).map(plain).filter(Boolean);
     if(city==='Frankfurt am Main')aliases.push('frankfurt');
@@ -16,6 +16,13 @@ export function buildAtlasIndex(documents) {
   });
   for (const {href:path,title,description,content} of documents) {
     const id=pages.push({path,title:clean(title),summary:clean(description)})-1;
+    // Anchor a question to the page that actually renders its answer.
+    const faq=content.match(/<section class="card guide-faqs"[^>]*>([\s\S]*?)<\/section>/)?.[1] || '';
+    for(const [,label] of faq.matchAll(/<summary>(.*?)<\/summary>/g)){
+      const key=plain(clean(label));
+      if(Object.hasOwn(questions,key))throw Error('Duplicate FAQ: '+key);
+      questions[key]=id;
+    }
     const weights=new Map();
     const add=(text,weight)=>{for(const t of tokens(text))weights.set(t,weight)};
     // Navigation hubs contain the titles of unrelated pages.
@@ -28,5 +35,5 @@ export function buildAtlasIndex(documents) {
     add(title,7);
     for(const [word,weight] of weights) (terms[word]??=[]).push((id<<3)|weight);
   }
-  return {version:1,pages,terms,schools};
+  return {version:1,pages,terms,schools,questions};
 }

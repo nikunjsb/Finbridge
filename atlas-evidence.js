@@ -1,6 +1,6 @@
 // Read the cited public article when an answer needs a document checklist
 // or the Worker supplied only a short description. Never fetch model URLs.
-import { EXAM, plain, tokens, passages } from './atlas-search.js?v=f11107fb54ee';
+import { EXAM, plain, tokens, passages } from './atlas-search.js?v=0f6b4663affb';
 
 const documentWords=/\b(documents?|documentation|paperwork|proof|passport|identity card|forms?|bring|utility bill|rental (?:contract|agreement)|landlord confirmation|wohnungsgeberbestatigung|nachweise?|unterlagen|dokumente?|mitbringen|reisepass)\b|दस्तावेज|प्रमाण|पासपोर्ट/i;
 const extraProof=/\b(utility bills?|lease agreement|rental (?:agreement|contract)|proof of (?:health )?insurance|health insurance|bank statements?|birth certificates?|payslips?|mietvertrag|krankenversicherung|stromrechnung)\b/gi;

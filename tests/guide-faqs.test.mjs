@@ -27,5 +27,16 @@ test('FAQ questions appear once in both published HTML and interactive pages', (
       }
     }
   }
-  assert.ok(questions.size >= 50);
+  assert.ok(questions.size >= 65);
+});
+
+import {searchAtlas} from '../atlas-search.js';
+import index from '../atlas-search.json' with {type:'json'};
+test('FAQ questions find their own answer in the local search index',()=>{
+  for(const [route,rows] of Object.entries(guideFaqs)){
+    const page=catalogue.pages.find(p=>p.route===route);
+    for(const [question] of rows){
+      assert.equal(searchAtlas(index,question).pages[0]?.path,page.href,question);
+    }
+  }
 });

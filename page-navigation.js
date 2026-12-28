@@ -58,6 +58,10 @@ export function installNavigation(catalogue, preferred, onNavigate) {
       history.replaceState({...history.state,atlasY:window.scrollY},'');
     }
     // Keep server-supplied article schema, headline artwork and dates together.
+    if(mode==='push' && isArticle(page) && ['news','news/archive'].includes(here?.route)){
+      // Only a direct list → story transition may use the previous history entry.
+      try{sessionStorage.setItem('atlas.news.from',JSON.stringify([location.pathname,page.href]))}catch{}
+    }
     if(here!==page && (isArticle(page)||here&&isArticle(here))){
       if(mode==='push')location.assign(raw==='overview'?'/?view=home':href); else location.replace(href);
       return true;
@@ -111,6 +115,18 @@ export function installNavigation(catalogue, preferred, onNavigate) {
     const link=event.target.closest('a[href]:not([target]):not([download])');
     if(!link)return;
     prepare(link);
+    if(link.classList.contains('news-back') && document.referrer && history.length>1){
+      try{
+        const from=new URL(document.referrer);
+        const pair=JSON.stringify([from.pathname,location.pathname]);
+        if(from.origin===location.origin && from.pathname===link.pathname &&
+           sessionStorage.getItem('atlas.news.from')===pair){
+          event.preventDefault();
+          history.back();
+          return;
+        }
+      }catch{}
+    }
     if(link.origin!==location.origin||link.hash)return;
     const raw=link.dataset.route || catalogue.fromURL(new URL(link.href));
     if(!raw || !catalogue.resolveRoute(raw))return;

@@ -1,5 +1,6 @@
 import { retirementDepot, retirementLink } from './retirement-depot.js?v=7d20c7b0c963';
-import { renderGuideFaqs } from './guide-faqs.js?v=061f80b0112d';
+import { localServices, mountServices, departure } from './journey-tools.js?v=1cec2e88adae';
+import { renderGuideFaqs } from './guide-faqs.js?v=3c59a9f67594';
 import { guideSubject } from './guide-subjects.js?v=51c102827e19';
 import { mountTransport } from './transport-map.js?v=02c82aca3792';
 import { examGuide, mountExamGuide, professionalExams } from './german-exams.js?v=8181f63140bd';
@@ -8,15 +9,15 @@ import { countries, countrySections, tabsForCountry } from './country-data.js?v=
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
 import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=1bfab4e1a7df';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
-import { setupSidebar, contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=5bd387136741';
+import { setupSidebar, contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=0e37982fa3e6';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=205edaf732fb';
 import { mountCampusFinder } from './student-city-apps.js?v=cfecb1f624d2';
-import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f54a655d7b3c';
+import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=7d740ca4c2ac';
 import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=ef0e91816472';
 import { yearLink, filingReminder, mountYearGuide, yearGuide, blueCardThresholds } from './year-change.js?v=c6a792161e44';
-import { registrationChecklist } from './topic-pages.js?v=207871f0f644';
+import { registrationChecklist } from './topic-pages.js?v=fc6349505ea5';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './news-reader.js?v=315027935214';
+import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './news-reader.js?v=128c9b0ad8c0';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=bdaf19d5d21e';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=43cc30afd9cf';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -29,7 +30,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=60c32369964c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=c3c4f03a1211';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=431fbfb42def';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=9c4f28ae0ffd';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=b13392136a8e';
 import { calculateExpenseCore } from './expense-rules.js?v=5c52adf4659d';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=c72c1257fa80';
@@ -42,8 +43,8 @@ import { locationTrialEndpoint } from './location-config.js?v=a4d8404b441d';
 import { mountAtlas } from './ask-atlas.js?v=9469c0fa4e30';
 import { finbridgeInsightsEndpoint } from './insights-config.js?v=24f7c5d71d75';
 
-import { installNavigation } from './page-navigation.js?v=b7e7aa2f7778';
-import { makeCatalogue } from './page-catalogue.js?v=2128b608aa42';
+import { installNavigation } from './page-navigation.js?v=b5de76be76cc';
+import { makeCatalogue } from './page-catalogue.js?v=ab1be94bc139';
 const browser=typeof document!=='undefined';
 const $=(s)=>document.querySelector(s);
 const money=(v)=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(v)||0);
@@ -234,6 +235,95 @@ return title('DISCOVER OPPORTUNITIES','Did you know?','Practical tax, investment
 
 
 const expatNews=[
+  {
+    "id": "default-electricity-gas-prices-january-2027",
+    "category": "Housing & utilities",
+    "status": "Market analysis",
+    "effective": "January 2027 tariff comparison",
+    "title": "German default tariffs diverge in January as gas costs rise and electricity gets cheaper",
+    "summary": "A household using 20,000 kWh of gas a year would pay €230 more at the new average default tariff, according to Verivox. Its electricity example shows a saving of €34 at 4,000 kWh a year.",
+    "detail": "These annual estimates use the same consumption before and after the January price changes. They cover Grundversorgung, the local default supply tariff. Your postcode, contract and actual consumption determine your bill. Central heating billed through a landlord can follow a different contract.",
+    "metricsCaption": "Estimated annual bills at national average default tariffs",
+    "metrics": [
+      [
+        "Gas · 20,000 kWh",
+        "€2,699 → €2,929"
+      ],
+      [
+        "Electricity · 4,000 kWh",
+        "€1,597 → €1,563"
+      ]
+    ],
+    "who": "Households on a default electricity or gas tariff and tenants checking which costs they pay directly.",
+    "action": "Find your annual usage on your last bill. Multiply it by the new price per kWh in euros and add the annual standing charge. If heating is included in your service charges, ask the landlord which price applies before changing your budget.",
+    "url": "https://www.verivox.de/strom-gas/nachrichten/energiepreise-zum-jahreswechsel-strom-wird-guenstiger-gas-deutlich-teurer-1121758/",
+    "sourceName": "Verivox · national default tariff comparison",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-28",
+    "moreSources": [
+      {
+        "url": "https://www.handelsblatt.com/politik/deutschland/grundversorgungs-tarife-strom-wird-guenstiger-gas-teurer/100280505.html",
+        "label": "Handelsblatt · dpa coverage of the Verivox analysis",
+        "lang": "de"
+      }
+    ],
+    "relatedStory": "heating-cost-outlook-december-2026",
+    "route": "#budget",
+    "published": "2026-12-28",
+    "publishedAt": "2026-12-28T19:36:42.933Z",
+    "verified": "2026-12-28"
+  },
+  {
+    "id": "saxony-paid-training-leave-2027",
+    "category": "Employment",
+    "status": "Scheduled",
+    "effective": "1 January 2027 · Saxony",
+    "title": "Saxony introduces paid training leave with a 12-week application deadline",
+    "summary": "From January, eligible employees working in Saxony can take three paid days per calendar year for recognised training on a five-day workweek. The allowance falls proportionately for people who regularly work fewer days.",
+    "detail": "The state law requires more than six months with the same employer. Recognised courses can include professional development, civic education and preparation for voluntary work. Other paid training leave may count towards the allowance. Employers can refuse particular dates for urgent operational reasons.",
+    "who": "Employees working in Saxony who want to take an approved course without using annual holiday.",
+    "action": "Ask the organiser for recognition documents and the course programme. Send the dates and supporting documents to your employer at least 12 weeks before the course. Confirm who pays the fees before booking and submit proof of attendance promptly afterwards.",
+    "url": "https://www.revosax.sachsen.de/vorschrift/21486-Saechsisches-Qualifizierungszeitgesetz",
+    "sourceName": "Saxony · Qualifizierungszeitgesetz, sections 2 and 3",
+    "sourceLanguage": "de",
+    "moreSources": [
+      {
+        "url": "https://medienservice.sachsen.de/medien/news/1101986",
+        "label": "Saxony ministry · implementation guidance, 27 December 2026",
+        "lang": "de"
+      }
+    ],
+    "route": "#language/courses",
+    "published": "2026-12-28",
+    "publishedAt": "2026-12-28T19:36:42.933Z",
+    "verified": "2026-12-28"
+  },
+  {
+    "id": "germany-iw-employment-outlook-2027",
+    "category": "Employment",
+    "status": "Survey",
+    "effective": "2027 outlook",
+    "title": "German employers see a mixed 2027 outlook for jobseekers",
+    "summary": "Of 50 industry associations surveyed by the German Economic Institute, 28 expect employment in their sector to fall in 2027. Five expect growth and 17 expect little change.",
+    "detail": "Production expectations were stronger. Of the same 50 associations, 24 forecast higher output, 17 expected stability and nine predicted a decline. The survey counts associations, so each sector has one response regardless of how many people it employs.",
+    "who": "People applying for work in Germany, including Opportunity Card holders and graduates comparing sectors.",
+    "action": "Check current vacancies by occupation and region. Compare employers and their advertised start dates before planning a move. A sector forecast cannot tell you whether an individual employer is recruiting.",
+    "url": "https://www.iwkoeln.de/fileadmin/user_upload/Studien/Report/PDF/2026/IW-Report_2026-Verbandsumfrage.pdf#page=14",
+    "sourceName": "German Economic Institute · 2027 association survey, figure 4-1",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-28",
+    "moreSources": [
+      {
+        "url": "https://www.arbeitsagentur.de/jobsuche/",
+        "label": "Federal Employment Agency · current vacancies",
+        "lang": "de"
+      }
+    ],
+    "route": "#guide/opportunity-card",
+    "published": "2026-12-28",
+    "publishedAt": "2026-12-28T19:36:42.933Z",
+    "verified": "2026-12-28"
+  },
   {
     "id": "health-copayments-january-2027",
     "category": "Healthcare",
@@ -2099,11 +2189,11 @@ const expatNews=[
     "category": "Healthcare",
     "status": "Proposed pilot",
     "effective": "Target: fourth quarter of 2027",
-    "title": "Seven working days for urgent specialist appointments: Germany proposes 2027 pilot",
-    "summary": "The Health Ministry proposes a faster appointment route for statutory health insurance patients whose GP confirms a particularly urgent medical need and issues a referral.",
-    "detail": "The plan would cover all specialist fields. The proposed pilot would begin in two or three federal states in the fourth quarter of 2027, rather than nationwide immediately.",
+    "title": "German health insurers question proposed seven-day specialist appointment pilot",
+    "summary": "The statutory health insurance association wants waiting times to reflect different levels of medical urgency. Its deputy chair, Stefanie Stoff-Ahnis, said the proposed guarantee would leave most patients outside the scheme.",
+    "detail": "The Health Ministry proposes a pilot in two or three federal states in the final quarter of 2027. A GP would need to confirm a particularly urgent need and issue a referral. The target would be seven working days across all specialist fields. The insurers’ comments on 27 December did not change the proposal.",
     "who": "Statutorily insured patients seeking a specialist appointment.",
-    "action": "Ask your GP about the current urgent referral options. The proposed seven-working-day guarantee is not available nationwide today.",
+    "action": "Ask your GP about the referral and appointment options available now. There is no nationwide seven-working-day entitlement under this proposal.",
     "url": "https://www.bundesgesundheitsministerium.de/ministerium/meldungen/dringliche-arzttermine",
     "sourceName": "Federal Ministry of Health",
     "sourceLanguage": "de",
@@ -2111,8 +2201,15 @@ const expatNews=[
     "route": "#healthaccess",
     "published": "2026-12-04",
     "publishedAt": "2026-12-04T18:02:43Z",
-    "verified": "2026-12-20",
-    "updatedAt": "2026-12-07T14:38:36.079Z"
+    "verified": "2026-12-28",
+    "updatedAt": "2026-12-28T19:36:42.933Z",
+    "moreSources": [
+      {
+        "url": "https://www.tagesschau.de/inland/innenpolitik/facharzt-termin-debatte-100.html",
+        "label": "Tagesschau · health insurance association response, 27 December 2026",
+        "lang": "de"
+      }
+    ]
   },
   {
     "id": "flixtrain-db-booking",
@@ -3880,6 +3977,8 @@ const newcomerGroups=[
 {id:'jobseeker',name:'Job seeker / Opportunity Card',items:[
 ['js_status','Check job-search residence conditions','Check visa validity, permitted work or trial jobs, and transition requirements after an offer.'],
 ['js_money','Confirm living funds and insurance','Plan job-search costs and suitable health cover.'],
+['js_activate','Activate your monthly payment','Ask the blocked account provider which ID and receiving account it needs. Keep enough accessible money for the deposit and first bills.'],
+['js_switch','Confirm your insurance changeover','Ask payroll and the new insurer for the coverage start date before ending your current policy.'],
 ['js_apply','Prepare applications and qualifications','Review German CV expectations, recognition and employer requirements.']
 ]},
 {id:'spouse',name:'Spouse / family reunification',items:[
@@ -3916,8 +4015,8 @@ const newcomerOptions=[['employee','Employee / skilled professional'],['student'
 const newcomerPhases=[['before','Before arrival'],['week','First 7 days'],['month','First 30 days'],['quarter','First 90 days'],['later','Later / when applicable']];
 const newcomerPhaseIds={
 before:['housing','bank','insurance','residence','budget','workcontract','bluecard','movejob','enroll','studenthealth','blocked','studentpermit','studenthousing','js_status','js_money','js_apply','sp_residence','sp_insurance','az_contract','phd_status','phd_onboard','phd_cover','se_permission','se_cover','eu_rights','ot_route'],
-week:['confirmation','anmeldung','sim','transport','electric','semesterticket','uniaccess','az_school','ot_office'],
-month:['internet','broadcast','taxid','payslip','jobticket','studentwork','sp_language','az_budget','se_register','eu_tax','eu_family','familypermit','familyinsurance','childcare'],
+week:['js_activate','confirmation','anmeldung','sim','transport','electric','semesterticket','uniaccess','az_school','ot_office'],
+month:['js_switch','internet','broadcast','taxid','payslip','jobticket','studentwork','sp_language','az_budget','se_register','eu_tax','eu_family','familypermit','familyinsurance','childcare'],
 quarter:['worktax','familybenefits','familytax']
 };
 function newcomerPhaseFor(id){for(const [phase,ids] of Object.entries(newcomerPhaseIds)){if(ids.includes(id))return phase;}return 'later';}
@@ -4009,9 +4108,10 @@ function newcomerJourney(){
  return title('LIFE JOURNEY / FIRST 90 DAYS','Just arrived in Germany','Choose who’s moving to personalise your first 90 days.')+
  '<div class="card"><div class="grid two"><label class="field">I am arriving as<select id="newcomerAudience">'+newcomerOptions.map(([id,label])=>'<option value="'+id+'" '+(audience===id?'selected':'')+'>'+escapeHTML(label)+'</option>').join('')+'</select></label>'+
  '<label class="field">Who is moving with me?<select id="newcomerCompanions">'+[['alone','Just me'],['partner','With my partner'],['children','With children / family']].map(([id,label])=>'<option value="'+id+'" '+(companions===id?'selected':'')+'>'+label+'</option>').join('')+'</select></label></div>'+
- (audience==='jobseeker'?'<p><a class="biglink" href="guides/opportunity-card/">Read the Opportunity Card guide for jobseekers →</a></p>':'')+
+ (audience==='jobseeker'?'<p><a class="biglink" href="guides/opportunity-card/">Read the Opportunity Card guide for jobseekers →</a></p><p>Plan with the amount available each month. Include rent, insurance, transport and interview travel. Keep one-off costs such as a deposit separate. <a class="biglink" href="#budget">Plan my job-search budget →</a></p>':'')+
  '<p class="muted" style="font-size:13px">The phases below are suggested planning windows, not guaranteed legal deadlines. Check your specific residence title and local authority guidance.</p>'+
  '<div class="row" style="justify-content:flex-start;gap:10px;margin-top:15px"><span class="pill">'+done+' of '+count+' completed</span><span class="muted">Saved in this browser only</span></div></div>'+privacyNote('saved')+
+ localServices()+
  '<p><a class="biglink" href="#guide/housing">Rent your first flat or WG room →</a></p><p><a class="biglink" href="#guide/driving-licence">Using or exchanging a foreign driving licence →</a></p>'+
 "<p><a class=\"biglink\" href=\"#language\">Find German courses and exam centres near you →</a></p>"+
 "<div class=\"card\"><h3>Find second-hand essentials nearby</h3><p>On <a href=\"https://www.kleinanzeigen.de/\">Kleinanzeigen</a>, search for <i>Schreibtisch</i> (desk), <i>Esstisch</i> (dining table) or <i>Fahrrad</i> (bicycle). Enter your city or postcode and choose a <a href=\"https://hilfe.kleinanzeigen.de/hc/de/articles/17105421380764-Wie-funktioniert-die-Umkreissuche\">search radius</a> you can travel for pickup.</p><p><i>Zu verschenken</i> means free. <i>Nur Abholung</i> means pickup only. To ask about pickup: <span lang=\"de\">„Ist der Artikel noch da? Wann könnte ich ihn abholen?“</span></p></div>"+
@@ -4445,6 +4545,13 @@ case 'journeys':content=journeys();break;case 'journey':content=journey(id);brea
 case 'sources':content=sources();break;case 'privacy':content=privacyPage();break;case 'settings':content=settings();break;default:content=overview();
 }
 if(!country && ['guide/pension','guide/returnindia','journey/return','topic/living'].includes(hash))content+=retirementLink;
+if(hash==='anmeldung'||hash==='guide/newcomer')content+=localServices();
+if(international?.key==='return'||hash==='journey/return'){
+ const destination=international?.country||country||india;
+ const plan=departure(destination,state);
+ const lead=content.match(/<p class="lead"[^>]*>.*?<\/p>/s);
+ content=lead?content.replace(lead[0],lead[0]+plan):content+plan;
+}
 if(!country)content+=renderGuideFaqs(hash,escapeHTML);
 if(!country&&['guide','healthcompare','everyday','salary','topic'].includes(page))content+=relatedNews(expatNews,'#'+hash);
 if(!country && (page==='taxplan'||['invest','budget','propertyplan','doublehousehold','tax','insights'].includes(hash))){
@@ -4491,6 +4598,7 @@ if(page==='healthcare'){
 }
 if(page==='news')mountNewsFilters(expatNews);
 if(page==='language'&&id==='exams')mountExamGuide();
+mountServices();
 if(page==='language'&&id==='courses')mountCourseFinder();
 if(page==='language'&&id!=='exams'&&id!=='courses'){
  const sections={glossary:'languageGlossary',letters:'languageLetters',concepts:'languageConcepts'};
@@ -4621,6 +4729,7 @@ if(e.target.id==='goldScenario'){const x={bar:'Investment bars and coins: verify
 
 if(e.target.matches('[data-parentstask]')){state['parents:'+e.target.dataset.parentstask]=e.target.checked;save();const progress=document.getElementById('parentsProgress');if(progress)progress.textContent=parentsTasks.filter(x=>state['parents:'+x[0]]).length+' of '+parentsTasks.length+' steps marked';}
 if(e.target.matches('[data-journey]')){state['j:'+e.target.dataset.journey]=e.target.checked;save()}
+if(e.target.matches('[data-exit]')){state[e.target.dataset.exit]=e.target.checked;try{save()}catch{e.target.closest('section').querySelector('p').textContent='Storage unavailable. Progress lasts until you reload.'}}
 if(e.target.id==='newcomerAudience'){state.newcomerAudience=e.target.value;save();render()}
 if(e.target.id==='newcomerCompanions'){state.newcomerCompanions=e.target.value;save();render()}
 if(e.target.id==='returnAudience'){state.returnAudience=e.target.value;save();render()}

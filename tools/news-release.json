@@ -71,12 +71,6 @@
   },
   "approvals": [
     {
-      "id": "urgent-specialist-pilot",
-      "revision": "d54744f15b1d5a1f3d8fbf4c97dc75fcc92c0441521d639393dad83766bcc5d7",
-      "decision": "approved",
-      "editor": "Site owner — 2026-12-20 release instruction (date corrections only)"
-    },
-    {
       "id": "healthlimits2027",
       "revision": "4a7e760bcdad85b40d89cee758995e7415b7f348e7baa1ebf17d81908be07c87",
       "decision": "approved",
@@ -285,6 +279,30 @@
       "revision": "fed74044eda7bef87f129111bdb222997a103b1368c0914401a3dc8b2e032261",
       "decision": "approved",
       "editor": "Site owner · 27 December 2026 evening request to check and update the news section"
+    },
+    {
+      "id": "default-electricity-gas-prices-january-2027",
+      "revision": "bf3c77b73e5f9fbc0f7a6bf411ffffc69906e9b66819c4dbba140ce681c40cba",
+      "decision": "approved",
+      "editor": "Site owner · 28 December 2026 explicit approval to publish all of #57"
+    },
+    {
+      "id": "saxony-paid-training-leave-2027",
+      "revision": "7269c151319802d6b78eff8a4d876d2a1c7590ba55a663bdbd76a7e3f2fcb676",
+      "decision": "approved",
+      "editor": "Site owner · 28 December 2026 explicit approval to publish all of #57"
+    },
+    {
+      "id": "germany-iw-employment-outlook-2027",
+      "revision": "ca84ab36def6f709b0e2f7611154629d0c91bde8d97918092edac79dda3c9a31",
+      "decision": "approved",
+      "editor": "Site owner · 28 December 2026 explicit approval to publish all of #57"
+    },
+    {
+      "id": "urgent-specialist-pilot",
+      "revision": "fb1c51bdc14b58c6b968f7ec111a1d33526ba50a62120fb1772be9912b92f50e",
+      "decision": "approved",
+      "editor": "Site owner · 28 December 2026 explicit approval to publish all of #57"
     }
   ]
 }

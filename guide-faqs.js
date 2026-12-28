@@ -21,6 +21,13 @@ export const guideFaqs = {
   'term/SCHUFA': [
     ["How do I get a free SCHUFA report and should I send it to a landlord?", "Request the free Datenkopie under Article 15 GDPR to check your own records. It contains sensitive personal information. Ask the landlord which proof they need before sharing anything and keep the full personal copy private.", "https://www.meineschufa.de/service/datenkopie", "SCHUFA personal data copy"]
   ],
+  'journey/newcomer': [
+    ['Can I register a temporary room or sublet in Germany?', 'Ask the person providing the room for a Wohnungsgeberbestätigung with your actual move-in date. A short stay, hotel or serviced apartment can follow different rules. Tell the local registration office your stay length and whether you already have a registered home in Germany.', 'https://www.gesetze-im-internet.de/bmg/__27.html', 'Registration exceptions'],
+    ['What if my landlord delays the Wohnungsgeberbestätigung?', 'If confirmation is refused or cannot be obtained on time, notify the registration office immediately. Keep your request and the response. A lease alone does not replace the required confirmation.', 'https://www.gesetze-im-internet.de/bmg/__19.html', 'Housing provider confirmation']
+  ],
+  'journey/return': [
+    ['When can I deregister before moving abroad from Germany?', 'If you move out without taking another home in Germany, you can deregister from one week before moving out. The deadline is two weeks after moving out. Save the Abmeldebestätigung.', 'https://www.gesetze-im-internet.de/bmg/__17.html', 'Registration Act §17']
+  ],
   'guide/newcomer': [
     ["Can I get a German bank account without a permanent address?", "Ask about a Basiskonto, a basic payment account. People legally resident in the EU who lack a usable German payment account can generally apply, including people without a fixed home. Ask the bank what identity documents and contact address it accepts.", "https://kontenvergleich.bafin.de/de/glossar/basiskonto-nach-dem-zkg", "BaFin basic account guide"]
   ],
@@ -119,6 +126,9 @@ export const guideFaqs = {
     ['How can I get a Steuer-ID without Anmeldung?', 'If you already had a German tax ID, look on an old wage tax certificate (Lohnsteuerbescheinigung). If you are not required to register in Germany but need an ID for payroll, ask your employer’s Finanzamt about the application for nicht meldepflichtige Personen. This route does not waive a registration obligation.']
   ],
   'guide/opportunity-card': [
+    ['Can I use my entire blocked account to pay a rental deposit?', 'Budget using the monthly release your provider confirms. Keep separate accessible funds for the deposit, temporary housing and costs before your first payout. Ask your provider when the first transfer will arrive.', opportunity, 'Proof of funds'],
+    ['Where can I search for jobs while on the Chancenkarte?', 'Use the Federal Employment Agency job search. Try the German job title and city, then filter by working hours. Check the hours across all jobs against your permit before accepting a shift.', 'https://www.arbeitsagentur.de/jobsuche/', 'Search vacancies'],
+    ['Can I cancel incoming insurance when I sign an employment contract?', 'Ask payroll whether the job triggers compulsory coverage. Get written confirmation of your next policy’s start date and check the cancellation terms of your existing cover before ending it.', 'https://www.make-it-in-germany.com/en/arriving-living/getting-started/health-insurance', 'Health insurance in Germany'],
     ['What health insurance do I need for the German Opportunity Card without a job?', 'Most non-EU and non-EEA applicants without employment need incoming private cover for the visa period. Check your mission’s requirements, particularly outpatient and inpatient cover. Confirm the start date before travelling.'],
     ['Do I need Anmeldung or a German bank account before Chancenkarte insurance?', 'Arrange visa-compliant health cover first. Ask the insurer how to pay from abroad. Address registration and bank account activation can then proceed after arrival according to local and provider requirements.'],
     ['How do I access my blocked account after arriving in Germany?', 'Complete the provider’s activation and identity checks. Confirm the receiving IBAN and first transfer date. Check whether a payment account is already included before opening a second one.'],

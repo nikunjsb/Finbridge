@@ -67,7 +67,7 @@ export const opportunityGuideHTML = `<article aria-labelledby="opportunityCardTi
   <div class="grid two">
     <section class="card"><h3>Settle in and start applying</h3>
       <p>Keep copies of your visa, insurance certificate and funding documents together. Save applications and interview invitations as you go.</p>
-      <p><a href="guides/anmeldung/">Address registration checklist</a> · <a href="#journey/newcomer">Newcomer checklist</a> · <a href="https://www.make-it-in-germany.com/en/working-in-germany/job-search-application">Job search and applications</a></p>
+      <p><a href="guides/anmeldung/">Address registration checklist</a> · <a href="#journey/newcomer">First 90 days checklist</a> · <a href="#budget">Plan your job-search budget</a> · <a href="https://www.make-it-in-germany.com/en/working-in-germany/job-search-application">Job search and applications</a></p>
     </section>
     <section class="card"><h3>Check the hours before accepting work</h3>
       <p>During the search, your part-time jobs together can average up to <strong>20 hours a week</strong>. For example, 12 hours in a café and eight in a shop use the full allowance.</p>

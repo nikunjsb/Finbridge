@@ -2,6 +2,12 @@
 const payroll = 'https://www.gesetze-im-internet.de/estg/__39b.html';
 const opportunity = 'https://www.make-it-in-germany.com/en/visa-recognition/opportunity-card';
 export const guideFaqs = {
+  'guide/retirement': [
+    ['Can expats and freelancers get the German AV-Depot allowance in 2027?', 'Employees and eligible self-employed people, including freelancers, can qualify. Check your German income and insurance status and the certification of the contract. Living in Germany alone does not establish eligibility.'],
+    ['Do I have to repay my Altersvorsorgedepot subsidy when leaving Germany?', 'Separate the move from the payout. Check whether you can continue receiving subsidies while saving. At payout, residence outside the EU or EEA can trigger repayment. Ask for a written assessment before closing or withdrawing.'],
+    ['Will my Riester contract automatically become an AV-Depot?', 'No. Existing Riester contracts can continue. Ask for a comparison of guaranteed benefits, fees and transfer costs before you switch.'],
+    ['Is the AV-Depot the same as a German statutory pension refund?', 'No. A private retirement contract has its own investment and payout rules. A contribution refund from Deutsche Rentenversicherung is a separate application with different eligibility conditions.']
+  ],
   'term/Einspruch': [
     ["How long do I have to challenge a German tax assessment (Steuerbescheid)?", "The usual deadline for an Einspruch is one month after legal notification (Bekanntgabe). Check the Rechtsbehelfsbelehrung on the assessment and keep proof of submission. One month is not always 30 days.", "https://www.gesetze-im-internet.de/ao_1977/__355.html", "Tax Code § 355"],
     ["Do I still have to pay the Finanzamt while my Einspruch is pending?", "An objection alone generally leaves the payment deadline in place. If you dispute the amount, ask the Finanzamt about a separate application for Aussetzung der Vollziehung. Check whether a suspension has actually been granted before relying on it.", "https://www.gesetze-im-internet.de/ao_1977/__361.html", "Tax Code § 361"]

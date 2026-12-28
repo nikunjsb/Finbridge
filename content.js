@@ -293,7 +293,7 @@ export const extraArticles = [
     "id": "retirement",
     "name": "German pension and retirement planning",
     "cat": "Investing",
-    "summary": "Statutory, employer and private pension elements.",
+    "summary": "Compare your German pension rights with the 2027 AV-Depot and check what changes if you move abroad.",
     "overview": "German statutory pension rights, occupational retirement plans and private capital have different portability, taxation and risk characteristics.",
     "checks": [
       "Request statutory pension information.",

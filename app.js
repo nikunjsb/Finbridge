@@ -9,7 +9,7 @@ import { countries, countrySections, tabsForCountry } from './country-data.js?v=
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
 import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=1bfab4e1a7df';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
-import { setupSidebar, contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=d2f04fe22a4d';
+import { setupSidebar, contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=0e37982fa3e6';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=205edaf732fb';
 import { mountCampusFinder } from './student-city-apps.js?v=cfecb1f624d2';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=7d740ca4c2ac';
@@ -17,7 +17,7 @@ import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=ef0e91816472';
 import { yearLink, filingReminder, mountYearGuide, yearGuide, blueCardThresholds } from './year-change.js?v=c6a792161e44';
 import { registrationChecklist } from './topic-pages.js?v=fc6349505ea5';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './news-reader.js?v=5c722b101029';
+import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './news-reader.js?v=128c9b0ad8c0';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=bdaf19d5d21e';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=43cc30afd9cf';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -30,7 +30,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=60c32369964c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=c3c4f03a1211';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=de4b44017b1f';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=9c4f28ae0ffd';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=b13392136a8e';
 import { calculateExpenseCore } from './expense-rules.js?v=5c52adf4659d';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=c72c1257fa80';
@@ -44,7 +44,7 @@ import { mountAtlas } from './ask-atlas.js?v=9469c0fa4e30';
 import { finbridgeInsightsEndpoint } from './insights-config.js?v=24f7c5d71d75';
 
 import { installNavigation } from './page-navigation.js?v=b5de76be76cc';
-import { makeCatalogue } from './page-catalogue.js?v=b8a8a82ea002';
+import { makeCatalogue } from './page-catalogue.js?v=ab1be94bc139';
 const browser=typeof document!=='undefined';
 const $=(s)=>document.querySelector(s);
 const money=(v)=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(v)||0);
@@ -235,6 +235,95 @@ return title('DISCOVER OPPORTUNITIES','Did you know?','Practical tax, investment
 
 
 const expatNews=[
+  {
+    "id": "default-electricity-gas-prices-january-2027",
+    "category": "Housing & utilities",
+    "status": "Market analysis",
+    "effective": "January 2027 tariff comparison",
+    "title": "German default tariffs diverge in January as gas costs rise and electricity gets cheaper",
+    "summary": "A household using 20,000 kWh of gas a year would pay €230 more at the new average default tariff, according to Verivox. Its electricity example shows a saving of €34 at 4,000 kWh a year.",
+    "detail": "These annual estimates use the same consumption before and after the January price changes. They cover Grundversorgung, the local default supply tariff. Your postcode, contract and actual consumption determine your bill. Central heating billed through a landlord can follow a different contract.",
+    "metricsCaption": "Estimated annual bills at national average default tariffs",
+    "metrics": [
+      [
+        "Gas · 20,000 kWh",
+        "€2,699 → €2,929"
+      ],
+      [
+        "Electricity · 4,000 kWh",
+        "€1,597 → €1,563"
+      ]
+    ],
+    "who": "Households on a default electricity or gas tariff and tenants checking which costs they pay directly.",
+    "action": "Find your annual usage on your last bill. Multiply it by the new price per kWh in euros and add the annual standing charge. If heating is included in your service charges, ask the landlord which price applies before changing your budget.",
+    "url": "https://www.verivox.de/strom-gas/nachrichten/energiepreise-zum-jahreswechsel-strom-wird-guenstiger-gas-deutlich-teurer-1121758/",
+    "sourceName": "Verivox · national default tariff comparison",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-28",
+    "moreSources": [
+      {
+        "url": "https://www.handelsblatt.com/politik/deutschland/grundversorgungs-tarife-strom-wird-guenstiger-gas-teurer/100280505.html",
+        "label": "Handelsblatt · dpa coverage of the Verivox analysis",
+        "lang": "de"
+      }
+    ],
+    "relatedStory": "heating-cost-outlook-december-2026",
+    "route": "#budget",
+    "published": "2026-12-28",
+    "publishedAt": "2026-12-28T19:36:42.933Z",
+    "verified": "2026-12-28"
+  },
+  {
+    "id": "saxony-paid-training-leave-2027",
+    "category": "Employment",
+    "status": "Scheduled",
+    "effective": "1 January 2027 · Saxony",
+    "title": "Saxony introduces paid training leave with a 12-week application deadline",
+    "summary": "From January, eligible employees working in Saxony can take three paid days per calendar year for recognised training on a five-day workweek. The allowance falls proportionately for people who regularly work fewer days.",
+    "detail": "The state law requires more than six months with the same employer. Recognised courses can include professional development, civic education and preparation for voluntary work. Other paid training leave may count towards the allowance. Employers can refuse particular dates for urgent operational reasons.",
+    "who": "Employees working in Saxony who want to take an approved course without using annual holiday.",
+    "action": "Ask the organiser for recognition documents and the course programme. Send the dates and supporting documents to your employer at least 12 weeks before the course. Confirm who pays the fees before booking and submit proof of attendance promptly afterwards.",
+    "url": "https://www.revosax.sachsen.de/vorschrift/21486-Saechsisches-Qualifizierungszeitgesetz",
+    "sourceName": "Saxony · Qualifizierungszeitgesetz, sections 2 and 3",
+    "sourceLanguage": "de",
+    "moreSources": [
+      {
+        "url": "https://medienservice.sachsen.de/medien/news/1101986",
+        "label": "Saxony ministry · implementation guidance, 27 December 2026",
+        "lang": "de"
+      }
+    ],
+    "route": "#language/courses",
+    "published": "2026-12-28",
+    "publishedAt": "2026-12-28T19:36:42.933Z",
+    "verified": "2026-12-28"
+  },
+  {
+    "id": "germany-iw-employment-outlook-2027",
+    "category": "Employment",
+    "status": "Survey",
+    "effective": "2027 outlook",
+    "title": "German employers see a mixed 2027 outlook for jobseekers",
+    "summary": "Of 50 industry associations surveyed by the German Economic Institute, 28 expect employment in their sector to fall in 2027. Five expect growth and 17 expect little change.",
+    "detail": "Production expectations were stronger. Of the same 50 associations, 24 forecast higher output, 17 expected stability and nine predicted a decline. The survey counts associations, so each sector has one response regardless of how many people it employs.",
+    "who": "People applying for work in Germany, including Opportunity Card holders and graduates comparing sectors.",
+    "action": "Check current vacancies by occupation and region. Compare employers and their advertised start dates before planning a move. A sector forecast cannot tell you whether an individual employer is recruiting.",
+    "url": "https://www.iwkoeln.de/fileadmin/user_upload/Studien/Report/PDF/2026/IW-Report_2026-Verbandsumfrage.pdf#page=14",
+    "sourceName": "German Economic Institute · 2027 association survey, figure 4-1",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-28",
+    "moreSources": [
+      {
+        "url": "https://www.arbeitsagentur.de/jobsuche/",
+        "label": "Federal Employment Agency · current vacancies",
+        "lang": "de"
+      }
+    ],
+    "route": "#guide/opportunity-card",
+    "published": "2026-12-28",
+    "publishedAt": "2026-12-28T19:36:42.933Z",
+    "verified": "2026-12-28"
+  },
   {
     "id": "health-copayments-january-2027",
     "category": "Healthcare",
@@ -2100,11 +2189,11 @@ const expatNews=[
     "category": "Healthcare",
     "status": "Proposed pilot",
     "effective": "Target: fourth quarter of 2027",
-    "title": "Seven working days for urgent specialist appointments: Germany proposes 2027 pilot",
-    "summary": "The Health Ministry proposes a faster appointment route for statutory health insurance patients whose GP confirms a particularly urgent medical need and issues a referral.",
-    "detail": "The plan would cover all specialist fields. The proposed pilot would begin in two or three federal states in the fourth quarter of 2027, rather than nationwide immediately.",
+    "title": "German health insurers question proposed seven-day specialist appointment pilot",
+    "summary": "The statutory health insurance association wants waiting times to reflect different levels of medical urgency. Its deputy chair, Stefanie Stoff-Ahnis, said the proposed guarantee would leave most patients outside the scheme.",
+    "detail": "The Health Ministry proposes a pilot in two or three federal states in the final quarter of 2027. A GP would need to confirm a particularly urgent need and issue a referral. The target would be seven working days across all specialist fields. The insurers’ comments on 27 December did not change the proposal.",
     "who": "Statutorily insured patients seeking a specialist appointment.",
-    "action": "Ask your GP about the current urgent referral options. The proposed seven-working-day guarantee is not available nationwide today.",
+    "action": "Ask your GP about the referral and appointment options available now. There is no nationwide seven-working-day entitlement under this proposal.",
     "url": "https://www.bundesgesundheitsministerium.de/ministerium/meldungen/dringliche-arzttermine",
     "sourceName": "Federal Ministry of Health",
     "sourceLanguage": "de",
@@ -2112,8 +2201,15 @@ const expatNews=[
     "route": "#healthaccess",
     "published": "2026-12-04",
     "publishedAt": "2026-12-04T18:02:43Z",
-    "verified": "2026-12-20",
-    "updatedAt": "2026-12-07T14:38:36.079Z"
+    "verified": "2026-12-28",
+    "updatedAt": "2026-12-28T19:36:42.933Z",
+    "moreSources": [
+      {
+        "url": "https://www.tagesschau.de/inland/innenpolitik/facharzt-termin-debatte-100.html",
+        "label": "Tagesschau · health insurance association response, 27 December 2026",
+        "lang": "de"
+      }
+    ]
   },
   {
     "id": "flixtrain-db-booking",

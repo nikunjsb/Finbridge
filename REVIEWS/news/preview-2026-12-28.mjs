@@ -8,13 +8,15 @@ import { validateNews } from '../../tools/news-validation.mjs';
 const read = path => readFileSync(new URL(path,import.meta.url),'utf8');
 const {add,revise,reviewed}=JSON.parse(read('./2026-12-28.json'));
 const current=JSON.parse(read('../../app.js').match(/const expatNews=(\[[\s\S]*?\n\]);/)[1]);
+const released=add.every(item=>current.some(s=>s.id===item.id));
 const revised=revise.map(({id,previousUpdate,changes})=>{
   const original=current.find(s=>s.id===id);
+  if(released)return original;
   assert.equal(original.updatedAt,previousUpdate,'Review newer edits before applying a revision');
   return {...original,...changes,verified:reviewed};
 });
-const rows=[...add.map(item=>({...item,verified:reviewed})),...revised];
-const all=[...rows,...current.filter(item=>!revised.some(s=>s.id===item.id))];
+const rows=[...add.map(item=>released?current.find(s=>s.id===item.id):({...item,verified:reviewed})),...revised];
+const all=[...rows,...current.filter(item=>!rows.some(s=>s.id===item.id))];
 // Supply the review date only to exercise the feed validator in memory.
 validateNews(all.map(s=>({published:reviewed,...s})),reviewed);
 for(const s of rows){

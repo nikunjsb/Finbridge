@@ -1,3 +1,4 @@
+import { retirementLink } from './retirement-depot.js?v=7d20c7b0c963';
 import { countries, countryHref, countrySections, references, india, maintenanceFactor, groupTables } from './country-data.js?v=d99b1afd0346';
 
 // Related guides keep the route and sidebar they were opened from.
@@ -65,7 +66,7 @@ export function detailHTML(route,c){
   const pension=item===topics['guide/pension'],gift=item===topics['guide/gift'];
   const notes=pension?c.returning:c.tax;
   const refs=pension?c.returnSources:c.taxSources;
-  return title(heading+' · '+c.name,lead)+card('What to document','<p>'+example+'</p>')+
+  return title(heading+' · '+c.name,lead)+card('What to document','<p>'+example+'</p>')+(route==='guide/pension'?retirementLink:'')+
     card('Checks for '+name, notes.map(([label,copy])=>'<p><b>'+label+'</b><br>'+copy+'</p>').join(''))+
     card('Official references',(gift?ext('German tax scope',duty+'__2.html')+' · '+ext('Notification · §30',duty+'__30.html'):pension?ext('German Pension Insurance','https://www.deutsche-rentenversicherung.de/'):ext('German foreign tax relief · §34c','https://www.gesetze-im-internet.de/estg/__34c.html'))+' · '+refs.map(ref).join(' · '));
 }

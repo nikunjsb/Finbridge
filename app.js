@@ -1,19 +1,20 @@
-import { renderGuideFaqs } from './guide-faqs.js?v=e2a3f5b3c7a7';
+import { retirementDepot, retirementLink } from './retirement-depot.js?v=7d20c7b0c963';
+import { renderGuideFaqs } from './guide-faqs.js?v=061f80b0112d';
 import { guideSubject } from './guide-subjects.js?v=51c102827e19';
 import { mountTransport } from './transport-map.js?v=02c82aca3792';
 import { examGuide, mountExamGuide, professionalExams } from './german-exams.js?v=8181f63140bd';
-import { detailTopics, detailHTML, selectedContext, mountContext, guideAddress } from './country-context.js?v=51d044dd58b0';
+import { detailTopics, detailHTML, selectedContext, mountContext, guideAddress } from './country-context.js?v=5701063b482f';
 import { countries, countrySections, tabsForCountry } from './country-data.js?v=d99b1afd0346';
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
-import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=a565976df899';
+import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=1bfab4e1a7df';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
-import { setupSidebar, contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=37b375816b26';
+import { setupSidebar, contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=5bd387136741';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=205edaf732fb';
 import { mountCampusFinder } from './student-city-apps.js?v=cfecb1f624d2';
-import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
+import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f54a655d7b3c';
 import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=ef0e91816472';
 import { yearLink, filingReminder, mountYearGuide, yearGuide, blueCardThresholds } from './year-change.js?v=c6a792161e44';
-import { registrationChecklist } from './topic-pages.js?v=2bf18f3ca86a';
+import { registrationChecklist } from './topic-pages.js?v=207871f0f644';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
 import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './news-reader.js?v=315027935214';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=bdaf19d5d21e';
@@ -28,12 +29,12 @@ import { spendingLabel } from './expense-workspace-core.js?v=60c32369964c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=c3c4f03a1211';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=a5dbcebe7263';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=431fbfb42def';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=b13392136a8e';
 import { calculateExpenseCore } from './expense-rules.js?v=5c52adf4659d';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=c72c1257fa80';
 import { payrollYears, taxClassSocial2026, employeeHealthAnnual } from './financial-core.js?v=344147587f91';
-import { extraArticles } from './content.js?v=56136b0efc26';
+import { extraArticles } from './content.js?v=8fce76c54e9b';
 import { moneyCheckItems, moneyCheckPage, moneyCheckProgress, moneyNextSteps, householdEvidence, departureEvidence, moneyEvidencePanel, payslipGuide, healthHouseholdReview } from './money-guidance.js?v=0d484353a0cd';
 import { glossary, conceptBridge } from './language-data.js?v=b97967f223d6';
 import { feedbackEndpoint, turnstileSiteKey } from './feedback-config.js?v=e95f1804c02e';
@@ -42,7 +43,7 @@ import { mountAtlas } from './ask-atlas.js?v=9469c0fa4e30';
 import { finbridgeInsightsEndpoint } from './insights-config.js?v=24f7c5d71d75';
 
 import { installNavigation } from './page-navigation.js?v=b7e7aa2f7778';
-import { makeCatalogue } from './page-catalogue.js?v=a2a81e748dd1';
+import { makeCatalogue } from './page-catalogue.js?v=2128b608aa42';
 const browser=typeof document!=='undefined';
 const $=(s)=>document.querySelector(s);
 const money=(v)=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(v)||0);
@@ -2915,7 +2916,7 @@ const a=articles.find(x=>x.id===id);if(!a)return discover();
 const preparationTool=['commute','homeoffice','equipment','training'].includes(id)?'work':id==='household'?'household':'';
 const preparationLink=preparationTool?'<p><a class="button secondary" href="#taxplan/'+preparationTool+'">Open '+(preparationTool==='work'?'detailed work-expense':'household-services')+' worksheet →</a></p>':'';
 const references=(a.sources||[]).map(([label,url])=>'<p><a class="biglink" href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(label)+' ↗</a></p>').join('');
-return title((guideSubject(a.id)?.label||a.cat).toUpperCase(),a.name,a.summary)+preparationLink+(id==='housing'?rentingSteps:'')+'<article class="card guidebody"><h2>Understand the topic</h2><p>'+escapeHTML(a.overview)+'</p><h2>Questions and evidence to check</h2><ol>'+a.checks.map(x=>'<li>'+escapeHTML(x)+'</li>').join('')+'</ol><div class="note"><b>Important:</b> '+escapeHTML(a.caution)+'</div><h2>Official sources</h2>'+references+(a.reviewed?'<p class="muted">Reviewed '+escapeHTML(a.reviewed)+'. '+escapeHTML(a.applicability||'Confirm the rules for the relevant year and your circumstances.')+'</p>':'')+'<a class="biglink" href="/sources-and-updates/">Source directory →</a>'+(id==='accounts'?'<div class="note"><b>Official banking source:</b> <a class="biglink" href="https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=3" target="_blank" rel="noopener noreferrer">RBI FAQs on NRE, NRO and FCNR(B) ↗</a></div>':'')+'</article><div class="sectionhead"><h2>Continue exploring</h2></div><div class="row fb-money-actions"><a href="#moneycheck" class="button secondary">Review my next actions →</a><a href="#ask" class="button">Ask or suggest a missing topic →</a></div>';
+return title((guideSubject(a.id)?.label||a.cat).toUpperCase(),a.name,a.summary)+(id==='retirement'?retirementDepot:preparationLink)+(id==='housing'?rentingSteps:'')+'<article class="card guidebody"><h2>Understand the topic</h2><p>'+escapeHTML(a.overview)+'</p><h2>Questions and evidence to check</h2><ol>'+a.checks.map(x=>'<li>'+escapeHTML(x)+'</li>').join('')+'</ol><div class="note"><b>Important:</b> '+escapeHTML(a.caution)+'</div><h2>Official sources</h2>'+references+(a.reviewed?'<p class="muted">Reviewed '+escapeHTML(a.reviewed)+'. '+escapeHTML(a.applicability||'Confirm the rules for the relevant year and your circumstances.')+'</p>':'')+'<a class="biglink" href="/sources-and-updates/">Source directory →</a>'+(id==='accounts'?'<div class="note"><b>Official banking source:</b> <a class="biglink" href="https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=3" target="_blank" rel="noopener noreferrer">RBI FAQs on NRE, NRO and FCNR(B) ↗</a></div>':'')+'</article><div class="sectionhead"><h2>Continue exploring</h2></div><div class="row fb-money-actions"><a href="#moneycheck" class="button secondary">Review my next actions →</a><a href="#ask" class="button">Ask or suggest a missing topic →</a></div>';
 }
 
 const expenseCategoryGuides={"Commuting":{"heading":"Commuting to your first workplace","text":"Enter your one-way distance and qualifying office days in the commuting calculator below. Keep train, bus and taxi spending separately for your personal budget. Ordinary travel spending is not automatically added to the distance-based tax allowance.","proof":"Office attendance log; distance; tickets; employer subsidies."},"Home office":{"heading":"Days worked mainly from home","text":"Track eligible home-working days, not just electricity or internet costs. The statutory daily allowance has an annual cap and special conditions; check the selected tax year.","proof":"Home-office dates; work arrangements; employer reimbursements."},"Work equipment":{"heading":"Items needed for your job","text":"Examples: laptop, monitor, keyboard, desk, office chair, headset, professional software and tools. Only the work-related share may count, and expensive assets can require different treatment.","proof":"Purchase invoice; purchase date; work-use percentage."},"Professional education":{"heading":"Learning related to your work","text":"Examples: professional courses, seminars, exams, specialist books, and eligible travel for training. Distinguish continuing professional education from initial education.","proof":"Course invoices; exam receipts; employer reimbursements."},"Business travel":{"heading":"Trips away from your usual workplace","text":"Examples: eligible business-trip train fares, mileage, hotels, parking and meal allowances. These use different rules from ordinary home-to-first-workplace commuting.","proof":"Trip purpose; dates; tickets; receipts; reimbursement amounts."},"Insurance":{"heading":"Potentially relevant insurance contributions","text":"Examples: qualifying health, long-term-care and liability insurance contributions. Some are special expenses (Sonderausgaben), not employee work expenses, and limits differ.","proof":"Annual provider certificates; contribution amounts; tax year."},"Support to family":{"heading":"Financial support to eligible relatives","text":"Examples: qualifying support to dependent relatives, including possible cross-border family support. Eligibility, income and asset checks, proof of payments and country-specific limits may apply. Not every family transfer is deductible.","proof":"Bank transfer evidence; relationship; recipient finances; required declarations."},"Other":{"heading":"Other expenses to review","text":"Examples: eligible job applications, union dues or professional memberships. Specify the expense and check its legal category before claiming; general personal spending is not automatically deductible.","proof":"Receipt; date; purpose; relevant tax year."}};
@@ -4443,6 +4444,7 @@ case 'propertyplan':content=propertyPage();break;case 'invest':content=id==='com
 case 'journeys':content=journeys();break;case 'journey':content=journey(id);break;case 'ask':content=ask();break;case 'feedback':content=feedback(id==='correction');break;
 case 'sources':content=sources();break;case 'privacy':content=privacyPage();break;case 'settings':content=settings();break;default:content=overview();
 }
+if(!country && ['guide/pension','guide/returnindia','journey/return','topic/living'].includes(hash))content+=retirementLink;
 if(!country)content+=renderGuideFaqs(hash,escapeHTML);
 if(!country&&['guide','healthcompare','everyday','salary','topic'].includes(page))content+=relatedNews(expatNews,'#'+hash);
 if(!country && (page==='taxplan'||['invest','budget','propertyplan','doublehousehold','tax','insights'].includes(hash))){

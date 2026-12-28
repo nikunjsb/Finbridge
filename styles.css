@@ -1648,3 +1648,9 @@ aside.news-flag p{margin:.35rem 0 0;color:inherit}
 .guide-faqs summary {cursor:pointer;padding: .85rem 0;font-weight:650;line-height:1.5}
 .guide-faqs p {max-width:76ch;line-height:1.65;margin:0 0 1rem}
 .guide-faqs a {text-decoration:underline}
+
+.av-guide table{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.av-guide caption{text-align:left;padding-block:.65rem}
+.av-guide th,.av-guide td{text-align:right;padding:.6rem .25rem;border-bottom:1px solid var(--line,#dce1dc);overflow-wrap:anywhere;white-space:normal}
+.av-guide summary{font-weight:650;cursor:pointer;padding-block:.8rem}
+@media(max-width:500px){.av-guide table{font-size:.84rem}.av-guide th,.av-guide td{padding:.5rem .1rem}}

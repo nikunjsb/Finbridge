@@ -2,6 +2,12 @@
 const payroll = 'https://www.gesetze-im-internet.de/estg/__39b.html';
 const opportunity = 'https://www.make-it-in-germany.com/en/visa-recognition/opportunity-card';
 export const guideFaqs = {
+  'guide/retirement': [
+    ['Can expats and freelancers get the German AV-Depot allowance in 2027?', 'Employees and eligible self-employed people, including freelancers, can qualify. Check your German income and insurance status and the certification of the contract. Living in Germany alone does not establish eligibility.'],
+    ['Do I have to repay my Altersvorsorgedepot subsidy when leaving Germany?', 'Separate the move from the payout. Check whether you can continue receiving subsidies while saving. At payout, residence outside the EU or EEA can trigger repayment. Ask for a written assessment before closing or withdrawing.'],
+    ['Will my Riester contract automatically become an AV-Depot?', 'No. Existing Riester contracts can continue. Ask for a comparison of guaranteed benefits, fees and transfer costs before you switch.'],
+    ['Is the AV-Depot the same as a German statutory pension refund?', 'No. A private retirement contract has its own investment and payout rules. A contribution refund from Deutsche Rentenversicherung is a separate application with different eligibility conditions.']
+  ],
   'term/Einspruch': [
     ["How long do I have to challenge a German tax assessment (Steuerbescheid)?", "The usual deadline for an Einspruch is one month after legal notification (Bekanntgabe). Check the Rechtsbehelfsbelehrung on the assessment and keep proof of submission. One month is not always 30 days.", "https://www.gesetze-im-internet.de/ao_1977/__355.html", "Tax Code § 355"],
     ["Do I still have to pay the Finanzamt while my Einspruch is pending?", "An objection alone generally leaves the payment deadline in place. If you dispute the amount, ask the Finanzamt about a separate application for Aussetzung der Vollziehung. Check whether a suspension has actually been granted before relying on it.", "https://www.gesetze-im-internet.de/ao_1977/__361.html", "Tax Code § 361"]
@@ -113,6 +119,10 @@ export const guideFaqs = {
     ['How can I get a Steuer-ID without Anmeldung?', 'If you already had a German tax ID, look on an old wage tax certificate (Lohnsteuerbescheinigung). If you are not required to register in Germany but need an ID for payroll, ask your employer’s Finanzamt about the application for nicht meldepflichtige Personen. This route does not waive a registration obligation.']
   ],
   'guide/opportunity-card': [
+    ['What health insurance do I need for the German Opportunity Card without a job?', 'Most non-EU and non-EEA applicants without employment need incoming private cover for the visa period. Check your mission’s requirements, particularly outpatient and inpatient cover. Confirm the start date before travelling.'],
+    ['Do I need Anmeldung or a German bank account before Chancenkarte insurance?', 'Arrange visa-compliant health cover first. Ask the insurer how to pay from abroad. Address registration and bank account activation can then proceed after arrival according to local and provider requirements.'],
+    ['How do I access my blocked account after arriving in Germany?', 'Complete the provider’s activation and identity checks. Confirm the receiving IBAN and first transfer date. Check whether a payment account is already included before opening a second one.'],
+    ['Does a Minijob give me health insurance on an Opportunity Card?', 'No. The Minijob itself does not insure you. Confirm your existing policy permits the work or arrange other valid cover. Ask payroll to reassess insurance if the job changes.'],
     ['What blocked account amount do I need for a German Opportunity Card in 2027?', 'The 2026 figure above is not a confirmed 2027 amount. Check the monthly requirement with your German mission before transferring funds. Multiply the confirmed monthly shortfall after accepted income by the number of months you must cover.', opportunity, 'Official Opportunity Card guidance'],
     ['What are the Opportunity Card part-time work rules in Germany?', 'During the job search, count all your part-time jobs together. The limit is an average of 20 hours per week. If one job averages 15 hours, that leaves five for a second job. Trial work has separate conditions.', 'https://www.gesetze-im-internet.de/aufenthg_2004/__20a.html', 'Chancenkarte employment rules']
   ],

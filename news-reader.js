@@ -146,6 +146,39 @@ function relatedGuide(item) {
   return '';
 }
 
+// Recommendations follow the same topic names as the news filters.
+const budget=['budget','Plan monthly spending'];
+const pay=['salary','Calculate net salary'];
+const apps=['guide/everyday-apps','Find local transport and everyday apps'];
+const arrival=['journey/newcomer','First 90 days checklist'];
+const insurance=['healthcompare','Compare statutory health insurance rates'];
+const housing=['guide/housing','Renting a home'];
+const family=['guide/benefits','Family benefits'];
+const tax=['taxplan/finder','Check possible deductions'];
+const topics=new Map([
+  [['Healthcare','Healthcare & insurance'],[insurance,['healthaccess','Find medical care']]],
+  [['Transport','Travel','Rail travel','Everyday life','Local news','India connectivity'],[apps,budget]],
+  [['Housing','Housing & utilities'],[housing,budget]],
+  [['Pensions'],[['guide/retirement','Plan for retirement'],budget]],
+  [['Employment'],[pay,['guide/salary','Read your payslip']]],
+  [['Family','Families'],[family,budget]],
+  [['Immigration','Education'],[arrival,['language/courses','Find German courses']]],
+  [['Tax'],[tax,['taxplan/prepare','Prepare for ELSTER']]],
+  [['Politics'],[['immigration','Residence and citizenship'],['topic/living','Living in Germany']]],
+  [['India travel','Trade and customs'],[['topic/crossborder','Cross-border guides'],['gold','Travelling with gold to India']]],
+  [['Cost of living','Banking','Consumer finance','Consumer protection','Consumer rights'],[budget,['guide/newcomer','Accounts and everyday paperwork']]]
+].flatMap(([names,items])=>names.map(name=>[name,items])));
+export function nextLinks(item){
+  const links=new Map();
+  if(item.route)links.set(item.route,'Open the related guide');
+  for(const [route,title] of topics.get(topicOf(item))||[arrival,budget]){
+    if(route==='healthcompare'&&relatedGuide(item).includes('health-insurance-rates'))continue;
+    links.set('#'+route,title);
+  }
+  return '<nav class="news-next" aria-label="Related guides and tools">'+
+    [...links].map(([url,label])=>'<a class="biglink" href="'+escape(url)+'">'+label+' →</a>').join('')+'</nav>';
+}
+
 function article(item, items) {
   const lang = item.sourceLanguage;
   const languageLabel = lang === 'de' ? ' (German)' : lang === 'en' ? ' (English)' : '';
@@ -164,8 +197,7 @@ function article(item, items) {
     '<header class="news-masthead"><div>' + meta(item) + '<h1 class="h1">' + escape(item.title) + '</h1></div>' + illustratedPanel(newsArtKind(item)) + '</header>' +
     '<div class="news-prose"><p class="news-intro">' + escape(item.summary) + '</p>' +
     comparison(item) + (item.detail ? '<p>' + escape(item.detail) + '</p>' : '') + '<section><h2>Who this affects</h2><p>' + escape(item.who) +
-    '</p></section><section><h2>What to do</h2><p>' + escape(item.action) + '</p>' + relatedGuide(item) + (related ? '<p><a class="biglink" href="' + articleLink(related) + '">' + escape(related.title) + ' →</a></p>' : '') + '<a class="biglink" href="' + escape(item.route) +
-    '">Open the related guide →</a></section><section class="news-sources"><h2>' + heading +
+    '</p></section><section><h2>What to do</h2><p>' + escape(item.action) + '</p>' + relatedGuide(item) + (related ? '<p><a class="biglink" href="' + articleLink(related) + '">' + escape(related.title) + ' →</a></p>' : '') + nextLinks(item) + '</section><section class="news-sources"><h2>' + heading +
     '</h2><ul>' + sources + '</ul></section>' + editions + '</div>' + articleDates(item, history) + '</article>';
 }
 

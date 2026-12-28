@@ -1654,3 +1654,12 @@ aside.news-flag p{margin:.35rem 0 0;color:inherit}
 .av-guide th,.av-guide td{text-align:right;padding:.6rem .25rem;border-bottom:1px solid var(--line,#dce1dc);overflow-wrap:anywhere;white-space:normal}
 .av-guide summary{font-weight:650;cursor:pointer;padding-block:.8rem}
 @media(max-width:500px){.av-guide table{font-size:.84rem}.av-guide th,.av-guide td{padding:.5rem .1rem}}
+
+/* Shared arrival and departure controls */
+#cityLinks,.exit-plan nav{display:flex;flex-wrap:wrap;gap:0 1rem}
+#cityLinks a,.exit-plan nav>*{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+.local-services select{max-width:100%;min-width:0}
+.exit-plan label{display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 0;border-top:1px solid #87978b55;cursor:pointer}
+.exit-plan input[type=checkbox]{flex:0 0 1.15rem;width:1.15rem;height:1.15rem;margin-top:.18rem}
+.exit-plan input:checked+span{text-decoration:line-through}
+.news-next{display:grid;justify-items:start;gap:.45rem;margin-top:.75rem}.news-next a{display:flex;align-items:center;min-height:44px}

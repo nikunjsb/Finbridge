@@ -4,6 +4,10 @@ Public website name: **AtlasEveryday — Germany · Deutschland** (approved 13 N
 
 Owner selection: 13 November 2026. IDs 1–18 match the original chat checklist; items 19–22 record the security work, homepage/topic organization, investment-planner expansion and shared colour accents approved on 13 November. Check an item only after its implementation and relevant published-site verification. The wider roadmap can retain additional coverage even when a bounded release item is complete.
 
+## 28 December 2026 · Combined draft for review
+
+Awaiting the owner's release decision. This draft contains the Opportunity Card budget and arrival links, a shared seven-city service selector, six destination-specific departure checklists, Featured guides, topic-based news recommendations, six new FAQs and news return navigation. The city selector is embedded in existing pages. Dedicated city URLs and broader coverage remain open. No new news stories are included.
+
 ## Content and navigation requests — 23 December 2026
 
 ### High priority

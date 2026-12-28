@@ -1,5 +1,5 @@
 import { retirementDepot, retirementLink } from './retirement-depot.js?v=7d20c7b0c963';
-import { renderGuideFaqs } from './guide-faqs.js?v=70296961943c';
+import { renderGuideFaqs } from './guide-faqs.js?v=061f80b0112d';
 import { guideSubject } from './guide-subjects.js?v=51c102827e19';
 import { mountTransport } from './transport-map.js?v=02c82aca3792';
 import { examGuide, mountExamGuide, professionalExams } from './german-exams.js?v=8181f63140bd';
@@ -8,13 +8,13 @@ import { countries, countrySections, tabsForCountry } from './country-data.js?v=
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
 import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=1bfab4e1a7df';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
-import { setupSidebar, contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=42400b3919fc';
+import { setupSidebar, contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=5bd387136741';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=205edaf732fb';
 import { mountCampusFinder } from './student-city-apps.js?v=cfecb1f624d2';
-import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f87653a2d9ba';
+import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=f54a655d7b3c';
 import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=ef0e91816472';
 import { yearLink, filingReminder, mountYearGuide, yearGuide, blueCardThresholds } from './year-change.js?v=c6a792161e44';
-import { registrationChecklist } from './topic-pages.js?v=10cf76ac8db8';
+import { registrationChecklist } from './topic-pages.js?v=207871f0f644';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
 import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './news-reader.js?v=315027935214';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=bdaf19d5d21e';
@@ -43,7 +43,7 @@ import { mountAtlas } from './ask-atlas.js?v=9469c0fa4e30';
 import { finbridgeInsightsEndpoint } from './insights-config.js?v=24f7c5d71d75';
 
 import { installNavigation } from './page-navigation.js?v=b7e7aa2f7778';
-import { makeCatalogue } from './page-catalogue.js?v=d823d6c4de91';
+import { makeCatalogue } from './page-catalogue.js?v=2128b608aa42';
 const browser=typeof document!=='undefined';
 const $=(s)=>document.querySelector(s);
 const money=(v)=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(v)||0);

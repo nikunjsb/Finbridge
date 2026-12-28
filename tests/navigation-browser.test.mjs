@@ -250,6 +250,16 @@ async function checkAtlas(w,d,width){
    guide.querySelector('summary').click();
    check(guide.querySelector('details').open,'provider questions hidden');
  }
+ for(const width of [390,1440]){
+   result.textContent='Opportunity Card '+width;
+   const [w,d]=await openPage('/guides/opportunity-card/',width);
+   const steps=d.querySelectorAll('[aria-label="Opportunity Card arrival checklist"] details');
+   check(steps.length===4,'missing arrival steps');
+   for(const step of steps){
+    step.querySelector('summary').click();
+    check(step.open && step.scrollWidth<=step.clientWidth+1,'arrival step overflow');
+   }
+ }
  result.textContent='OK';
 })().catch(error=>{result.textContent+=' - '+error.message});
 </script>`;

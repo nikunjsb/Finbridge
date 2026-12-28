@@ -3,7 +3,7 @@ export const opportunityGuide = {
   cat: 'Immigration',
   name: 'Germany’s Opportunity Card (Chancenkarte)',
   summary: 'Come to Germany to look for qualified work. Check which route fits you, how to fund your stay, what work you can do and what to do when you get an offer.',
-  overview: 'Opportunity Card Chancenkarte job seeker jobseeker visa job search points §20a AufenthG recognised qualifications proof of funds blocked account part-time work trial jobs'
+  overview: 'Opportunity Card Chancenkarte job seeker jobseeker visa job search points §20a AufenthG recognised qualifications proof of funds blocked account part-time work trial jobs incoming health insurance Anmeldung Girokonto Sperrkonto Minijob'
 };
 
 export const opportunityGuideHTML = `<article aria-labelledby="opportunityCardTitle">
@@ -34,10 +34,39 @@ export const opportunityGuideHTML = `<article aria-labelledby="opportunityCardTi
     <p><a class="biglink" href="https://digital.diplo.de/chancenkarte">Start an application in the Consular Services Portal</a></p>
   </div>
 
+  <div class="sectionhead"><h2>Health insurance, Anmeldung and your bank account</h2></div>
+  <section class="card guidebody" aria-label="Opportunity Card arrival checklist">
+    <p><strong>Arrange health cover before you travel.</strong> If you are coming from outside the EU or EEA to look for work without an insured job, you will generally need private incoming health insurance for the visa period. Your insurance must cover you from entry. Do not wait for a German bank account, a tax ID or an Anmeldung appointment.</p>
+    <details><summary><strong>1. Before applying · choose a policy for job search</strong></summary>
+      <p>Start with your German mission’s current national visa checklist. If you have existing German cover or an insured job lined up, ask which proof the mission accepts and how to cover any gap before the job begins. Emergency-only tourist insurance may fall short.</p>
+      <p>Ask for a certificate showing your name, Germany as a covered country and the full dates. Check outpatient visits, hospital care, prescriptions, deductibles, pre-existing conditions, waiting periods and whether you pay bills upfront. Get written answers about part-time or trial work, extensions and cancelling after a switch.</p>
+      <p>Two examples to compare are <a href="https://www.care-concept.de/auslaendische_gaeste.php">Care Economy</a> and <a href="https://faq.feather-insurance.com/en/articles/176059-opportunity-card-chancenkarte-visa-in-germany-and-which-health-insurance-to-choose">Feather Expat</a>. These are provider descriptions. Neither name guarantees approval or coverage for your circumstances.</p>
+      <p><a href="https://www.make-it-in-germany.com/en/visa-recognition/opportunity-card/questions-answers">Federal Opportunity Card guidance</a> · <a href="https://www.make-it-in-germany.com/en/arriving-living/getting-started/health-insurance">Insurance without an employer</a></p>
+    </details>
+    <details><summary><strong>2. When you move in · register your address</strong></summary>
+      <p>Ask your housing provider for the Wohnungsgeberbestätigung. For a home subject to registration, register with the Bürgeramt or Meldebehörde within two weeks of moving in. Take your passport, housing confirmation and local forms. Keep the Meldebestätigung issued after registration.</p>
+      <p>Staying temporarily? If you normally live abroad and are not registered in Germany, a short-stay exception may apply. Ask the local office how your accommodation and length of stay are treated. Do not assume every new arrival has three months.</p>
+      <p><a href="guides/anmeldung/">Anmeldung checklist</a> · <a href="https://www.gesetze-im-internet.de/bmg/__17.html">Registration deadline</a> · <a href="https://www.gesetze-im-internet.de/bmg/__27.html">Exceptions</a></p>
+    </details>
+    <details><summary><strong>3. On arrival · arrange payments and release blocked funds</strong></summary>
+      <p>A Girokonto is for rent, bills and wages. A Sperrkonto holds funds released in monthly amounts. Before travelling, ask the blocked-account provider which identification, address evidence and receiving account it needs for activation. Some providers include a payment account. Keep accessible funds for the first few days.</p>
+      <p>For a current account, prepare your passport, visa or residence document and registration certificate if requested. If you are waiting for Anmeldung, ask which alternative evidence the bank accepts. If lawfully resident in the EU without a usable German payment account, ask about a Basiskonto. People without a fixed address can qualify, but identity checks still apply.</p>
+      <p><a href="https://kontenvergleich.bafin.de/en/glossary/basic-payment-account-under-the-payment-accounts-act-zkg">BaFin basic account rules</a> · <a href="https://www.auswaertiges-amt.de/de/sperrkonto-375488">Foreign Office blocked accounts</a></p>
+    </details>
+    <details><summary><strong>4. Before working · confirm who covers you</strong></summary>
+      <p><strong>Minijob or trial work:</strong> a Minijob alone does not provide health insurance. Ask your insurer whether the specific work is covered before starting. Arrange a replacement if necessary. A trial shift is not evidence that you have joined a Krankenkasse.</p>
+      <p><strong>Regular part-time job:</strong> check with payroll and a Krankenkasse whether your job triggers compulsory statutory insurance. If so, choose a fund and tell payroll. Membership normally begins on the employment start date. If exempt or otherwise ineligible, confirm the applicable alternative. Keep your old policy until the new start date is confirmed in writing, then follow its cancellation terms.</p>
+      <p><strong>Example.</strong> You arrive on 5 January, register on 12 January and start a job with compulsory health insurance on 1 March. Keep uninterrupted cover from 5 January through the end of February. Registration on 12 January does not start statutory insurance.</p>
+      <p><a href="https://www.tk.de/techniker/versicherung/gut-versichert-in-jeder-lebenslage/versichert-als-arbeitnehmer/besondere-beschaeftigungsarten/wie-bin-ich-krankenversichert-wenn-ich-einen-minijob-habe-2005518">Minijob insurance</a> · <a href="https://www.gesetze-im-internet.de/sgb_5/__186.html">Membership start date</a> · <a href="guides/health-insurance-rates/">Compare statutory funds</a></p>
+    </details>
+    <p><strong>Other cover to consider.</strong> Personal liability insurance (Privathaftpflicht) is optional and can help if you accidentally damage someone else’s property. Check rented property and lost-key cover. Contents insurance (Hausrat) depends on the value of your belongings. Neither replaces health insurance.</p>
+    <p><a href="guides/insurance-for-renters-and-families-germany/">Insurance for renters</a> · Arrival guidance checked 28 December 2026</p>
+  </section>
+
   <div class="sectionhead"><h2>Once you arrive in Germany</h2></div>
   <div class="grid two">
     <section class="card"><h3>Settle in and start applying</h3>
-      <p>When you move into a home that requires registration, ask your housing provider for a <i lang="de">Wohnungsgeberbestätigung</i> and register your address within two weeks of moving in. Keep your insurance and permit details together. Prepare a CV and have your qualification evidence ready for employers.</p>
+      <p>Keep copies of your visa, insurance certificate and funding documents together. Save applications and interview invitations as you go.</p>
       <p><a href="guides/anmeldung/">Address registration checklist</a> · <a href="#journey/newcomer">Newcomer checklist</a> · <a href="https://www.make-it-in-germany.com/en/working-in-germany/job-search-application">Job search and applications</a></p>
     </section>
     <section class="card"><h3>Check the hours before accepting work</h3>

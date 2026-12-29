@@ -21,7 +21,7 @@ import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './ne
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=bdaf19d5d21e';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=43cc30afd9cf';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
-import { propertyPage, mountPropertyPlanner } from './property-planner.js?v=ec063120fe54';
+import { propertyPage, mountPropertyPlanner } from './property-planner.js?v=e5a28fbeaa09';
 import { questionHistoryHTML, parseGeneralBackup, MAX_BACKUP_BYTES } from './backup-safety.js?v=99c5fe98af0d';
 import { relocationPage, mountRelocation } from './relocation-workbench.js?v=379b131c9a67';
 import { healthInsuranceGuide } from './health-insurance-guide.js?v=8ebec38df71a';
@@ -2928,7 +2928,7 @@ return portalHome({articles,news:expatNews,icons:fbIcon});
 const searchableTools=[
 {id:'year2027',title:'Germany 2027 changes',summary:'Compare salary ceilings, insurance, minimum wage and transport.',keywords:'2027 Blue Card Minijob Deutschlandticket'},
 {id:"anmeldung",title:"Anmeldung document checklist",summary:"Register your address after moving to Germany.",keywords:"address registration anmeldung documents Bürgeramt landlord confirmation"},
-{id:'propertyplan',title:'Property purchase and rental investment planner',summary:'Compare upfront cash, mortgage quotes, rent, vacancy, repayments, building depreciation, conditional 2026 tax effects and difficult scenarios. Local save and yearly exports.',keywords:'property house apartment buy purchase mortgage bank interest refinancing rent rental investment tax cash flow equity return immobilien finanzierung tilgung afa'},
+{id:'propertyplan',title:'Property purchase and rental investment planner',summary:'Follow eight buying steps from viewing to land registration. Compare cash needs, mortgage payments, rental income and tax scenarios.',keywords:'property steps home buying guide Kaufvertrag Notar Grundbuch Hausgeld Grunderwerbsteuer checklist house apartment buy purchase mortgage bank interest refinancing rent rental investment tax cash flow equity return immobilien finanzierung tilgung afa'},
 {id:'taxplan/prepare',title:'ELSTER Help — prepare your return in English',summary:'Overlapping household and work situations, year changes, student and commuting journeys, German section names, documents and downloadable preparation plan. No return submission or refund calculation.',keywords:'elster english filing student single parent married divorce separated working student prepare income tax return help'},
 {id:'invest',title:'Investment and savings goal planner',summary:'Compare lump sums, monthly contributions, annual increases, fees, inflation, EUR/INR illustrations and saved plans. Explore investment types and export yearly figures.',keywords:'investment investing savings goal compound interest ETF SIP portfolio inflation fee retirement plan projection growth lump sum funds'},
 {id:'taxplan/finder',title:'Tax preparation and opportunity finder',summary:'Guided opportunities, insurance and donation checks, family/student cases, cross-border scenarios, adviser exports and supported 2026 tax-effect illustrations.',keywords:'tax saving opportunity deduction donations insurance pension childcare student first degree part year arrival departure receipts adviser export refund taxable income'},

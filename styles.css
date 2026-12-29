@@ -1663,3 +1663,31 @@ aside.news-flag p{margin:.35rem 0 0;color:inherit}
 .exit-plan input[type=checkbox]{flex:0 0 1.15rem;width:1.15rem;height:1.15rem;margin-top:.18rem}
 .exit-plan input:checked+span{text-decoration:line-through}
 .news-next{display:grid;justify-items:start;gap:.45rem;margin-top:.75rem}.news-next a{display:flex;align-items:center;min-height:44px}
+
+/* Purchase guide and calculator share one location and one set of inputs. */
+#propertyPlanner .buy-switch{display:flex;gap:6px;max-width:430px;background:#e6ebe7;padding:4px;border-radius:12px;margin:12px 0 16px}
+.buy-switch button{cursor:pointer;flex:1;background:transparent;color:#284338;border:0;border-radius:9px;font:inherit;font-weight:650;font-size:15px;min-height:44px}
+.buy-switch [aria-pressed=true]{color:white;background:#254b3b}
+#buySteps{max-width:790px;color:#213a30}
+#buySteps .buy-progress,#buySteps summary,#buySteps label,#buySteps .buy-sources{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#buySteps .buy-progress{justify-content:space-between;font-size:14px}
+#buySteps select{width:auto;font:inherit;border:1px solid #becdc3;border-radius:8px;padding:8px;background:white;color:inherit;min-height:42px}
+#buySteps progress{display:block;width:100%;height:5px;border:none;border-radius:8px;background:#dce5de;accent-color:#337456;overflow:hidden;margin:10px 0 14px}
+#buySteps progress::-webkit-progress-bar{background:#dce5de}
+#buySteps progress::-webkit-progress-value{background:#337456}
+#buySteps details{border-bottom:1px solid #d5ded8;background:transparent;margin:0;padding:0}
+#buySteps summary{list-style:none;cursor:pointer;min-height:55px;flex-wrap:nowrap;line-height:1.28;font-size:16px;padding:7px 0}
+#buySteps summary::-webkit-details-marker{display:none}
+#buySteps summary span{flex:none;display:grid;place-items:center;height:30px;width:30px;border-radius:50%;font-size:14px;font-weight:700;background:#e1ebe1}
+#buySteps summary:after{content:'+';font-size:22px;margin-left:auto;padding:0 6px}
+#buySteps details[open] summary:after{content:'−'}
+#buySteps .done summary span{font-size:0;background:#25563e;color:white}
+#buySteps .done summary span:before{content:'✓';font-size:16px}
+#buySteps details>div{padding:10px 16px 12px;border-radius:10px;background:white;margin:0 0 12px;font-size:15px;line-height:1.5}
+#buySteps p{margin:8px 0 12px;line-height:1.5}
+#buySteps aside{padding:12px;background:#eff3ea;border-radius:8px}
+#buySteps aside p{margin-bottom:0}
+#buySteps .buy-sources a{font-size:14px;text-decoration:underline;text-underline-offset:3px;color:#285642}
+#buySteps details label{cursor:pointer;min-height:46px;font-weight:650;margin-top:8px}
+#buySteps input{width:20px;height:20px;accent-color:#25563e}
+#buySteps .buy-foot{font-size:13px;margin-top:16px}

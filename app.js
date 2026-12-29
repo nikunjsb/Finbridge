@@ -1,6 +1,6 @@
 import { retirementDepot, retirementLink } from './retirement-depot.js?v=7d20c7b0c963';
 import { localServices, mountServices, departure } from './journey-tools.js?v=1cec2e88adae';
-import { renderGuideFaqs } from './guide-faqs.js?v=3c59a9f67594';
+import { renderGuideFaqs } from './guide-faqs.js?v=4080648867f0';
 import { guideSubject } from './guide-subjects.js?v=51c102827e19';
 import { mountTransport } from './transport-map.js?v=02c82aca3792';
 import { examGuide, mountExamGuide, professionalExams } from './german-exams.js?v=8181f63140bd';
@@ -9,13 +9,13 @@ import { countries, countrySections, tabsForCountry } from './country-data.js?v=
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
 import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=1bfab4e1a7df';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
-import { setupSidebar, contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=0e37982fa3e6';
+import { setupSidebar, contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=1bf15000c3f2';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=205edaf732fb';
 import { mountCampusFinder } from './student-city-apps.js?v=cfecb1f624d2';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=7d740ca4c2ac';
 import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=ef0e91816472';
 import { yearLink, filingReminder, mountYearGuide, yearGuide, blueCardThresholds } from './year-change.js?v=c6a792161e44';
-import { registrationChecklist } from './topic-pages.js?v=fc6349505ea5';
+import { registrationChecklist } from './topic-pages.js?v=2992e5b67590';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
 import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './news-reader.js?v=128c9b0ad8c0';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=bdaf19d5d21e';
@@ -44,7 +44,7 @@ import { mountAtlas } from './ask-atlas.js?v=9469c0fa4e30';
 import { finbridgeInsightsEndpoint } from './insights-config.js?v=24f7c5d71d75';
 
 import { installNavigation } from './page-navigation.js?v=b5de76be76cc';
-import { makeCatalogue } from './page-catalogue.js?v=ab1be94bc139';
+import { makeCatalogue } from './page-catalogue.js?v=9c0957c40937';
 const browser=typeof document!=='undefined';
 const $=(s)=>document.querySelector(s);
 const money=(v)=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(v)||0);
@@ -3113,7 +3113,7 @@ const taxClassStates=['Baden-Württemberg','Bavaria (Bayern)','Berlin','Brandenb
 
 // The rate directory records the check date. Benefit pages checked 2026-11-09.
 // A missing benefit is NEVER displayed as proof that the insurer does not offer it.
-import { funds, directory as gkvRateSource, checked as rateChecked, fundOptions, salaryFundField, updateFund, rateDirectory, mountRateDirectory, rateReference } from './gkv-rates.js?v=8d039ebcad6d';
+import { funds, directory as gkvRateSource, checked as rateChecked, fundOptions, salaryFundField, updateFund, rateDirectory, mountRateDirectory, rateReference } from './gkv-rates.js?v=1fb9588bdcd3';
 const benefitDetails=[
 {id:'tk',benefits:{
 dental:{text:'€40 once/year for insured adults aged 18+',url:'https://www.tk.de/techniker/versicherung/tk-leistungen/zaehne/zahnvorsorge-und-bonusheft/zahlt-tk-professionelle-zahnreinigung-2002368'},

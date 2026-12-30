@@ -10,7 +10,7 @@ test('December directory contains each standard rate once, with separate agricul
     assert.ok(plan.name&&plan.scope&&plan.rate>0&&plan.rate<6);
     if(plan.next!=null)assert.match(plan.source,/^https:\/\//);
   }
-  assert.equal(funds.filter(x=>x.next!=null).length,18);
+  assert.equal(funds.filter(x=>x.next!=null).length,23);
 });
 
 test('salary selection updates both years, labels estimates and preserves manual edits',()=>{

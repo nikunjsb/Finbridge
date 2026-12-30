@@ -1,5 +1,5 @@
 // GKV-Spitzenverband Krankenkassenliste. The date describes the snapshot, not each fund's start date.
-export const checked = '20 December 2026';
+export const checked = '29 December 2026';
 export const directory = 'https://www.gkv-spitzenverband.de/krankenkassenliste.pdf';
 const rows = [
   ["aok-niedersachsen", "AOK Niedersachsen", 2.98, "Niedersachsen"],
@@ -114,7 +114,12 @@ const january = {
   "hkk": [2.59, "https://www.hkk.de/presse/pressemitteilungen/2026-12-17-preisfuehrerschaft-2027"],
   "ikk-classic": [3.85, "https://www.ikk-classic.de/presse/pressemitteilungen/zusatzbeitrag-2027-bleibt-stabil"],
   "sbk-siemens-betriebskrankenkasse": [3.29, "https://www.sbk.org/presse/sbk-senkt-zusatzbeitrag-versicherte-profitieren-ab-2027-direkt/"],
-  "tk": [2.69, "https://www.krankenkassen.de/gesetzliche-krankenkassen/krankenkasse-beitrag/zusatzbeitrag/", "reported"],
+  "tk": [2.69, "https://www.tk.de/presse/themen/gesundheitssystem/selbstverwaltung/zusatzbeitrag-2027-stabil-2231500"],
+  "kkh-kaufmannische-krankenkasse": [3.78, "https://www.kkh.de/presse/pressemeldungen/beitrag2027"],
+  "ikk-sudwest": [3.87, "https://www.ikk-suedwest.de/2026/12/ikk-suedwest-baut-zusatzleistungen-2027-aus/"],
+  "bahn-bkk": [3.1, "https://www.bahn-bkk.de/die-bahn-bkk/presse/pressemitteilung-10-12-2026.html"],
+  "big-direkt-gesund": [3.39, "https://www.big-direkt.de/de/verwaltungsrat-beschliesst-big-direkt-gesund-senkt-zusatzbeitrag-auf-339-prozent"],
+  "pronova-bkk": [3.6, "https://www.pronovabkk.de/fuer-firmen/wissen-zur-sozialversicherung/beitrags-und-rechengroessen/"],
 };
 
 export const funds = rows.map(([id,name,rate,scope])=>{
@@ -147,6 +152,7 @@ export function rateDirectory(interactive=false) {
   const rows=interactive ? [...listed,...unlisted] : listed;
   return '<section class="card" id="gkvDirectory" aria-labelledby="gkvHeading"><h2 id="gkvHeading">2027 additional contribution rates</h2>'+
     '<p>The <b>Zusatzbeitrag</b> is added to the standard 14.6% health insurance rate. Employees and employers generally split both equally. Care insurance is separate.</p>'+
+    '<details><summary>What does a rate change cost me?</summary><p>For a regular employee with €4,000 in monthly pay subject to health contributions, a drop from 3.65% to 3.10% reduces the employee share by €11 a month before tax effects. The calculation is €4,000 × 0.0055 ÷ 2. Compare the same salary and billing period. Special employment rules can change the split.</p></details>'+
     '<p><b>'+confirmed+' insurer announcements</b> · '+(listed.length-confirmed)+' reported by comparison services · '+unlisted.length+' awaiting verification here. Checked '+checked+'.</p>'+
     (interactive?'<div class="formgrid"><label class="field">Search insurer or region<input type="search" placeholder="e.g. TK, Bayern" id="gkvSearch" maxlength="100"></label>'+
       '<label class="field">January 2027 evidence<select id="gkvEvidence"><option value="">All insurers</option><option value="confirmed">Insurer announcement</option><option value="reported">Reported by comparison services</option><option value="pending">Awaiting verification</option></select></label></div>'+
@@ -156,7 +162,6 @@ export function rateDirectory(interactive=false) {
     '</tr></thead><tbody>'+rows.map(f=>rateRow(f,interactive)).join('')+'</tbody></table></div>'+
     '<p class="muted">Changes are in percentage points (pp). Check whether you can join in your region. '+
     '<a href="'+directory+'" target="_blank" rel="noopener noreferrer">GKV directory ↗</a> · <a href="https://www.bundesgesundheitsministerium.de/beitraege" target="_blank" rel="noopener noreferrer">How contributions work ↗</a></p>'+
-    (confirmed<listed.length?'<p class="muted">For TK, <a href="https://www.gesetzlichekrankenkassen.de/zusatzbeitrag/zusatzbeitrag.html" target="_blank" rel="noopener noreferrer">a second comparison service ↗</a> also reports 2.69%. Confirm this with your insurer.</p>':'')+
     '</section>';
 }
 

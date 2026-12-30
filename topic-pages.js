@@ -1,4 +1,4 @@
-import { rateDirectory } from './gkv-rates.js?v=8d039ebcad6d';
+import { rateDirectory } from './gkv-rates.js?v=1fb9588bdcd3';
 import { examGuide } from './german-exams.js?v=8181f63140bd';
 import { publicCountryPages } from './country-guides.js?v=1bfab4e1a7df';
 import { comparisonHTML } from './investment-comparison.js?v=1bde7c75ac41';

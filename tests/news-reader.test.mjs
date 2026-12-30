@@ -161,3 +161,19 @@ test('dated notices stay current through their last Berlin calendar day',async()
   assert.equal(noticeExpired(item,'2027-01-04'),true);
   assert.equal(noticeExpired({},'2027-01-04'),false);
 });
+
+test('year-end deadlines leave the current feed without losing archive links',async()=>{
+  const {noticeExpired,isCurrentNews}=await import('../news-reader.js');
+  const archive=renderNews(data,edition,'archive');
+  for(const [id,lastDay,nextDay] of [
+    ['voluntary-2022-tax-return-deadline','2026-12-31','2027-01-01'],
+    ['berlin-new-year-night-transport-2026','2027-01-01','2027-01-02'],
+    ['new-year-return-traffic-january-2027','2027-01-03','2027-01-04']
+  ]){
+    const story=data.find(item=>item.id===id);
+    assert.equal(noticeExpired(story,lastDay),false,id);
+    assert.equal(noticeExpired(story,nextDay),true,id);
+    assert.equal(isCurrentNews({...story,expiresAfter:'2000-01-01'}),false,id);
+    assert.ok(archive.includes('href="news/'+id+'/"'),id);
+  }
+});

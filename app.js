@@ -9,7 +9,7 @@ import { countries, countrySections, tabsForCountry } from './country-data.js?v=
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
 import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=1bfab4e1a7df';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
-import { setupSidebar, contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=1bf15000c3f2';
+import { setupSidebar, contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=7001dc11e3be';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=205edaf732fb';
 import { mountCampusFinder } from './student-city-apps.js?v=cfecb1f624d2';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=7d740ca4c2ac';
@@ -17,7 +17,7 @@ import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=ef0e91816472';
 import { yearLink, filingReminder, mountYearGuide, yearGuide, blueCardThresholds } from './year-change.js?v=c6a792161e44';
 import { registrationChecklist } from './topic-pages.js?v=2992e5b67590';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './news-reader.js?v=128c9b0ad8c0';
+import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './news-reader.js?v=400ba1ad63c8';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=bdaf19d5d21e';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=43cc30afd9cf';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -30,7 +30,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=60c32369964c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=c3c4f03a1211';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=9c4f28ae0ffd';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=bcc2f5ba4e59';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=b13392136a8e';
 import { calculateExpenseCore } from './expense-rules.js?v=5c52adf4659d';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=c72c1257fa80';
@@ -44,7 +44,7 @@ import { mountAtlas } from './ask-atlas.js?v=9469c0fa4e30';
 import { finbridgeInsightsEndpoint } from './insights-config.js?v=24f7c5d71d75';
 
 import { installNavigation } from './page-navigation.js?v=b5de76be76cc';
-import { makeCatalogue } from './page-catalogue.js?v=9c0957c40937';
+import { makeCatalogue } from './page-catalogue.js?v=7c4d7fbf4cb6';
 const browser=typeof document!=='undefined';
 const $=(s)=>document.querySelector(s);
 const money=(v)=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(v)||0);
@@ -235,6 +235,199 @@ return title('DISCOVER OPPORTUNITIES','Did you know?','Practical tax, investment
 
 
 const expatNews=[
+  {
+    "id": "voluntary-2022-tax-return-deadline",
+    "category": "Tax",
+    "title": "31 December 2026 deadline for voluntary 2022 tax returns",
+    "summary": "If you qualify for voluntary filing, the Finanzamt must receive your German income tax return for 2022 by 31 December 2026.",
+    "detail": "The four-year period runs from the end of the tax year. A saved draft or a letter still in the post does not establish timely receipt. Mandatory returns follow different deadlines.",
+    "who": "Employees considering a voluntary return for 2022, including people who worked only part of that year.",
+    "action": "Check your filing obligation first. For a voluntary return, select 2022 directly in Mein ELSTER, submit before the deadline and keep the transmission receipt. The AtlasEveryday walkthrough starts with 2023.",
+    "status": "In effect",
+    "effective": "31 December 2026",
+    "url": "https://service.berlin.de/dienstleistung/325685/",
+    "sourceName": "Berlin tax administration · voluntary filing",
+    "sourceLanguage": "de",
+    "route": "#taxplan/prepare",
+    "published": "2026-12-15",
+    "publishedAt": "2026-12-15T08:07:29.906Z",
+    "verified": "2026-12-30",
+    "expiresAfter": "2026-12-31",
+    "moreSources": [
+      {
+        "url": "https://finanzamt.hessen.de/steuern/fristen-und-termine/einkommensteuererklaerung",
+        "label": "Hessen tax administration · voluntary filing deadlines",
+        "lang": "de"
+      }
+    ],
+    "updatedAt": "2026-12-30T18:32:53.809Z"
+  },
+  {
+    "id": "january-2027-health-fund-rate-changes",
+    "category": "Insurance",
+    "status": "Scheduled",
+    "effective": "1 January 2027",
+    "title": "January health insurance rates: 15 funds cut contributions and nine raise them",
+    "summary": "Stiftung Warentest reports that 15 statutory health funds will cut their rates in January, nine will raise them and 43 will keep them unchanged. These figures describe the funds in its comparison.",
+    "detail": "BAHN-BKK cuts its Zusatzbeitrag from 3.65% to 3.10%, BIG direkt gesund from 3.69% to 3.39% and Pronova BKK from 3.70% to 3.60%. KKH and IKK Südwest have announced unchanged rates. At €4,000 in monthly pay subject to contributions, the BAHN-BKK cut saves an employee €11 a month before tax effects, assuming an equal split with the employer.",
+    "who": "Employees and households comparing statutory health insurers before their January payslip.",
+    "action": "Check the notice from your own fund. Compare availability in your region, benefits and service before choosing. The Atlas directory marks rates still awaiting verification as pending.",
+    "url": "https://www.test.de/Gesetzliche-Krankenkassen-2027-Das-koennen-Sie-tun-wenn-es-teurer-wird-5898858-0/",
+    "sourceName": "Stiftung Warentest · January contribution comparison",
+    "sourcePublished": "2026-12-30",
+    "route": "#healthcompare",
+    "moreSources": [
+      {
+        "url": "https://www.bahn-bkk.de/die-bahn-bkk/presse/pressemitteilung-10-12-2026.html",
+        "label": "BAHN-BKK",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.big-direkt.de/de/verwaltungsrat-beschliesst-big-direkt-gesund-senkt-zusatzbeitrag-auf-339-prozent",
+        "label": "BIG direkt gesund",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.pronovabkk.de/fuer-firmen/wissen-zur-sozialversicherung/beitrags-und-rechengroessen/",
+        "label": "Pronova BKK",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.kkh.de/presse/pressemeldungen/beitrag2027",
+        "label": "KKH",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.ikk-suedwest.de/2026/12/ikk-suedwest-baut-zusatzleistungen-2027-aus/",
+        "label": "IKK Südwest",
+        "lang": "de"
+      }
+    ],
+    "sourceLanguage": "de",
+    "published": "2026-12-30",
+    "publishedAt": "2026-12-30T18:32:53.809Z",
+    "verified": "2026-12-30"
+  },
+  {
+    "id": "berlin-new-year-night-transport-2026",
+    "category": "Transport",
+    "status": "Official schedule",
+    "effective": "Night of 31 December 2026 to 1 January 2027",
+    "expiresAfter": "2027-01-01",
+    "title": "Berlin adds New Year’s Eve services on more than 30 BVG routes",
+    "summary": "U-Bahn and Metro lines will run through the night. BVG plans more frequent trains on central sections of the U1, U2, U5 and U8 until 3 am on New Year’s Day.",
+    "detail": "Extra trams are scheduled on busy stretches of the M2 and M4 until 3:30 am and the M6 until 4 am. Several bus routes will use larger vehicles or run more often.",
+    "who": "People travelling around Berlin on New Year’s Eve or returning home early on 1 January.",
+    "action": "Check the exact stop, direction and departure time in the BVG journey planner before leaving. Set the date to 1 January for journeys after midnight.",
+    "url": "https://www.bvg.de/de/unternehmen/medienportal/pressemitteilungen/20261228-pm-silvester",
+    "sourceName": "BVG · New Year service announcement",
+    "sourcePublished": "2026-12-28",
+    "route": "#guide/everyday-apps",
+    "relatedStory": "berlin-new-year-fireworks-zones-2026",
+    "sourceLanguage": "de",
+    "published": "2026-12-30",
+    "publishedAt": "2026-12-30T18:32:53.809Z",
+    "verified": "2026-12-30"
+  },
+  {
+    "id": "new-year-return-traffic-january-2027",
+    "category": "Transport",
+    "status": "Travel forecast",
+    "effective": "2–3 January 2027",
+    "expiresAfter": "2027-01-03",
+    "title": "ADAC expects heavier return traffic on 2 and 3 January",
+    "summary": "Motorways are expected to be quieter on New Year’s Eve and New Year’s Day. ADAC forecasts more congestion as holidaymakers head home over the weekend.",
+    "detail": "Allow extra time from late morning through early evening, especially when returning from winter destinations in the Alps. Conditions can change during the day.",
+    "who": "Drivers planning weekend motorway journeys, airport connections or cross-border trips.",
+    "action": "Check live traffic and weather before departure. Leave extra time if you have a fixed connection.",
+    "url": "https://presse.adac.de/meldungen/adac-ev/verkehr/adac-stauprognose-zum-jahreswechsel.html",
+    "sourceName": "ADAC · holiday traffic forecast",
+    "sourcePublished": "2026-12-28",
+    "route": "#guide/everyday-apps",
+    "sourceLanguage": "de",
+    "published": "2026-12-30",
+    "publishedAt": "2026-12-30T18:32:53.809Z",
+    "verified": "2026-12-30"
+  },
+  {
+    "id": "urgent-specialist-pilot",
+    "category": "Healthcare",
+    "status": "Under discussion",
+    "effective": "Fee under discussion · separate pilot proposed for late 2027",
+    "title": "Health insurers oppose proposed fees for specialist visits without a GP referral",
+    "summary": "On 30 December, representatives of statutory health insurers opposed charging patients for going directly to a specialist without a GP referral. The proposal does not introduce a new nationwide fee.",
+    "detail": "On 29 December, doctors’ representative Andreas Gassen warned that appointments could become scarcer in some practices in 2027. He did not predict a uniform decline. Separately, the Health Ministry proposes a seven-working-day target for particularly urgent GP referrals in two or three pilot states in the fourth quarter of 2027. Insurers have questioned how many patients the pilot would help.",
+    "who": "Statutorily insured patients seeking a specialist appointment.",
+    "action": "Ask the practice what referral is required. If using the 116117 appointment service, check whether you need a Vermittlungscode for your specialty. The proposed seven-day target is not a nationwide entitlement.",
+    "url": "https://www.bundesgesundheitsministerium.de/ministerium/meldungen/dringliche-arzttermine",
+    "sourceName": "Federal Ministry of Health",
+    "sourceLanguage": "de",
+    "sourcePublished": "2026-12-03",
+    "route": "#healthaccess",
+    "published": "2026-12-04",
+    "publishedAt": "2026-12-04T18:02:43Z",
+    "verified": "2026-12-30",
+    "updatedAt": "2026-12-30T18:32:53.809Z",
+    "moreSources": [
+      {
+        "url": "https://www.tagesschau.de/inland/innenpolitik/facharzt-termin-debatte-100.html",
+        "label": "Tagesschau · health insurance association response, 27 December 2026",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.tagesschau.de/inland/innenpolitik/strafgebuehren-facharzttermine-krankenkassen-100.html",
+        "label": "Tagesschau · 30 December fee debate",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70480201-kassenaerzte-erwarten-verknappung-bei-einigen-terminen-016.htm",
+        "label": "dpa · 29 December interview",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.116117.de/de/haeufige-fragen.php",
+        "label": "116117 · booking help",
+        "lang": "de"
+      }
+    ]
+  },
+  {
+    "id": "wohngeld2027budget",
+    "category": "Housing",
+    "topic": "Housing & utilities",
+    "status": "Bundestag and Bundesrat approved",
+    "effective": "2027 adjustment",
+    "title": "Wohngeld in 2027: simpler evidence rules and a pause in the regular increase",
+    "summary": "Germany is simplifying how applicants document severe disability or a need for care for housing allowance. The usual biennial adjustment will be skipped once in 2027.",
+    "detail": "The changes also simplify checks for children living alternately with separated parents. Your own award can still change with household size, eligible rent or income.",
+    "who": "Households receiving or applying for Germany’s housing allowance (Wohngeld).",
+    "action": "Check the end date on your Wohngeldbescheid. Ask your local Wohngeldstelle which documents it needs for your circumstances before renewing. Keep existing evidence until the office confirms what it accepts.",
+    "url": "https://www.bundesregierung.de/breg-de/aktuelles/neuordnung-wohngeld-2445796",
+    "sourceName": "Federal Government",
+    "sourcePublished": "2026-12-18",
+    "moreSources": [
+      {
+        "url": "https://www.bundesregierung.de/breg-de/suche/neuordnung-wohngeld-2445796",
+        "label": "Federal government · Wohngeld vote",
+        "lang": "de"
+      },
+      {
+        "url": "https://dip.bundestag.de/vorgang/gesetz-zur-vereinfachung-und-fortentwicklung-des-wohngeldgesetzes/338373",
+        "label": "Bundestag · legislative status",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw50-de-wohngeldgesetz-1238714",
+        "label": "Bundestag · 11 December vote",
+        "lang": "de"
+      }
+    ],
+    "route": "#guide/housing",
+    "sourceLanguage": "de",
+    "published": "2026-11-28",
+    "verified": "2026-12-30",
+    "updatedAt": "2026-12-30T18:32:53.809Z"
+  },
   {
     "id": "default-electricity-gas-prices-january-2027",
     "category": "Housing & utilities",
@@ -1355,43 +1548,6 @@ const expatNews=[
     ]
   },
   {
-    "id": "wohngeld2027budget",
-    "category": "Housing",
-    "topic": "Housing & utilities",
-    "status": "Bundestag and Bundesrat approved",
-    "effective": "2027 adjustment",
-    "title": "Wohngeld’s regular increase will be skipped in 2027",
-    "summary": "The Bundesrat approved a one-time pause in the regular two-year housing allowance adjustment. The final package scaled back earlier proposed cuts.",
-    "detail": "The pause concerns the general adjustment. Your own award can still change with household size, eligible rent or income.",
-    "who": "Households receiving or applying for Germany’s housing allowance (Wohngeld).",
-    "action": "Check the end date on your Wohngeldbescheid and apply for renewal in time. Ask your local Wohngeldstelle about changes in your household.",
-    "url": "https://www.bundesregierung.de/breg-de/aktuelles/neuordnung-wohngeld-2445796",
-    "sourceName": "Federal Government",
-    "sourcePublished": "2026-12-18",
-    "moreSources": [
-      {
-        "url": "https://www.bundesregierung.de/breg-de/suche/neuordnung-wohngeld-2445796",
-        "label": "Federal government · Wohngeld vote",
-        "lang": "de"
-      },
-      {
-        "url": "https://dip.bundestag.de/vorgang/gesetz-zur-vereinfachung-und-fortentwicklung-des-wohngeldgesetzes/338373",
-        "label": "Bundestag · legislative status",
-        "lang": "de"
-      },
-      {
-        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw50-de-wohngeldgesetz-1238714",
-        "label": "Bundestag · 11 December vote",
-        "lang": "de"
-      }
-    ],
-    "route": "#guide/housing",
-    "sourceLanguage": "de",
-    "published": "2026-11-28",
-    "verified": "2026-12-18",
-    "updatedAt": "2026-12-18T21:33:55.216Z"
-  },
-  {
     "id": "organ-donation-2030",
     "category": "Healthcare",
     "route": "#healthcare",
@@ -1744,24 +1900,6 @@ const expatNews=[
     "publishedAt": "2026-12-15T08:07:29.906Z",
     "verified": "2026-12-15",
     "sourcePublished": "2026-12-14"
-  },
-  {
-    "id": "voluntary-2022-tax-return-deadline",
-    "category": "Tax",
-    "title": "Voluntary 2022 tax return due by 31 December 2026",
-    "summary": "Employees who qualify for voluntary filing have until the end of December to submit their 2022 German income tax return.",
-    "detail": "The four-year period runs from the end of the tax year. The tax office must receive the return by the deadline. If you were required to file, different deadlines apply.",
-    "who": "Employees considering a voluntary return for 2022, including people who worked only part of that year.",
-    "action": "Check your filing obligation first. For a voluntary return, select 2022 directly in Mein ELSTER, submit before the deadline and keep the transmission receipt. The AtlasEveryday walkthrough starts with 2023.",
-    "status": "In effect",
-    "effective": "31 December 2026",
-    "url": "https://service.berlin.de/dienstleistung/325685/",
-    "sourceName": "Berlin tax administration · voluntary filing",
-    "sourceLanguage": "de",
-    "route": "#taxplan/prepare",
-    "published": "2026-12-15",
-    "publishedAt": "2026-12-15T08:07:29.906Z",
-    "verified": "2026-12-15"
   },
   {
     "id": "january-2027-payroll-transition",
@@ -2183,33 +2321,6 @@ const expatNews=[
     "publishedAt": "2026-12-07T13:48:38.000Z",
     "verified": "2026-12-23",
     "updatedAt": "2026-12-23T22:04:15.797Z"
-  },
-  {
-    "id": "urgent-specialist-pilot",
-    "category": "Healthcare",
-    "status": "Proposed pilot",
-    "effective": "Target: fourth quarter of 2027",
-    "title": "German health insurers question proposed seven-day specialist appointment pilot",
-    "summary": "The statutory health insurance association wants waiting times to reflect different levels of medical urgency. Its deputy chair, Stefanie Stoff-Ahnis, said the proposed guarantee would leave most patients outside the scheme.",
-    "detail": "The Health Ministry proposes a pilot in two or three federal states in the final quarter of 2027. A GP would need to confirm a particularly urgent need and issue a referral. The target would be seven working days across all specialist fields. The insurers’ comments on 27 December did not change the proposal.",
-    "who": "Statutorily insured patients seeking a specialist appointment.",
-    "action": "Ask your GP about the referral and appointment options available now. There is no nationwide seven-working-day entitlement under this proposal.",
-    "url": "https://www.bundesgesundheitsministerium.de/ministerium/meldungen/dringliche-arzttermine",
-    "sourceName": "Federal Ministry of Health",
-    "sourceLanguage": "de",
-    "sourcePublished": "2026-12-03",
-    "route": "#healthaccess",
-    "published": "2026-12-04",
-    "publishedAt": "2026-12-04T18:02:43Z",
-    "verified": "2026-12-28",
-    "updatedAt": "2026-12-28T19:36:42.933Z",
-    "moreSources": [
-      {
-        "url": "https://www.tagesschau.de/inland/innenpolitik/facharzt-termin-debatte-100.html",
-        "label": "Tagesschau · health insurance association response, 27 December 2026",
-        "lang": "de"
-      }
-    ]
   },
   {
     "id": "flixtrain-db-booking",

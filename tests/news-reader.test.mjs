@@ -153,3 +153,11 @@ test('news pages keep one website timestamp and retain the source links without 
     }
   }
 });
+
+test('dated notices stay current through their last Berlin calendar day',async()=>{
+  const {noticeExpired}=await import('../news-reader.js');
+  const item={expiresAfter:'2027-01-03'};
+  assert.equal(noticeExpired(item,'2027-01-03'),false);
+  assert.equal(noticeExpired(item,'2027-01-04'),true);
+  assert.equal(noticeExpired({},'2027-01-04'),false);
+});

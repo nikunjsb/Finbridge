@@ -30,9 +30,9 @@ function date(value) {
 }
 // Record the actual end of the editorial check, including a check that could not finish verification.
 const newsReview = {
-  "checkedAt": "2026-12-28T19:36:42.933Z",
+  "checkedAt": "2026-12-30T18:32:53.809Z",
   "outcome": "published",
-  "lastCompletedDate": "2026-12-28",
+  "lastCompletedDate": "2026-12-30",
   "previousAttempt": {
     "checkedAt": "2026-12-27T08:26:58.481Z",
     "outcome": "published"
@@ -73,17 +73,23 @@ export function newsYears(item) {
 }
 
 const topicOf = item => item.topic || (item.category === 'Insurance' ? 'Healthcare & insurance' : item.category);
-export const isCurrentNews = item => !item.supersededBy && !item.archived;
+// Keep static builds reproducible. Interactive lists use Berlin's current date.
+const berlinDay = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin'});
+export function noticeExpired(item, day = typeof window==='undefined' ? newsReview.lastCompletedDate : berlinDay.format(new Date())){
+  return Boolean(item.expiresAfter && day>item.expiresAfter);
+}
+const archivedNotice = item => item.archived || (item.expiresAfter && noticeExpired(item));
+export const isCurrentNews = item => !item.supersededBy && !archivedNotice(item);
 const statusGroups = new Map();
 for (const [group, statuses] of Object.entries({
   'Approved or scheduled': ['Local restrictions','National training reform','Approved','Approved with amendments','Bundestag and Bundesrat approved','Scheduled','Official schedule','Upgrade deadline','Law published','Law in force — implementation scheduled','Regional agreements reached','Commitments accepted — compliance monitored'],
   'Pending or proposed': ['Under discussion','Reported','Political agreement announced','In mediation','Bundestag approved — not yet in effect','Bundestag approved — further steps pending','Recommendations under review','Provisional agreement','Direction issued · implementation pending','Political agreement — formal adoption pending','Cabinet-approved draft','Cabinet decision','Proposed reform','Proposed pilot','Transition announced; reform pending'],
   'Planned or announced': ['Regulator statement','Announced','Direction issued','Launch planned','Operator plan announced','RBI announcement'],
   'In force or available': ['Available now','In force','In effect','In force in stages','In force — government clarification'],
-  'Guidance and reminders': ['Official guidance','Current travel reminder'],
+  'Guidance and reminders': ['Official guidance','Current travel reminder','Travel forecast'],
   'Statistics and results': ['Market analysis','Survey','Labour market assessment','Official statistics','State parliament elected']
 })) for (const status of statuses) statusGroups.set(status,group);
-export const groupOf = item => item.supersededBy ? 'Superseded' : item.archived ? 'Archived notice' : statusGroups.get(item.status) || item.status;
+export const groupOf = item => item.supersededBy ? 'Superseded' : archivedNotice(item) ? 'Archived notice' : statusGroups.get(item.status) || item.status;
 const categoryArt = {Employment:'jobs', Insurance:'recognition', Pensions:'salary', Tax:'expenses', Banking:'transfer'};
 export const newsArtKind = item => item.art || (item.id === 'healthrecognition2026nov' ? 'recognition' : categoryArt[item.category]) ||
   (groupOf(item) === 'Approved or scheduled' ? 'calendar' : 'paper');
@@ -189,11 +195,11 @@ function article(item, items) {
   const related = items.find(other => other.id === item.relatedStory && isCurrentNews(other));
   const newer = items.find(other => other.id === item.supersededBy);
   const history = items.filter(other => other.supersededBy === item.id);
-  const changeNote = item.archived ? '<aside class="news-edition"><strong>Archived notice</strong><p>This notice concerns a past event. Check current local information before travelling.</p></aside>' : newer ? '<aside class="news-edition"><strong>Superseded edition</strong><p>Updated on ' + date(item.supersededOn) +
+  const changeNote = archivedNotice(item) ? '<aside class="news-edition"><strong>Archived notice</strong><p>This dated notice has expired. Check current guidance before acting.</p></aside>' : newer ? '<aside class="news-edition"><strong>Superseded edition</strong><p>Updated on ' + date(item.supersededOn) +
     '. <a class="biglink" href="' + articleLink(newer) + '">Read the current article →</a></p></aside>' : '';
   const editions = history.length ? '<section><h2>Update history</h2><ul>' + history.map(old => '<li>' + date(old.supersededOn) +
     ' · Replaced the earlier report. <a class="biglink" href="' + articleLink(old) + '">' + escape(old.title) + '</a></li>').join('') + '</ul></section>' : '';
-  return (newer || item.archived ? '<a class="biglink news-back" href="#news/archive">← News archive</a>' : '<a class="biglink news-back" href="#news">← All updates</a>') + '<article class="news-story">' + changeNote + reviewNotice(item) +
+  return (newer || archivedNotice(item) ? '<a class="biglink news-back" href="#news/archive">← News archive</a>' : '<a class="biglink news-back" href="#news">← All updates</a>') + '<article class="news-story">' + changeNote + reviewNotice(item) +
     '<header class="news-masthead"><div>' + meta(item) + '<h1 class="h1">' + escape(item.title) + '</h1></div>' + illustratedPanel(newsArtKind(item)) + '</header>' +
     '<div class="news-prose"><p class="news-intro">' + escape(item.summary) + '</p>' +
     comparison(item) + (item.detail ? '<p>' + escape(item.detail) + '</p>' : '') + '<section><h2>Who this affects</h2><p>' + escape(item.who) +

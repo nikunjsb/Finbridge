@@ -30,11 +30,11 @@ function date(value) {
 }
 // Record the actual end of the editorial check, including a check that could not finish verification.
 const newsReview = {
-  "checkedAt": "2026-12-30T18:32:53.809Z",
+  "checkedAt": "2026-12-31T10:47:58.364Z",
   "outcome": "published",
-  "lastCompletedDate": "2026-12-30",
+  "lastCompletedDate": "2026-12-31",
   "previousAttempt": {
-    "checkedAt": "2026-12-27T08:26:58.481Z",
+    "checkedAt": "2026-12-30T18:32:53.809Z",
     "outcome": "published"
   }
 };
@@ -44,7 +44,7 @@ const reviewClock = new Intl.DateTimeFormat('en-GB', {
   hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
 });
 const reviewOutcomes = {
-  published: 'New verified developments were published.',
+  published: 'Verified news updates were published.',
   noChange: 'The source check found no material new developments.',
   incomplete: 'Some claims still need verification. Check the notices on affected articles.'
 };
@@ -54,11 +54,23 @@ function timestamp(value) {
   return '<time datetime="' + escape(value) + '">' + reviewClock.format(new Date(value)) + ' (Berlin time)</time>';
 }
 
+// Show revisions separately, without changing the original publication dates.
+export function latestRevisionDay(stories) {
+  const active = stories.filter(isCurrentNews);
+  const published = active.map(item => item.published).filter(Boolean).sort().at(-1);
+  const revised = active.map(item => item.updatedAt).filter(Boolean).sort().at(-1);
+  if (!revised || !published) return '';
+  const day = revised.length === 10 ? revised : berlinDay.format(new Date(revised));
+  return day > published ? day : '';
+}
+
 export function renderNewsReview(review = newsReview, stories = []) {
   if (!Object.hasOwn(reviewOutcomes, review.outcome)) throw new Error('Unknown news review outcome: ' + review.outcome);
+  const revisionDay = latestRevisionDay(stories);
   const latest = stories.map(item => item.publishedAt || item.published).filter(Boolean).sort().at(-1);
   return '<div class="news-review"><p><strong>Last reviewed</strong> ' + timestamp(review.checkedAt) +
     ' · ' + reviewOutcomes[review.outcome] + '</p>' +
+    (revisionDay ? '<p>Last article update ' + date(revisionDay) + '</p>' : '') +
     (latest ? '<p>Latest article published ' + timestamp(latest) + '</p>' : '') + '</div>';
 }
 

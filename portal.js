@@ -2,7 +2,7 @@ import { guideSubject } from './guide-subjects.js?v=51c102827e19';
 import { india, tabsForCountry } from './country-data.js?v=d99b1afd0346';
 import { countryIntro, countryLinks } from './country-guides.js?v=1bfab4e1a7df';
 import { newsArt } from './illustrations.js?v=bda5255e7126';
-import { isCurrentNews, newsArtKind } from './news-reader.js?v=400ba1ad63c8';
+import { isCurrentNews, latestRevisionDay, newsArtKind } from './news-reader.js?v=d0405daad3fc';
 // Editorial navigation over the existing guides and tools. No additional tracking or services.
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 
@@ -152,13 +152,19 @@ function guideCards(ids, articles, icons) {
 
 const neighbourhood = '<svg class="atlas-neighbourhood" viewBox="0 0 360 190" fill="none" aria-hidden="true" focusable="false"><circle class="atlas-morning-sun" cx="276" cy="48" r="29" fill="#d6bfa2"/><path d="M22 166h318" stroke="#426457" stroke-width="2"/><path d="M48 166V81l46-35 46 35v85" fill="#f8f4eb" stroke="#426457" stroke-width="2"/><path d="M39 85l55-42 55 42M70 104h17v22H70zm32 0h17v22h-17zM86 166v-27h21v27" stroke="#426457" stroke-width="2"/><path d="M152 166V65h76v101" fill="#acc1ae" stroke="#426457" stroke-width="2"/><path d="M168 82h14v18h-14zm29 0h14v18h-14zm-29 34h14v18h-14zm29 0h14v18h-14zM181 166v-20h18v20" stroke="#426457" stroke-width="2"/><path d="M255 166V97l36-26 35 26v69" fill="#e3d7be" stroke="#426457" stroke-width="2"/><path d="m248 101 43-32 43 32M269 118h15v20h-15zm27 0h15v20h-15zM283 166v-15h17v15" stroke="#426457" stroke-width="2"/><path d="M30 166v-34m-12-4c0-18 25-18 25 0 0 17-25 17-25 0Z" fill="#8fa58d" stroke="#426457" stroke-width="2"/><path d="M74 27h29M192 31h20" stroke="#f8f4eb" stroke-width="5" stroke-linecap="round"/></svg>';
 
+function dateLabel(day) {
+  return new Intl.DateTimeFormat('en-GB', {dateStyle:'long', timeZone:'UTC'}).format(new Date(day + 'T00:00:00Z'));
+}
+
 export function latestNewsPublication(news) {
   const latest = news.filter(item => isCurrentNews(item) && /^\d{4}-\d{2}-\d{2}$/.test(item.published || '')).map(item => item.published).sort().at(-1);
-  return latest ? new Intl.DateTimeFormat('en-GB', {dateStyle:'long', timeZone:'UTC'}).format(new Date(latest + 'T00:00:00Z')) : '';
+  return latest ? dateLabel(latest) : '';
 }
 
 export function portalHome({ articles, news, icons }) {
   const latestPublished = latestNewsPublication(news);
+  const revisionDay = latestRevisionDay(news);
+  const latestLabel = revisionDay ? 'Last updated ' + dateLabel(revisionDay) : latestPublished ? 'Latest article published ' + latestPublished : '';
   const updates = news.filter(item => isCurrentNews(item)).slice(0, 3);
   const stages = [
     ['topic/moving', '01', 'Planning the move', 'Permits, documents and your first practical decisions.'],
@@ -168,7 +174,7 @@ export function portalHome({ articles, news, icons }) {
   ];
   return '<div class="atlas-portal"><nav class="atlas-topic-nav" aria-label="Browse topics">' + portalTopics.map(topic => '<a href="' + topicHref(topic) + '">' + esc(topic.short) + '</a>').join('') + '</nav>' +
     '<div class="atlas-home-intro"><div class="eyebrow">ATLASEVERYDAY / GERMANY · DEUTSCHLAND</div><h1>Your everyday guide to Germany.</h1><p>Practical help with moving, living and managing money in Germany and across borders.</p><form id="fbOverviewQuestionForm" class="fb-question-search atlas-home-search" role="search"><label class="sr" for="fbOverviewQuestion">Ask AtlasEveryday</label><input id="fbOverviewQuestion" name="question" maxlength="200" required placeholder="What would you like help with? Try salary, PR or moving…" autocomplete="off"><button class="button" type="submit" aria-label="Find matching guidance">' + icons('search') + '</button></form><div id="fbOverviewQuestionResult" class="atlas-search-result" role="status"></div><small>Search guides and tools on your device. Contextual AI is available inside selected guides.</small></div>' +
-    '<div class="atlas-front-grid"><a class="atlas-feature" href="#journey/newcomer"><div class="atlas-feature-art">' + neighbourhood + '</div><div class="atlas-feature-copy"><span class="eyebrow">THE STARTER GUIDE</span><h2>A new country.<br>A clearer next step.</h2><p>Housing, registration, banking and the everyday essentials. Put your first months in Germany into a practical plan.</p><span class="atlas-text-link">Start your arrival checklist ' + arrow + '</span></div></a><section class="atlas-news-panel" aria-labelledby="atlasLatestHeading"><div class="atlas-news-heading"><div class="atlas-news-title">' + newsArt(updates.length ? newsArtKind(updates[0]) : 'paper') + '<h2 id="atlasLatestHeading">Latest updates</h2></div><a href="news/" class="biglink">All news →</a></div><p class="atlas-news-review">' + (latestPublished ? 'Latest article published ' + esc(latestPublished) + ' · ' : '') + 'Read in English</p>' + updates.map(item => '<article class="atlas-news-item"><div class="atlas-news-meta">' + esc(item.category) + ' <span>· ' + esc(item.status) + '</span></div><h3><a href="news/' + esc(item.id) + '/">' + esc(item.title) + '</a></h3><p>' + esc(item.effective) + '</p></article>').join('') + '<small class="atlas-editorial-note">Each article links to its original sources.</small></section></div>' +
+    '<div class="atlas-front-grid"><a class="atlas-feature" href="#journey/newcomer"><div class="atlas-feature-art">' + neighbourhood + '</div><div class="atlas-feature-copy"><span class="eyebrow">THE STARTER GUIDE</span><h2>A new country.<br>A clearer next step.</h2><p>Housing, registration, banking and the everyday essentials. Put your first months in Germany into a practical plan.</p><span class="atlas-text-link">Start your arrival checklist ' + arrow + '</span></div></a><section class="atlas-news-panel" aria-labelledby="atlasLatestHeading"><div class="atlas-news-heading"><div class="atlas-news-title">' + newsArt(updates.length ? newsArtKind(updates[0]) : 'paper') + '<h2 id="atlasLatestHeading">Latest updates</h2></div><a href="news/" class="biglink">All news →</a></div><p class="atlas-news-review">' + (latestLabel ? esc(latestLabel) + ' · ' : '') + 'Read in English</p>' + updates.map(item => '<article class="atlas-news-item"><div class="atlas-news-meta">' + esc(item.category) + ' <span>· ' + esc(item.status) + '</span></div><h3><a href="news/' + esc(item.id) + '/">' + esc(item.title) + '</a></h3><p>' + esc(item.effective) + '</p></article>').join('') + '<small class="atlas-editorial-note">Each article links to its original sources.</small></section></div>' +
     '<section aria-label="Recommended guides">' + heading('Featured guides', '#discover', 'All guides →') + '<p class="atlas-section-caption">Start with finding a home, looking for work or reading your first payslip.</p>' + guideCards(['housing', 'opportunity-card', 'salary'], articles, icons) + '</section>' +
     '<section aria-labelledby="atlasJourneyHeading"><div class="atlas-section-heading"><div><span class="eyebrow">START WHERE YOU ARE</span><h2 id="atlasJourneyHeading">Your life in Germany, step by step.</h2></div><a href="#journeys" class="biglink">All checklists →</a></div><div class="atlas-stage-grid">' + stages.map(([route, number, name, description]) => '<a class="atlas-stage-card" href="#' + route + '"><span class="atlas-stage-number">' + number + '</span><h3>' + esc(name) + '</h3><p>' + esc(description) + '</p>' + arrow + '</a>').join('') + '</div></section>' +
     '<section aria-label="Explore by topic">' + heading('Find your topic', '#discover', 'Search all guides →') + portalTopicCards(icons) + '</section>' +

@@ -13,3 +13,15 @@ test('homepage has no separate hardcoded review date',()=>{
   assert.ok(!app.includes('expatNewsReviewed'));
   assert.ok(portal.includes('Latest article published'));
 });
+
+test('newer revisions use Berlin dates and preserve first publication',async()=>{
+  const {latestRevisionDay,renderNewsReview}=await import('../news-reader.js');
+  const stories=[{published:'2026-12-30',updatedAt:'2026-12-30T23:15:00Z'},
+    {published:'2026-12-01',updatedAt:'2027-01-02T10:00:00Z',archived:true}];
+  assert.equal(latestRevisionDay(stories),'2026-12-31');
+  assert.equal(latestNewsPublication(stories),'30 December 2026');
+  const html=renderNewsReview(undefined,stories);
+  assert.match(html,/Last article update .*31 December 2026/);
+  assert.match(html,/Latest article published .*30 December 2026/);
+  assert.equal(latestRevisionDay([...stories,{published:'2027-01-01'}]),'');
+});

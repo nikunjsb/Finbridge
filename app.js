@@ -9,7 +9,7 @@ import { countries, countrySections, tabsForCountry } from './country-data.js?v=
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
 import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=1bfab4e1a7df';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
-import { setupSidebar, contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=7001dc11e3be';
+import { setupSidebar, contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=84c69fc2cf87';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=205edaf732fb';
 import { mountCampusFinder } from './student-city-apps.js?v=cfecb1f624d2';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=7d740ca4c2ac';
@@ -17,7 +17,7 @@ import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=ef0e91816472';
 import { yearLink, filingReminder, mountYearGuide, yearGuide, blueCardThresholds } from './year-change.js?v=c6a792161e44';
 import { registrationChecklist } from './topic-pages.js?v=2992e5b67590';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './news-reader.js?v=400ba1ad63c8';
+import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './news-reader.js?v=d0405daad3fc';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=bdaf19d5d21e';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=43cc30afd9cf';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
@@ -30,7 +30,7 @@ import { spendingLabel } from './expense-workspace-core.js?v=60c32369964c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=c3c4f03a1211';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=bcc2f5ba4e59';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=849e8b966776';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=b13392136a8e';
 import { calculateExpenseCore } from './expense-rules.js?v=5c52adf4659d';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=c72c1257fa80';
@@ -44,7 +44,7 @@ import { mountAtlas } from './ask-atlas.js?v=9469c0fa4e30';
 import { finbridgeInsightsEndpoint } from './insights-config.js?v=24f7c5d71d75';
 
 import { installNavigation } from './page-navigation.js?v=b5de76be76cc';
-import { makeCatalogue } from './page-catalogue.js?v=7c4d7fbf4cb6';
+import { makeCatalogue } from './page-catalogue.js?v=ab68788fdf88';
 const browser=typeof document!=='undefined';
 const $=(s)=>document.querySelector(s);
 const money=(v)=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(v)||0);
@@ -235,6 +235,51 @@ return title('DISCOVER OPPORTUNITIES','Did you know?','Practical tax, investment
 
 
 const expatNews=[
+  {
+    "id": "electricitytax2027vote",
+    "category": "Tax",
+    "topic": "Housing & utilities",
+    "status": "Bundestag and Bundesrat approved",
+    "effective": "1 January to 31 December 2027",
+    "title": "Why read your electricity meter on 31 December?",
+    "summary": "Germany’s household electricity tax falls on 1 January 2027. A dated meter reading helps your supplier split your usage between the two tax rates instead of estimating it.",
+    "detail": "If you manage your own electricity contract, photograph the meter number (Zählernummer) and the reading (Zählerstand) in kWh on 31 December 2026. Keep the photo. If you miss that date, check your operator’s instructions. For example, enercity Netz accepts readings a few days either side of New Year and calculates the year-end figure. Use the actual date you read the meter.",
+    "who": "Households with an electricity contract in Germany.",
+    "action": "Submit the reading through your supplier’s or network operator’s official portal and save the confirmation. On your next bill, check the split at 1 January. The 2027 tax falls from 2.05 to 0.1 cents per kWh, a difference of €48.75 before VAT at 2,500 kWh. Compare the full price per kWh (Arbeitspreis) and fixed charge (Grundpreis) too. Your total bill can still rise.",
+    "url": "https://www.bundesregierung.de/breg-de/bundesregierung/bundeskanzleramt/stromsteuer-spritpreisdeckel-2461514",
+    "sourceName": "Federal Government",
+    "sourcePublished": "2026-12-18",
+    "route": "#guide/housing",
+    "report": "https://www.newsworm.de/news/electricity-tax-cut-german-households-still-face-higher-bills",
+    "reportLabel": "Newsworm · Earlier background on total household bills",
+    "reportLanguage": "en",
+    "sourceLanguage": "de",
+    "published": "2026-11-28",
+    "verified": "2026-12-31",
+    "updatedAt": "2026-12-31T10:47:58.364Z",
+    "moreSources": [
+      {
+        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw48-de-haushaltsgesetz-2027-zweite-lesung-1232354",
+        "label": "Bundestag · 2027 budget and accompanying bill",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.waermepumpe.de/presse/pressemitteilungen/details/stromsteuersenkung-2027-zaehlerstand-zum-jahreswechsel-uebermitteln/",
+        "lang": "de",
+        "label": "German Heat Pump Association · Year-end reading advice"
+      },
+      {
+        "url": "https://helpcenter.enercity-netz.de/hc/de/articles/41334107804061-Stromsteuersenkung-2027-Z%C3%A4hlerstand-einfach-online-melden",
+        "lang": "de",
+        "label": "enercity Netz · How and when to submit a reading"
+      },
+      {
+        "url": "https://www.verbraucherzentrale.de/wissen/energie/probleme-mit-vertraegen-und-rechnungen/stimmen-rechnung-und-abschlaege-fuer-strom-oder-gas-23268",
+        "lang": "de",
+        "label": "Verbraucherzentrale · Checking meter readings and bills"
+      }
+    ]
+  },
   {
     "id": "voluntary-2022-tax-return-deadline",
     "category": "Tax",
@@ -1513,36 +1558,6 @@ const expatNews=[
       {
         "url": "https://www.adac.de/verkehr/tanken-kraftstoff-antrieb/benzin-und-diesel/spritpreisdeckel/",
         "label": "ADAC · proposed start dates and fuels covered",
-        "lang": "de"
-      }
-    ]
-  },
-  {
-    "id": "electricitytax2027vote",
-    "category": "Tax",
-    "topic": "Housing & utilities",
-    "status": "Bundestag and Bundesrat approved",
-    "effective": "1 January to 31 December 2027",
-    "title": "Germany approves a one-year cut in household electricity tax",
-    "summary": "The electricity tax for households falls from 2.05 to 0.1 cents per kilowatt-hour for 2027.",
-    "detail": "At 2,500 kWh a year, the difference is €48.75 before VAT. Your total bill also depends on the supplier price, network charges and fixed fees.",
-    "who": "Households with an electricity contract in Germany.",
-    "action": "Compare the Arbeitspreis per kWh and the fixed Grundpreis in your new tariff. Check whether quoted prices already include the reduction.",
-    "url": "https://www.bundesregierung.de/breg-de/bundesregierung/bundeskanzleramt/stromsteuer-spritpreisdeckel-2461514",
-    "sourceName": "Federal Government",
-    "sourcePublished": "2026-12-18",
-    "route": "#guide/housing",
-    "report": "https://www.newsworm.de/news/electricity-tax-cut-german-households-still-face-higher-bills",
-    "reportLabel": "Newsworm · Earlier background on total household bills",
-    "reportLanguage": "en",
-    "sourceLanguage": "de",
-    "published": "2026-11-28",
-    "verified": "2026-12-18",
-    "updatedAt": "2026-12-18T21:33:55.216Z",
-    "moreSources": [
-      {
-        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw48-de-haushaltsgesetz-2027-zweite-lesung-1232354",
-        "label": "Bundestag · 2027 budget and accompanying bill",
         "lang": "de"
       }
     ]

@@ -55,7 +55,7 @@ export function salaryControls(p,options,num) {
   <label class="field">Pay period<select name="basis">${options([['month','Monthly'],['annual','Annual']],p.basis||'month')}</select></label>
   <label class="field">Calculation year<select name="year">${options([
     [2025,'2025'],[2026,'2026'],[2027,'2027 · provisional'],['compare','Compare 2026 and 2027']
-  ],p.year||2026)}</select></label>`;
+  ],p.year||2027)}</select></label>`;
 }
 export function employmentControls(p,options) {
   return `

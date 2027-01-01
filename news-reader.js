@@ -30,11 +30,11 @@ function date(value) {
 }
 // Record the actual end of the editorial check, including a check that could not finish verification.
 const newsReview = {
-  "checkedAt": "2026-12-31T10:47:58.364Z",
+  "checkedAt": "2027-01-01T21:41:09.867Z",
   "outcome": "published",
-  "lastCompletedDate": "2026-12-31",
+  "lastCompletedDate": "2027-01-01",
   "previousAttempt": {
-    "checkedAt": "2026-12-30T18:32:53.809Z",
+    "checkedAt": "2026-12-31T10:47:58.364Z",
     "outcome": "published"
   }
 };
@@ -96,8 +96,8 @@ const statusGroups = new Map();
 for (const [group, statuses] of Object.entries({
   'Approved or scheduled': ['Local restrictions','National training reform','Approved','Approved with amendments','Bundestag and Bundesrat approved','Scheduled','Official schedule','Upgrade deadline','Law published','Law in force — implementation scheduled','Regional agreements reached','Commitments accepted — compliance monitored'],
   'Pending or proposed': ['Under discussion','Reported','Political agreement announced','In mediation','Bundestag approved — not yet in effect','Bundestag approved — further steps pending','Recommendations under review','Provisional agreement','Direction issued · implementation pending','Political agreement — formal adoption pending','Cabinet-approved draft','Cabinet decision','Proposed reform','Proposed pilot','Transition announced; reform pending'],
-  'Planned or announced': ['Regulator statement','Announced','Direction issued','Launch planned','Operator plan announced','RBI announcement'],
-  'In force or available': ['Available now','In force','In effect','In force in stages','In force — government clarification'],
+  'Planned or announced': ['Launch scheduled','Regulator statement','Announced','Direction issued','Launch planned','Operator plan announced','RBI announcement'],
+  'In force or available': ['Discount ended · caps follow','Available now','In force','In effect','In force in stages','In force — government clarification'],
   'Guidance and reminders': ['Official guidance','Current travel reminder','Travel forecast'],
   'Statistics and results': ['Market analysis','Survey','Labour market assessment','Official statistics','State parliament elected']
 })) for (const status of statuses) statusGroups.set(status,group);
@@ -207,7 +207,7 @@ function article(item, items) {
   const related = items.find(other => other.id === item.relatedStory && isCurrentNews(other));
   const newer = items.find(other => other.id === item.supersededBy);
   const history = items.filter(other => other.supersededBy === item.id);
-  const changeNote = archivedNotice(item) ? '<aside class="news-edition"><strong>Archived notice</strong><p>This dated notice has expired. Check current guidance before acting.</p></aside>' : newer ? '<aside class="news-edition"><strong>Superseded edition</strong><p>Updated on ' + date(item.supersededOn) +
+  const changeNote = archivedNotice(item) ? '<aside class="news-edition"><strong>Archived notice</strong><p>This item is retained for historical reference. Check current guidance before acting.</p></aside>' : newer ? '<aside class="news-edition"><strong>Superseded edition</strong><p>Updated on ' + date(item.supersededOn) +
     '. <a class="biglink" href="' + articleLink(newer) + '">Read the current article →</a></p></aside>' : '';
   const editions = history.length ? '<section><h2>Update history</h2><ul>' + history.map(old => '<li>' + date(old.supersededOn) +
     ' · Replaced the earlier report. <a class="biglink" href="' + articleLink(old) + '">' + escape(old.title) + '</a></li>').join('') + '</ul></section>' : '';

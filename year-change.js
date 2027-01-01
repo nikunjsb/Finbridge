@@ -54,9 +54,9 @@ export const yearGuide = `<article>
 <h2>Immigration and study</h2>
 <h3>EU Blue Card gross annual salary thresholds</h3>
 <p>Section 18g sets the standard threshold at 50% of the general pension contribution ceiling and the lower threshold at 45.3%. Applying those percentages gives the following amounts.</p>
-<ul>${blueCard(2026)}${blueCard(2027)}</ul>
+<ul>${blueCard(2027)}${blueCard(2026)}</ul>
 <p>An offer of €52,000 clears the 2026 standard threshold but falls €1,100 short of the 2027 standard threshold. The lower threshold can apply to eligible shortage occupations, graduates who earned their degree within the last three years and qualifying IT specialists. It requires Federal Employment Agency approval. Check qualifications, the job match and the minimum six-month employment period with the immigration authority.</p>
-<a href="https://service.berlin.de/dienstleistung/324659/">Berlin immigration authority</a> · <a href="news/bluecard2026/">2026 Blue Card guidance</a>
+<a href="https://service.berlin.de/dienstleistung/324659/">Berlin immigration authority</a> · <a href="news/bluecard2026/">Blue Card salary update</a>
 <p>Students and Opportunity Card applicants should check the funding requirement for their own visa and application year before transferring blocked-account funds. The two routes have different requirements.</p>
 <a href="https://www.gesetze-im-internet.de/aufenthg_2004/__18g.html">Residence Act §18g</a> · <a href="guides/opportunity-card/">Opportunity Card checklist</a> · <a href="https://www.make-it-in-germany.com/en/visa-residence/types/studying">Student visa</a>
 <h2>Travel and tax preparation</h2>
@@ -65,7 +65,7 @@ export const yearGuide = `<article>
 <p>Under current law, the commuting allowance is €0.38 from the first full kilometre for qualifying trips to your first workplace. Count the one-way distance once per qualifying day. For 100 office days and 20 km, that gives a €760 deduction. The tax saving depends on your circumstances. An annual €4,500 limit generally applies, with exceptions including use of your own car.</p>
 <a href="https://www.gesetze-im-internet.de/estg/__9.html">Income Tax Act §9</a> · <a href="news/commute2026/">2026 commuting allowance</a>
 <h3>Keep tax years separate</h3>
-<p>31 December 2026 is the usual receipt deadline for a <a href="https://service.berlin.de/dienstleistung/325685/">voluntary 2022 return</a>. Other deadlines apply if you had to file.</p>
+<p>31 December 2026 was the usual receipt deadline for a <a href="https://service.berlin.de/dienstleistung/325685/">voluntary 2022 return</a>. Other deadlines apply if you had to file.</p>
 <p>For your 2026 return, collect your annual wage tax statement, commuting and home-office days, work receipts and donation certificates. Keep 2026 expenses separate from 2027. The <a href="elster-help/">ELSTER walkthrough</a> covers 2023–2025.</p>
 </article>`;
 

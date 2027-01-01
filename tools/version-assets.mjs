@@ -4,7 +4,7 @@ import { buildAtlasIndex } from './atlas-index.mjs';
 import { calculationInputs, pageDigest, sitemapFiles } from './sitemap.mjs';
 import { withNewsSchema } from './news-schema.mjs';
 import { isCurrentNews, reviewNotice, renderNewsReview } from '../news-reader.js';
-import { filingReminder } from '../year-change.js';
+
 import { catalogue, pageContent } from '../app.js';
 import { staticLinks } from '../page-navigation.js';
 import { applySecurityPolicy, CSP_META, contentSecurityPolicy, reviewPolicy } from './security-policy.mjs';
@@ -78,7 +78,7 @@ for(const page of catalogue.pages){
   };
   if (route in introductions) {
     content += '<p>' + escape(introductions[route]) + '</p>';
-    if (['taxguide','taxplan/prepare'].includes(route)) content += filingReminder;
+
     content += '<p><a href="guides/germany-2027/">Germany 2027 changes</a></p>';
   }
   if(route==='news') {

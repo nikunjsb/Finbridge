@@ -1,6 +1,6 @@
 import { retirementDepot, retirementLink } from './retirement-depot.js?v=7d20c7b0c963';
 import { localServices, mountServices, departure } from './journey-tools.js?v=1cec2e88adae';
-import { renderGuideFaqs } from './guide-faqs.js?v=4080648867f0';
+import { renderGuideFaqs } from './guide-faqs.js?v=8f282ed48331';
 import { guideSubject } from './guide-subjects.js?v=51c102827e19';
 import { mountTransport } from './transport-map.js?v=02c82aca3792';
 import { examGuide, mountExamGuide, professionalExams } from './german-exams.js?v=8181f63140bd';
@@ -9,28 +9,28 @@ import { countries, countrySections, tabsForCountry } from './country-data.js?v=
 import { countryPage, countryPages, countryHref, india } from './country-data.js?v=d99b1afd0346';
 import { countrySearchMatches, mountCountryTools, quoteForm, renderCountryPage } from './country-guides.js?v=1bfab4e1a7df';
 import { comparisonHTML, mountComparison } from './investment-comparison.js?v=1bde7c75ac41';
-import { setupSidebar, contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=84c69fc2cf87';
+import { setupSidebar, contentRoute, readTopicRoute, renderTopicNavigation, topicHref, watchTopicLinks } from './topic-navigation.js?v=eebc3be25b62';
 import { mountPageFeedback, clearPageFeedback, PAGE_FEEDBACK_KEY } from './page-feedback.js?v=205edaf732fb';
 import { mountCampusFinder } from './student-city-apps.js?v=cfecb1f624d2';
 import { opportunityGuide, opportunityGuideHTML } from './opportunity-card.js?v=7d740ca4c2ac';
 import { appsGuide, appsGuideHTML } from './everyday-apps.js?v=ef0e91816472';
-import { yearLink, filingReminder, mountYearGuide, yearGuide, blueCardThresholds } from './year-change.js?v=c6a792161e44';
-import { registrationChecklist } from './topic-pages.js?v=2992e5b67590';
+import { yearLink, filingReminder, mountYearGuide, yearGuide, blueCardThresholds } from './year-change.js?v=790abee71100';
+import { registrationChecklist } from './topic-pages.js?v=36c8200a2cfd';
 import { guideFlow, mountIllustrations } from './illustrations.js?v=bda5255e7126';
-import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './news-reader.js?v=d0405daad3fc';
+import { renderNews, mountNewsFilters, relatedNews, editorialPolicy } from './news-reader.js?v=3eb92a5b17ab';
 import { courseCities, courseFinder, mountCourseFinder } from './german-courses.js?v=bdaf19d5d21e';
 import { taxAdviserHelp, translatorHelp, rentingSteps } from './practical-guides.js?v=43cc30afd9cf';
 import { START_PAGE_KEY, readStartPage, writeStartPage, startPageHash } from './start-page.js?v=1fd85d52cdca';
 import { propertyPage, mountPropertyPlanner } from './property-planner.js?v=e5a28fbeaa09';
 import { questionHistoryHTML, parseGeneralBackup, MAX_BACKUP_BYTES } from './backup-safety.js?v=99c5fe98af0d';
 import { relocationPage, mountRelocation } from './relocation-workbench.js?v=379b131c9a67';
-import { healthInsuranceGuide } from './health-insurance-guide.js?v=8ebec38df71a';
+import { healthInsuranceGuide } from './health-insurance-guide.js?v=a8d56622f23a';
 import { prepareExpenseWorkspace,workspaceOverview,expenseEditorExtras,workspaceComparison,workspaceRecords,workspacePlanning,workspaceExports,commitExpense,mountExpenseWorkspace } from './expense-workspace.js?v=f950178a60da';
 import { spendingLabel } from './expense-workspace-core.js?v=60c32369964c';
 import { clearEvidence } from './tax-evidence.js?v=7d5a4951cf0a';
 import { applyPageAccents } from './page-accents.js?v=9c3c67f9012e';
 import { investmentPage, mountInvestmentPlanner } from './investment-planner.js?v=c3c4f03a1211';
-import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=849e8b966776';
+import { portalHome, portalTopics, portalTopicCards, portalTopicPage } from './portal.js?v=f1b3a37ffd8a';
 import { taxPlanningPage, mountTaxPlanning, residenceScreenHTML } from './tax-planning.js?v=b13392136a8e';
 import { calculateExpenseCore } from './expense-rules.js?v=5c52adf4659d';
 import { tariff2026 as taxClassESt2026 } from './tax-rules.js?v=c72c1257fa80';
@@ -44,7 +44,7 @@ import { mountAtlas } from './ask-atlas.js?v=9469c0fa4e30';
 import { finbridgeInsightsEndpoint } from './insights-config.js?v=24f7c5d71d75';
 
 import { installNavigation } from './page-navigation.js?v=b5de76be76cc';
-import { makeCatalogue } from './page-catalogue.js?v=ab68788fdf88';
+import { makeCatalogue } from './page-catalogue.js?v=67d60dd881cc';
 const browser=typeof document!=='undefined';
 const $=(s)=>document.querySelector(s);
 const money=(v)=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(v)||0);
@@ -236,90 +236,18 @@ return title('DISCOVER OPPORTUNITIES','Did you know?','Practical tax, investment
 
 const expatNews=[
   {
-    "id": "electricitytax2027vote",
-    "category": "Tax",
-    "topic": "Housing & utilities",
-    "status": "Bundestag and Bundesrat approved",
-    "effective": "1 January to 31 December 2027",
-    "title": "Why read your electricity meter on 31 December?",
-    "summary": "Germany’s household electricity tax falls on 1 January 2027. A dated meter reading helps your supplier split your usage between the two tax rates instead of estimating it.",
-    "detail": "If you manage your own electricity contract, photograph the meter number (Zählernummer) and the reading (Zählerstand) in kWh on 31 December 2026. Keep the photo. If you miss that date, check your operator’s instructions. For example, enercity Netz accepts readings a few days either side of New Year and calculates the year-end figure. Use the actual date you read the meter.",
-    "who": "Households with an electricity contract in Germany.",
-    "action": "Submit the reading through your supplier’s or network operator’s official portal and save the confirmation. On your next bill, check the split at 1 January. The 2027 tax falls from 2.05 to 0.1 cents per kWh, a difference of €48.75 before VAT at 2,500 kWh. Compare the full price per kWh (Arbeitspreis) and fixed charge (Grundpreis) too. Your total bill can still rise.",
-    "url": "https://www.bundesregierung.de/breg-de/bundesregierung/bundeskanzleramt/stromsteuer-spritpreisdeckel-2461514",
-    "sourceName": "Federal Government",
-    "sourcePublished": "2026-12-18",
-    "route": "#guide/housing",
-    "report": "https://www.newsworm.de/news/electricity-tax-cut-german-households-still-face-higher-bills",
-    "reportLabel": "Newsworm · Earlier background on total household bills",
-    "reportLanguage": "en",
-    "sourceLanguage": "de",
-    "published": "2026-11-28",
-    "verified": "2026-12-31",
-    "updatedAt": "2026-12-31T10:47:58.364Z",
-    "moreSources": [
-      {
-        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw48-de-haushaltsgesetz-2027-zweite-lesung-1232354",
-        "label": "Bundestag · 2027 budget and accompanying bill",
-        "lang": "de"
-      },
-      {
-        "url": "https://www.waermepumpe.de/presse/pressemitteilungen/details/stromsteuersenkung-2027-zaehlerstand-zum-jahreswechsel-uebermitteln/",
-        "lang": "de",
-        "label": "German Heat Pump Association · Year-end reading advice"
-      },
-      {
-        "url": "https://helpcenter.enercity-netz.de/hc/de/articles/41334107804061-Stromsteuersenkung-2027-Z%C3%A4hlerstand-einfach-online-melden",
-        "lang": "de",
-        "label": "enercity Netz · How and when to submit a reading"
-      },
-      {
-        "url": "https://www.verbraucherzentrale.de/wissen/energie/probleme-mit-vertraegen-und-rechnungen/stimmen-rechnung-und-abschlaege-fuer-strom-oder-gas-23268",
-        "lang": "de",
-        "label": "Verbraucherzentrale · Checking meter readings and bills"
-      }
-    ]
-  },
-  {
-    "id": "voluntary-2022-tax-return-deadline",
-    "category": "Tax",
-    "title": "31 December 2026 deadline for voluntary 2022 tax returns",
-    "summary": "If you qualify for voluntary filing, the Finanzamt must receive your German income tax return for 2022 by 31 December 2026.",
-    "detail": "The four-year period runs from the end of the tax year. A saved draft or a letter still in the post does not establish timely receipt. Mandatory returns follow different deadlines.",
-    "who": "Employees considering a voluntary return for 2022, including people who worked only part of that year.",
-    "action": "Check your filing obligation first. For a voluntary return, select 2022 directly in Mein ELSTER, submit before the deadline and keep the transmission receipt. The AtlasEveryday walkthrough starts with 2023.",
-    "status": "In effect",
-    "effective": "31 December 2026",
-    "url": "https://service.berlin.de/dienstleistung/325685/",
-    "sourceName": "Berlin tax administration · voluntary filing",
-    "sourceLanguage": "de",
-    "route": "#taxplan/prepare",
-    "published": "2026-12-15",
-    "publishedAt": "2026-12-15T08:07:29.906Z",
-    "verified": "2026-12-30",
-    "expiresAfter": "2026-12-31",
-    "moreSources": [
-      {
-        "url": "https://finanzamt.hessen.de/steuern/fristen-und-termine/einkommensteuererklaerung",
-        "label": "Hessen tax administration · voluntary filing deadlines",
-        "lang": "de"
-      }
-    ],
-    "updatedAt": "2026-12-30T18:32:53.809Z"
-  },
-  {
     "id": "january-2027-health-fund-rate-changes",
     "category": "Insurance",
-    "status": "Scheduled",
+    "status": "In effect",
     "effective": "1 January 2027",
-    "title": "January health insurance rates: 15 funds cut contributions and nine raise them",
-    "summary": "Stiftung Warentest reports that 15 statutory health funds will cut their rates in January, nine will raise them and 43 will keep them unchanged. These figures describe the funds in its comparison.",
-    "detail": "BAHN-BKK cuts its Zusatzbeitrag from 3.65% to 3.10%, BIG direkt gesund from 3.69% to 3.39% and Pronova BKK from 3.70% to 3.60%. KKH and IKK Südwest have announced unchanged rates. At €4,000 in monthly pay subject to contributions, the BAHN-BKK cut saves an employee €11 a month before tax effects, assuming an equal split with the employer.",
+    "title": "Check your January payslip against the 2027 health insurance rates",
+    "summary": "The 1 January GKV directory lists 89 funds with an additional contribution rate. BKK firmus now charges 2.48%, up from 2.18%. KNAPPSCHAFT falls from 4.30% to 3.50%.",
+    "detail": "For an employee on €4,000 a month fully subject to statutory contributions, the BKK firmus change adds €6 to the monthly employee share. The KNAPPSCHAFT change reduces it by €16. Both examples assume an equal employer split, before tax effects. Care insurance is separate.",
     "who": "Employees and households comparing statutory health insurers before their January payslip.",
-    "action": "Check the notice from your own fund. Compare availability in your region, benefits and service before choosing. The Atlas directory marks rates still awaiting verification as pending.",
-    "url": "https://www.test.de/Gesetzliche-Krankenkassen-2027-Das-koennen-Sie-tun-wenn-es-teurer-wird-5898858-0/",
-    "sourceName": "Stiftung Warentest · January contribution comparison",
-    "sourcePublished": "2026-12-30",
+    "action": "Find your Krankenkasse in the comparison tool. Compare the Zusatzbeitrag with your January payslip or insurer notice. If your insurer merged, search for its old name to compare both years.",
+    "url": "https://www.gkv-spitzenverband.de/krankenkassenliste.pdf",
+    "sourceName": "GKV-Spitzenverband · Statutory health insurance directory",
+    "sourcePublished": "2027-01-01",
     "route": "#healthcompare",
     "moreSources": [
       {
@@ -351,28 +279,210 @@ const expatNews=[
     "sourceLanguage": "de",
     "published": "2026-12-30",
     "publishedAt": "2026-12-30T18:32:53.809Z",
-    "verified": "2026-12-30"
+    "verified": "2027-01-01",
+    "updatedAt": "2027-01-01T21:41:09.867Z"
   },
   {
-    "id": "berlin-new-year-night-transport-2026",
+    "id": "fuel-price-ceilings",
     "category": "Transport",
-    "status": "Official schedule",
-    "effective": "Night of 31 December 2026 to 1 January 2027",
-    "expiresAfter": "2027-01-01",
-    "title": "Berlin adds New Year’s Eve services on more than 30 BVG routes",
-    "summary": "U-Bahn and Metro lines will run through the night. BVG plans more frequent trains on central sections of the U1, U2, U5 and U8 until 3 am on New Year’s Day.",
-    "detail": "Extra trams are scheduled on busy stretches of the M2 and M4 until 3:30 am and the M6 until 4 am. Several bus routes will use larger vehicles or run more often.",
-    "who": "People travelling around Berlin on New Year’s Eve or returning home early on 1 January.",
-    "action": "Check the exact stop, direction and departure time in the BVG journey planner before leaving. Set the date to 1 January for journeys after midnight.",
-    "url": "https://www.bvg.de/de/unternehmen/medienportal/pressemitteilungen/20261228-pm-silvester",
-    "sourceName": "BVG · New Year service announcement",
-    "sourcePublished": "2026-12-28",
-    "route": "#guide/everyday-apps",
-    "relatedStory": "berlin-new-year-fireworks-zones-2026",
+    "status": "Discount ended · caps follow",
+    "effective": "1 January 2027 · first price caps on 6 January",
+    "title": "Petrol and diesel prices jump as Germany’s fuel discount ends",
+    "summary": "ADAC recorded a rise of nearly 17 cents per litre on New Year’s morning compared with the previous evening. At 08:15 the national averages were €2.053 for Super E10 and €2.256 for diesel.",
+    "detail": "Those figures are a snapshot. Prices moved again during the day. The temporary fuel tax discount and the restriction on price increases outside noon ended at the turn of the year. The first national price ceilings apply on 6 January.",
+    "who": "Drivers comparing petrol and diesel prices in Germany.",
+    "action": "Compare nearby stations before filling up. A difference of 17 cents per litre amounts to €8.50 on 50 litres.",
+    "url": "https://www.bundesregierung.de/breg-de/bundesregierung/bundeskanzleramt/stromsteuer-spritpreisdeckel-2461514",
+    "sourceName": "Federal Government",
     "sourceLanguage": "de",
-    "published": "2026-12-30",
-    "publishedAt": "2026-12-30T18:32:53.809Z",
-    "verified": "2026-12-30"
+    "sourcePublished": "2026-12-18",
+    "route": "#everyday",
+    "published": "2026-12-04",
+    "publishedAt": "2026-12-04T18:02:43Z",
+    "verified": "2027-01-01",
+    "updatedAt": "2027-01-01T21:41:09.867Z",
+    "moreSources": [
+      {
+        "url": "https://www.bundesregierung.de/breg-de/aktuelles/bundeskabinett-ergebnisse-2466770",
+        "label": "Federal Government · 16 December cabinet meeting",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw50-de-kassenaufzeichnungen-1243526",
+        "label": "German Bundestag",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.adac.de/verkehr/tanken-kraftstoff-antrieb/benzin-und-diesel/spritpreisdeckel/",
+        "label": "ADAC · proposed start dates and fuels covered",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.tagesschau.de/wirtschaft/benzin-preise-tankrabatt-ende-100.html",
+        "label": "Tagesschau · ADAC figures on 1 January",
+        "lang": "de"
+      }
+    ]
+  },
+  {
+    "id": "bluecard2026",
+    "category": "Immigration",
+    "status": "In effect",
+    "effective": "From 1 January 2027",
+    "title": "EU Blue Card salary thresholds rise for 2027",
+    "summary": "The standard gross salary threshold is €53,100 a year (€4,425 a month). Eligible applicants can qualify at €48,108.60 a year (€4,009.05 a month).",
+    "who": "Prospective Blue Card applicants and skilled workers",
+    "action": "Compare your gross offer with the right threshold. Check your qualifications, job duties and the minimum six-month employment period with the immigration authority.",
+    "url": "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/eu-blue-card",
+    "route": "#journey/newcomer",
+    "sourceName": "Make it in Germany · EU Blue Card",
+    "sourceLanguage": "en",
+    "detail": "The lower threshold can apply to shortage occupations, recent graduates and certain experienced IT specialists, subject to the applicable requirements and Federal Employment Agency approval. The previous 2026 thresholds were €50,700 and €45,934.20.",
+    "published": "2026-11-06",
+    "verified": "2027-01-01",
+    "updatedAt": "2027-01-01T21:41:09.867Z",
+    "moreSources": [
+      {
+        "url": "https://service.berlin.de/dienstleistung/324659/en/",
+        "label": "Berlin immigration authority · Salary and eligibility rules",
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": "jobcenter-electronic-sick-notes-2027",
+    "category": "Everyday life",
+    "status": "In effect",
+    "effective": "1 January 2027 · online reporting from 4 January",
+    "title": "Jobcenter sick notes go digital, but you still need to report illness",
+    "summary": "If you receive Grundsicherungsgeld and have statutory health insurance, the Jobcenter can normally retrieve your electronic sick note (eAU) directly from your insurer.",
+    "detail": "Tell the Jobcenter immediately and have a doctor confirm your inability to work. From 4 January, the Federal Employment Agency also offers online reporting via its portal or the Jobcenter app. Do not wait until then to report an illness.",
+    "who": "People receiving Grundsicherungsgeld through a Jobcenter.",
+    "action": "Check whether you need paper proof. Exceptions include private insurance, a sick child, certificates issued abroad and certain rehabilitation or self-paid treatments.",
+    "url": "https://www.arbeitsagentur.de/vor-ort/mannheim/presse/2026-46-elektronische-krankschreibung-ab-januar-2027-auch-fur-beziehende-von-grundsicherungsgeld",
+    "sourceName": "Federal Employment Agency · Reporting illness",
+    "sourcePublished": "2026-12-21",
+    "route": "#healthaccess",
+    "published": "2027-01-01",
+    "publishedAt": "2027-01-01T21:41:09.867Z",
+    "verified": "2027-01-01",
+    "sourceLanguage": "de"
+  },
+  {
+    "id": "wallet2027",
+    "category": "Everyday life",
+    "status": "Launch scheduled",
+    "effective": "Launch scheduled for 2 January 2027",
+    "title": "Germany’s d-you wallet is scheduled for 2 January",
+    "summary": "Germany’s digital ministry says the free, voluntary d-you wallet is scheduled to become available to citizens and residents on 2 January 2027.",
+    "who": "Residents who want to use digital identification in Germany.",
+    "action": "Check the digital ministry’s official information before downloading. Confirm that your intended service accepts the wallet and keep your physical documents available.",
+    "url": "https://www.bundesregierung.de/breg-de/aktuelles/digitale-brieftasche-2431500",
+    "route": "#everyday",
+    "sourceName": "Federal government · d-you wallet",
+    "sourceLanguage": "de",
+    "detail": "The digital ID uses the online ID function (eID) of a German identity card or electronic residence permit. The services that accept it will vary.",
+    "published": "2026-11-24",
+    "verified": "2027-01-01",
+    "sourcePublished": "2026-11-20",
+    "moreSources": [
+      {
+        "url": "https://bmds.bund.de/aktuelles/aktuelle-meldungen/detail/meldung-eudi-wallet",
+        "label": "Federal Ministry for Digital Transformation · EU digital identity wallet",
+        "lang": "de"
+      },
+      {
+        "url": "https://bmds.bund.de/en/themen/digitaler-staat/digitale-identitaeten/eudi-wallet",
+        "label": "Digital ministry · d-you and electronic residence permits",
+        "lang": "en"
+      }
+    ],
+    "updatedAt": "2027-01-01T21:41:09.867Z"
+  },
+  {
+    "id": "care-insurance-2027",
+    "category": "Insurance",
+    "route": "#salary",
+    "status": "In effect",
+    "effective": "From 1 January 2027",
+    "title": "Care insurance reform takes effect for employees and families",
+    "summary": "The surcharge for members subject to the childless rate rises from 0.6 to 0.9 percentage points. At €4,000 in monthly contributory pay, that is €12 more per month before tax effects.",
+    "detail": "For care grades 2 to 5, the relief allowance (Entlastungsbetrag) is now €393 per quarter. People newly assessed at grade 1 from 2027 no longer receive this allowance. Transitional rules apply to existing grade 1 cases.",
+    "who": "Employees checking care deductions and families arranging care at home.",
+    "action": "Check the Pflegeversicherung line and parent status on your payslip. If you arrange care, ask your Pflegekasse which costs qualify before booking support.",
+    "url": "https://www.bundesgesundheitsministerium.de/service/gesetze-und-verordnungen/guv-21-lp/pnog",
+    "sourceName": "Federal Ministry of Health",
+    "sourceLanguage": "de",
+    "published": "2026-12-18",
+    "publishedAt": "2026-12-18T21:33:55.216Z",
+    "verified": "2027-01-01",
+    "moreSources": [
+      {
+        "url": "https://www.tagesschau.de/inland/innenpolitik/bundesrat-pflege-organspende-zuckersteuer-100.html",
+        "label": "Tagesschau · Bundesrat decisions",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.dihk.de/de/serviceportal/fuer-gewerbetreibende-unternehmer/recht-regeln-und-sicherheit/pflegeneuordnungsgesetz-fuer-wen-die-pflegebeitraege-2027-steigen-sollen-194632",
+        "label": "DIHK",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.bundesregierung.de/breg-de/service/fragen-und-antworten/pflegeneuordnungsgesetz-2454862",
+        "label": "Federal government · Care reform from January",
+        "lang": "de"
+      }
+    ],
+    "updatedAt": "2027-01-01T21:41:09.867Z"
+  },
+  {
+    "id": "health-insurance-mergers-january-2027",
+    "category": "Insurance",
+    "status": "In effect",
+    "effective": "1 January 2027",
+    "title": "BKK Pfalz and BKK Rieker members have new insurer names",
+    "summary": "BKK Pfalz has joined mkk – meine krankenkasse. BKK Rieker.RICOSTA.Weisser has joined BKK firmus.",
+    "detail": "The January additional contribution is 3.50% at mkk and 2.48% at BKK firmus. These percentages are the Zusatzbeitrag, not the full health insurance rate.",
+    "who": "Members of the two former funds and anyone updating payroll details.",
+    "action": "Check your insurer letter and January payroll entry. In the Atlas comparison, select the old fund name to compare December with its successor’s January rate.",
+    "route": "#healthcompare",
+    "url": "https://www.gkv-spitzenverband.de/krankenkassenliste.pdf",
+    "sourceName": "GKV-Spitzenverband · January rates",
+    "sourcePublished": "2027-01-01",
+    "moreSources": [
+      {
+        "url": "https://www.bkkpfalz.de/unternehmen/presse/bkk-pfalz-und-mkk-meine-krankenkasse-fusionieren",
+        "label": "BKK Pfalz · Merger with mkk",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.bundesamtsozialesicherung.de/fileadmin/redaktion/Krankenversicherung/20261204Vereinigungen_Liste.pdf",
+        "label": "Federal Office for Social Security · Approved mergers",
+        "lang": "de"
+      }
+    ],
+    "published": "2027-01-01",
+    "publishedAt": "2027-01-01T21:41:09.867Z",
+    "verified": "2027-01-01",
+    "sourceLanguage": "de"
+  },
+  {
+    "id": "ticket2027",
+    "category": "Transport",
+    "status": "In effect",
+    "effective": "1 January 2027",
+    "title": "Deutschlandticket now costs €66.80 a month",
+    "summary": "The standard Deutschlandticket fare rose from €63 to €66.80 a month on 1 January 2027.",
+    "who": "Commuters, students and local-transport subscribers",
+    "action": "Check that your January ticket is active before travelling. If your subscription ended, check your provider’s current purchase options before ordering a replacement.",
+    "url": "https://www.bundesregierung.de/breg-de/service/fragen-und-anworten/deutschlandticket-2134074",
+    "route": "#journey/newcomer",
+    "sourceName": "Federal government · Deutschlandticket questions and answers",
+    "sourceLanguage": "de",
+    "detail": "Twelve months at the standard rate come to €801.60 in 2027, compared with €756 in 2026. A university or employer subsidy can reduce your own cost.",
+    "published": "2026-11-06",
+    "verified": "2027-01-01",
+    "updatedAt": "2027-01-01T21:41:09.867Z"
   },
   {
     "id": "new-year-return-traffic-january-2027",
@@ -393,6 +503,56 @@ const expatNews=[
     "published": "2026-12-30",
     "publishedAt": "2026-12-30T18:32:53.809Z",
     "verified": "2026-12-30"
+  },
+  {
+    "id": "voluntary-2022-tax-return-deadline",
+    "category": "Tax",
+    "title": "31 December 2026 deadline for voluntary 2022 tax returns",
+    "summary": "If you qualify for voluntary filing, the Finanzamt must receive your German income tax return for 2022 by 31 December 2026.",
+    "detail": "The four-year period runs from the end of the tax year. A saved draft or a letter still in the post does not establish timely receipt. Mandatory returns follow different deadlines.",
+    "who": "Employees considering a voluntary return for 2022, including people who worked only part of that year.",
+    "action": "Check your filing obligation first. For a voluntary return, select 2022 directly in Mein ELSTER, submit before the deadline and keep the transmission receipt. The AtlasEveryday walkthrough starts with 2023.",
+    "status": "In effect",
+    "effective": "31 December 2026",
+    "url": "https://service.berlin.de/dienstleistung/325685/",
+    "sourceName": "Berlin tax administration · voluntary filing",
+    "sourceLanguage": "de",
+    "route": "#taxplan/prepare",
+    "published": "2026-12-15",
+    "publishedAt": "2026-12-15T08:07:29.906Z",
+    "verified": "2026-12-30",
+    "expiresAfter": "2026-12-31",
+    "moreSources": [
+      {
+        "url": "https://finanzamt.hessen.de/steuern/fristen-und-termine/einkommensteuererklaerung",
+        "label": "Hessen tax administration · voluntary filing deadlines",
+        "lang": "de"
+      }
+    ],
+    "updatedAt": "2026-12-30T18:32:53.809Z",
+    "archived": true
+  },
+  {
+    "id": "berlin-new-year-night-transport-2026",
+    "category": "Transport",
+    "status": "Official schedule",
+    "effective": "Night of 31 December 2026 to 1 January 2027",
+    "expiresAfter": "2027-01-01",
+    "title": "Berlin adds New Year’s Eve services on more than 30 BVG routes",
+    "summary": "U-Bahn and Metro lines will run through the night. BVG plans more frequent trains on central sections of the U1, U2, U5 and U8 until 3 am on New Year’s Day.",
+    "detail": "Extra trams are scheduled on busy stretches of the M2 and M4 until 3:30 am and the M6 until 4 am. Several bus routes will use larger vehicles or run more often.",
+    "who": "People travelling around Berlin on New Year’s Eve or returning home early on 1 January.",
+    "action": "Check the exact stop, direction and departure time in the BVG journey planner before leaving. Set the date to 1 January for journeys after midnight.",
+    "url": "https://www.bvg.de/de/unternehmen/medienportal/pressemitteilungen/20261228-pm-silvester",
+    "sourceName": "BVG · New Year service announcement",
+    "sourcePublished": "2026-12-28",
+    "route": "#guide/everyday-apps",
+    "relatedStory": "berlin-new-year-fireworks-zones-2026",
+    "sourceLanguage": "de",
+    "published": "2026-12-30",
+    "publishedAt": "2026-12-30T18:32:53.809Z",
+    "verified": "2026-12-30",
+    "archived": true
   },
   {
     "id": "urgent-specialist-pilot",
@@ -701,7 +861,8 @@ const expatNews=[
     "route": "#everyday",
     "published": "2026-12-27",
     "publishedAt": "2026-12-27T08:26:58.481Z",
-    "verified": "2026-12-27"
+    "verified": "2026-12-27",
+    "archived": true
   },
   {
     "id": "nursing-assistant-training-germany-2027",
@@ -922,7 +1083,8 @@ const expatNews=[
     "route": "#budget",
     "published": "2026-12-24",
     "publishedAt": "2026-12-24T13:39:53.090Z",
-    "verified": "2026-12-24"
+    "verified": "2026-12-24",
+    "archived": true
   },
   {
     "id": "rooftop-solar-feed-in-small-systems-2027",
@@ -1000,7 +1162,8 @@ const expatNews=[
     "route": "#healthaccess",
     "published": "2026-12-23",
     "publishedAt": "2026-12-23T22:04:15.797Z",
-    "updatedAt": "2026-12-27T08:26:58.481Z"
+    "updatedAt": "2026-12-27T08:26:58.481Z",
+    "archived": true
   },
   {
     "id": "ifo-employment-barometer-december-2026",
@@ -1026,7 +1189,8 @@ const expatNews=[
     ],
     "published": "2026-12-23",
     "verified": "2026-12-23",
-    "publishedAt": "2026-12-23T21:44:41.549Z"
+    "publishedAt": "2026-12-23T21:44:41.549Z",
+    "archived": true
   },
   {
     "id": "railway-ticket-gates-proposal-december-2026",
@@ -1457,55 +1621,6 @@ const expatNews=[
     "relatedStory": "january-2027-payroll-transition"
   },
   {
-    "id": "ticket2027",
-    "category": "Transport",
-    "status": "Scheduled",
-    "effective": "1 January 2027",
-    "title": "Deutschlandticket standard fare rises to €66.80 on 1 January",
-    "summary": "The federal government says the Deutschlandticket is €63/month in 2026 and will rise to €66.80/month in 2027. Existing subscribers should check their provider’s consent and subscription rules.",
-    "who": "Commuters, students and local-transport subscribers",
-    "action": "Check your provider’s notice. DB subscribers facing cancellation can find reactivation instructions in the December update. Compare any employer or university subsidy before changing plans.",
-    "url": "https://www.bundesregierung.de/breg-de/service/fragen-und-anworten/deutschlandticket-2134074",
-    "route": "#journey/newcomer",
-    "sourceName": "Federal government · Deutschlandticket questions and answers",
-    "sourceLanguage": "de",
-    "detail": "Twelve months at the standard rate come to €801.60 in 2027, compared with €756 in 2026. A university or employer subsidy can reduce your own cost.",
-    "published": "2026-11-06",
-    "verified": "2026-12-19",
-    "updatedAt": "2026-12-19T12:14:21.988Z",
-    "relatedStory": "db-ticket-reactivation-december-2026"
-  },
-  {
-    "id": "care-insurance-2027",
-    "category": "Insurance",
-    "route": "#salary",
-    "status": "Bundestag and Bundesrat approved",
-    "effective": "From 1 January 2027",
-    "title": "Higher care insurance surcharge for childless employees in 2027",
-    "summary": "The Bundesrat cleared the care reform on 18 December. The surcharge for members who pay the childless rate rises from 0.6 to 0.9 percentage points.",
-    "detail": "At €4,000 monthly gross, the extra 0.3 percentage points cost €12 a month before tax effects. The 2027 monthly contribution ceiling is €6,375. Above the old ceiling, a larger share of earnings can also be subject to contributions.",
-    "who": "Employees in statutory long-term care insurance, particularly those aged 23 or older who pay the childless surcharge.",
-    "action": "Compare the Pflegeversicherung line on your January payslip with December. Check the parent status recorded by payroll if the surcharge looks wrong.",
-    "url": "https://www.bundesgesundheitsministerium.de/service/gesetze-und-verordnungen/guv-21-lp/pnog",
-    "sourceName": "Federal Ministry of Health",
-    "sourceLanguage": "de",
-    "published": "2026-12-18",
-    "publishedAt": "2026-12-18T21:33:55.216Z",
-    "verified": "2026-12-18",
-    "moreSources": [
-      {
-        "url": "https://www.tagesschau.de/inland/innenpolitik/bundesrat-pflege-organspende-zuckersteuer-100.html",
-        "label": "Tagesschau · Bundesrat decisions",
-        "lang": "de"
-      },
-      {
-        "url": "https://www.dihk.de/de/serviceportal/fuer-gewerbetreibende-unternehmer/recht-regeln-und-sicherheit/pflegeneuordnungsgesetz-fuer-wen-die-pflegebeitraege-2027-steigen-sollen-194632",
-        "label": "DIHK",
-        "lang": "de"
-      }
-    ]
-  },
-  {
     "id": "tk-2027-contribution-decision",
     "category": "Insurance",
     "title": "TK confirms its additional contribution will stay at 2.69% in 2027",
@@ -1524,43 +1639,6 @@ const expatNews=[
     "verified": "2026-12-23",
     "updatedAt": "2026-12-23T22:04:15.797Z",
     "sourcePublished": "2026-12-18"
-  },
-  {
-    "id": "fuel-price-ceilings",
-    "category": "Transport",
-    "status": "Bundestag and Bundesrat approved",
-    "effective": "First caps on 6 January 2027",
-    "title": "Bundesrat approves petrol and diesel price caps from 6 January",
-    "summary": "The Bundesrat approved the fuel price cap on 18 December. The first ceilings will be calculated on 5 January and apply the following day.",
-    "detail": "The fuel market transparency office will calculate maximum prices Monday to Friday. Stations can charge less, so prices at two nearby pumps may still differ.",
-    "who": "Drivers comparing petrol and diesel prices in Germany.",
-    "action": "Compare local prices before filling up. Check the ceiling for your fuel type and date rather than relying on a number from the previous week.",
-    "url": "https://www.bundesregierung.de/breg-de/bundesregierung/bundeskanzleramt/stromsteuer-spritpreisdeckel-2461514",
-    "sourceName": "Federal Government",
-    "sourceLanguage": "de",
-    "sourcePublished": "2026-12-18",
-    "route": "#everyday",
-    "published": "2026-12-04",
-    "publishedAt": "2026-12-04T18:02:43Z",
-    "verified": "2026-12-18",
-    "updatedAt": "2026-12-18T21:33:55.216Z",
-    "moreSources": [
-      {
-        "url": "https://www.bundesregierung.de/breg-de/aktuelles/bundeskabinett-ergebnisse-2466770",
-        "label": "Federal Government · 16 December cabinet meeting",
-        "lang": "de"
-      },
-      {
-        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw50-de-kassenaufzeichnungen-1243526",
-        "label": "German Bundestag",
-        "lang": "de"
-      },
-      {
-        "url": "https://www.adac.de/verkehr/tanken-kraftstoff-antrieb/benzin-und-diesel/spritpreisdeckel/",
-        "label": "ADAC · proposed start dates and fuels covered",
-        "lang": "de"
-      }
-    ]
   },
   {
     "id": "organ-donation-2030",
@@ -1758,7 +1836,8 @@ const expatNews=[
     "sourcePublished": "2026-12-17",
     "published": "2026-12-17",
     "publishedAt": "2026-12-17T12:55:06.563Z",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "archived": true
   },
   {
     "id": "gender-pay-gap-2026",
@@ -1952,7 +2031,8 @@ const expatNews=[
     "route": "#everyday",
     "published": "2026-12-14",
     "publishedAt": "2026-12-14T11:23:46.270Z",
-    "verified": "2026-12-14"
+    "verified": "2026-12-14",
+    "archived": true
   },
   {
     "id": "berlin-wustermark-re4-december-2026",
@@ -2288,7 +2368,8 @@ const expatNews=[
     "published": "2026-12-07",
     "publishedAt": "2026-12-07T14:26:00.000Z",
     "verified": "2026-12-07",
-    "updatedAt": "2026-12-07T14:38:36.079Z"
+    "updatedAt": "2026-12-07T14:38:36.079Z",
+    "archived": true
   },
   {
     "id": "gebaeudetyp-e-cabinet-2026",
@@ -2378,7 +2459,8 @@ const expatNews=[
     "published": "2026-11-30",
     "publishedAt": "2026-11-30T15:14:17Z",
     "verified": "2026-12-14",
-    "updatedAt": "2026-12-14T11:23:46.270Z"
+    "updatedAt": "2026-12-14T11:23:46.270Z",
+    "archived": true
   },
   {
     "id": "euro7-new-vehicle-types",
@@ -2488,7 +2570,8 @@ const expatNews=[
       ]
     ],
     "published": "2026-11-27",
-    "verified": "2026-12-02"
+    "verified": "2026-12-02",
+    "archived": true
   },
   {
     "id": "pensionceiling2027",
@@ -2618,32 +2701,6 @@ const expatNews=[
     "updatedAt": "2026-12-23T22:04:15.797Z"
   },
   {
-    "id": "wallet2027",
-    "category": "Everyday life",
-    "status": "Launch planned",
-    "effective": "Launch scheduled for 2 January 2027",
-    "title": "Germany plans to launch its voluntary d-you digital wallet on 2 January",
-    "summary": "Germany’s Digital Identity Act entered into force on 12 December 2026. The government plans to launch its voluntary d-you wallet on 2 January 2027 with 40 partners.",
-    "who": "Residents who want to use digital identification in Germany.",
-    "action": "Check which credentials and services are supported at launch. Physical identification remains available.",
-    "url": "https://www.bundesregierung.de/breg-de/aktuelles/digitale-brieftasche-2431500",
-    "route": "#everyday",
-    "sourceName": "Federal government · d-you wallet",
-    "sourceLanguage": "de",
-    "detail": "The wallet is designed for age checks and online identification. Acceptance will depend on each service. Before an appointment, check which forms of identification the provider accepts.",
-    "published": "2026-11-24",
-    "verified": "2026-12-23",
-    "sourcePublished": "2026-11-20",
-    "moreSources": [
-      {
-        "url": "https://bmds.bund.de/aktuelles/aktuelle-meldungen/detail/meldung-eudi-wallet",
-        "label": "Federal Ministry for Digital Transformation · EU digital identity wallet",
-        "lang": "de"
-      }
-    ],
-    "updatedAt": "2026-12-23T22:04:15.797Z"
-  },
-  {
     "id": "healthlimits2027",
     "category": "Insurance",
     "status": "Approved",
@@ -2746,23 +2803,6 @@ const expatNews=[
     "updatedAt": "2026-12-07T14:38:36.079Z"
   },
   {
-    "id": "bluecard2026",
-    "category": "Immigration",
-    "status": "In effect",
-    "effective": "2026",
-    "title": "EU Blue Card salary thresholds for 2026",
-    "summary": "The official skilled-worker portal lists €50,700 gross annual salary as the general 2026 threshold, with €45,934.20 for certain eligible shortage occupations, new entrants and qualifying IT specialists, subject to further requirements.",
-    "who": "Prospective Blue Card applicants and skilled workers",
-    "action": "Check your occupational category and recognition requirements before applying.",
-    "url": "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/eu-blue-card",
-    "route": "#journey/newcomer",
-    "sourceName": "Make it in Germany · EU Blue Card",
-    "sourceLanguage": "en",
-    "detail": "When comparing a job offer with the threshold, use gross annual pay and the category that applies to you. The lower figure has specific eligibility conditions. The official portal explains the qualification and job-offer requirements alongside the salary figures.",
-    "published": "2026-11-06",
-    "verified": "2026-12-02"
-  },
-  {
     "id": "annualtax2026committee-vote",
     "category": "Tax",
     "status": "Committee approved — not law",
@@ -2809,6 +2849,51 @@ const expatNews=[
     "supersededOn": "2026-11-27",
     "published": "2026-11-24",
     "sourceLanguage": "de"
+  },
+  {
+    "id": "electricitytax2027vote",
+    "category": "Tax",
+    "topic": "Housing & utilities",
+    "status": "Bundestag and Bundesrat approved",
+    "effective": "1 January to 31 December 2027",
+    "title": "Why read your electricity meter on 31 December?",
+    "summary": "Germany’s household electricity tax falls on 1 January 2027. A dated meter reading helps your supplier split your usage between the two tax rates instead of estimating it.",
+    "detail": "If you manage your own electricity contract, photograph the meter number (Zählernummer) and the reading (Zählerstand) in kWh on 31 December 2026. Keep the photo. If you miss that date, check your operator’s instructions. For example, enercity Netz accepts readings a few days either side of New Year and calculates the year-end figure. Use the actual date you read the meter.",
+    "who": "Households with an electricity contract in Germany.",
+    "action": "Submit the reading through your supplier’s or network operator’s official portal and save the confirmation. On your next bill, check the split at 1 January. The 2027 tax falls from 2.05 to 0.1 cents per kWh, a difference of €48.75 before VAT at 2,500 kWh. Compare the full price per kWh (Arbeitspreis) and fixed charge (Grundpreis) too. Your total bill can still rise.",
+    "url": "https://www.bundesregierung.de/breg-de/bundesregierung/bundeskanzleramt/stromsteuer-spritpreisdeckel-2461514",
+    "sourceName": "Federal Government",
+    "sourcePublished": "2026-12-18",
+    "route": "#guide/housing",
+    "report": "https://www.newsworm.de/news/electricity-tax-cut-german-households-still-face-higher-bills",
+    "reportLabel": "Newsworm · Earlier background on total household bills",
+    "reportLanguage": "en",
+    "sourceLanguage": "de",
+    "published": "2026-11-28",
+    "verified": "2026-12-31",
+    "updatedAt": "2026-12-31T10:47:58.364Z",
+    "moreSources": [
+      {
+        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw48-de-haushaltsgesetz-2027-zweite-lesung-1232354",
+        "label": "Bundestag · 2027 budget and accompanying bill",
+        "lang": "de"
+      },
+      {
+        "url": "https://www.waermepumpe.de/presse/pressemitteilungen/details/stromsteuersenkung-2027-zaehlerstand-zum-jahreswechsel-uebermitteln/",
+        "lang": "de",
+        "label": "German Heat Pump Association · Year-end reading advice"
+      },
+      {
+        "url": "https://helpcenter.enercity-netz.de/hc/de/articles/41334107804061-Stromsteuersenkung-2027-Z%C3%A4hlerstand-einfach-online-melden",
+        "lang": "de",
+        "label": "enercity Netz · How and when to submit a reading"
+      },
+      {
+        "url": "https://www.verbraucherzentrale.de/wissen/energie/probleme-mit-vertraegen-und-rechnungen/stimmen-rechnung-und-abschlaege-fuer-strom-oder-gas-23268",
+        "lang": "de",
+        "label": "Verbraucherzentrale · Checking meter readings and bills"
+      }
+    ]
   }
 ];
 
@@ -3239,7 +3324,7 @@ const taxClassStates=['Baden-Württemberg','Bavaria (Bayern)','Berlin','Brandenb
 
 // The rate directory records the check date. Benefit pages checked 2026-11-09.
 // A missing benefit is NEVER displayed as proof that the insurer does not offer it.
-import { funds, directory as gkvRateSource, checked as rateChecked, fundOptions, salaryFundField, updateFund, rateDirectory, mountRateDirectory, rateReference } from './gkv-rates.js?v=1fb9588bdcd3';
+import { funds, directory as gkvRateSource, checked as rateChecked, fundOptions, salaryFundField, updateFund, rateDirectory, mountRateDirectory, rateReference } from './gkv-rates.js?v=48f94c785e58';
 const benefitDetails=[
 {id:'tk',benefits:{
 dental:{text:'€40 once/year for insured adults aged 18+',url:'https://www.tk.de/techniker/versicherung/tk-leistungen/zaehne/zahnvorsorge-und-bonusheft/zahlt-tk-professionelle-zahnreinigung-2002368'},
@@ -3312,7 +3397,7 @@ function healthPlanFields(side, heading, selected){
 function healthCompare(){
 return title('INSURANCE / GERMANY','2027 health insurance comparison','Compare statutory health insurers, estimate your monthly employee share and check how a private offer compares.')+
 rateDirectory(true)+
-'<div class="note">The official 2027 average additional rate is <b>2.9%</b>. Each insurer sets its own rate. Estimates use the January rate shown above or the December rate where a January figure is pending. Enter your own notice rate for a more specific comparison. The 2027 annual contribution ceiling is €76,500. SVLFG uses separate rules.</div>'+
+'<div class="note">The official 2027 average additional rate is <b>2.9%</b>. Each insurer sets its own rate. Estimates use the January 2027 GKV directory rate. Enter your own notice rate for a more specific comparison. The 2027 annual contribution ceiling is €76,500. SVLFG uses separate rules.</div>'+
 '<div class="card"><h3>Compare your current provider and a possible switch</h3><form id="healthCompareForm" class="formgrid">'+
 '<label class="field">Annual gross employee salary (€)<input name="salary" type="number" min="0" max="1000000" step="any" value="90000" required></label>'+
  '<p>For one employee, compare health cover after the employer share. Exclude long-term care premiums, family members and optional extras on both sides. Use the breakdown from payroll or your insurer.</p>'+
@@ -3333,7 +3418,7 @@ healthHouseholdReview()+
 '<div class="card guidebody"><p><a href="'+gkvRateSource+'" target="_blank" rel="noopener noreferrer" class="biglink">GKV-Spitzenverband: current insurer-specific Zusatzbeiträge ↗</a></p>'+
 '<p><a href="https://www.bundesgesundheitsministerium.de/presse/pressemitteilungen/zusatzbeitragssatz-gkv-2027-festgelegt" target="_blank" rel="noopener noreferrer" class="biglink">BMG: 2027 average contribution stays at 2.9% ↗</a></p>'+
 '<p><a href="https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/sozialversicherungs-rechengroessenverordnung-2027.html" target="_blank" rel="noopener noreferrer" class="biglink">BMAS: 2027 contribution-ceiling regulation and status ↗</a></p>'+
-'<p><b>2026 rate snapshot checked:</b> '+rateChecked+'. <b>Benefits:</b> insurer-owned pages checked 9 November 2026. Only the benefits linked directly below were reviewed; no insurer receives an overall quality ranking. Rates, reimbursements, policy conditions and legal limits can change.</p></div>'+
+'<p><b>January 2027 rates checked:</b> '+rateChecked+'. <b>Benefits:</b> insurer-owned pages checked 9 November 2026. Only the benefits linked directly below were reviewed; no insurer receives an overall quality ranking. Rates, reimbursements, policy conditions and legal limits can change.</p></div>'+
 '<div class="note"><b>Scope:</b> Model assumes a regular German employee with general statutory health-insurance entitlement and an employer paying half the health contribution, over 12 equal monthly salaries. Care insurance (Pflegeversicherung), pension and income tax are <b>excluded</b>. Self-employed people, pensioners, students and those with special payroll rules need a different calculation. The page does not send salary information to a server or save it.</div>';
 }
 function healthCompareCost(salary,rate,year){return employeeHealthAnnual(salary,rate,year===2027?76500:69750);}
@@ -3369,7 +3454,7 @@ function renderHealthCompare(){
       const rate=value(side+'Rate');
       return {name:plan.name, now:healthCompareCost(Number(salaryField.value),plan.rate,2026)/12,
         future:healthCompareCost(Number(salaryField.value),rate===''?(plan.next??plan.rate):Number(rate),2027)/12,
-        basis:rate===''?(plan.next!==undefined?(plan.evidence==='reported'?'Reported · ':'Announced · ')+plan.next.toFixed(2)+'%':'Assumes unchanged 2026 additional rate'):basis, provider:plan};
+        basis:rate===''?(plan.next!==undefined?(plan.evidence==='reported'?'Reported · ':'GKV · ')+plan.next.toFixed(2)+'%':'Assumes unchanged 2026 additional rate'):basis, provider:plan};
     }
     const premium=year=>value(side+year)===''?null:Number(value(side+year));
     return {name:value(side+'Name').trim()||'Private plan',now:premium(2026),future:premium(2027),basis:premium(2027)===null?'Awaiting an estimate or offer':basis};
@@ -3387,8 +3472,8 @@ function renderHealthCompare(){
 const keys=[['dental','Professional dental cleaning (PZR)'],['osteopathy','Osteopathy'],['travel','Private travel vaccinations']];
 function itemCell(provider,key){const x=provider.benefits[key];return x?escapeHTML(x.text)+' <a target="_blank" rel="noopener noreferrer" class="biglink" href="'+x.url+'">Insurer source ↗</a>':'<span class="muted">Not yet verified from insurer website — check directly</span>'}
 benefits.innerHTML='<div class="tax-payroll-scroll"><table class="tax-payroll-table"><thead><tr><th>Item</th><th>'+escapeHTML(current.name)+'</th><th>'+escapeHTML(next.name)+'</th></tr></thead><tbody>'+
-'<tr><th>Additional rate (2026 verified)</th><td>'+current.rate.toFixed(2)+'%</td><td>'+next.rate.toFixed(2)+'%</td></tr>'+
-'<tr><th>Availability</th><td>'+current.scope+'</td><td>'+next.scope+'</td></tr>'+
+'<tr><th>Listed additional rate (2027)</th><td>'+current.next.toFixed(2)+'%</td><td>'+next.next.toFixed(2)+'%</td></tr>'+
+'<tr><th>Availability</th><td>'+escapeHTML(current.mergedInto||current.scope)+'</td><td>'+escapeHTML(next.mergedInto||next.scope)+'</td></tr>'+
 keys.map(([key,label])=>'<tr><th>'+label+'</th><td>'+itemCell(current,key)+'</td><td>'+itemCell(next,key)+'</td></tr>').join('')+
 '</tbody></table></div><p class="muted">Core statutory benefits are broadly the same. The compared extras are only those directly substantiated by the linked insurers’ pages; missing confirmation is not a negative finding. Benefits may carry medical requirements, age restrictions, bonus conditions and reimbursement caps.</p>';
 }
@@ -3396,7 +3481,7 @@ keys.map(([key,label])=>'<tr><th>'+label+'</th><td>'+itemCell(current,key)+'</td
 function taxClasses(){
 return title('WORK & SALARY / GERMANY','Tax-class guide for couples and families','Choose your circumstances, explore III/V and IV/IV with factor, and understand the difference between monthly take-home pay and final annual tax.')+
 '<div class="note"><b>2026 guidance.</b> Tax class changes how much wage tax an employer withholds; it generally does not by itself change the final income tax owed after joint assessment. This page is a learning tool, not an official tax-class determination.</div>'+
-'<div class="card"><h3>Health insurance in 2027</h3><p>The average Zusatzbeitrag remains 2.9% for 2027, but each insurer sets its own actual rate. The approved 2027 assessment ceiling is higher, which could affect costs even with unchanged premiums.</p><a class="button secondary" href="#healthcompare">Compare current and future health insurance contributions →</a></div>'+
+'<div class="card"><h3>Health insurance in 2027</h3><p>The average Zusatzbeitrag remains 2.9% for 2027, but each insurer sets its own actual rate. The approved 2027 assessment ceiling is higher, which could affect costs even with unchanged premiums.</p><a class="button secondary" href="#healthcompare">Compare 2026 and 2027 health insurance contributions →</a></div>'+
 '<div class="grid two"><div class="card"><h3>Which class usually applies?</h3><p><b>I:</b> single, divorced or permanently separated (subject to timing and exceptions).</p><p><b>II:</b> eligible single parents with the statutory relief conditions.</p><p><b>III/V:</b> eligible married couples; III normally assigned to the higher earner, V to the lower earner.</p><p><b>IV/IV:</b> usual married-couple default; <b>IV/IV with factor:</b> withholding better reflects expected joint tax while keeping both partners on IV.</p><p><b>VI:</b> generally an additional employment relationship.</p></div>'+
 '<div class="card"><h3>What matters beyond salary?</h3><p>Germany’s federal states mainly matter here for church tax, and <b>Saxony</b> has a different employee share of long-term-care insurance. Your particular health insurer, children, religious-tax liability and benefits can also affect your payslip.</p><p><b>Separated, divorced or single parent?</b> Use the class overview above and check special eligibility. The couple comparison below assumes spouses who are not permanently separated and can use German marital tax classes.</p><p>Married spouses living outside Germany or subject to limited tax liability need a separate eligibility assessment.</p></div></div>'+
 '<div class="sectionhead"><h2>Compare married-couple salaries</h2></div>'+
@@ -3565,7 +3650,7 @@ guideFlow('salary')+
 '<div class="card" style="margin-top:16px"><h3>Annual bonuses and collective agreements</h3><p>IG Metall performance allowances, holiday pay, Christmas bonuses, T-ZUG and other special payments need their own payroll treatment. Include recurring monthly allowances in gross salary; do not add one-time bonuses to the regular monthly net estimate. This calculator displays bonus gross separately, rather than inventing a net bonus amount.</p><p>For couples, <a href="#taxclasses">compare tax classes and partner pay →</a></p></div>'+
 '<div class="note">Estimates assume one job for a full month, statutory cover and no tax allowances or class IV factor. Multiple jobs, short-term work and fluctuating earnings need a separate payroll check. Enter your own insurer rate. Confirm with your payslip and the <a target="_blank" rel="noopener noreferrer" href="https://www.bmf-steuerrechner.de/">official BMF payroll tax calculator ↗</a>. Income tax assessment and salary withholding are not the same.</div>';
 }
-import { salaryControls, employmentControls, salaryExtras, salaryReport, updateSalaryOptions, needsWageTax } from './salary-options.js?v=963dea10a69c';
+import { salaryControls, employmentControls, salaryExtras, salaryReport, updateSalaryOptions, needsWageTax } from './salary-options.js?v=b2c4ac13b2bf';
 let salaryRequestSeq=0, salaryTimer;
 function refreshSalaryFields(form){
   updateSalaryOptions(form);
@@ -3841,9 +3926,9 @@ const fbImmigrationMissing={
  housing:{name:'Housing documents',cit:'For naturalisation, an accommodation lease is a common example. If missing, request appropriate proof from your landlord or ask the responsible authority whether other housing evidence is accepted.',url:'https://www.einbuergerung.de/ablauf.php?l=en'}
 };
 function nextBlueCardGuide(){
-  const {standard,reduced}=blueCardThresholds(2027);
+  const {standard,reduced}=blueCardThresholds(2026);
   const gross=new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'});
-  return '<p><b>Applying in 2027?</b> The annual gross Blue Card threshold rises to '+gross.format(standard)+
+  return '<p><b>For comparison, in 2026</b> the annual gross Blue Card threshold was '+gross.format(standard)+
     ' or '+gross.format(reduced)+' for eligible applicants at the lower threshold. Check your category and approval requirements. '+
     '<a class="biglink" href="guides/germany-2027/">See the calculation and eligibility rules →</a></p>';
 }
@@ -3856,7 +3941,7 @@ const target=document.getElementById('fbImmigrationToolResult');if(!target||!pro
 let description='',url='';
 if(goal==='citizenship'){description='Standard naturalisation generally requires five years of lawful habitual residence and proof of livelihood, B1 German and other conditions. There is no single Blue Card-like gross salary threshold for citizenship. Your profession affects which income and qualification evidence may be available.';url='https://www.einbuergerung.de/fragebogen.php?l=en'}
 else if(goal==='pr'){description='Permanent residence depends on your existing residence title. For eligible Blue Card holders, the route can be 27 qualifying months with A1 or 21 with B1; other skilled-worker or general routes differ. Profession alone does not establish eligibility.';url='https://www.make-it-in-germany.com/en/visa-residence/living-permanently/settlement-permit'}
-else{description='2026 EU Blue Card: standard annual gross threshold €50,700; eligible shortage occupations, recent graduates and qualifying experience-based IT routes may use €45,934.20 with the applicable conditions/approval. Another visa for experienced non-regulated workers uses €45,630, or a relevant collectively agreed salary. For certain first-time workers aged over 45, €55,770 or adequate pension provision may apply. These are different routes, not interchangeable salary choices.';url='https://www.make-it-in-germany.com/en/visa-recognition/visa-types/eu-blue-card'}
+else{description='2027 EU Blue Card: standard annual gross threshold €53,100; eligible shortage occupations, recent graduates and qualifying experience-based IT routes may use €48,108.60 with the applicable conditions/approval. Another visa for experienced non-regulated workers uses €47,790, or a relevant collectively agreed salary. For certain first-time workers aged over 45, €58,410 or adequate pension provision may apply. These are different routes, not interchangeable salary choices.';url='https://www.make-it-in-germany.com/en/visa-recognition/visa-types/eu-blue-card'}
 const link=(href,label)=>'<a class="biglink fb-immigration-source" href="'+escapeHTML(href)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(label)+' ↗</a>';
 target.innerHTML='<h3>Guidance for '+escapeHTML(profile.name)+'</h3><p>'+escapeHTML(description)+'</p><p>'+escapeHTML(profile.details)+'</p>'+link(url,'Official pathway requirements')+' '+link(profile.source,'Profession details')+(documentInfo?'<div class="divider"></div><h3>Missing: '+escapeHTML(documentInfo.name)+'</h3><p>'+escapeHTML(documentInfo.cit)+'</p>'+link(documentInfo.url,'Official alternative evidence'):'')+'<p class="muted" style="margin-top:13px">Indicative educational guidance only. Exact occupation classification, the residence title and local authority determine eligibility and accepted documents. The amounts above are for 2026.</p>'+(goal==='blue'?nextBlueCardGuide():'');
 }
@@ -4046,8 +4131,8 @@ out('Naturalisation requirements — Federal Government','https://www.einbuerger
 '<li><b>Income:</b> employment contract, payslips or tax assessment as appropriate to the application</li>'+
 '</ul><p>Missing proof of professional licensing for regulated work is not replaced by unrelated documents. Request a written checklist from the responsible authority before applying.</p>'+
 out('Official naturalisation documents and alternatives','https://www.einbuergerung.de/ablauf.php?l=en')+' '+out('Degree comparability and recognition','https://www.make-it-in-germany.com/en/visa-recognition/recognition')+'</div>'+
-'<div class="sectionhead"><h2>2026 work-permit salary comparison</h2></div>'+
-'<div class="card"><p><b>Standard EU Blue Card:</b> €50,700 annual gross; eligible shortage occupations, recent graduates and some qualifying IT routes: €45,934.20. <b>Experienced-worker visa:</b> €45,630 or qualifying collectively agreed conditions. A €55,770 threshold or adequate pension provision can apply to certain applicants aged over 45. The applicable route and requirements must be checked individually.</p><p><b>Citizenship:</b> no fixed profession-wide annual gross salary threshold; the relevant test is securing livelihood under applicable rules and exceptions.</p>'+
+'<div class="sectionhead"><h2>2027 work-permit salary comparison</h2></div>'+
+'<div class="card"><p><b>Standard EU Blue Card:</b> €53,100 annual gross; eligible shortage occupations, recent graduates and some qualifying IT routes: €48,108.60. <b>Experienced-worker visa:</b> €47,790 or qualifying collectively agreed conditions. A €58,410 threshold or adequate pension provision can apply to certain applicants aged over 45. The applicable route and requirements must be checked individually.</p><p><b>Citizenship:</b> no fixed profession-wide annual gross salary threshold; the relevant test is securing livelihood under applicable rules and exceptions.</p>'+
 nextBlueCardGuide()+out('Official Blue Card requirements','https://www.make-it-in-germany.com/en/visa-recognition/visa-types/eu-blue-card')+' '+out('Experienced-worker visa conditions','https://www.make-it-in-germany.com/en/visa-recognition/visa-types/professionally-experienced-workers')+'</div>'+
 '<div class="sectionhead" id="fbImmigration-documents"><h2>Documents to prepare</h2></div>'+
 '<div class="card"><ul><li>Passport, identity evidence and current residence title</li><li>Residence history, Anmeldung and accommodation evidence if requested</li><li>Employment contract, recent payslips and livelihood evidence</li><li>Health-insurance coverage and pension contribution history (especially for PR)</li><li>German-language certificate and civic-knowledge or naturalisation test evidence as applicable</li><li>Marital-status and family documents where relevant</li><li>Local authority application form, biometric photo and any additional requested originals</li></ul><p><b>Application:</b> Contact your local Ausländerbehörde for PR and Staatsangehörigkeitsbehörde for citizenship. Requirements and document formats vary by office; this list is a preparation checklist, not a guaranteed exhaustive list.</p></div>'+

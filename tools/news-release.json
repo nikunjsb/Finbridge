@@ -83,12 +83,6 @@
       "editor": "Site owner — 2026-12-20 release instruction (date corrections only)"
     },
     {
-      "id": "ifo-employment-barometer-december-2026",
-      "revision": "0179aa522179bf586c26eb7076e8c4af55bf456a993d5c375ba9da2a063b71e3",
-      "decision": "approved",
-      "editor": "Site owner — approved both topics on 22 December and requested live publication on 23 December 2026"
-    },
-    {
       "id": "railway-ticket-gates-proposal-december-2026",
       "revision": "9fb4e7807d2d80bb529019f07113fe7c1858678042a66fac8a2b7a4bf8593bd0",
       "decision": "approved",
@@ -167,12 +161,6 @@
       "editor": "Site owner — 23 December 2026 chat selection of all three new stories and eleven corrections"
     },
     {
-      "id": "wallet2027",
-      "revision": "3ac65ad195b0b954475e74169dd34eefce21ad6dfca49cb79952bb6c2a034e41",
-      "decision": "approved",
-      "editor": "Site owner — 23 December 2026 chat selection of all three new stories and eleven corrections"
-    },
-    {
       "id": "india-fast-track-immigration-14-airports",
       "revision": "a089fa11db81286a068619e6f5d758c9fe97b12167c538746e32fc400af3f9ab",
       "decision": "approved",
@@ -197,18 +185,6 @@
       "editor": "Site owner — 24 December 2026 chat selection of all six topics"
     },
     {
-      "id": "german-import-prices-november-2026",
-      "revision": "55ae0ab89340e134b1a94d8a973908939513e275877c3735ea8466f0b68a5444",
-      "decision": "approved",
-      "editor": "Site owner — 24 December 2026 chat selection of all six topics"
-    },
-    {
-      "id": "respiratory-infections-germany-europe-week-50-2026",
-      "revision": "53cd863d540a7b98590c7a733818303e025d8effbe8969d509998a1d54d1b193",
-      "decision": "approved",
-      "editor": "Site owner — 24 December 2026 chat selection of all six topics"
-    },
-    {
       "id": "international-workers-thuringia-saxony-anhalt-2026",
       "revision": "80dc4f0761224094dc5f0f2029415a7ea4436d5a97154d5115d163ab25ca65fb",
       "decision": "approved",
@@ -227,12 +203,6 @@
       "editor": "Site owner · 27 December 2026 chat request to verify news and update the website with pending draft topics"
     },
     {
-      "id": "berlin-new-year-fireworks-zones-2026",
-      "revision": "430e7ddf96f0dedb29ec98f324e330c1e370fad99e13f781d0c621f77d98f60e",
-      "decision": "approved",
-      "editor": "Site owner · 27 December 2026 chat request to verify news and update the website with pending draft topics"
-    },
-    {
       "id": "nursing-assistant-training-germany-2027",
       "revision": "46d9a614d8d484116cd489bd023be9832c96807fdaf1283a11bb6583785ec001",
       "decision": "approved",
@@ -247,12 +217,6 @@
     {
       "id": "rooftop-solar-feed-in-small-systems-2027",
       "revision": "37d13a04661f3cf9543a88cd0f8b670375dbd1349401a21c4362c97936b36390",
-      "decision": "approved",
-      "editor": "Site owner · 27 December 2026 chat request to verify news and update the website with pending draft topics"
-    },
-    {
-      "id": "respiratory-infections-germany-europe-week-50-2026",
-      "revision": "65a89158e539b47bde425b4d246ed78f6e6768ada23d761e8280a93dfba05f1e",
       "decision": "approved",
       "editor": "Site owner · 27 December 2026 chat request to verify news and update the website with pending draft topics"
     },
@@ -299,24 +263,6 @@
       "editor": "Site owner · 28 December 2026 explicit approval to publish all of #57"
     },
     {
-      "id": "voluntary-2022-tax-return-deadline",
-      "revision": "24227b276e80d6d40757c03fae9500e1e9b2ea285fb1d4f88af0ca1f9210852d",
-      "decision": "approved",
-      "editor": "Site owner · 30 December 2026 approval of all six items plus draft #59"
-    },
-    {
-      "id": "january-2027-health-fund-rate-changes",
-      "revision": "df0df2e0774640b6bc868bd55dedb3546b71d8d2d30f15c294cab0990fd41613",
-      "decision": "approved",
-      "editor": "Site owner · 30 December 2026 approval of all six items plus draft #59"
-    },
-    {
-      "id": "berlin-new-year-night-transport-2026",
-      "revision": "b4ff9f1b5e00ff10982c8e00f190736c6c8d71826f1e94c7585be77493de064b",
-      "decision": "approved",
-      "editor": "Site owner · 30 December 2026 approval of all six items plus draft #59"
-    },
-    {
       "id": "new-year-return-traffic-january-2027",
       "revision": "ded7451b07d40587df90ae0ab189c98c59a4b40bc18bc6abc983594c4bdb1a12",
       "decision": "approved",
@@ -339,6 +285,120 @@
       "revision": "9571daf6fbbe02c6c9ca502b12fabdf0771316902cb43379ee8f88c736bc8aaa",
       "decision": "approved",
       "editor": "Site owner · 31 December 2026 request to update the existing electricity article"
+    },
+    {
+      "id": "january-2027-health-fund-rate-changes",
+      "revision": "3eee81de1487eacea8efdb3cdfc602bc2203e56f31cf0ab58ad37320c8b79a72",
+      "decision": "approved",
+      "editor": "Site owner · 1 January 2027 approval of seven updates and archive cleanup"
+    },
+    {
+      "id": "fuel-price-ceilings",
+      "revision": "afdcc4dd498c55265f00cbe522c11c8a47b40b589ce90b3d1fd3eaae39fa68e2",
+      "decision": "approved",
+      "editor": "Site owner · 1 January 2027 approval of seven updates and archive cleanup"
+    },
+    {
+      "id": "bluecard2026",
+      "revision": "c5d1c55991efe935999a7c5561337bc6fa1e2faf745c881a7000d07879c1a5ac",
+      "decision": "approved",
+      "editor": "Site owner · 1 January 2027 approval of seven updates and archive cleanup"
+    },
+    {
+      "id": "jobcenter-electronic-sick-notes-2027",
+      "revision": "7a773b4a945229e37e7c781ef73a21aec8946ef892749fca6fa2eb29cbdb3e4f",
+      "decision": "approved",
+      "editor": "Site owner · 1 January 2027 approval of seven updates and archive cleanup"
+    },
+    {
+      "id": "wallet2027",
+      "revision": "4717f0a046db04774e72f6b0350f135e9ec44f44d325d89a0b16f1ccc022f73e",
+      "decision": "approved",
+      "editor": "Site owner · 1 January 2027 approval of seven updates and archive cleanup"
+    },
+    {
+      "id": "care-insurance-2027",
+      "revision": "43db54650303d438dad57ba727259b299b178a24518aae6f2ff174e89418713e",
+      "decision": "approved",
+      "editor": "Site owner · 1 January 2027 approval of seven updates and archive cleanup"
+    },
+    {
+      "id": "health-insurance-mergers-january-2027",
+      "revision": "d496c4ac6b62e2cbba03542a5e776130769a9834dc639a87cc381482e55a3a7d",
+      "decision": "approved",
+      "editor": "Site owner · 1 January 2027 approval of seven updates and archive cleanup"
+    },
+    {
+      "id": "ticket2027",
+      "revision": "6571455d36fdbef9656d1b3ad3abf1e06cb98c133ed3ba4a28478a3cbd55b6dc",
+      "decision": "approved",
+      "editor": "Site owner · 1 January 2027 approval of seven updates and archive cleanup"
+    },
+    {
+      "id": "voluntary-2022-tax-return-deadline",
+      "revision": "ef54637921f6b9fec1893877c6026fbe16ec90dd4b4380a803b9bc8be90a994c",
+      "decision": "approved",
+      "editor": "Site owner · 1 January 2027 approval of seven updates and archive cleanup"
+    },
+    {
+      "id": "berlin-new-year-night-transport-2026",
+      "revision": "4c6948384127f64e8e1a86cc1d72c44589a30b2b9d489d19059e8043821e4ed5",
+      "decision": "approved",
+      "editor": "Site owner · 1 January 2027 approval of seven updates and archive cleanup"
+    },
+    {
+      "id": "berlin-new-year-fireworks-zones-2026",
+      "revision": "d5e61e50ea5f7bdba40f3709ba7126d617012972e2138805a4db3acdb5daa292",
+      "decision": "approved",
+      "editor": "Site owner · 1 January 2027 approval of seven updates and archive cleanup"
+    },
+    {
+      "id": "db-ticket-reactivation-december-2026",
+      "revision": "e1b49f467e6ab22a5f8586fc7770972eaebb40471da1f98eb3f728bac1db0f2a",
+      "decision": "approved",
+      "editor": "Site owner · 1 January 2027 approval of seven updates and archive cleanup"
+    },
+    {
+      "id": "pension-reform-december-discussions",
+      "revision": "d45d08cb87a15012a68a23b72731d6cd085337d3e36ee5808531d7fa53aefa50",
+      "decision": "approved",
+      "editor": "Site owner · 1 January 2027 approval of seven updates and archive cleanup"
+    },
+    {
+      "id": "respiratory-infections-germany-europe-week-50-2026",
+      "revision": "376817184e6cee068ff234bc070e6e0d69a9da3ff9ec8ccbada8c656a7c8325c",
+      "decision": "approved",
+      "editor": "Site owner · 1 January 2027 approval of seven updates and archive cleanup"
+    },
+    {
+      "id": "german-import-prices-november-2026",
+      "revision": "6cf62066ed6f39a84c487a8fa3822589ce35fd4b7930a52f28b340532162db42",
+      "decision": "approved",
+      "editor": "Site owner · 1 January 2027 approval of seven updates and archive cleanup"
+    },
+    {
+      "id": "ifo-employment-barometer-december-2026",
+      "revision": "beb616400b2389ef5cb158d33c7efdca3dec6822e9257aff68b73c05cc2e6d65",
+      "decision": "approved",
+      "editor": "Site owner · 1 January 2027 approval of seven updates and archive cleanup"
+    },
+    {
+      "id": "home-care-statistics-2025",
+      "revision": "895e4897e911a764cf28e442cb80a4a038ca4f3ebca725d2c4ea670f66607fc0",
+      "decision": "approved",
+      "editor": "Site owner · 1 January 2027 approval of seven updates and archive cleanup"
+    },
+    {
+      "id": "inflation-november-2026",
+      "revision": "83c59c9ddf94d28700a3d09f6594b7487b92fffe96d696df49ab735050638dcb",
+      "decision": "approved",
+      "editor": "Site owner · 1 January 2027 approval of seven updates and archive cleanup"
+    },
+    {
+      "id": "labourmarket2026nov",
+      "revision": "3fc80a9b777df2421f4cc698f577b0dcb08b615ce6b7e3253c648c5acd17975a",
+      "decision": "approved",
+      "editor": "Site owner · 1 January 2027 approval of seven updates and archive cleanup"
     }
   ]
 }

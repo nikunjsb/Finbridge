@@ -177,3 +177,14 @@ test('year-end deadlines leave the current feed without losing archive links',as
     assert.ok(archive.includes('href="news/'+id+'/"'),id);
   }
 });
+
+test('expired year-end notices stay accessible only through history',()=>{
+ const current=renderNews(data),archive=renderNews(data,edition,'archive');
+ for(const id of ['voluntary-2022-tax-return-deadline','db-ticket-reactivation-december-2026','berlin-new-year-night-transport-2026','berlin-new-year-fireworks-zones-2026']){
+  const url='href="news/'+id+'/"';
+  assert.ok(!current.includes(url));
+  assert.ok(archive.includes(url));
+  assert.ok(renderNews(data,edition,id).includes('Archived notice'));
+ }
+ assert.ok(!renderNews(data,edition,'ticket2027').includes('href="news/db-ticket-reactivation-december-2026/"'));
+});
